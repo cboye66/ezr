@@ -12,8 +12,6 @@ Future<void> main() async {
   // Remove # sign from url
   setPathUrlStrategy();
 
-  // Initialize Firebase & Authentication Repository
-
   // Main App Starts here...
   runApp(const App());
 }
