@@ -1,0 +1,168 @@
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:easyriz/common/widgets/containers/dcontainers.dart';
+import 'package:easyriz/common/widgets/design/responsive_design.dart';
+import 'package:easyriz/routes/base_routes.dart';
+import 'package:easyriz/routes/middleware_routes.dart';
+import 'package:easyriz/utils/constants/colors.dart';
+import 'package:easyriz/utils/constants/sizes.dart';
+
+class PagesRoutes {
+  static List<GetPage> pages = [
+    GetPage(name: BaseRoutes.landing, page: () => const CarLand()),
+
+    // with middleware
+    GetPage(name: BaseRoutes.fake, page: () => const Landing(), middlewares: [MiddlewareRoutes()])
+  ];
+}
+
+class Landing extends StatelessWidget {
+  const Landing({super.key});
+  
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text("Landing"),
+        centerTitle: true,
+      ),
+      body: Center(
+        child: Column(
+          children: [
+            Container(
+              padding: const EdgeInsets.all(50),
+              color: EasyRColors.primary.withValues(alpha: 0.2),
+              child: const Center( child:  Text("Landed"),),
+            )
+          ],
+        )
+      ),
+    );
+  }
+}
+
+class CarLand extends StatelessWidget {
+  const CarLand({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return const EResponsiveTemplate(desktop: DesktopCool(), tablet: TabletCool(), mobile: MobileCool());
+  }
+  // @override
+  // Widget build(BuildContext context) {
+  //   return const Scaffold(
+  //     body: SingleChildScrollView(
+  //       child: Padding(
+  //         padding: EdgeInsets.all(20),
+  //         child: ResponsiveDesign(desktop: DesktopCool(), tablet: TabletCool(), mobile: MobileCool()),
+  //       ),
+  //     ),
+  //   );
+  // }  
+}
+
+class DesktopCool extends StatelessWidget {
+  const DesktopCool({
+    super.key,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return const Column(
+      children: [
+        Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Expanded(child: DContainers(childGet: Text ('Box 1'), colorA: Colors.yellow)),
+            SizedBox(width: 10, height: 10),
+            Expanded(
+              flex: 2,
+              child: Column(
+                children: [
+                  DContainers(childGet: Text ('Box 2'), colorA: Colors.red, height: 225),
+                  SizedBox(height: 10),
+                  Row(
+                    children: [
+                      Expanded(child: DContainers(childGet: Text ('Box 3'), colorA: Colors.orange, height: 210)),
+                      SizedBox(width: 10),
+                      Expanded(child: DContainers(childGet: Text ('Box 4'), colorA: Colors.green, height: 210)),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+    
+        Row(
+          children: [
+            Expanded(flex: 2, child: DContainers(childGet: Text ('Box 5'), colorA: Colors.pink, height: 215)),
+            SizedBox(width: 10),
+            Expanded(child: DContainers(childGet: Text ('Box 6'), colorA: Colors.amber,  height: 215)),
+          ],
+        ),
+      ],
+    );
+  }
+}
+
+class TabletCool extends StatelessWidget {
+  const TabletCool({
+    super.key,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return const Padding(
+      padding: EdgeInsets.all(EasyRSizes.sm),
+      child: Column(
+        children: [
+      
+              DContainers(childGet: Text ('Box 1'), colorA: Colors.yellow),
+              SizedBox(height: 15),
+              DContainers(childGet: Text ('Box 2'), colorA: Colors.red, height: 225),
+              SizedBox(height: 15),
+          Row(
+            children: [
+              Expanded(child: DContainers(childGet: Text ('Box 3'), colorA: Colors.orange, height: 210)),
+              SizedBox(width: 15),
+              Expanded(child: DContainers(childGet: Text ('Box 4'), colorA: Colors.green, height: 210)),
+            ]
+          ),
+          SizedBox(height: 15),
+              DContainers(childGet: Text ('Box 5'), colorA: Colors.pink, height: 215),
+              SizedBox(height: 15),
+              DContainers(childGet: Text ('Box 6'), colorA: Colors.amber,  height: 215),
+        ],
+      ),
+    );
+  }
+}
+
+class MobileCool extends StatelessWidget {
+  const MobileCool({
+    super.key,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return const Padding(
+      padding: EdgeInsets.all(EasyRSizes.sm),
+      child: Column(
+        children: [
+          DContainers(childGet: Text ('Box 1'), colorA: Colors.yellow),
+          SizedBox(height: 15),
+          DContainers(childGet: Text ('Box 2'), colorA: Colors.red, height: 225),
+          SizedBox(height: 15),
+          DContainers(childGet: Text ('Box 3'), colorA: Colors.orange, height: 210),
+          SizedBox(height: 15),
+          DContainers(childGet: Text ('Box 4'), colorA: Colors.green, height: 210),
+          SizedBox(height: 15),
+          DContainers(childGet: Text ('Box 5'), colorA: Colors.pink, height: 215),
+          SizedBox(height: 15),
+          DContainers(childGet: Text ('Box 6'), colorA: Colors.amber,  height: 215),
+        ],
+      ),
+    );
+  }
+}
