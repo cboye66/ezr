@@ -1,0 +1,22 @@
+import 'package:easyriz/common/widgets/design/login_template.dart';
+import 'package:easyriz/features/authentication/screens/login/widgets/login_form.dart';
+import 'package:easyriz/features/authentication/screens/login/widgets/login_header.dart';
+import 'package:flutter/material.dart';
+
+class LoginDesktopTablet extends StatelessWidget {
+  const LoginDesktopTablet({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return const EasyRLoginTemplate(
+      child: Column(
+        // mainAxisSize: MainAxisSize.min,
+        // crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          EasyRLoginHeader(),
+          EasyRLoginForm()
+        ]
+      )
+    );
+  }
+}
