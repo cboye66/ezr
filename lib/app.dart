@@ -19,7 +19,7 @@ class App extends StatelessWidget {
       darkTheme: EasyRAppTheme.darkTheme,
       getPages: PagesRoutes.pages,
       debugShowCheckedModeBanner: false,
-      initialRoute: BaseRoutes.landing,
+      initialRoute: BaseRoutes.login,
       unknownRoute: GetPage(name: '/code-404', page: () => const Scaffold(body: Center(child: Text('Where do we go from here')))),
       home: const Scaffold(
         backgroundColor: EasyRColors.primary,

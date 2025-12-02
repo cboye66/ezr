@@ -21,9 +21,11 @@ class DesktopLayout extends StatelessWidget {
             child: Column(
               children: [ 
                 const HeaderOne(),               
-                body ?? const SizedBox(
-                  width: double.infinity,
-                  height: 300
+                Expanded(
+                  child: body ?? const SizedBox(
+                    width: double.infinity,
+                    height: 300
+                  ),
                 )
               ],
             )

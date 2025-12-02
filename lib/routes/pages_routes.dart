@@ -1,3 +1,6 @@
+import 'package:easyriz/features/authentication/screens/forgot_passwd/forgot_passwd.dart';
+import 'package:easyriz/features/authentication/screens/login/login.dart';
+import 'package:easyriz/features/authentication/screens/reset_passwd/reset_passwd.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:easyriz/common/widgets/containers/dcontainers.dart';
@@ -9,6 +12,9 @@ import 'package:easyriz/utils/constants/sizes.dart';
 
 class PagesRoutes {
   static List<GetPage> pages = [
+    GetPage(name: BaseRoutes.login, page: () => const LoginScreen()),
+    GetPage(name: BaseRoutes.forgotPasswd, page: () => const ForgotPasswdScreen()),
+    GetPage(name: BaseRoutes.resetPasswd, page: () => const ResetPasswdScreen()),
     GetPage(name: BaseRoutes.landing, page: () => const CarLand()),
 
     // with middleware
@@ -68,40 +74,45 @@ class DesktopCool extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const Column(
-      children: [
-        Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
+    return const SingleChildScrollView(
+      child: Padding(
+        padding: EdgeInsets.all(EasyRSizes.defaultSpace / 2),
+        child: Column(
           children: [
-            Expanded(child: DContainers(childGet: Text ('Box 1'), colorA: Colors.yellow)),
-            SizedBox(width: 10, height: 10),
-            Expanded(
-              flex: 2,
-              child: Column(
-                children: [
-                  DContainers(childGet: Text ('Box 2'), colorA: Colors.red, height: 225),
-                  SizedBox(height: 10),
-                  Row(
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Expanded(child: DContainers(childGet: Text ('Box 1'), colorA: Colors.yellow)),
+                SizedBox(width: 10, height: 10),
+                Expanded(
+                  flex: 2,
+                  child: Column(
                     children: [
-                      Expanded(child: DContainers(childGet: Text ('Box 3'), colorA: Colors.orange, height: 210)),
-                      SizedBox(width: 10),
-                      Expanded(child: DContainers(childGet: Text ('Box 4'), colorA: Colors.green, height: 210)),
+                      DContainers(childGet: Text ('Box 2'), colorA: Colors.red, height: 225),
+                      SizedBox(height: 10),
+                      Row(
+                        children: [
+                          Expanded(child: DContainers(childGet: Text ('Box 3'), colorA: Colors.orange, height: 210)),
+                          SizedBox(width: 10),
+                          Expanded(child: DContainers(childGet: Text ('Box 4'), colorA: Colors.green, height: 210)),
+                        ],
+                      ),
                     ],
                   ),
-                ],
-              ),
+                ),
+              ],
+            ),
+            SizedBox(height: 10),
+            Row(
+              children: [
+                Expanded(flex: 2, child: DContainers(childGet: Text ('Box 5'), colorA: Colors.pink, height: 215)),
+                SizedBox(width: 10),
+                Expanded(child: DContainers(childGet: Text ('Box 6'), colorA: Colors.amber,  height: 215)),
+              ],
             ),
           ],
         ),
-    
-        Row(
-          children: [
-            Expanded(flex: 2, child: DContainers(childGet: Text ('Box 5'), colorA: Colors.pink, height: 215)),
-            SizedBox(width: 10),
-            Expanded(child: DContainers(childGet: Text ('Box 6'), colorA: Colors.amber,  height: 215)),
-          ],
-        ),
-      ],
+      ),
     );
   }
 }

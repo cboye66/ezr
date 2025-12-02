@@ -5,6 +5,8 @@ class BaseRoutes {
   static const login  = '/login';
   static const logout = '/logout';
   static const signup = '/signup';
+  static const forgotPasswd = '/forgot-passwd/';
+  static const resetPasswd = '/reset-passwd';
   static const fake   = '/fake';
 
   // Internal pages
