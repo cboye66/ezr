@@ -25,7 +25,7 @@ class SidebarOne extends StatelessWidget {
         child: const SingleChildScrollView(
           child: Column(
             children: [
-              EasyRCircularImage(width: 80, height: 80, image: EasyRImages.blueAppLogo, backgroundColor: Colors.transparent),
+              EasyRCircularImage(width: 80, height: 80, image: EasyRImages.whiteAppLogo, backgroundColor: Colors.transparent),
               SizedBox(height: EasyRSizes.spaceBtwSections),
               Padding(
                 padding: EdgeInsets.all(EasyRSizes.sm),
