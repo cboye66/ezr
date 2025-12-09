@@ -1,0 +1,20 @@
+
+import 'package:fpdart/fpdart.dart';
+import 'package:easyriz/common/core/entities/user_entity.dart';
+import 'package:easyriz/utils/exceptions/failure.dart';
+
+abstract interface class AuthRepo {
+  Future<Either<Failure, UserEntity>> signingUp ({
+    required String email, 
+    required String username,
+    required String password,
+  });
+
+  Future<Either<Failure, UserEntity>> signingIn ({
+    required String email, 
+    required String password,
+  });
+  
+  Future<Either<Failure, void>> signingOut();
+  Future<Either<Failure, UserEntity>> currentUser();
+}
