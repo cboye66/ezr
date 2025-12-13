@@ -1,0 +1,40 @@
+import 'package:easyriz/routes/middleware_routes.dart';
+import 'package:get_it/get_it.dart';
+import 'package:easyriz/common/core/cubits/app_user/app_user_cubit.dart';
+import 'package:easyriz/utils/constants/api_constants.dart';
+import 'package:easyriz/features/auth/data/datasources/auth_remote_data_source.dart';
+import 'package:easyriz/features/auth/data/repositories/auth_repo_impl.dart';
+import 'package:easyriz/features/auth/domain/repositories/auth_repo.dart';
+import 'package:easyriz/features/auth/domain/usecases/current_user.dart';
+import 'package:easyriz/features/auth/domain/usecases/user_sign_in.dart';
+import 'package:easyriz/features/auth/domain/usecases/user_sign_out.dart';
+import 'package:easyriz/features/auth/domain/usecases/user_sign_up.dart';
+import 'package:easyriz/features/auth/presentation/bloc/auth_bloc.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
+
+final sl = GetIt.instance; // sl = service locator
+
+Future<void> initDependencies () async {
+  _initAuth();
+  final supabase = await Supabase.initialize(
+    url: AppSecrets.supabaseUrl , 
+    anonKey: AppSecrets.supabaseAnon
+  );
+
+  sl
+  ..registerLazySingleton(() => supabase.client)
+  ..registerLazySingleton(() => AppUserCubit());
+}
+
+void _initAuth() async {
+  sl
+  ..registerFactory<AuthRemoteDataSource>(() => AuthRemoteDataSourceImpl(sl()))
+  ..registerFactory<AuthRepo>(() => AuthRepoImpl(sl()))
+  ..registerFactory(() => UserSignUp(sl()))
+  ..registerFactory(() => UserSignIn(sl()))
+  ..registerFactory(() => UserSignOut(sl()))
+  ..registerFactory(() => CurrentUser(sl()))
+  ..registerFactory(() => MiddlewareRoutes())
+  ..registerLazySingleton(() => AuthBloc(userSignUp: sl(), userSignIn: sl(), currentUser: sl(), appUserCubit: sl(), userSignOut: sl()));
+  
+}

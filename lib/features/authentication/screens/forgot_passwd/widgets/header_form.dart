@@ -1,10 +1,9 @@
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:iconsax/iconsax.dart';
 import 'package:easyriz/routes/base_routes.dart';
 import 'package:easyriz/utils/constants/sizes.dart';
 import 'package:easyriz/utils/constants/text_strings.dart';
-import 'package:flutter/material.dart';
-import 'package:get/get.dart';
-import 'package:get/get_core/src/get_main.dart';
-import 'package:iconsax/iconsax.dart';
 
 class HeaderAndForm extends StatelessWidget {
   const HeaderAndForm({

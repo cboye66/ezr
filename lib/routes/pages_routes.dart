@@ -1,6 +1,3 @@
-import 'package:easyriz/features/authentication/screens/forgot_passwd/forgot_passwd.dart';
-import 'package:easyriz/features/authentication/screens/login/login.dart';
-import 'package:easyriz/features/authentication/screens/reset_passwd/reset_passwd.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:easyriz/common/widgets/containers/dcontainers.dart';
@@ -9,13 +6,18 @@ import 'package:easyriz/routes/base_routes.dart';
 import 'package:easyriz/routes/middleware_routes.dart';
 import 'package:easyriz/utils/constants/colors.dart';
 import 'package:easyriz/utils/constants/sizes.dart';
+import 'package:easyriz/features/auth/presentation/pages/login/login.dart';
+import 'package:easyriz/features/authentication/screens/forgot_passwd/forgot_passwd.dart';
+import 'package:easyriz/features/authentication/screens/reset_passwd/reset_passwd.dart';
 
 class PagesRoutes {
   static List<GetPage> pages = [
     GetPage(name: BaseRoutes.login, page: () => const LoginScreen()),
+    GetPage(name: BaseRoutes.signIn, page: () => const LoginScreen()),
+    GetPage(name: BaseRoutes.signUp, page: () => const LoginScreen()),
     GetPage(name: BaseRoutes.forgotPasswd, page: () => const ForgotPasswdScreen()),
     GetPage(name: BaseRoutes.resetPasswd, page: () => const ResetPasswdScreen()),
-    GetPage(name: BaseRoutes.landing, page: () => const CarLand()),
+    GetPage(name: BaseRoutes.landing, page: () => const CarLand(), middlewares: [MiddlewareRoutes()]),
 
     // with middleware
     GetPage(name: BaseRoutes.fake, page: () => const Landing(), middlewares: [MiddlewareRoutes()])
@@ -52,19 +54,8 @@ class CarLand extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const EResponsiveTemplate(desktop: DesktopCool(), tablet: TabletCool(), mobile: MobileCool());
+    return const EasyResponsiveTemplate(desktop: DesktopCool(), tablet: TabletCool(), mobile: MobileCool());
   }
-  // @override
-  // Widget build(BuildContext context) {
-  //   return const Scaffold(
-  //     body: SingleChildScrollView(
-  //       child: Padding(
-  //         padding: EdgeInsets.all(20),
-  //         child: ResponsiveDesign(desktop: DesktopCool(), tablet: TabletCool(), mobile: MobileCool()),
-  //       ),
-  //     ),
-  //   );
-  // }  
 }
 
 class DesktopCool extends StatelessWidget {

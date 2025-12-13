@@ -1,0 +1,104 @@
+
+import 'package:easyriz/common/core/use_case/use_case.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:get/get.dart' as gt;
+import 'package:easyriz/routes/base_routes.dart';
+import 'package:easyriz/features/auth/domain/usecases/current_user.dart';
+import 'package:easyriz/features/auth/domain/usecases/user_sign_in.dart';
+import 'package:easyriz/features/auth/domain/usecases/user_sign_out.dart';
+import 'package:easyriz/features/auth/domain/usecases/user_sign_up.dart';
+import 'package:easyriz/common/core/cubits/app_user/app_user_cubit.dart';
+import 'package:easyriz/common/core/entities/user_entity.dart';
+
+part 'auth_event.dart';
+part 'auth_state.dart';
+
+class AuthBloc extends Bloc<AuthEvent, AuthState> {
+  final UserSignUp _userSignUp;
+  final UserSignIn _userSignIn;
+  final UserSignOut _userSignOut;
+  final CurrentUser _currentUser;
+  final AppUserCubit _appUserCubit;
+  AuthBloc({required UserSignUp userSignUp, required UserSignIn userSignIn, required CurrentUser currentUser, required AppUserCubit appUserCubit, required UserSignOut userSignOut})  : 
+    _userSignUp = userSignUp, 
+    _userSignIn = userSignIn, 
+    _userSignOut = userSignOut, 
+    _currentUser = currentUser, 
+    _appUserCubit = appUserCubit, 
+    super(AuthInitial()) {
+    //on<AuthEvent>((_, emit) => emit(AuthLoading()));
+    on<AuthSignUp>(_onAuthSignUp);
+    on<AuthSignIn>(_onAuthSignIn);
+    on<AuthSignOut>(_onAuthSignOut);
+    on<AuthCurrentUser>(_onAuthCurrentUser);
+  }
+
+  void _onAppStarted (AppStarted event, Emitter<AuthState> emit) async {
+    //emit(AuthLoading());
+    final res = await _currentUser(NoParams());
+    
+    res.fold(
+      (l) => emit(AuthInitial()), 
+      (user) => _emitAuthSuccess(user, emit)
+    );
+  }
+
+  void _onAuthSignUp (AuthSignUp event, Emitter<AuthState> emit) async {
+    //emit(AuthLoading());
+    final res = await _userSignUp(
+      UserSignUpParams(email: event.email,  username: event.username, password: event.password)
+    );
+    
+    res.fold(
+      (l) => emit(AuthFailure(l.message)), 
+      (user) { _emitAuthSuccess(user, emit); // emit(AuthSuccess(user))
+        //  gt.Get.to(() => const SignInPage(), transition: gt.Transition.fade, duration: const Duration(seconds: 1));
+      }
+    );
+  }
+
+  void _onAuthSignIn (AuthSignIn event, Emitter<AuthState> emit) async {
+    //emit(AuthLoading());
+    final res = await _userSignIn(
+      UserSignInParams(email: event.email, password: event.password)
+    );
+    
+    res.fold(
+      (l) => emit(AuthFailure(l.message)), 
+      (user){ _emitAuthSuccess(user, emit); // emit(AuthSuccess(user))
+        // gt.Get.off(() => const CarSearchPage(), transition: gt.Transition.fade, duration: const Duration(seconds: 1));
+      } 
+    );
+  }
+
+  void _onAuthSignOut (AuthSignOut event, Emitter<AuthState> emit) async {
+    //emit(AuthLoading());
+
+    final res = await _userSignOut(NoParams());
+    _appUserCubit.updateUser(null);
+    res.fold(
+      (l) => emit(AuthFailure(l.message)), 
+      (user) { emit(AuthInitial()); 
+        gt.Get.off(BaseRoutes.signIn, transition: gt.Transition.fade, duration: const Duration(seconds: 1));
+        //gt.Get.off(() => const SignInPage(), transition: gt.Transition.fade, duration: const Duration(seconds: 1));
+      }, 
+    );
+  }
+
+  void _onAuthCurrentUser (AuthCurrentUser event, Emitter<AuthState> emit) async {
+    //emit(AuthLoading());
+    final res = await _currentUser(NoParams());
+    
+    res.fold(
+      (l) => emit(AuthFailure(l.message)), 
+      (user) => _emitAuthSuccess(user, emit) // emit(AuthSuccess(user))
+    );
+  }
+
+  void _emitAuthSuccess (UserEntity user, Emitter<AuthState> emit) async {
+    _appUserCubit.updateUser(user);
+    emit(AuthSuccess(user));
+  }
+}
+
