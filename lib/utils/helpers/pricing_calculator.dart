@@ -1,5 +1,5 @@
 
-class TPricingCalculator {
+class EasyRPricingCalculator {
 
   /// -- Calculate Price based on tax and shipping
   static double calculateTotalPrice(double productPrice, String location) {

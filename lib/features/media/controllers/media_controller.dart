@@ -1,0 +1,338 @@
+import 'dart:typed_data';
+import 'package:easyriz/common/widgets/loaders/circular_loader.dart';
+import 'package:easyriz/features/media/controllers/media_repository.dart';
+import 'package:easyriz/features/media/models/image_model.dart';
+import 'package:easyriz/features/media/presentation/screens/media/widgets/media_content.dart';
+import 'package:easyriz/features/media/presentation/screens/media/widgets/media_uploader.dart';
+import 'package:easyriz/utils/constants/colors.dart';
+import 'package:easyriz/utils/constants/enums.dart';
+import 'package:easyriz/utils/constants/image_strings.dart';
+import 'package:easyriz/utils/constants/sizes.dart';
+import 'package:easyriz/utils/constants/text_strings.dart';
+import 'package:easyriz/utils/popups/dialogs.dart';
+import 'package:easyriz/utils/popups/full_screen_loader.dart';
+import 'package:easyriz/utils/popups/loaders.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_dropzone/flutter_dropzone.dart';
+import 'package:get/get.dart';
+
+class MediaController extends GetxController {
+
+  static MediaController get instance => Get.find<MediaController>();
+
+  final initialLoadCount = 10;
+  final loadMoreCount = 15;
+
+ 
+  RxBool loading = false.obs;
+  late DropzoneViewController dropzoneController;
+  final RxBool showImagesUploaderSection = false.obs;
+  final Rx<MediaCategory> selectedPath = MediaCategory.folders.obs;
+  final RxList<ImageModel> selectedImagesToUpload = <ImageModel>[].obs;
+
+  final RxList<ImageModel> allImages = <ImageModel>[].obs;
+  final RxList<ImageModel> allBannerImages = <ImageModel>[].obs;
+  final RxList<ImageModel> allProductImages = <ImageModel>[].obs;
+  final RxList<ImageModel> allBrandImages = <ImageModel>[].obs;
+  final RxList<ImageModel> allCategoryImages = <ImageModel>[].obs;
+  final RxList<ImageModel> allUserImages = <ImageModel>[].obs;
+
+  final MediaRepository mediaRepository = MediaRepository();
+
+  void getMediaImages() async {
+    try {
+      loading.value = true;
+      RxList<ImageModel> targetList = <ImageModel>[].obs;
+      if(selectedPath.value == MediaCategory.banners) {
+        targetList = allBannerImages;
+      } else if(selectedPath.value == MediaCategory.products) {
+        targetList = allProductImages;
+      } else if(selectedPath.value == MediaCategory.brands) {
+        targetList = allBrandImages;
+      } else if(selectedPath.value == MediaCategory.categories) {
+        targetList = allCategoryImages;
+      } else {
+        targetList = allUserImages;
+      }
+      
+
+      final images = await mediaRepository.fetchImagesByMediaCategoryFromDb(selectedPath.value, initialLoadCount);
+      targetList.assignAll(images);
+
+      loading.value = false;
+    } catch (error) {
+      loading.value = false;
+      EasyRLoaders.errorSnackBar(title: "Load error", message: "Error getting images from database ${error.toString()}");
+    }
+  }
+
+
+
+  void loadMoreImages() async {
+    try {
+      loading.value = true;
+      RxList<ImageModel> targetList = <ImageModel>[].obs;
+      if(selectedPath.value == MediaCategory.banners) {
+        targetList = allBannerImages;
+      } else if(selectedPath.value == MediaCategory.products) {
+        targetList = allProductImages;
+      } else if(selectedPath.value == MediaCategory.brands) {
+        targetList = allBrandImages;
+      } else if(selectedPath.value == MediaCategory.categories) {
+        targetList = allCategoryImages;
+      } else {
+        targetList = allUserImages;
+      }
+
+      final images = await mediaRepository.fetchMoreImagesByMediaCategoryFromDb(selectedPath.value, initialLoadCount, targetList.last.createdAt ?? DateTime.now());
+      targetList.assignAll(images);
+
+      loading.value = false;
+    } catch (error) {
+      loading.value = false;
+      EasyRLoaders.errorSnackBar(title: "Load error", message: "Error getting imagese from database");
+    }
+  }
+
+  Future<void> selectLocalImages () async {
+    final files = await dropzoneController.pickFiles(multiple: true, mime: ['image/jpeg', 'image/png']);
+
+    if (files.isNotEmpty) {
+      for( var file in files) {
+        //if (file is html.File) {
+          final bytes = await dropzoneController.getFileData(file);
+          final image = ImageModel(
+            url: '',
+            fileDI: file,
+            folder: '',
+            filename: file.name,
+            localImageToDisplay: Uint8List.fromList(bytes),
+          );
+          selectedImagesToUpload.add(image);
+      //  }
+      }
+    }
+  }
+
+  void uploadImagesConfirmation() {
+    if(selectedPath.value == MediaCategory.folders) {
+      EasyRLoaders.warningSnackBar(title: 'Select Folder', message: 'Please select the folder to upload images');
+      return;
+    }
+    EasyRDialogs.defaultDialog(
+      context: Get.context!,
+      title: 'Upload Images',
+      confirmText: 'Upload',
+      content: "Are you sure you want to upload all the images to ${selectedPath.value.name.toUpperCase()} folder?",
+      onConfirm: () async => await uploadImages(),
+      onCancel: () {
+        Get.back();
+      },
+    );
+  }
+
+  Future<void> uploadImages () async{
+    try {
+      Get.back();
+
+      uploadImagesLoader();
+
+      MediaCategory selectedCategory = selectedPath.value;
+
+      RxList<ImageModel> targetList;
+
+      switch (selectedCategory) {
+        case MediaCategory.banners:
+          targetList = allBannerImages;
+          break;
+        case MediaCategory.brands:
+          targetList = allBrandImages;
+          break;
+        case MediaCategory.categories:
+          targetList = allCategoryImages;
+          break;
+        case MediaCategory.products:
+          targetList = allProductImages;
+          break;
+        case MediaCategory.users:
+          targetList = allUserImages;
+          break;
+        default:
+          return;                                            
+      }
+
+      // using reverse loop to avoid concurrent modification during iteration error
+      for(int i = selectedImagesToUpload.length -1; i >=0; i--) {
+        var selectedImage = selectedImagesToUpload[i];
+        //final image = selectedImage.file!;
+        final bytes = selectedImage.localImageToDisplay!;
+        
+        //Upload to storage
+        final ImageModel uploadedImage = await mediaRepository.uploadImageFileInStorage( 
+          file: bytes,
+          folder: getSelectedPath(),
+          imageName: selectedImage.filename
+        );
+
+        uploadedImage.mediaCategory = selectedCategory.name;
+        
+        final id = await mediaRepository.uploadImageFileInDatabase(iM: uploadedImage);
+        
+        uploadedImage.id = id.toString();
+
+        selectedImagesToUpload.removeAt(i);
+
+        targetList.add(uploadedImage);
+      }
+
+      EasyRFullScreenLoader.stopLoading();
+    } catch(error) {
+      print('${error.toString()} is 1');
+      EasyRFullScreenLoader.stopLoading();
+
+      EasyRLoaders.warningSnackBar(title: 'Error Uploading Images', message: 'Something went wrong while uploading your images');
+    }
+  }
+
+  String getSelectedPath(){
+    String path = '';
+    switch (selectedPath.value) {
+      case MediaCategory.banners:
+        path = EasyRTexts.bannersStoragePath;
+        break;
+      case MediaCategory.brands:
+        path = EasyRTexts.brandsStoragePath;
+        break;
+      case MediaCategory.categories:
+        path = EasyRTexts.categoriesStoragePath;
+        break;
+      case MediaCategory.products:
+        path = EasyRTexts.productsStoragePath;
+        break;
+      case MediaCategory.users:
+        path = EasyRTexts.usersStoragePath;
+        break;
+      default:
+        path = 'Others';        
+    }
+    return path; 
+  }
+
+  void uploadImagesLoader() {
+    showDialog(
+      context: Get.context!,
+      barrierDismissible: false,
+      builder: (context) => PopScope(
+        canPop: false,
+        child: AlertDialog(
+          title: const Text('Uploading Images'),
+          content: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Image.asset(EasyRImages.uploadingImageIllustration, height: 300, width: 300),
+              const SizedBox(height: EasyRSizes.spaceBtwItems),
+              const Text('Hang on, your images are uploading ...')
+            ],
+          )
+        )
+      
+      )
+    );
+  }
+
+  void removeCloudImageConfirmation (ImageModel image) {
+    EasyRDialogs.defaultDialog(
+      context: Get.context!,
+      content: 'Are you sure you want to delete this image?',
+      onConfirm: () {
+        Get.back();
+        removeCloudImage(image);
+      },
+      onCancel: () {
+        Get.back();
+      },
+    );
+  }
+  
+  void removeCloudImage(ImageModel image) async {
+    try {
+    Get.back();
+
+    Get.defaultDialog(
+      title: '',
+      barrierDismissible: false,
+      backgroundColor: Colors.transparent,
+      content: const PopScope(
+        canPop: false,
+        child: SizedBox(
+          width: 150,
+          height: 150,
+          child: EasyRCircularLoader(),
+        )
+      ),
+    );
+
+    await mediaRepository.deleteFileFromStorage(image);
+
+    RxList<ImageModel> targetList;
+
+    switch (selectedPath.value) {
+      case MediaCategory.banners:
+        targetList = allBannerImages;
+        break;
+      case MediaCategory.brands:
+        targetList = allBrandImages;
+        break;
+      case MediaCategory.categories:
+        targetList = allCategoryImages;
+        break;
+      case MediaCategory.products:
+        targetList = allProductImages;
+        break;
+      case MediaCategory.users:
+        targetList = allUserImages;
+        break;
+      default:
+        return;                                            
+    }
+
+    targetList.remove(image);
+    update();
+
+    EasyRFullScreenLoader.stopLoading();
+    EasyRLoaders.successSnackBar(title: 'Image Deleted', message: 'Image successfully deleted from storage');
+    } catch (e) {
+      EasyRFullScreenLoader.stopLoading();
+      EasyRLoaders.errorSnackBar(title: 'Oh no!', message: 'Deleting image failed.');
+    }
+  }
+
+  Future<List<ImageModel>?> selectImagesFromMedia({List<String>? selectedUrls, bool allowSelection = true, bool multipleSelection = false}) async {
+    showImagesUploaderSection.value = true;
+
+    List<ImageModel>? selectedImages = await Get.bottomSheet<List<ImageModel>>(
+      isScrollControlled: true,
+      backgroundColor: EasyRColors.primaryBackground,
+      FractionallySizedBox(
+        heightFactor: 1,
+        child: SingleChildScrollView(
+          child: Padding(
+            padding: const EdgeInsets.all(EasyRSizes.defaultSpace),
+            child: Column(
+              children: [
+                const MediaUploader(), 
+                MediaContent(
+                  allowSelection: allowSelection,
+                  allowMultipleSelection: multipleSelection,
+                  alreadySelectedUrls: selectedUrls ?? []
+                )
+              ],
+            ),
+          )
+        )
+      )
+    );
+
+    return selectedImages;
+  }
+}

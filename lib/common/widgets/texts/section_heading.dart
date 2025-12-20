@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
-class TSectionHeading extends StatelessWidget {
-  const TSectionHeading({
+class EasyRSectionHeading extends StatelessWidget {
+  const EasyRSectionHeading({
     super.key,
     this.textColor,
     required this.title,

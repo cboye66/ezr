@@ -7,7 +7,7 @@ import 'package:get/get.dart';
 
 
 /// A utility class for managing a full-screen loading dialog.
-class TFullScreenLoader {
+class EasyRFullScreenLoader {
   /// Open a full-screen loading dialog with a given text and animation.
   /// This method doesn't return anything.
   ///

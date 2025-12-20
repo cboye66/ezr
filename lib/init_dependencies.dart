@@ -1,4 +1,4 @@
-import 'package:easyriz/routes/middleware_routes.dart';
+import 'package:easyriz/routes/auth_middleware.dart';
 import 'package:get_it/get_it.dart';
 import 'package:easyriz/common/core/cubits/app_user/app_user_cubit.dart';
 import 'package:easyriz/utils/constants/api_constants.dart';
@@ -34,7 +34,7 @@ void _initAuth() async {
   ..registerFactory(() => UserSignIn(sl()))
   ..registerFactory(() => UserSignOut(sl()))
   ..registerFactory(() => CurrentUser(sl()))
-  ..registerFactory(() => MiddlewareRoutes())
+  ..registerFactory(() => AuthMiddleware())
   ..registerLazySingleton(() => AuthBloc(userSignUp: sl(), userSignIn: sl(), currentUser: sl(), appUserCubit: sl(), userSignOut: sl()));
   
 }

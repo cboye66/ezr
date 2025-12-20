@@ -8,8 +8,8 @@ import 'package:iconsax/iconsax.dart';
 
 
 /// Custom PaginatedDataTable widget with additional features
-class TPaginatedDataTable extends StatelessWidget {
-  const TPaginatedDataTable({
+class EasyRPaginatedDataTable extends StatelessWidget {
+  const EasyRPaginatedDataTable({
     super.key,
     required this.columns,
     required this.source,

@@ -1,0 +1,134 @@
+//import 'dart:typed_data';R
+import 'dart:io';
+import 'dart:typed_data';
+
+import 'package:easyriz/features/media/models/image_model.dart';
+import 'package:easyriz/init_dependencies.dart';
+import 'package:easyriz/utils/constants/enums.dart';
+import 'package:flutter/services.dart';
+import 'package:get/get.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
+//import 'package:universal_html/html.dart' as html;
+
+class MediaRepository extends GetxController {
+
+  static MediaRepository get instance => Get.find();
+
+  // Supabase storage
+  final SupabaseClient supabaseClient = sl();
+
+  Future<ImageModel> uploadImageFileInStorage({required Uint8List file, required String folder, required String imageName }) async {
+    try {
+      final String fullPath = '${folder.substring(1)}/$imageName';
+      await supabaseClient.storage.from('easyriz-bkt').uploadBinary(
+        fullPath,
+        file,
+        fileOptions: FileOptions(
+          upsert: true
+        )
+      );
+      //print('${fullPath.toString()} is 1');
+
+      final url = await supabaseClient.storage.from('easyriz-bkt').getPublicUrl(fullPath);
+      final metadata = await supabaseClient.storage.from('easyriz-bkt').info(fullPath);
+
+      return ImageModel.fromMetadata(metadata, imageName, url, fullPath, folder);
+    } catch(error) {
+      //print('${error.toString()} is 2');
+      throw error.toString();
+    }
+  }
+
+  Future<int> uploadImageFileInDatabase({required ImageModel iM}) async {
+    try {
+      final insertedRow = await supabaseClient.from('images_metadata').insert({
+        'url': iM.url,
+        'sizeBytes': iM.sizeBytes,
+        'contentType': iM.contentType,
+        'filename': iM.filename,
+        'folder': iM.folder,
+        'mediaCategory': iM.mediaCategory,
+        'fullPath': iM.fullPath
+      }).select('id');
+      //get insert id and return
+      
+      return insertedRow.first['id'];
+    } catch(error) {
+      //print('${error.toString()} is 3');
+      throw error.toString();
+    }
+  }
+
+  Future<List<ImageModel>> fetchImagesByMediaCategoryFromDb(MediaCategory category, int loadCount) async {
+    try {
+      
+      List<ImageModel> categoryImageModels = [];
+
+      // final categoryImages = await supabaseClient.from('images_metadata').select('*')
+      // .eq('mediaCategory', category.name).limit(loadCount).order('createdAt', ascending: false).asStream().first;
+      
+      // categoryImages.map((image) => categoryImageModels.add(ImageModel.fromSnapshot(image)));
+
+
+      final categoryImages = await supabaseClient.from('images_metadata').select('*')
+      .eq('mediaCategory', category.name).limit(loadCount).order('createdAt', ascending: false).asStream();
+      await for (final images in categoryImages) {
+        images.forEach((image) => categoryImageModels.add(ImageModel.fromSnapshot(image)));
+        // images.map((image) => categoryImageModels.add(ImageModel.fromSnapshot(image)));
+      }
+
+      return categoryImageModels;
+    } catch(error) {
+      
+      throw error.toString();
+    }
+  }
+
+  Future<List<ImageModel>> fetchMoreImagesByMediaCategoryFromDb(MediaCategory category, int loadCount, DateTime lastFetchDate) async {
+    try {
+      
+      List<ImageModel> categoryImageModels = [];
+
+      // final categoryImages = await supabaseClient.from('images_metadata').select('*')
+      // .eq('mediaCategory', category.name).gt('createdAt', lastFetchDate).limit(loadCount).order('createdAt', ascending: false).asStream().first;
+      // categoryImages.map((image) => categoryImageModels.add(ImageModel.fromSnapshot(image)));
+
+      final categoryImages = await supabaseClient.from('images_metadata').select('*')
+      .eq('mediaCategory', category.name).gt('createdAt', lastFetchDate).limit(loadCount).order('createdAt', ascending: false).asStream();
+      await for (final images in categoryImages) {
+        images.forEach((image) => categoryImageModels.add(ImageModel.fromSnapshot(image)));
+        // images.map((image) => categoryImageModels.add(ImageModel.fromSnapshot(image)));
+      }
+
+      return categoryImageModels;
+    } catch(error) {
+      throw error.toString();
+    }
+  }
+
+  Future<void> deleteFileFromStorage(ImageModel image) async {
+    try {
+      await supabaseClient.storage.from('easyriz-bkt').remove([image.fullPath!]);
+      deleteFileFromDatabase(image);
+    } on SocketException catch (e) {
+      throw e.message;
+    } on PlatformException catch (e) {
+      throw e.message!;  
+    } catch (error) {
+      throw error.toString();
+    }
+  }
+
+    Future<void> deleteFileFromDatabase(ImageModel image) async {
+    try {
+      await supabaseClient.from('images_metadata').delete().eq('id', image.id);
+    } on SocketException catch (e) {
+      throw e.message;
+    } on PlatformException catch (e) {
+      throw e.message!;  
+    } catch (error) {
+      throw error.toString();
+    }
+  } 
+
+}

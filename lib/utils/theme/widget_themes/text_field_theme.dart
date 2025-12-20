@@ -2,8 +2,8 @@ import 'package:easyriz/utils/constants/colors.dart';
 import 'package:easyriz/utils/constants/sizes.dart';
 import 'package:flutter/material.dart';
 
-class TTextFormFieldTheme {
-  TTextFormFieldTheme._();
+class EasyRTextFormFieldTheme {
+  EasyRTextFormFieldTheme._();
 
   static InputDecorationTheme lightInputDecorationTheme = InputDecorationTheme(
     errorMaxLines: 3,

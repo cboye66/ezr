@@ -19,15 +19,15 @@ class EasyRAppTheme {
     disabledColor: EasyRColors.grey,
     brightness: Brightness.light,
     primaryColor: EasyRColors.primary,
-    textTheme: TTextTheme.lightTextTheme,
+    textTheme: EasyRTextTheme.lightTextTheme,
     chipTheme: EasyRChipTheme.lightChipTheme,
     appBarTheme: EasyRAppBarTheme.lightAppBarTheme,
     checkboxTheme: EasyRCheckboxTheme.lightCheckboxTheme,
     scaffoldBackgroundColor: EasyRColors.primaryBackground,
     bottomSheetTheme: EasyRBottomSheetTheme.lightBottomSheetTheme,
     elevatedButtonTheme: EasyRElevatedButtonTheme.lightElevatedButtonTheme,
-    outlinedButtonTheme: TOutlinedButtonTheme.lightOutlinedButtonTheme,
-    inputDecorationTheme: TTextFormFieldTheme.lightInputDecorationTheme,
+    outlinedButtonTheme: EasyROutlinedButtonTheme.lightOutlinedButtonTheme,
+    inputDecorationTheme: EasyRTextFormFieldTheme.lightInputDecorationTheme,
   );
 
   static ThemeData darkTheme = ThemeData(
@@ -36,14 +36,14 @@ class EasyRAppTheme {
     disabledColor: EasyRColors.grey,
     brightness: Brightness.dark,
     primaryColor: EasyRColors.primary,
-    textTheme: TTextTheme.darkTextTheme,
+    textTheme: EasyRTextTheme.darkTextTheme,
     chipTheme: EasyRChipTheme.darkChipTheme,
     appBarTheme: EasyRAppBarTheme.darkAppBarTheme,
     checkboxTheme: EasyRCheckboxTheme.darkCheckboxTheme,
     scaffoldBackgroundColor: EasyRColors.primary.withValues( alpha: 0.1),
     bottomSheetTheme: EasyRBottomSheetTheme.darkBottomSheetTheme,
     elevatedButtonTheme: EasyRElevatedButtonTheme.darkElevatedButtonTheme,
-    outlinedButtonTheme: TOutlinedButtonTheme.darkOutlinedButtonTheme,
-    inputDecorationTheme: TTextFormFieldTheme.darkInputDecorationTheme,
+    outlinedButtonTheme: EasyROutlinedButtonTheme.darkOutlinedButtonTheme,
+    inputDecorationTheme: EasyRTextFormFieldTheme.darkInputDecorationTheme,
   );
 }

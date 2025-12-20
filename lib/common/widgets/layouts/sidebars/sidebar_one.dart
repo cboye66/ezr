@@ -34,7 +34,8 @@ class SidebarOne extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     //Text("Menu", style: Theme.of(context).textTheme.bodySmall!.apply(letterSpacingDelta: 1.2)),
-                    MenuItemOne(icon: Iconsax.home, route: BaseRoutes.landing, itemName: "Dashboard"),
+                    MenuItemOne(icon: Iconsax.home, route: BaseRoutes.dashboard, itemName: "Dashboard"),
+                    MenuItemOne(icon: Iconsax.image, route: BaseRoutes.media, itemName: "Media"),
                     MenuItemOne(icon: Iconsax.house, route: BaseRoutes.properties, itemName: "Properties"),
                     MenuItemOne(icon: Iconsax.people, route: BaseRoutes.tenants, itemName: "Tenants"),
                     MenuItemOne(icon: Iconsax.cards5, route: BaseRoutes.payments, itemName: "Payments"),

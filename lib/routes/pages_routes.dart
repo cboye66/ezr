@@ -1,9 +1,11 @@
+import 'package:easyriz/features/media/presentation/screens/media/media.dart';
+import 'package:easyriz/features/shop/presentation/screens/dashboard/dashboard.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:easyriz/common/widgets/containers/dcontainers.dart';
 import 'package:easyriz/common/widgets/design/responsive_design.dart';
 import 'package:easyriz/routes/base_routes.dart';
-import 'package:easyriz/routes/middleware_routes.dart';
+import 'package:easyriz/routes/auth_middleware.dart';
 import 'package:easyriz/utils/constants/colors.dart';
 import 'package:easyriz/utils/constants/sizes.dart';
 import 'package:easyriz/features/auth/presentation/pages/login/login.dart';
@@ -17,10 +19,13 @@ class PagesRoutes {
     GetPage(name: BaseRoutes.signUp, page: () => const LoginScreen()),
     GetPage(name: BaseRoutes.forgotPasswd, page: () => const ForgotPasswdScreen()),
     GetPage(name: BaseRoutes.resetPasswd, page: () => const ResetPasswdScreen()),
-    GetPage(name: BaseRoutes.landing, page: () => const CarLand(), middlewares: [MiddlewareRoutes()]),
+    //GetPage(name: BaseRoutes.dashboard, page: () => const DashboardScreen(), middlewares: []),
+    GetPage(name: BaseRoutes.landing, page: () => const CarLand()),
 
     // with middleware
-    GetPage(name: BaseRoutes.fake, page: () => const Landing(), middlewares: [MiddlewareRoutes()])
+    GetPage(name: BaseRoutes.fake, page: () => const Landing(), middlewares: [AuthMiddleware()]),
+    GetPage(name: BaseRoutes.dashboard, page: () => const DashboardScreen()),
+    GetPage(name: BaseRoutes.media, page: () => const MediaScreen()),
   ];
 }
 
@@ -54,7 +59,7 @@ class CarLand extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const EasyResponsiveTemplate(desktop: DesktopCool(), tablet: TabletCool(), mobile: MobileCool());
+    return const EResponsiveTemplate(desktop: DesktopCool(), tablet: TabletCool(), mobile: MobileCool());
   }
 }
 
