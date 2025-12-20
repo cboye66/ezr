@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 
 
-class TPageHeading extends StatelessWidget {
-  const TPageHeading({
+class EasyRPageHeading extends StatelessWidget {
+  const EasyRPageHeading({
     super.key,required this.heading,  this.rightSideWidget,
   });
 

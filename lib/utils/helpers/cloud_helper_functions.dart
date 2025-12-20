@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 /// Helper functions for cloud-related operations.
-class TCloudHelperFunctions {
+class EasyRCloudHelperFunctions {
 
   /// Helper function to check the state of a single database record.
   ///

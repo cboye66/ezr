@@ -3,7 +3,7 @@ import 'package:get/get.dart';
 import 'package:easyriz/routes/base_routes.dart';
 
 class SidebarOneController extends GetxController {
-  final activeItem = BaseRoutes.landing.obs;
+  final activeItem = BaseRoutes.dashboard.obs;
   final hoverItem  = ''.obs;
 
   void changeActiveItem(String route) => activeItem.value = route;

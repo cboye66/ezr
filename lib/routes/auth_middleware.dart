@@ -3,7 +3,7 @@ import 'package:get/get.dart';
 import 'package:easyriz/routes/base_routes.dart';
 import 'package:easyriz/features/auth/presentation/bloc/auth_bloc.dart';
 import 'package:easyriz/init_dependencies.dart';
-class MiddlewareRoutes extends GetMiddleware {
+class AuthMiddleware extends GetMiddleware {
   
   @override
   RouteSettings? redirect(String? route) {

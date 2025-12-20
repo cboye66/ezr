@@ -3,8 +3,8 @@ import 'package:easyriz/utils/constants/sizes.dart';
 import 'package:flutter/material.dart';
 
 /* -- Light & Dark Outlined Button Themes -- */
-class TOutlinedButtonTheme {
-  TOutlinedButtonTheme._(); //To avoid creating instances
+class EasyROutlinedButtonTheme {
+  EasyROutlinedButtonTheme._(); //To avoid creating instances
 
 
   /* -- Light Theme -- */

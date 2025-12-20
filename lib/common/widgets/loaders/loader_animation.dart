@@ -3,8 +3,8 @@ import 'package:flutter/material.dart';
 import 'package:lottie/lottie.dart';
 
 /// A circular loader widget with customizable foreground and background colors.
-class TLoaderAnimation extends StatelessWidget {
-  const TLoaderAnimation({
+class EasyRLoaderAnimation extends StatelessWidget {
+  const EasyRLoaderAnimation({
     super.key,
   });
 

@@ -1,0 +1,34 @@
+import 'package:easyriz/features/shop/presentation/screens/dashboard/widgets/dashboard_cards.dart';
+import 'package:easyriz/utils/constants/sizes.dart';
+import 'package:flutter/material.dart';
+
+class CardsMobileScreen extends StatelessWidget {
+  const CardsMobileScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.all(EasyRSizes.defaultSpace),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            'Dashboard - Desktop View',
+            style: Theme.of(context).textTheme.headlineLarge,
+          ),
+          const SizedBox(height: EasyRSizes.spaceBtwSections),
+          // Add more dashboard widgets here
+          EasyRCard(title: 'Sales Total', subTitle: '\$366.3', stats: '12.5',),
+          SizedBox(height: EasyRSizes.spaceBtwItems),
+          EasyRCard(title: 'Average Sales', subTitle: '\$366.3', stats: '12.5',),
+          SizedBox(height: EasyRSizes.spaceBtwItems),
+          EasyRCard(title: 'Total orders', subTitle: '45', stats: '32',),
+          SizedBox(height: EasyRSizes.spaceBtwItems),
+          EasyRCard(title: 'Visitors', subTitle: '75,425', stats: '46',),
+    
+        ],
+      ),
+    );
+  }
+}
+

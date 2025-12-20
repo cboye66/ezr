@@ -17,8 +17,11 @@ class BaseRoutes {
   static const payments     = '/payments';
   static const maintenance  = '/maintenance';
 
+
+  static const media  = '/media';
+
   static List sideBarOneMenuItems = [
-    dashboard, properties, tenants, payments, maintenance
+    dashboard, media, properties, tenants, payments, maintenance
   ];
 
   // External pages

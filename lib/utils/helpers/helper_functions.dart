@@ -1,3 +1,6 @@
+import 'dart:math';
+
+import 'package:easyriz/features/shop/models/orders/order_model.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
@@ -134,5 +137,30 @@ class EasyRHelperFunctions {
       wrappedList.add(Row(children: rowChildren));
     }
     return wrappedList;
+  }
+
+  static List<OrderModel> generateOrders (int count){
+    final orders = <OrderModel>[];
+    var rng = Random();
+    final int day = DateTime.now().day;
+    for (var i=0; i < count; i += 1) {
+      final day1 = day - rng.nextInt(7);
+      final day2 = day1 + ((day > day1) ? rng.nextInt(day - day1) : 5);
+      
+      final order = OrderModel(
+        id: "ER25-0${rng.nextInt(100000)}",
+        status: OrderStatus.values[rng.nextInt(4)],
+        totalAmount: rng.nextDouble() * 100 ,
+        orderDate: DateTime(2025, 12, day1, rng.nextInt(23), rng.nextInt(59), rng.nextInt(59)),
+        deliveryDate: DateTime(2025, 12, day2, rng.nextInt(23), rng.nextInt(59), rng.nextInt(59)),
+      );
+      
+      orders.add(order);
+    }
+    return orders;
+  }
+
+  static String capitalize(String s) {
+    return "${s[0].toUpperCase()}${s.substring(1)}";
   }
 }
