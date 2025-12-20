@@ -109,6 +109,7 @@ class MediaRepository extends GetxController {
   Future<void> deleteFileFromStorage(ImageModel image) async {
     try {
       await supabaseClient.storage.from('easyriz-bkt').remove([image.fullPath!]);
+      deleteFileFromDatabase(image);
     } on SocketException catch (e) {
       throw e.message;
     } on PlatformException catch (e) {
@@ -116,5 +117,18 @@ class MediaRepository extends GetxController {
     } catch (error) {
       throw error.toString();
     }
-  }  
+  }
+
+    Future<void> deleteFileFromDatabase(ImageModel image) async {
+    try {
+      await supabaseClient.from('images_metadata').delete().eq('id', image.id);
+    } on SocketException catch (e) {
+      throw e.message;
+    } on PlatformException catch (e) {
+      throw e.message!;  
+    } catch (error) {
+      throw error.toString();
+    }
+  } 
+
 }
