@@ -25,11 +25,11 @@ class MediaTabletMobileScreen extends StatelessWidget {
                 EasyRBreadcrumbsWithHeader(heading: 'Media', breadcrumbItems: ['Media Screen']),
       
                 SizedBox(
-                  width: EasyRSizes.buttonWidth * 1.5,
+                  width: EasyRSizes.buttonWidth * 1.2,
                   child: ElevatedButton.icon(
                     onPressed: () => controller.showImagesUploaderSection.value = !controller.showImagesUploaderSection.value, 
-                    label: const Text('Upload Images'),
-                    icon: const Icon(Iconsax.cloud_add)
+                    label: const Text('Add Images'),
+                    icon: const Icon(Iconsax.document_upload)
                   ),
                 )
               ],
@@ -37,7 +37,7 @@ class MediaTabletMobileScreen extends StatelessWidget {
             SizedBox(height: EasyRSizes.spaceBtwSections,),
 
             MediaUploader(),
-              
+            SizedBox(height: EasyRSizes.spaceBtwSections,),  
             MediaContent(allowSelection: false, allowMultipleSelection: false,)
           ],
         )

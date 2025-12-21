@@ -8,6 +8,7 @@ import 'package:easyriz/utils/constants/enums.dart';
 import 'package:easyriz/utils/constants/image_strings.dart';
 import 'package:easyriz/utils/constants/sizes.dart';
 import 'package:easyriz/utils/device/device_utility.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_dropzone/flutter_dropzone.dart';
@@ -29,12 +30,13 @@ class MediaUploader extends StatelessWidget {
             backgroundColor: EasyRColors.primaryBackground,
             padding: EdgeInsets.all(EasyRSizes.defaultSpace),
             child: Column(
+              mainAxisSize: MainAxisSize.max,
               children: [
                 Expanded(
                   child: Stack(
                     alignment: Alignment.center,
                     children: [
-                      DropzoneView(
+                      kIsWeb ? DropzoneView(
                         mime: const ['image/jpeg', 'image/png'],
                         cursor: CursorType.Default,
                         operation: DragOperation.copy,
@@ -56,8 +58,6 @@ class MediaUploader extends StatelessWidget {
                               localImageToDisplay: Uint8List.fromList(bytes),
                             );
                             controller.selectedImagesToUpload.add(image);
-                          // } else if (file is String) {
-                          //   print('File is a string $file');
                           } catch(error) {
                             print('Unknown file error: $error');
                           }
@@ -65,14 +65,15 @@ class MediaUploader extends StatelessWidget {
                         },
                         onDropInvalid: (value) => print('Drop invalid MIME $value'),
                         onDropFiles: (value) => print('Drop multiple $value'),
-                      ),
-      
+                      ) : SizedBox(width: double.infinity),
+                     
                       Column(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          Image.asset(EasyRImages.defaultMultiImageIcon, width: 50, height: 50),
+                          Image.asset(EasyRImages.defaultMultiImageIcon, color: const Color.fromARGB(255, 5, 57, 147), width: 50, height: 50), 
+                          //IconButton(onPressed: () => controller.selectLocalImages(fromCamera: true), icon: Icon(Iconsax.camera)),
                           const SizedBox(height: EasyRSizes.spaceBtwItems),
-                          const Text('Drag and Drop Images here'),
+                          kIsWeb ? const Text('Drag and Drop Images here') : Text('Add Images'),
                           const SizedBox(height: EasyRSizes.spaceBtwItems),
                           OutlinedButton(onPressed: () => controller.selectLocalImages(), child: Text('Select Images')),
                         ],
