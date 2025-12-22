@@ -1,14 +1,12 @@
-//import 'dart:typed_data';R
 import 'dart:io';
-import 'dart:typed_data';
 
 import 'package:easyriz/features/media/models/image_model.dart';
 import 'package:easyriz/init_dependencies.dart';
 import 'package:easyriz/utils/constants/enums.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
-//import 'package:universal_html/html.dart' as html;
 
 class MediaRepository extends GetxController {
 
@@ -17,24 +15,33 @@ class MediaRepository extends GetxController {
   // Supabase storage
   final SupabaseClient supabaseClient = sl();
 
-  Future<ImageModel> uploadImageFileInStorage({required Uint8List file, required String folder, required String imageName }) async {
+  Future<ImageModel> uploadImageFileInStorage({required Uint8List file8, required String folder, required String imageName, File? file}) async {
     try {
-      final String fullPath = '${folder.substring(1)}/$imageName';
-      await supabaseClient.storage.from('easyriz-bkt').uploadBinary(
-        fullPath,
-        file,
-        fileOptions: FileOptions(
-          upsert: true
-        )
-      );
-      //print('${fullPath.toString()} is 1');
+      final String fullPath = '${folder.substring(1)}/$imageName'; 
+
+      if(kIsWeb) {
+        await supabaseClient.storage.from('easyriz-bkt').uploadBinary(
+          fullPath,
+          file8,
+          fileOptions: FileOptions(
+            upsert: true
+          )
+        );
+      }else{
+        await supabaseClient.storage.from('easyriz-bkt').upload(
+          fullPath, 
+          file!,
+          fileOptions: FileOptions(
+            upsert: true
+          )          
+        );
+      }
 
       final url = await supabaseClient.storage.from('easyriz-bkt').getPublicUrl(fullPath);
       final metadata = await supabaseClient.storage.from('easyriz-bkt').info(fullPath);
 
       return ImageModel.fromMetadata(metadata, imageName, url, fullPath, folder);
     } catch(error) {
-      //print('${error.toString()} is 2');
       throw error.toString();
     }
   }
@@ -50,11 +57,10 @@ class MediaRepository extends GetxController {
         'mediaCategory': iM.mediaCategory,
         'fullPath': iM.fullPath
       }).select('id');
-      //get insert id and return
       
+      //get insert id and return
       return insertedRow.first['id'];
     } catch(error) {
-      //print('${error.toString()} is 3');
       throw error.toString();
     }
   }

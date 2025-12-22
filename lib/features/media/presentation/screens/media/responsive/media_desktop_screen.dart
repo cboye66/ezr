@@ -39,7 +39,7 @@ class MediaDesktopScreen extends StatelessWidget {
               SizedBox(height: EasyRSizes.spaceBtwSections,),
 
               MediaUploader(),
-              SizedBox(height: EasyRSizes.spaceBtwItems,),
+              SizedBox(height: EasyRSizes.spaceBtwSections),
               MediaContent(allowSelection: false, allowMultipleSelection: false,)
             ],
           )

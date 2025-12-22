@@ -1,3 +1,4 @@
+import 'dart:io';
 import 'dart:typed_data';
 import 'package:easyriz/common/widgets/loaders/circular_loader.dart';
 import 'package:easyriz/features/media/controllers/media_repository.dart';
@@ -12,9 +13,11 @@ import 'package:easyriz/utils/constants/text_strings.dart';
 import 'package:easyriz/utils/popups/dialogs.dart';
 import 'package:easyriz/utils/popups/full_screen_loader.dart';
 import 'package:easyriz/utils/popups/loaders.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_dropzone/flutter_dropzone.dart';
 import 'package:get/get.dart';
+import 'package:image_picker/image_picker.dart';
 
 class MediaController extends GetxController {
 
@@ -26,6 +29,7 @@ class MediaController extends GetxController {
  
   RxBool loading = false.obs;
   late DropzoneViewController dropzoneController;
+  final ImagePicker imagePicker = ImagePicker();
   final RxBool showImagesUploaderSection = false.obs;
   final Rx<MediaCategory> selectedPath = MediaCategory.folders.obs;
   final RxList<ImageModel> selectedImagesToUpload = <ImageModel>[].obs;
@@ -94,22 +98,38 @@ class MediaController extends GetxController {
     }
   }
 
-  Future<void> selectLocalImages () async {
-    final files = await dropzoneController.pickFiles(multiple: true, mime: ['image/jpeg', 'image/png']);
+  Future<void> selectLocalImages ({bool fromCamera = false}) async {
 
-    if (files.isNotEmpty) {
-      for( var file in files) {
-        //if (file is html.File) {
-          final bytes = await dropzoneController.getFileData(file);
-          final image = ImageModel(
-            url: '',
-            fileDI: file,
-            folder: '',
-            filename: file.name,
-            localImageToDisplay: Uint8List.fromList(bytes),
-          );
-          selectedImagesToUpload.add(image);
-      //  }
+    if(kIsWeb){
+      final files = await dropzoneController.pickFiles(multiple: true, mime: ['image/jpeg', 'image/png']);
+      if (files.isNotEmpty) {
+        for( var file in files) {
+          //if (file is html.File) {
+            final bytes = await dropzoneController.getFileData(file);
+            final image = ImageModel(
+              url: '',
+              fileDI: file,
+              folder: '',
+              filename: file.name,
+              localImageToDisplay: Uint8List.fromList(bytes),
+            );
+            selectedImagesToUpload.add(image);
+        //  }
+        }
+     }
+    } else{
+
+      final XFile? xFile = await imagePicker.pickImage(source: fromCamera ? ImageSource.camera : ImageSource.gallery);
+
+      if(xFile != null) {
+        final image = ImageModel(
+          url: '',
+          folder: '',
+          file: File(xFile.path),
+          filename: xFile.name,
+          localImageToDisplay: Uint8List.fromList(await xFile.readAsBytes()),
+        );
+        selectedImagesToUpload.add(image);
       }
     }
   }
@@ -169,9 +189,10 @@ class MediaController extends GetxController {
         
         //Upload to storage
         final ImageModel uploadedImage = await mediaRepository.uploadImageFileInStorage( 
-          file: bytes,
+          file8: bytes,
           folder: getSelectedPath(),
-          imageName: selectedImage.filename
+          imageName: selectedImage.filename,
+          file: selectedImage.file
         );
 
         uploadedImage.mediaCategory = selectedCategory.name;
