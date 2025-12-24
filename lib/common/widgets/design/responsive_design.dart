@@ -53,6 +53,26 @@ class EResponsiveTemplate extends StatelessWidget {
   }
 }
 
+class EResponsiveTemplate2 extends StatelessWidget {
+  const EResponsiveTemplate2({super.key, this.desktop, this.tablet, this.mobile, this.useLayout = true});
+
+  final Widget? desktop;
+  final Widget? tablet;
+  final Widget? mobile;
+  final bool useLayout;
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: ResponsiveDesign(
+        desktop: useLayout ? DesktopLayout(body: desktop ) : desktop ?? Container(),
+        tablet: useLayout ? TabletLayout2(body: tablet ?? desktop ) : tablet ?? desktop ?? Container(),
+        mobile: useLayout ? MobileLayout2(body: mobile ?? desktop ) : mobile ?? desktop ?? Container(),
+      ),
+    );
+  }
+}
+
 class EasyResponsiveTemplate extends StatelessWidget {
   const EasyResponsiveTemplate({super.key, this.desktop, this.tablet, this.mobile, this.useLayout = true});
 

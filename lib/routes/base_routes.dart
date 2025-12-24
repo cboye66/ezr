@@ -13,6 +13,9 @@ class BaseRoutes {
   // Internal pages
   static const dashboard    = '/dashboard';
   static const properties   = '/properties';
+  static const product   = '/products';
+  static const editProduct   = '/edit-product';
+  static const createProduct   = '/create-product';
   static const tenants      = '/tenants';
   static const payments     = '/payments';
   static const maintenance  = '/maintenance';
@@ -21,7 +24,7 @@ class BaseRoutes {
   static const media  = '/media';
 
   static List sideBarOneMenuItems = [
-    dashboard, media, properties, tenants, payments, maintenance
+    dashboard, media, product, tenants, payments, maintenance
   ];
 
   // External pages

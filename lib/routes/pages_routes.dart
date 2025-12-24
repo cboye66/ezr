@@ -1,5 +1,8 @@
 import 'package:easyriz/features/media/presentation/screens/media/media.dart';
 import 'package:easyriz/features/shop/presentation/screens/dashboard/dashboard.dart';
+import 'package:easyriz/features/shop/presentation/screens/product/all_products/products.dart';
+import 'package:easyriz/features/shop/presentation/screens/product/create_product/create_product.dart';
+import 'package:easyriz/features/shop/presentation/screens/product/edit_product/edit_product.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:easyriz/common/widgets/containers/dcontainers.dart';
@@ -26,6 +29,10 @@ class PagesRoutes {
     GetPage(name: BaseRoutes.fake, page: () => const Landing(), middlewares: [AuthMiddleware()]),
     GetPage(name: BaseRoutes.dashboard, page: () => const DashboardScreen()),
     GetPage(name: BaseRoutes.media, page: () => const MediaScreen()),
+    //GetPage(name: BaseRoutes.properties, page: () => const ProductsScreen()),
+    GetPage(name: BaseRoutes.product, page: () => const ProductsScreen()),
+    GetPage(name: BaseRoutes.createProduct, page: () => const CreateProductScreen()),
+    GetPage(name: BaseRoutes.editProduct, page: () => const EditProductScreen()),
   ];
 }
 
