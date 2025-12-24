@@ -24,3 +24,23 @@ class TabletLayout extends StatelessWidget {
     );
   }
 }
+
+class TabletLayout2 extends StatelessWidget {
+  TabletLayout2({super.key, this.body});
+  final Widget? body;
+  final GlobalKey<ScaffoldState> scaffoldKey = GlobalKey();
+
+  @override
+  Widget build(BuildContext context) {
+
+    return Scaffold(
+      key: scaffoldKey,
+      drawer: const SidebarOne(),
+      appBar: HeaderOne(scaffoldKey: scaffoldKey),
+      body: body ?? const SizedBox(
+                width: double.infinity,
+                height: 500
+      )
+    );
+  }
+}

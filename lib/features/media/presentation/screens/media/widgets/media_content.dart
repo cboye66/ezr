@@ -10,6 +10,7 @@ import 'package:easyriz/utils/constants/colors.dart';
 import 'package:easyriz/utils/constants/enums.dart';
 import 'package:easyriz/utils/constants/image_strings.dart';
 import 'package:easyriz/utils/constants/sizes.dart';
+import 'package:easyriz/utils/device/device_utility.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:iconsax/iconsax.dart';
@@ -87,8 +88,8 @@ class MediaContent extends StatelessWidget {
                       return GestureDetector(
                       onTap: () => Get.dialog(ImagePopUp(image: image)),
                       child: SizedBox(
-                        width: 140,
-                        height: 180,
+                        width: EasyRDeviceUtils.isMobileScreen(context) ? 170 : 140,
+                        height: EasyRDeviceUtils.isMobileScreen(context) ? 200 : 180,
                         child: Column(
                           children: [
                             allowSelection ? _buildListWithCheckbox(image) : _buildSimpleList(image),
@@ -170,7 +171,7 @@ class MediaContent extends StatelessWidget {
     return EasyRoundedImage(
       imageType: ImageType.network,
       image: image.url,
-      width: 140,
+      width: 140, //EasyRDeviceUtils.isMobileScreen(Get.context!) ? 180 : 140,
       height: 140,
       margin: EasyRSizes.spaceBtwItems / 2,
       backgroundColor: EasyRColors.primaryBackground,

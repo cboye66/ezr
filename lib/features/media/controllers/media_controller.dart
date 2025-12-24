@@ -18,7 +18,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_dropzone/flutter_dropzone.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
-
+import 'package:image_size_getter/image_size_getter.dart';
 class MediaController extends GetxController {
 
   static MediaController get instance => Get.find<MediaController>();
@@ -120,7 +120,9 @@ class MediaController extends GetxController {
     } else{
 
       final XFile? xFile = await imagePicker.pickImage(source: fromCamera ? ImageSource.camera : ImageSource.gallery);
-
+      final result = await ImageSizeGetter.getSizeResult(MemoryInput(await xFile!.readAsBytes()));
+      final size = result.size;
+      print('Width: ${size.width}, Height: ${size.height}');
       if(xFile != null) {
         final image = ImageModel(
           url: '',

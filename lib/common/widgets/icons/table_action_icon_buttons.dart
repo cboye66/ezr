@@ -3,8 +3,8 @@ import 'package:flutter/material.dart';
 import 'package:iconsax/iconsax.dart';
 
 /// Widget for displaying action buttons for table rows
-class TTableActionButtons extends StatelessWidget {
-  const TTableActionButtons({
+class EasyRTableActionButtons extends StatelessWidget {
+  const EasyRTableActionButtons({
     super.key,
     this.view = false,
     this.edit = true,

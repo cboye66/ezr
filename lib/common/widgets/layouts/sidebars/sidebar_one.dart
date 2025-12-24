@@ -1,5 +1,3 @@
-
-
 import 'package:flutter/material.dart';
 import 'package:iconsax/iconsax.dart';
 import 'package:easyriz/common/widgets/images/t_circular_image.dart';
@@ -36,7 +34,7 @@ class SidebarOne extends StatelessWidget {
                     //Text("Menu", style: Theme.of(context).textTheme.bodySmall!.apply(letterSpacingDelta: 1.2)),
                     MenuItemOne(icon: Iconsax.home, route: BaseRoutes.dashboard, itemName: "Dashboard"),
                     MenuItemOne(icon: Iconsax.image, route: BaseRoutes.media, itemName: "Media"),
-                    MenuItemOne(icon: Iconsax.house, route: BaseRoutes.properties, itemName: "Properties"),
+                    MenuItemOne(icon: Iconsax.house, route: BaseRoutes.product, itemName: "Products"),
                     MenuItemOne(icon: Iconsax.people, route: BaseRoutes.tenants, itemName: "Tenants"),
                     MenuItemOne(icon: Iconsax.cards5, route: BaseRoutes.payments, itemName: "Payments"),
                     MenuItemOne(icon: Iconsax.activity, route: BaseRoutes.maintenance, itemName: "Maintenance")
