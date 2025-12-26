@@ -6,6 +6,7 @@ import 'package:easyriz/utils/constants/sizes.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:get/get.dart';
+import 'l10n/app_localizations.dart';
 import 'package:easyriz/routes/base_routes.dart';
 import 'package:easyriz/routes/pages_routes.dart';
 import 'utils/constants/text_strings.dart';
@@ -17,6 +18,8 @@ class App extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return GetMaterialApp(
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,     
       title: EasyRTexts.appName,
       themeMode: ThemeMode.light,
       theme: EasyRAppTheme.lightTheme,
@@ -24,7 +27,7 @@ class App extends StatelessWidget {
       getPages: PagesRoutes.pages,
       debugShowCheckedModeBanner: false,
       initialRoute: BaseRoutes.dashboard,
-      unknownRoute: GetPage(name: '/code-404', page: () => const Scaffold(body: Center(child: Text('Where do we go from here')))),
+      unknownRoute: GetPage(name: '/code-404', page: () => Route404Error()),
  
       home: BlocSelector<AppUserCubit, AppUserState, bool>(
         selector: (state) {
@@ -41,6 +44,21 @@ class App extends StatelessWidget {
   }
 }
 
+
+class Route404Error extends StatelessWidget {
+  const Route404Error({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return EResponsiveTemplate2(
+      desktop: Scaffold(
+        body: Center(
+          child: Text(AppLocalizations.of(context)!.code404)
+        )
+      )
+    );
+  }
+}
 
 
 class CarLand extends StatelessWidget {
