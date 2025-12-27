@@ -1,0 +1,9 @@
+{
+  "helloWorld": "Hello World!",
+  "@helloWorld": {
+    "description": "The conventional newborn programmer greeting"
+  },
+  "amount": "Amount",
+  "code404"  : "Where do we go from here",
+  "code404b" : "How did we move into an uncompleted building"
+}
