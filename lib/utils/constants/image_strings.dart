@@ -54,6 +54,16 @@ class EasyRImages {
   static const String staticSuccessIllustration = "assets/images/animations/sammy-line-success.png";
   static const String deliveredInPlaneIllustration = "assets/images/animations/sammy-line-come-back-later.png";
   static const String deliveredEmailIllustration = "assets/images/animations/sammy-line-man-receives-a-mail.png";
+  static const String tabletUploadingImage = "assets/images/animations/uploading-files-large.gif";
+  static const String worldBicycleDay = "assets/images/animations/world-bicycle-day-wc-e.gif";
+  static const String worldBicycleDayBlue = "assets/images/animations/world-bicycle-day-blue-nb.gif";
+  static const String worldBicycleDayBlueNB = "assets/images/animations/world-bicycle-day-blue.gif";
+  static const String ecommerceCheckout500 = "assets/images/animations/ecommerce-checkout-laptop-500.gif";
+  static const String ecommerceCheckout500NB = "assets/images/animations/ecommerce-checkout-laptop-500-nb.gif";
+  static const String ecommerceCheckout700 = "assets/images/animations/ecommerce-checkout-laptop-700.gif";
+  static const String ecommerceCheckout800 = "assets/images/animations/ecommerce-checkout-laptop-800.gif";
+  static const String ecommerceCheckout = "assets/images/animations/ecommerce-checkout-laptop.gif";
+  static const String ecommerceCheckoutImage = "assets/images/animations/ecommerce-checkout-laptop-i.png";
   static const String uploadingImageIllustration = "assets/images/animations/uploading-files-from-computer-to-cloud-storage.gif";
   static const String verifyIllustration = "assets/images/animations/sammy-line-travel-backpack-with-passport-and-air-ticket.gif";
 
