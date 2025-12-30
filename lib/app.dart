@@ -1,10 +1,8 @@
-import 'package:easyriz/common/core/cubits/app_user/app_user_cubit.dart';
 import 'package:easyriz/common/widgets/containers/dcontainers.dart';
 import 'package:easyriz/common/widgets/design/responsive_design.dart';
-import 'package:easyriz/features/auth/presentation/pages/login/login.dart';
+import 'package:easyriz/features/authentication/screens/onboarding/onboarding.dart';
 import 'package:easyriz/utils/constants/sizes.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:get/get.dart';
 import 'l10n/app_localizations.dart';
 import 'package:easyriz/routes/base_routes.dart';
@@ -21,25 +19,15 @@ class App extends StatelessWidget {
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,     
       title: EasyRTexts.appName,
-      themeMode: ThemeMode.light,
+      themeMode: ThemeMode.system,
       theme: EasyRAppTheme.lightTheme,
       darkTheme: EasyRAppTheme.darkTheme,
       getPages: PagesRoutes.pages,
       debugShowCheckedModeBanner: false,
       initialRoute: BaseRoutes.dashboard,
       unknownRoute: GetPage(name: '/code-404', page: () => Route404Error()),
- 
-      home: BlocSelector<AppUserCubit, AppUserState, bool>(
-        selector: (state) {
-          return state is AppUserLoggedIn;
-        },
-        builder: (context, isLoggedIn) {
-          if(isLoggedIn) {
-            return const CarLand(); 
-          }
-          return const LoginScreen();
-        },
-      ),      
+      
+      home: const OnboardingScreen(),
     );
   }
 }
