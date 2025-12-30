@@ -19,12 +19,15 @@ class BaseRoutes {
   static const tenants      = '/tenants';
   static const payments     = '/payments';
   static const maintenance  = '/maintenance';
+  static const categories  = '/categories';
+  static const createCategory  = '/create-category';
+  static const editCategory  = '/edit-category';
 
 
   static const media  = '/media';
 
   static List sideBarOneMenuItems = [
-    dashboard, media, product, tenants, payments, maintenance
+    dashboard, media, categories, product, tenants, payments, maintenance
   ];
 
   // External pages
