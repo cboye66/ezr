@@ -22,7 +22,7 @@ class EasyRTableHeader extends StatelessWidget {
           child: Row(
             children: [
               SizedBox(
-                width: kIsWeb ? 200 : 130,
+                width: 200,
                 child: ElevatedButton(onPressed: onPressed, child: Text(buttonText)),
               )
             ],
