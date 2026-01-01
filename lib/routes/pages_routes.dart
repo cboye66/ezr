@@ -3,6 +3,8 @@ import 'package:easyriz/features/shop/presentation/screens/category/all_category
 import 'package:easyriz/features/shop/presentation/screens/category/create_category/create_category.dart';
 import 'package:easyriz/features/shop/presentation/screens/category/edit_category/edit_category.dart';
 import 'package:easyriz/features/shop/presentation/screens/dashboard/dashboard.dart';
+import 'package:easyriz/features/shop/presentation/screens/order/all_orders/orders.dart';
+import 'package:easyriz/features/shop/presentation/screens/order/orders_detail/order_details.dart';
 import 'package:easyriz/features/shop/presentation/screens/product/all_products/products.dart';
 import 'package:easyriz/features/shop/presentation/screens/product/create_product/create_product.dart';
 import 'package:easyriz/features/shop/presentation/screens/product/edit_product/edit_product.dart';
@@ -40,7 +42,10 @@ class PagesRoutes {
     // Category Routes
     GetPage(name: BaseRoutes.categories, page: () => const CategoriesScreen()),
     GetPage(name: BaseRoutes.createCategory, page: () => const CreateCategoryScreen()),
-    GetPage(name: BaseRoutes.editCategory, page: () => const EditCategoryScreen()),  
+    GetPage(name: BaseRoutes.editCategory, page: () => const EditCategoryScreen()),
+
+    GetPage(name: BaseRoutes.orders, page: () => const OrdersScreen()),
+    GetPage(name: BaseRoutes.orderDetails, page: () => const OrderDetailsScreen()),  
   ];
 }
 

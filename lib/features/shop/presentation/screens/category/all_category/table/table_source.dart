@@ -1,5 +1,4 @@
 import 'package:data_table_2/data_table_2.dart';
-import 'package:easyriz/common/widgets/data_table/data_table.dart';
 import 'package:easyriz/common/widgets/icons/table_action_icon_buttons.dart';
 import 'package:easyriz/common/widgets/images/t_rounded_image.dart';
 import 'package:easyriz/routes/base_routes.dart';
@@ -40,8 +39,8 @@ class CategoryRows extends DataTableSource {
           )),
         ],
       )),
-      DataCell(Text('Parent')),
-      DataCell(Icon(Iconsax.heart5, color: EasyRColors.primary)),
+      const DataCell(Text('Parent')),
+      const DataCell(Icon(Iconsax.heart5, color: EasyRColors.primary)),
       DataCell(Text(DateTime.now().toString())),
       DataCell(EasyRTableActionButtons(
         onEditPressed: () => Get.toNamed(BaseRoutes.editCategory),
