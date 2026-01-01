@@ -1,4 +1,6 @@
 import 'package:easyriz/features/media/presentation/screens/media/media.dart';
+import 'package:easyriz/features/personalization/screens/profile/profile.dart';
+import 'package:easyriz/features/personalization/screens/settings/settings.dart';
 import 'package:easyriz/features/shop/presentation/screens/category/all_category/categories.dart';
 import 'package:easyriz/features/shop/presentation/screens/category/create_category/create_category.dart';
 import 'package:easyriz/features/shop/presentation/screens/category/edit_category/edit_category.dart';
@@ -44,8 +46,14 @@ class PagesRoutes {
     GetPage(name: BaseRoutes.createCategory, page: () => const CreateCategoryScreen()),
     GetPage(name: BaseRoutes.editCategory, page: () => const EditCategoryScreen()),
 
+    // Order Routes
     GetPage(name: BaseRoutes.orders, page: () => const OrdersScreen()),
-    GetPage(name: BaseRoutes.orderDetails, page: () => const OrderDetailsScreen()),  
+    GetPage(name: BaseRoutes.orderDetails, page: () => const OrderDetailsScreen()),
+
+    // User Profile and Settings
+    GetPage(name: BaseRoutes.profile, page: () => const ProfileScreen()),
+    GetPage(name: BaseRoutes.settings, page: () => const SettingsScreen()),
+    
   ];
 }
 
