@@ -1,0 +1,41 @@
+import 'package:easyriz/common/widgets/breadcrumbs/breadcrumbs_with_header.dart';
+import 'package:easyriz/features/shop/models/orders/order_model.dart';
+import 'package:easyriz/features/shop/presentation/screens/order/orders_detail/widgets/customer_info.dart';
+import 'package:easyriz/features/shop/presentation/screens/order/orders_detail/widgets/order_info.dart';
+import 'package:easyriz/features/shop/presentation/screens/order/orders_detail/widgets/order_items.dart';
+import 'package:easyriz/features/shop/presentation/screens/order/orders_detail/widgets/order_transaction.dart';
+import 'package:easyriz/routes/base_routes.dart';
+import 'package:easyriz/utils/constants/sizes.dart';
+import 'package:flutter/material.dart';
+
+class OrderDetailsMobileScreen extends StatelessWidget {
+  const OrderDetailsMobileScreen({super.key, required this.order});
+
+  final OrderModel order;
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: SingleChildScrollView(
+        child: Padding(
+          padding: const EdgeInsets.all(EasyRSizes.defaultSpace),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              EasyRBreadcrumbsWithHeader(returnToPreviousScreen: true, heading: 'Order No.: ${order.id}', breadcrumbItems: const [BaseRoutes.orders, 'Order Details']),
+              const SizedBox(height: EasyRSizes.spaceBtwSections),
+              OrderInfo(order: order),
+              const SizedBox(height: EasyRSizes.spaceBtwSections),
+              OrderItems(order: order),
+              const SizedBox(height: EasyRSizes.spaceBtwSections),
+              OrderTransaction(order: order),
+              const SizedBox(height: EasyRSizes.spaceBtwSections),
+              CustomerInfo(order: order),
+              const SizedBox(height: EasyRSizes.spaceBtwSections),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}

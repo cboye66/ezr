@@ -1,16 +1,16 @@
 import 'package:easyriz/utils/device/device_utility.dart';
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:iconsax/iconsax.dart';
 
 class EasyRTableHeader extends StatelessWidget {
-  const EasyRTableHeader({super.key, this.onPressed, required this.buttonText, this.searchTextController, this.searchOnChanged});
+  const EasyRTableHeader({super.key, this.onPressed, this.buttonText = 'Add', this.searchTextController, this.searchOnChanged, this.showLeftWidget = true});
 
   final Function()? onPressed;
   final String buttonText;
   
   final TextEditingController? searchTextController;
   final Function(String)? searchOnChanged;
+  final bool showLeftWidget;
 
   @override
   Widget build(BuildContext context) {
@@ -19,17 +19,19 @@ class EasyRTableHeader extends StatelessWidget {
       children: [
         Expanded(
           flex: EasyRDeviceUtils.isDesktopScreen(context) ? 3 : 1,
-          child: Row(
+          child: 
+          showLeftWidget ? Row(
             children: [
               SizedBox(
-                width: 200,
+                width: 140,
                 child: ElevatedButton(onPressed: onPressed, child: Text(buttonText)),
               )
             ],
-          )  
+          ): const SizedBox.shrink(),
         ),
+
         Expanded(
-          flex: EasyRDeviceUtils.isDesktopScreen(context) ? 2 : 1,
+          flex: EasyRDeviceUtils.isDesktopScreen(context) ? 2 : EasyRDeviceUtils.isMobileScreen(context) ? 1 : 2,
           child: TextFormField(
             controller: searchTextController,
             onChanged: searchOnChanged,

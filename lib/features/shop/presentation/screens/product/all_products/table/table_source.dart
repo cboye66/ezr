@@ -1,8 +1,6 @@
 import 'package:data_table_2/data_table_2.dart';
-import 'package:easyriz/common/widgets/containers/rounded_container.dart';
 import 'package:easyriz/common/widgets/icons/table_action_icon_buttons.dart';
 import 'package:easyriz/common/widgets/images/t_rounded_image.dart';
-import 'package:easyriz/routes/base_routes.dart';
 import 'package:easyriz/utils/constants/colors.dart';
 import 'package:easyriz/utils/constants/enums.dart';
 import 'package:easyriz/utils/constants/image_strings.dart';

@@ -24,7 +24,7 @@ class CategoriesMobileScreen extends StatelessWidget {
                 child: Column(
               children: [
                 EasyRTableHeader(
-                  buttonText: 'Create New Category',
+                  buttonText: 'New Category',
                   onPressed: () => Get.toNamed(BaseRoutes.createCategory),
                 ),
                 const SizedBox(height: EasyRSizes.spaceBtwItems),

@@ -16,6 +16,9 @@ class BaseRoutes {
   static const product   = '/products';
   static const editProduct   = '/edit-product';
   static const createProduct   = '/create-product';
+  static const orders       = '/orders';
+  static const orderDetails  = '/order-details';
+  static const profile      = '/profile';
   static const tenants      = '/tenants';
   static const payments     = '/payments';
   static const maintenance  = '/maintenance';
