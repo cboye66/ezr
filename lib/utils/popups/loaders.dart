@@ -37,7 +37,7 @@ class EasyRLoaders {
       isDismissible: true,
       shouldIconPulse: true,
       colorText: Colors.white,
-      backgroundColor: EasyRColors.primary,
+      backgroundColor: EasyRColors.success,
       snackPosition: SnackPosition.BOTTOM,
       duration: Duration(seconds: duration),
       margin: const EdgeInsets.all(10),

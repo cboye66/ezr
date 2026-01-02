@@ -1,6 +1,7 @@
 import 'package:data_table_2/data_table_2.dart';
 import 'package:easyriz/common/widgets/icons/table_action_icon_buttons.dart';
 import 'package:easyriz/common/widgets/images/t_rounded_image.dart';
+import 'package:easyriz/features/shop/controllers/category/category_controller.dart';
 import 'package:easyriz/routes/base_routes.dart';
 import 'package:easyriz/utils/constants/colors.dart';
 import 'package:easyriz/utils/constants/enums.dart';
@@ -11,40 +12,43 @@ import 'package:get/get.dart';
 import 'package:iconsax/iconsax.dart';
 
 class CategoryRows extends DataTableSource {
+  final controller = CategoryController.instance;
+
   @override
   DataRow? getRow(int index) {
-    // Implement your logic to fetch data and create DataRow
-    // For example purposes, returning a dummy row
-    return DataRow2(cells: [
+    final category = controller.filteredItems[index];
+    final parentCategory = controller.allItems.firstWhereOrNull((item) => item.id == category.parentId);
+    return DataRow2(
+      selected: controller.selectedRows[index],
+      onSelectChanged: (value) => controller.selectedRows[index] = value ?? false,
+      cells: [
       DataCell(Row(
         children: [
-          const EasyRoundedImage(
+          EasyRoundedImage(
             width: 50,
             height: 50,
-            image: EasyRImages.defaultImage,
-            imageType: ImageType.asset,
+            image:  category.image.isNotEmpty ? category.image : EasyRImages.defaultImage,
+            imageType: category.image.isNotEmpty ? ImageType.network : ImageType.asset,
             borderRadius: EasyRSizes.borderRadiusMd,
             backgroundColor: EasyRColors.primaryBackground,
           ),
           const SizedBox(width: EasyRSizes.spaceBtwItems),
           Expanded(
-              child: Text(
-            'Name',
-            style: Theme.of(Get.context!)
-                .textTheme
-                .bodyLarge!
-                .apply(color: EasyRColors.textPrimary),
-            maxLines: 2,
-            overflow: TextOverflow.ellipsis,
-          )),
+            child: Text(
+              category.name,
+              style: Theme.of(Get.context!).textTheme.bodyLarge!.apply(color: EasyRColors.textPrimary),
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+            )
+          ),
         ],
       )),
-      const DataCell(Text('Parent')),
-      const DataCell(Icon(Iconsax.heart5, color: EasyRColors.primary)),
-      DataCell(Text(DateTime.now().toString())),
+      DataCell (Text(parentCategory != null ? parentCategory.name : '')),
+      DataCell (category.isFeatured ? const Icon(Iconsax.heart5, color: EasyRColors.primary) : const Icon(Iconsax.heart)),
+      DataCell (Text(category.createdAt == null ? '' : category.formattedCreatedAt)),
       DataCell(EasyRTableActionButtons(
-        onEditPressed: () => Get.toNamed(BaseRoutes.editCategory),
-        onDeletePressed: () {},
+        onEditPressed: () => Get.toNamed(BaseRoutes.editCategory, arguments: category),
+        onDeletePressed: () => controller.confirmDeleteItem(category),
       )),
     ]);
   }
@@ -53,7 +57,7 @@ class CategoryRows extends DataTableSource {
   bool get isRowCountApproximate => false;
 
   @override
-  int get rowCount => 5; // Example total rows
+  int get rowCount => controller.filteredItems.length;
 
   @override
   int get selectedRowCount => 0;
