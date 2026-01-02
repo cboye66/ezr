@@ -18,13 +18,15 @@ class BaseRoutes {
   static const createProduct   = '/create-product';
   static const orders       = '/orders';
   static const orderDetails  = '/order-details';
-  static const profile      = '/profile';
   static const tenants      = '/tenants';
   static const payments     = '/payments';
   static const maintenance  = '/maintenance';
   static const categories  = '/categories';
   static const createCategory  = '/create-category';
   static const editCategory  = '/edit-category';
+
+  static const settings = '/settings';
+  static const profile      = '/profile';
 
 
   static const media  = '/media';

@@ -24,7 +24,6 @@ class OrdersDesktopScreen extends StatelessWidget {
                 child: Column(
                   children: [
                     EasyRTableHeader( showLeftWidget: false),
-                    
                     SizedBox(height: EasyRSizes.spaceBtwItems),
                     OrderTable(),
                   ],
