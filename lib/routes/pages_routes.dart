@@ -1,6 +1,9 @@
 import 'package:easyriz/features/media/presentation/screens/media/media.dart';
 import 'package:easyriz/features/personalization/screens/profile/profile.dart';
 import 'package:easyriz/features/personalization/screens/settings/settings.dart';
+import 'package:easyriz/features/shop/presentation/screens/brands/all_brands/brands.dart';
+import 'package:easyriz/features/shop/presentation/screens/brands/create_brand/create_brand.dart';
+import 'package:easyriz/features/shop/presentation/screens/brands/edit_brand/edit_brand.dart';
 import 'package:easyriz/features/shop/presentation/screens/category/all_category/categories.dart';
 import 'package:easyriz/features/shop/presentation/screens/category/create_category/create_category.dart';
 import 'package:easyriz/features/shop/presentation/screens/category/edit_category/edit_category.dart';
@@ -49,6 +52,11 @@ class PagesRoutes {
     // Order Routes
     GetPage(name: BaseRoutes.orders, page: () => const OrdersScreen()),
     GetPage(name: BaseRoutes.orderDetails, page: () => const OrderDetailsScreen()),
+
+    // Brands Routes
+    GetPage(name: BaseRoutes.brands, page: () => const BrandsScreen()),
+    GetPage(name: BaseRoutes.createBrand, page: () => const CreateBrandScreen()),
+    GetPage(name: BaseRoutes.editBrand, page: () => const EditBrandScreen()),
 
     // User Profile and Settings
     GetPage(name: BaseRoutes.profile, page: () => const ProfileScreen()),
