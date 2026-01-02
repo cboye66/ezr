@@ -19,8 +19,8 @@ class ProductCategories extends StatelessWidget {
             buttonText: const Text("Select Categories"),
             title: const Text("Categories"),
             items: [
-              MultiSelectItem(CategoryModel(id: 'id', name: 'Shoes', image: 'image'), 'Shoes'),
-              MultiSelectItem(CategoryModel(id: 'id', name: 'Shirts', image: 'image'), 'Shirts')
+              MultiSelectItem(CategoryModel(id: 'id', name: 'Shoes', image: 'image', isFeatured: true), 'Shoes'),
+              MultiSelectItem(CategoryModel(id: 'id', name: 'Shirts', image: 'image', isFeatured: false), 'Shirts')
             ], 
             onConfirm: (values) {},
             listType: MultiSelectListType.CHIP,

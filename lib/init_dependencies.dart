@@ -1,4 +1,5 @@
 import 'package:easyriz/routes/auth_middleware.dart';
+import 'package:easyriz/utils/helpers/network_manager.dart';
 import 'package:get_it/get_it.dart';
 import 'package:easyriz/common/core/cubits/app_user/app_user_cubit.dart';
 import 'package:easyriz/utils/constants/api_constants.dart';
@@ -16,6 +17,7 @@ final sl = GetIt.instance; // sl = service locator
 
 Future<void> initDependencies () async {
   _initAuth();
+  _initUtils();
   final supabase = await Supabase.initialize(
     url: AppSecrets.supabaseUrl , 
     anonKey: AppSecrets.supabaseAnon
@@ -37,4 +39,9 @@ void _initAuth() async {
   ..registerFactory(() => AuthMiddleware())
   ..registerLazySingleton(() => AuthBloc(userSignUp: sl(), userSignIn: sl(), currentUser: sl(), appUserCubit: sl(), userSignOut: sl()));
   
+}
+
+void _initUtils() async {
+  sl
+  .registerLazySingleton(() => NetworkManager());
 }

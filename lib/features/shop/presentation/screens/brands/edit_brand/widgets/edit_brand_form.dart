@@ -2,6 +2,7 @@ import 'package:easyriz/common/widgets/chips/rounded_choice_chips.dart';
 import 'package:easyriz/common/widgets/containers/rounded_container.dart';
 import 'package:easyriz/common/widgets/images/image_uploader.dart';
 import 'package:easyriz/features/shop/models/brands/brand_model.dart';
+import 'package:easyriz/utils/constants/colors.dart';
 import 'package:easyriz/utils/constants/enums.dart';
 import 'package:easyriz/utils/constants/image_strings.dart';
 import 'package:easyriz/utils/constants/sizes.dart';
@@ -71,6 +72,7 @@ class EditBrandForm extends StatelessWidget {
             SizedBox(
               width: double.infinity,
               child: ElevatedButton(
+                style: ElevatedButton.styleFrom(backgroundColor: EasyRColors.buttonPrimary),
                 onPressed: () {},
                 child: const Text('Update'),
               ),

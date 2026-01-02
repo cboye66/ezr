@@ -35,6 +35,7 @@ class MediaContent extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Row(      
                 children: [
@@ -48,13 +49,14 @@ class MediaContent extends StatelessWidget {
                   }),
                 ],
               ),
-              if(allowSelection) buildAddSelectedImagesButton()
+              //if(allowSelection && !EasyRDeviceUtils.isMobileScreen(context)) buildAddSelectedImagesButton()
             ],
-          ),          
+          ),
+             
           const SizedBox(height: EasyRSizes.spaceBtwSections,),
           Obx((){
             List<ImageModel> images = _getSelectedFolderImages(controller);
-
+      
             if(!loadedPreviousSelection) {
               if(alreadySelectedUrls != null && alreadySelectedUrls!.isNotEmpty) {
                 final selectedUrlsSet = Set<String>.from(alreadySelectedUrls!);
@@ -71,9 +73,9 @@ class MediaContent extends StatelessWidget {
               }
               loadedPreviousSelection = true;
             }
-
+      
             //if(controller.loading.value && images.isEmpty) return const EasyRLoaderAnimation();
-
+      
             if(images.isEmpty) return _buildEmptyAnimationWidget(context);
             return Column(
               mainAxisSize: MainAxisSize.min,
@@ -133,6 +135,13 @@ class MediaContent extends StatelessWidget {
               ],
             );},
           ), 
+          const SizedBox(height: EasyRSizes.spaceBtwItems),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              if(allowSelection) buildAddSelectedImagesButton()
+            ],
+          ),   
         ],
       )
     );
@@ -229,17 +238,17 @@ class MediaContent extends StatelessWidget {
           width: 120,
           child: OutlinedButton.icon(
             onPressed: () => Get.back(), 
-            label: Text('Close'),
-            icon: Icon(Iconsax.close_circle),
+            label: const Text('Close'),
+            icon: const Icon(Iconsax.close_circle),
           )
         ),
         const SizedBox(width: EasyRSizes.spaceBtwItems),
         SizedBox(
-          width: 120,
+          width:  120,
           child: ElevatedButton.icon(
             onPressed: () => Get.back(result: selectedImages),
-            icon: Icon(Iconsax.image),
-            label: Text('Add')
+            icon: const Icon(Iconsax.add),
+            label: const Text('Add')
           )
         )
       ],

@@ -1,3 +1,4 @@
+import 'package:easyriz/utils/constants/colors.dart';
 import 'package:easyriz/utils/device/device_utility.dart';
 import 'package:flutter/material.dart';
 import 'package:iconsax/iconsax.dart';
@@ -24,7 +25,7 @@ class EasyRTableHeader extends StatelessWidget {
             children: [
               SizedBox(
                 width: 140,
-                child: ElevatedButton(onPressed: onPressed, child: Text(buttonText)),
+                child: ElevatedButton(onPressed: onPressed, style: ElevatedButton.styleFrom(backgroundColor: EasyRColors.buttonPrimary), child: Text(buttonText)),
               )
             ],
           ): const SizedBox.shrink(),

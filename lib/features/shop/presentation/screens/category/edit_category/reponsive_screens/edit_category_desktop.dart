@@ -15,12 +15,12 @@ class EditCategoryDesktopScreen extends StatelessWidget {
     return Scaffold(
       body: SingleChildScrollView(
         child: Padding(
-          padding: EdgeInsets.all(EasyRSizes.defaultSpace),
+          padding: const EdgeInsets.all(EasyRSizes.defaultSpace),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              EasyRBreadcrumbsWithHeader(returnToPreviousScreen: true, heading: ' Edit Category', breadcrumbItems: [BaseRoutes.categories, 'Edit Category']),
-              SizedBox(height: EasyRSizes.spaceBtwSections),
+              const EasyRBreadcrumbsWithHeader(returnToPreviousScreen: true, heading: 'Update Category', breadcrumbItems: [BaseRoutes.categories, 'Edit Category']),
+              const SizedBox(height: EasyRSizes.spaceBtwSections),
 
               // Form for Creating Category
               EditCategoryForm(category: category,),
