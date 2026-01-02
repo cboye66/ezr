@@ -85,7 +85,7 @@ class CreateCategoryForm extends StatelessWidget {
             SizedBox(
               width: double.infinity,
               child: ElevatedButton(
-                  onPressed: () => createController.createCategory(),
+                  onPressed: () { createController.createCategory(); Get.back();},
                   child: const Text('Create Category')),
             ),
           ],
