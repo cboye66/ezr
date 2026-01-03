@@ -1,11 +1,10 @@
 import 'dart:convert';
 
 import 'package:easyriz/utils/formatters/formatter.dart';
-import 'package:fpdart/fpdart.dart';
 
 class CategoryModel {
 
-  String id;
+  String? id;
   String name;
   String image;
   String? parentId;
@@ -15,7 +14,7 @@ class CategoryModel {
 
 
   CategoryModel({
-    required this.id,
+    this.id,
     required this.name,
     required this.image,
     this.parentId,

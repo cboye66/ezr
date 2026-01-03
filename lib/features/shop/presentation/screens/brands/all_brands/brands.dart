@@ -7,6 +7,6 @@ class BrandsScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const EResponsiveTemplate2(desktop: BrandsDesktopScreen(),);
+    return const EResponsiveTemplate2(desktop: BrandsDesktopScreen());
   }
 }

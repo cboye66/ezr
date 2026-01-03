@@ -60,7 +60,7 @@ class EditCategoryController extends GetxController {
 
       await CategoryRepository.instance.updateCategory(category);
 
-      CategoryController.instance.updateItemtoLists(category);
+      CategoryController.instance.updateItemFromLists(category);
 
       resetFields();
 

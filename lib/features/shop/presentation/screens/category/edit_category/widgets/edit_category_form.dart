@@ -57,7 +57,7 @@ class EditCategoryForm extends StatelessWidget {
                 ),
                 //initialValue: editController.selectedParent.value,
                  
-                initialValue: editController.selectedParent.value.id.isNotEmpty ? editController.selectedParent.value : null, 
+                initialValue: editController.selectedParent.value.id!.isNotEmpty ? editController.selectedParent.value : null, 
                 onChanged: (newValue) => editController.selectedParent.value = newValue!,
                 items: categoryController.allItems.map(
                   (item) => DropdownMenuItem(
@@ -76,7 +76,6 @@ class EditCategoryForm extends StatelessWidget {
                 width: 80,
                 height: 80,
                 image: editController.imageURL.value.isNotEmpty ? editController.imageURL.value : EasyRImages.defaultImage,
-
                 imageType: editController.imageURL.value.isNotEmpty ? ImageType.network : ImageType.asset,
                 onIconButtonPressed: () => editController.pickImage(),
               ),

@@ -44,13 +44,12 @@ abstract class EasyRBaseController<T> extends GetxController {
       filteredItems.assignAll(allItems);
 
       selectedRows.assignAll(List.generate(allItems.length,(_) => false));
-
-      //isLoading.value = false;
+      if(allItems.isNotEmpty) {
+        isLoading.value = false;
+      }
     } catch (e) {
       EasyRLoaders.errorSnackBar(title: 'Oh Snap!', message: 'An error occured while fetching data');
-    } finally {
-      isLoading.value = false;
-    }
+    } 
   }
 
   searchQuery(String query) {
@@ -71,7 +70,7 @@ abstract class EasyRBaseController<T> extends GetxController {
     selectedRows.assignAll(List.generate(allItems.length, (_) => false));
   }
 
-  void addItemtoLists(T item) {
+  void addItemToLists(T item) {
     allItems.add(item);
     filteredItems.add(item);
     selectedRows.assignAll(List.generate(allItems.length, (index) => false));
@@ -79,7 +78,7 @@ abstract class EasyRBaseController<T> extends GetxController {
     filteredItems.refresh();
   }
 
-  void updateItemtoLists(T item) {
+  void updateItemFromLists(T item) {
     final itemIndex = allItems.indexWhere((i) => i == item);
     final filteredItemIndex  = filteredItems.indexWhere((i) => i == item);
 
@@ -87,7 +86,7 @@ abstract class EasyRBaseController<T> extends GetxController {
     if(filteredItemIndex != -1) filteredItems[filteredItemIndex] = item;
 
     filteredItems.refresh();
-    //flipToRedrawObx.value = flipToRedrawObx.value ? false : true;
+    flipToRedrawObx.value = flipToRedrawObx.value ? false : true;
   }
 
   void confirmDeleteItem(T category) {
