@@ -43,8 +43,23 @@ class CategoryRows extends DataTableSource {
           ),
         ],
       )),
-      DataCell (Text(parentCategory != null ? parentCategory.name : '')),
-      DataCell (category.isFeatured ? const Icon(Iconsax.heart5, color: EasyRColors.primary) : const Icon(Iconsax.heart)),
+      DataCell (
+        Obx(
+          () { 
+            Text(controller.flipToRedrawObx.toString()); 
+            return Text(parentCategory != null ? parentCategory.name : ''); 
+          }
+        )
+      ),
+      DataCell (
+        Obx(
+          () { 
+            Text(controller.flipToRedrawObx.toString()); 
+            return category.isFeatured ? const Icon(Iconsax.heart5, color: EasyRColors.primary) 
+            : const Icon(Iconsax.heart);
+          }
+        )
+      ),
       DataCell (Text(category.createdAt == null ? '' : category.formattedCreatedAt)),
       DataCell(EasyRTableActionButtons(
         onEditPressed: () => Get.toNamed(BaseRoutes.editCategory, arguments: category),

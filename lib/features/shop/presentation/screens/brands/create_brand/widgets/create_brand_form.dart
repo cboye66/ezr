@@ -1,11 +1,17 @@
+import 'dart:math';
+
 import 'package:easyriz/common/widgets/chips/rounded_choice_chips.dart';
 import 'package:easyriz/common/widgets/containers/rounded_container.dart';
 import 'package:easyriz/common/widgets/images/image_uploader.dart';
+import 'package:easyriz/features/shop/controllers/brand/create_brand_controller.dart';
+import 'package:easyriz/features/shop/controllers/category/category_controller.dart';
 import 'package:easyriz/utils/constants/colors.dart';
 import 'package:easyriz/utils/constants/enums.dart';
 import 'package:easyriz/utils/constants/image_strings.dart';
 import 'package:easyriz/utils/constants/sizes.dart';
+import 'package:easyriz/utils/validators/validation.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'package:iconsax/iconsax.dart';
 
 class CreateBrandForm extends StatelessWidget {
@@ -13,17 +19,21 @@ class CreateBrandForm extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final createController = Get.put(CreateBrandController());
     return EasyRoundedContainer(
       width: 500,
       padding: const EdgeInsets.all(EasyRSizes.defaultSpace),
       child: Form(
+        key: createController.formKey,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             const SizedBox(height: EasyRSizes.sm),
-            Text('Create a New Brand', style: Theme.of(context).textTheme.headlineMedium),
-            const SizedBox(height: EasyRSizes.md),
+            Text('Create New Brand', style: Theme.of(context).textTheme.headlineMedium),
+            const SizedBox(height: EasyRSizes.spaceBtwSections),
             TextFormField(
+              controller: createController.name,
+              validator: (value) => EasyRValidator.validateEmptyText('Name', value),
               decoration: const InputDecoration(
                 labelText: 'Brand Name',
                 prefixIcon: Icon(Iconsax.box)
@@ -35,47 +45,56 @@ class CreateBrandForm extends StatelessWidget {
 
             const SizedBox(height: EasyRSizes.spaceBtwInputFields / 2),
 
-            Wrap(
-              spacing: EasyRSizes.sm,
-              runSpacing: EasyRSizes.sm,
-              children: [
-                Padding(
-                  padding: const EdgeInsets.only(bottom: EasyRSizes.sm),
-                  child: EasyRChoiceChip(text: 'Shoes', selected: true, onSelected: (value) {}),
-                ),  
-                Padding(
-                  padding: const EdgeInsets.only(bottom: EasyRSizes.sm),
-                  child: EasyRChoiceChip(text: 'Track Suits', selected: false, onSelected: (value) {}),
-                ),             
-              ],
+            Obx(
+              () => Wrap(
+                spacing: EasyRSizes.sm,
+                runSpacing: EasyRSizes.sm,
+                children: CategoryController.instance.allItems.map((element) => 
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: EasyRSizes.sm),
+                    child: EasyRChoiceChip(
+                      text: element.name, 
+                      selected: createController.selectedCategories.contains(element), 
+                      onSelected: (value) => createController.toggleSelection(element),
+                    ),
+                  ),                  
+                ).toList()
+              ),
             ),
 
             const SizedBox(height: EasyRSizes.spaceBtwInputFields * 2),
 
-            EasyRImageUploader(
-              width: 80,
-              height: 80,
-              image: EasyRImages.defaultImage, 
-              imageType: ImageType.asset,
-              onIconButtonPressed: () {},
+            Obx(
+              () => EasyRImageUploader(
+                width: 80,
+                height: 80,
+                image: createController.imageURL.value.isNotEmpty ? createController.imageURL.value : EasyRImages.defaultImage,
+                imageType: createController.imageURL.value.isNotEmpty ? ImageType.network : ImageType.asset,
+                onIconButtonPressed: () => createController.pickImage(),
+              ),
             ),
             const SizedBox(height: EasyRSizes.spaceBtwInputFields),
 
             const SizedBox(height: EasyRSizes.spaceBtwInputFields),
 
-            CheckboxMenuButton(value: true, onChanged: (value) {}, child: const Text('Featured')),
+            Obx(
+              () => CheckboxMenuButton(
+                value: createController.isFeatured.value,
+                onChanged: (value) => createController.isFeatured.value = value ?? false, 
+                child: const Text('Featured')
+              ),
+            ),
 
-            const SizedBox(height: EasyRSizes.spaceBtwInputFields * 2 ),
+            const SizedBox(height: EasyRSizes.spaceBtwInputFields),
 
             SizedBox(
               width: double.infinity,
               child: ElevatedButton(
                 style: ElevatedButton.styleFrom(backgroundColor: EasyRColors.buttonPrimary),
-                onPressed: () {},
+                onPressed: () { createController.createBrand(); Get.back(); },
                 child: const Text('Create'),
               ),
             ),
-            const SizedBox(height: EasyRSizes.spaceBtwInputFields * 2),
           ],
         ),
       ),

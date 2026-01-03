@@ -42,7 +42,7 @@ class CreateCategoryController extends GetxController {
 
       category.id = await CategoryRepository.instance.createCategory(category);
 
-      CategoryController.instance.addItemtoLists(category);
+      CategoryController.instance.addItemToLists(category);
 
       resetFields();
 

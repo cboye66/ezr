@@ -11,25 +11,24 @@ class CategoryTable extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final controller = Get.put(CategoryController());
-    controller.flipToRedrawObx = controller.flipToRedrawObx.value ? false.obs : true.obs;
     return Obx( 
       () {
         Text(controller.filteredItems.length.toString());
         Text(controller.selectedRows.length.toString());
         Text(controller.flipToRedrawObx.toString());
         return EasyRPaginatedDataTable(
-        sortAscending: controller.sortAscending.value,
-        sortColumnIndex: controller.sortColumnIndex.value,
-        minWidth: 700,
-        columns: [
-          DataColumn2(label: const Text('Category Name'), onSort: (columnIndex, ascending) => controller.sortByName(columnIndex, ascending)),
-          const DataColumn2(label: const Text('Parent Category')),
-          const DataColumn2(label: Text('Featured')),
-          const DataColumn2(label: Text('Date')),
-          const DataColumn2(label: Text('Actions'), fixedWidth: 110),
-        ],
-        source: CategoryRows(),
-      );
+          //sortAscending: controller.sortAscending.value,
+          //sortColumnIndex: controller.sortColumnIndex.value,
+          minWidth: 700,
+          columns: [
+            DataColumn2(label: const Text('Category Name'), onSort: (columnIndex, ascending) => controller.sortByName(columnIndex, ascending)),
+            const DataColumn2(label: Text('Parent Category')),
+            const DataColumn2(label: Text('Featured')),
+            const DataColumn2(label: Text('Date')),
+            const DataColumn2(label: Text('Actions'), fixedWidth: 110),
+          ],
+          source: CategoryRows(),
+        );
       }
     );
   }
