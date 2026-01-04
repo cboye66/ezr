@@ -1,5 +1,3 @@
-import 'dart:math';
-
 import 'package:easyriz/common/widgets/chips/rounded_choice_chips.dart';
 import 'package:easyriz/common/widgets/containers/rounded_container.dart';
 import 'package:easyriz/common/widgets/images/image_uploader.dart';

@@ -1,5 +1,6 @@
 import 'package:easyriz/common/widgets/breadcrumbs/breadcrumbs_with_header.dart';
 import 'package:easyriz/common/widgets/containers/rounded_container.dart';
+import 'package:easyriz/features/shop/controllers/product/product_images_controller.dart';
 import 'package:easyriz/features/shop/presentation/screens/product/create_product/widgets/additional_images.dart';
 import 'package:easyriz/features/shop/presentation/screens/product/create_product/widgets/bottom_navigation.dart';
 import 'package:easyriz/features/shop/presentation/screens/product/create_product/widgets/product_attributes.dart';
@@ -14,13 +15,14 @@ import 'package:easyriz/features/shop/presentation/screens/product/create_produc
 import 'package:easyriz/routes/base_routes.dart';
 import 'package:easyriz/utils/constants/sizes.dart';
 import 'package:flutter/material.dart';
-import 'package:get/get_rx/src/rx_types/rx_types.dart';
+import 'package:get/get.dart';
 
 class CreateProductMobileScreen extends StatelessWidget {
   const CreateProductMobileScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final controller = Get.put(ProductImagesController());
     return Scaffold(
       bottomNavigationBar: const ProductBottomNavigationButtons(),
       body: SingleChildScrollView(
@@ -72,9 +74,9 @@ class CreateProductMobileScreen extends StatelessWidget {
                     Text('All Product Images', style: Theme.of(context).textTheme.headlineSmall),
                     const SizedBox(height: EasyRSizes.spaceBtwItems),
                     ProductAdditionalImages(
-                      additionalProductImageUrls: RxList<String>.empty(),
-                      onTapToAddImages: (){},
-                      onTapToRemoveImage: (index) {},
+                      additionalProductImageUrls: controller.additionalProductImageUrls,
+                      onTapToAddImages: () => controller.selectMultipleProductImages(),
+                      onTapToRemoveImage: (index) => controller.removeImage(index),
                     ),
                   ],
                 ),

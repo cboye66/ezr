@@ -48,7 +48,7 @@ abstract class EasyRBaseController<T> extends GetxController {
         isLoading.value = false;
       }
     } catch (e) {
-      EasyRLoaders.errorSnackBar(title: 'Oh Snap!', message: 'An error occured while fetching data');
+      EasyRLoaders.errorSnackBar(title: 'Oh Snap!', message: 'An error occurred while fetching data');
     } 
   }
 

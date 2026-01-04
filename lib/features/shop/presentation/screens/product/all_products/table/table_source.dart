@@ -1,6 +1,8 @@
 import 'package:data_table_2/data_table_2.dart';
 import 'package:easyriz/common/widgets/icons/table_action_icon_buttons.dart';
 import 'package:easyriz/common/widgets/images/t_rounded_image.dart';
+import 'package:easyriz/features/shop/controllers/product/product_controller.dart';
+import 'package:easyriz/routes/base_routes.dart';
 import 'package:easyriz/utils/constants/colors.dart';
 import 'package:easyriz/utils/constants/enums.dart';
 import 'package:easyriz/utils/constants/image_strings.dart';
@@ -10,30 +12,31 @@ import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 
 class ProductsRows extends DataTableSource {
+  final controller = ProductController.instance;
 
   @override
   DataRow? getRow(int index) {
-    //final data = controller.filteredDataList[index];
+    final product = controller.filteredItems[index];
     return DataRow2(
-      onTap: () => print('Row $index tapped'),
-      //selected: controller.selectedRows[index],
-      //onSelectChanged: (value) => controller.selectedRows[index] = value ?? false,
+      //onTap: () => print('Row $index tapped'),
+      selected: controller.selectedRows[index],
+      onSelectChanged: (value) => controller.selectedRows[index] = value ?? false,
       cells: [
         DataCell(
           Row(
             children: [
-              const EasyRoundedImage(
+              EasyRoundedImage(
                 width: 50,
                 height: 50,
                 padding: EasyRSizes.xs,
-                image: EasyRImages.defaultImage,
-                imageType: ImageType.asset,
+                image: product.thumbnail.isNotEmpty ? product.thumbnail : EasyRImages.defaultImage,
+                imageType: product.thumbnail.isNotEmpty ? ImageType.network : ImageType.asset,
                 borderRadius: EasyRSizes.borderRadiusMd,
                 backgroundColor: EasyRColors.primaryBackground,
               ),
               const SizedBox(width: EasyRSizes.spaceBtwItems,),
               Flexible(
-                child: Text('Product Title', 
+                child: Text(product.title, 
                   style: Theme.of(Get.context!).textTheme.bodyLarge!.apply(color: EasyRColors.primary),
                   overflow: TextOverflow.ellipsis,
                 ),
@@ -41,22 +44,23 @@ class ProductsRows extends DataTableSource {
             ],
           )
         ),
-        const DataCell(Text('256')),
+        DataCell(Text(controller.getProductStockTotal(product))),
+        DataCell(Text(controller.getProductSoldQuantity(product))),
         DataCell(
           Row(
             children: [
-              const EasyRoundedImage(
+              EasyRoundedImage(
                 width: 35,
                 height: 35,
                 padding: EasyRSizes.xs,
-                image: EasyRImages.defaultImage,
-                imageType: ImageType.asset,
+                image: product.brand != null ? product.brand!.image : EasyRImages.defaultImage,
+                imageType: product.brand != null ? ImageType.network : ImageType.asset,
                 borderRadius: EasyRSizes.borderRadiusMd,
                 backgroundColor: EasyRColors.primaryBackground,
               ),
               const SizedBox(width: EasyRSizes.spaceBtwItems,),
               Flexible(
-                child: Text('Nike', 
+                child: Text('${product.brand?.name ?? ''} ', 
                   style: Theme.of(Get.context!).textTheme.bodyLarge!.apply(color: EasyRColors.primary),
                   overflow: TextOverflow.ellipsis,
                 ),
@@ -64,12 +68,12 @@ class ProductsRows extends DataTableSource {
             ],
           )
         ),
-        const DataCell(Text('\$99.9')),
-        DataCell(Text(DateFormat(r'''MMM dd, yyyy 'at' HH:mm:ss z''').format(DateTime.now()))), 
+        DataCell(Text('\$${controller.getProductPrice(product)}')),
+        DataCell(Text(DateFormat(r'''MMM dd, yyyy 'at' HH:mm:ss z''').format(product.createdAt!))), 
         DataCell(
           EasyRTableActionButtons(
-            onEditPressed: () => {},// Get.toNamed(BaseRoutes.editProduct, arguments: ProductModel.empty()),
-            onDeletePressed: () {},
+            onEditPressed: () => Get.toNamed(BaseRoutes.editProduct, arguments: product),
+            onDeletePressed: () => controller.confirmDeleteItem(product),
           )
         )
       ]
@@ -80,7 +84,7 @@ class ProductsRows extends DataTableSource {
   bool get isRowCountApproximate => false;
   
   @override
-  int get rowCount => 100;//controller.filteredDataList.length;
+  int get rowCount => controller.filteredItems.length;
   
   @override
   int get selectedRowCount => 0;  

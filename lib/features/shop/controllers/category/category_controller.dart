@@ -8,13 +8,13 @@ class CategoryController extends EasyRBaseController<CategoryModel> {
 
   final _categoryRepository = Get.put(CategoryRepository());
 
-  @override
-  void onInit() async {
-    super.onInit();
-    // await Future.delayed(const Duration(seconds: 5));
-    // Initialization code here
-    fetchData();
-  }
+  // @override
+  // void onInit() async {
+  //   super.onInit();
+  //   // await Future.delayed(const Duration(seconds: 5));
+  //   // Initialization code here
+  //   fetchData();
+  // }
 
   sortByName(int columnIndex, bool ascending) {
     sortByProperty(columnIndex, ascending, (CategoryModel category) => category.name.toLowerCase());

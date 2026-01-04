@@ -29,7 +29,7 @@ class MenuItemOne extends StatelessWidget {
           padding: const EdgeInsets.symmetric(vertical: EasyRSizes.xs),
           child: Container(
             decoration: BoxDecoration(
-              color: menuController.isHover(route) || menuController.isActive(route) ? EasyRColors.primary : Colors.transparent,
+              color: menuController.isHover(route) ? EasyRColors.hoverPrimary : menuController.isActive(route) ? EasyRColors.primary : Colors.transparent,
               borderRadius: BorderRadius.circular(EasyRSizes.cardRadiusMd)
             ),
             child: Row(

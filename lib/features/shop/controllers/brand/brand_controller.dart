@@ -10,13 +10,13 @@ class BrandController extends EasyRBaseController<BrandModel> {
   final _brandRepository = Get.put(BrandRepository());
   final categoryController = Get.put(CategoryController());
 
-  @override
-  void onInit() async {
-    super.onInit();
-    // await Future.delayed(const Duration(seconds: 5));
-    // Initialization code here
-    fetchData();
-  }
+  // @override
+  // void onInit() async {
+  //   super.onInit();
+  //   // await Future.delayed(const Duration(seconds: 5));
+  //   // Initialization code here
+  //   fetchData();
+  // }
 
   sortByName(int columnIndex, bool ascending) {
     sortByProperty(columnIndex, ascending, (BrandModel brand) => brand.name.toLowerCase());
