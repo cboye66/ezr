@@ -2,7 +2,6 @@ import 'package:easyriz/common/widgets/breadcrumbs/breadcrumbs_with_header.dart'
 import 'package:easyriz/common/widgets/containers/rounded_container.dart';
 import 'package:easyriz/common/widgets/data_table/table_header.dart';
 import 'package:easyriz/common/widgets/loaders/animation_loader.dart';
-import 'package:easyriz/common/widgets/loaders/loader_animation.dart';
 import 'package:easyriz/features/shop/controllers/category/category_controller.dart';
 import 'package:easyriz/features/shop/presentation/screens/category/all_category/widget/category_table.dart'; // Add this import
 import 'package:easyriz/routes/base_routes.dart';
