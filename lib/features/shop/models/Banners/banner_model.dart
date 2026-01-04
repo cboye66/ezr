@@ -1,0 +1,66 @@
+import 'dart:convert';
+
+import 'package:easyriz/utils/formatters/formatter.dart';
+
+class BannerModel {
+  String? id;
+  String imageUrl;
+  String targetScreen;
+  bool active;
+  DateTime? createdAt;
+  DateTime? updatedAt;
+
+  BannerModel({
+    this.id,
+    required this.imageUrl,
+    required this.targetScreen,
+    this.active = false,
+    this.createdAt,
+    this.updatedAt,
+  });
+
+  static BannerModel empty() =>
+      BannerModel(id: '', imageUrl: '', targetScreen: '', active: false);
+
+  Map<String, dynamic> toMap() {
+    return <String, dynamic>{
+      'imageUrl': imageUrl,
+      'targetScreen': targetScreen,
+      'active': active,
+      'createdAt': createdAt?.toIso8601String(),
+      'updatedAt': updatedAt?.toIso8601String(),
+    };
+  }
+
+  Map<String, dynamic> toMapWithId() {
+    return <String, dynamic>{
+      'id': id,
+      'imageUrl': imageUrl,
+      'targetScreen': targetScreen,
+      'active': active,
+      'createdAt': createdAt?.toIso8601String(),
+      'updatedAt': updatedAt?.toIso8601String(),
+    };
+  }
+
+  factory BannerModel.fromSnapshot(Map<String, dynamic> map) {
+    return BannerModel(
+      id: map['id'].toString(),
+      imageUrl: map['imageUrl'],
+      targetScreen: map['targetScreen'],
+      active: map['active'],
+      createdAt:
+          map['createdAt'] != null ? DateTime.parse(map['createdAt']) : null,
+      updatedAt:
+          map['updatedAt'] != null ? DateTime.parse(map['updatedAt']) : null,
+    );
+  }
+
+  String get formattedCreatedAt => EasyRFormatter.formatDate(createdAt);
+  String get formattedUpdatedAt => EasyRFormatter.formatDate(updatedAt);
+
+  String toJson() => json.encode(toMap());
+
+  factory BannerModel.fromJson(String source) =>
+      BannerModel.fromSnapshot(json.decode(source) as Map<String, dynamic>);
+}

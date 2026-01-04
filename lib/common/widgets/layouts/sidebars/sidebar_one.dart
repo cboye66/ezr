@@ -35,6 +35,7 @@ class SidebarOne extends StatelessWidget {
                     const MenuItemOne(icon: Iconsax.home, route: BaseRoutes.dashboard, itemName: "Dashboard"),
                     const MenuItemOne(icon: Iconsax.image, route: BaseRoutes.media, itemName: "Media"),
                     const MenuItemOne(icon: Iconsax.category_2, route: BaseRoutes.categories, itemName: "Categories"),
+                    const MenuItemOne(icon: Iconsax.tag, route: BaseRoutes.banners, itemName: "Banners"),
                     const MenuItemOne(icon: Iconsax.forward_item, route: BaseRoutes.product, itemName: "Products"),
                     const MenuItemOne(icon: Iconsax.shopping_cart, route: BaseRoutes.orders, itemName: "Orders"),
                     const MenuItemOne(icon: Iconsax.dcube, route: BaseRoutes.brands, itemName: "Brands"),
