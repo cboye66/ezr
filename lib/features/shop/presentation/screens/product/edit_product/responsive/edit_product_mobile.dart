@@ -25,7 +25,7 @@ class EditProductMobileScreen extends StatelessWidget {
   
   @override
   Widget build(BuildContext context) {
-    Get.put(ProductImagesController());
+    final controller = Get.put(ProductImagesController());
     return Scaffold(
       bottomNavigationBar: const ProductBottomNavigationButtons(),
       body: SingleChildScrollView(
