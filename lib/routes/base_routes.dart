@@ -21,9 +21,14 @@ class BaseRoutes {
   static const tenants      = '/tenants';
   static const payments     = '/payments';
   static const maintenance  = '/maintenance';
+
   static const categories  = '/categories';
   static const createCategory  = '/create-category';
   static const editCategory  = '/edit-category';
+
+  static const banners  = '/banners';
+  static const createBanner  = '/create-banner';  
+  static const editBanner  = '/edit-banner';
 
   static const brands   = '/brands';
   static const editBrand   = '/edit-brand';
