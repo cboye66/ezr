@@ -28,7 +28,7 @@ class BannerMobileScreen extends StatelessWidget {
                 children: [
                   EasyRTableHeader(
                     buttonText: 'New Banner',
-                    onPressed: () => Get.toNamed(BaseRoutes.banners),
+                    onPressed: () => Get.toNamed(BaseRoutes.createBanner),
                   ),
                   const SizedBox(height: EasyRSizes.spaceBtwItems),
                   const BannersTable(),

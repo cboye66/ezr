@@ -121,7 +121,7 @@ class MediaContent extends StatelessWidget {
                 ),
                 if(!controller.loading.value)
                   Padding(
-                    padding: EdgeInsets.symmetric(vertical: EasyRSizes.spaceBtwSections),
+                    padding: const EdgeInsets.symmetric(vertical: EasyRSizes.spaceBtwSections),
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [

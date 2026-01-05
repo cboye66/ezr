@@ -20,7 +20,7 @@ class CreateBannerDesktopScreen extends StatelessWidget {
               // Add your desktop layout here
               EasyRBreadcrumbsWithHeader(
                   heading: 'Create Banner',
-                  breadcrumbItems: [BaseRoutes.createBanner]),
+                  breadcrumbItems: [BaseRoutes.banners, 'Create Banner']),
               SizedBox(height: EasyRSizes.spaceBtwSections),
 
               CreateBannerForm(),

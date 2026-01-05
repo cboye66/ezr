@@ -16,7 +16,7 @@ class DashboardTabletScreen extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            'Dashboard - Desktop View',
+            'Dashboard',
             style: Theme.of(context).textTheme.headlineLarge,
           ),
           const SizedBox(height: EasyRSizes.spaceBtwSections),
@@ -30,7 +30,7 @@ class DashboardTabletScreen extends StatelessWidget {
 
             ],
           ),
-          SizedBox(height: EasyRSizes.spaceBtwItems),
+          const SizedBox(height: EasyRSizes.spaceBtwItems),
           const Row(
             //crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -39,12 +39,12 @@ class DashboardTabletScreen extends StatelessWidget {
               Expanded(child: EasyRCard(title: 'Visitors', subTitle: '75,425', stats: '46',)),
             ],
           ),
-          SizedBox(height: EasyRSizes.spaceBtwSections),
-          DashboardWeeklySalesGraph(),
-          SizedBox(height: EasyRSizes.spaceBtwSections),
-          OrderStatusPieChart(),
-          SizedBox(height: EasyRSizes.spaceBtwSections),
-          DashboardRecentOrders(),          
+          const SizedBox(height: EasyRSizes.spaceBtwSections),
+          const DashboardWeeklySalesGraph(),
+          const SizedBox(height: EasyRSizes.spaceBtwSections),
+          const OrderStatusPieChart(),
+          const SizedBox(height: EasyRSizes.spaceBtwSections),
+          const DashboardRecentOrders(),          
         ],
       ),
     );

@@ -16,7 +16,7 @@ class CreateCategoryDesktopScreen extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              EasyRBreadcrumbsWithHeader(returnToPreviousScreen: true, heading: 'Create Category', breadcrumbItems: [BaseRoutes.categories, 'Create Category']),
+              EasyRBreadcrumbsWithHeader(heading: 'Create Category', breadcrumbItems: [BaseRoutes.categories, 'Create Category']),
               SizedBox(height: EasyRSizes.spaceBtwSections),
 
               // Form for Creating Category

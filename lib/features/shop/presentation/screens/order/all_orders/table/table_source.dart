@@ -2,8 +2,10 @@ import 'package:data_table_2/data_table_2.dart';
 import 'package:easyriz/common/widgets/containers/rounded_container.dart';
 import 'package:easyriz/common/widgets/icons/table_action_icon_buttons.dart';
 import 'package:easyriz/features/shop/controllers/dashboard/dashboard_controller.dart';
+import 'package:easyriz/features/shop/models/orders/order_model.dart';
 import 'package:easyriz/routes/base_routes.dart';
 import 'package:easyriz/utils/constants/colors.dart';
+import 'package:easyriz/utils/constants/enums.dart';
 import 'package:easyriz/utils/constants/sizes.dart';
 import 'package:easyriz/utils/helpers/helper_functions.dart';
 import 'package:flutter/material.dart';
@@ -14,7 +16,8 @@ class OrderRows extends DataTableSource {
   @override
   DataRow? getRow(int index) {
     //final data = controller.filteredDataList[index];
-    final order = DashboardController.orders[index]; //OrderModel(id: 'id', status: OrderStatus.pending, totalAmount: 99.9, orderDate: DateTime.now(), items: []);
+    //final order = DashboardController.orders[index]; //
+    final order = OrderModel(id: 'id', status: OrderStatus.pending, totalAmount: 99.9, orderDate: DateTime.now(), items: []);
     return DataRow2(
       onTap: () => Get.toNamed(BaseRoutes.orderDetails, arguments: order),
       selected: false, // controller.selectedRows[index],

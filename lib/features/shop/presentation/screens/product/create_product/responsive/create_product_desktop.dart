@@ -32,7 +32,6 @@ class CreateProductDesktopScreen extends StatelessWidget {
           child: Column(
             children: [
               const EasyRBreadcrumbsWithHeader(
-                returnToPreviousScreen: true,
                 heading: 'Create Product', 
                 breadcrumbItems: [BaseRoutes.product, 'Create Product']
               ),

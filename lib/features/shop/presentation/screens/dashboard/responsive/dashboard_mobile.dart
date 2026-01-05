@@ -16,26 +16,26 @@ class DashboardMobileScreen extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            'Dashboard - Desktop View',
+            'Dashboard',
             style: Theme.of(context).textTheme.headlineLarge,
           ),
           const SizedBox(height: EasyRSizes.spaceBtwSections),
           // Add more dashboard widgets here
-          EasyRCard(title: 'Sales Total', subTitle: '\$366.3', stats: '12.5',),
-          SizedBox(height: EasyRSizes.spaceBtwItems),
-          EasyRCard(title: 'Average Sales', subTitle: '\$366.3', stats: '12.5',),
-          SizedBox(height: EasyRSizes.spaceBtwItems),
-          EasyRCard(title: 'Total orders', subTitle: '45', stats: '32',),
-          SizedBox(height: EasyRSizes.spaceBtwItems),
-          EasyRCard(title: 'Visitors', subTitle: '75,425', stats: '46',),
-          SizedBox(height: EasyRSizes.spaceBtwItems),
+          const EasyRCard(title: 'Sales Total', subTitle: '\$366.3', stats: '12.5',),
+          const SizedBox(height: EasyRSizes.spaceBtwItems),
+          const EasyRCard(title: 'Average Sales', subTitle: '\$366.3', stats: '12.5',),
+          const SizedBox(height: EasyRSizes.spaceBtwItems),
+          const EasyRCard(title: 'Total orders', subTitle: '45', stats: '32',),
+          const SizedBox(height: EasyRSizes.spaceBtwItems),
+          const EasyRCard(title: 'Visitors', subTitle: '75,425', stats: '46',),
+          const SizedBox(height: EasyRSizes.spaceBtwItems),
 
-          SizedBox(height: EasyRSizes.spaceBtwSections),
-          DashboardWeeklySalesGraph(),
-          SizedBox(height: EasyRSizes.spaceBtwSections),
-          OrderStatusPieChart(),
-          SizedBox(height: EasyRSizes.spaceBtwSections),
-          DashboardRecentOrders()   
+          const SizedBox(height: EasyRSizes.spaceBtwSections),
+          const DashboardWeeklySalesGraph(),
+          const SizedBox(height: EasyRSizes.spaceBtwSections),
+          const OrderStatusPieChart(),
+          const SizedBox(height: EasyRSizes.spaceBtwSections),
+          const DashboardRecentOrders()   
         ],
       ),
     );

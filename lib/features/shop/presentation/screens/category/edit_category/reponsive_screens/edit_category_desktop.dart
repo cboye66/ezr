@@ -19,7 +19,7 @@ class EditCategoryDesktopScreen extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const EasyRBreadcrumbsWithHeader(returnToPreviousScreen: true, heading: 'Update Category', breadcrumbItems: [BaseRoutes.categories, 'Edit Category']),
+              const EasyRBreadcrumbsWithHeader(heading: 'Update Category', breadcrumbItems: [BaseRoutes.categories, 'Edit Category']),
               const SizedBox(height: EasyRSizes.spaceBtwSections),
 
               // Form for Creating Category

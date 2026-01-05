@@ -6,7 +6,7 @@ import 'package:easyriz/utils/constants/sizes.dart';
 import 'package:flutter/material.dart';
 
 import '../../../../../../../utils/constants/image_strings.dart';
-import '../../../../../models/Banners/banner_model.dart';
+import '../../../../../models/banners/banner_model.dart';
 
 class EditBannerForm extends StatelessWidget {
   const EditBannerForm({super.key, required this.banner});

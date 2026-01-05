@@ -34,7 +34,6 @@ class EditProductMobileScreen extends StatelessWidget {
           child: Column(
             children: [
               const EasyRBreadcrumbsWithHeader(
-                returnToPreviousScreen: true,
                 heading: 'Edit Product', 
                 breadcrumbItems: [BaseRoutes.product, 'Edit Product']
               ),
