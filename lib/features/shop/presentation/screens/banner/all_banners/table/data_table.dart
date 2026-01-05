@@ -16,7 +16,7 @@ class BannersTable extends StatelessWidget {
         DataColumn2(label: Text('Banner Title')),
         DataColumn2(label: Text('Redirect Screen')),
         DataColumn2(label: Text('Active')),
-        DataColumn2(label: Text('Actions'), fixedWidth: 100),
+        DataColumn2(label: Text('Actions'), fixedWidth: 110),
       ],
       source: BannersRows(),
     );

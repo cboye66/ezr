@@ -41,7 +41,7 @@ class BrandModel {
 
   Map<String, dynamic> toMapWithId() {
     return <String, dynamic>{
-      'id': id.toString(),
+      'id': id?.toString(),
       'name': name,
       'image': image,
       'isFeatured': isFeatured,
@@ -62,6 +62,18 @@ class BrandModel {
       updatedAt: data['updatedAt'] != null ? DateTime.parse(data['updatedAt']) : null,
     );
   }
+  
+  factory BrandModel.fromProductSnapshot(Map<String, dynamic> data) {
+    return BrandModel(
+      id: data['id'].toString(),
+      name: data['name'],
+      image: data['image'],
+      isFeatured: data['isFeatured'],
+      productsCount: int.parse(data['productsCount'] ?? 0),
+      createdAt: data['createdAt'] != null ? DateTime.parse(data['createdAt']) : null,
+      updatedAt: data['updatedAt'] != null ? DateTime.parse(data['updatedAt']) : null,
+    );
+  }  
 
   String get formattedCreatedAt => EasyRFormatter.formatDate(createdAt);
   String get formattedUpdatedAt => EasyRFormatter.formatDate(updatedAt);

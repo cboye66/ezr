@@ -30,7 +30,7 @@ class BannerTabletScreen extends StatelessWidget {
               children: [
                 // Add table header and banner table here
                 EasyRTableHeader(
-                  buttonText: 'Create New Banner',
+                  buttonText: 'New Banner',
                   onPressed: () => Get.toNamed(BaseRoutes.createBanner),
                 ),
                 const SizedBox(height: EasyRSizes.spaceBtwItems),

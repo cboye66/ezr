@@ -1,5 +1,6 @@
 import 'package:easyriz/features/media/controllers/media_controller.dart';
 import 'package:easyriz/features/media/models/image_model.dart';
+import 'package:easyriz/features/shop/models/products/product_variation_model.dart';
 import 'package:get/get.dart';
 
 class ProductImagesController extends GetxController {
@@ -27,6 +28,17 @@ class ProductImagesController extends GetxController {
     if (selectedImages != null && selectedImages.isNotEmpty) {
       additionalProductImageUrls.assignAll(selectedImages.map((element) => element.url));
     }    
+  }
+
+  void selectVariationImage(ProductVariationModel variation) async {
+    final controller = Get.put(MediaController());
+
+    List<ImageModel>? selectedImages = await controller.selectImagesFromMedia();
+
+    if(selectedImages != null && selectedImages.isNotEmpty) {
+      ImageModel selectedImage = selectedImages.first;
+      variation.image.value = selectedImage.url;
+    }
   }
 
   Future<void> removeImage(int index) async {

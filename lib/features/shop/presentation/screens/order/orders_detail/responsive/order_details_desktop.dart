@@ -22,7 +22,7 @@ class OrderDetailsDesktopScreen extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              EasyRBreadcrumbsWithHeader(returnToPreviousScreen: true, heading: 'Your order: ${order.id}', breadcrumbItems: const [BaseRoutes.orders, 'Order Details']),
+              EasyRBreadcrumbsWithHeader(heading: 'Your order: ${order.id}', breadcrumbItems: const [BaseRoutes.orders, 'Order Details']),
               const SizedBox(height: EasyRSizes.spaceBtwSections),
               // Add more widgets here to display order details
 

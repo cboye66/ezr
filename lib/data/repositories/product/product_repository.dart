@@ -1,0 +1,145 @@
+import 'package:easyriz/features/shop/models/products/product_category_model.dart';
+import 'package:easyriz/features/shop/models/products/product_model.dart';
+import 'package:easyriz/init_dependencies.dart';
+import 'package:get/get.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
+
+class ProductRepository extends GetxController{
+  // Repository methods here
+  static ProductRepository get instance => Get.find();
+
+  final SupabaseClient supabaseClient = sl();
+
+  Future<List<ProductModel>> getAllProducts() async {
+    try {
+      
+      List<ProductModel> allProducts = [];
+      final response = supabaseClient.from('products').select('*').order('id', ascending: true).asStream();
+
+      await for (final products in response) {
+        products.forEach((product) => allProducts.add(ProductModel.fromSnapshot(product)));
+      }
+      return allProducts;      
+    } catch (e) {
+      throw Exception('Error fetching products: $e');
+    }
+  }
+
+  Future<List<ProductCategoryModel>> getAllProductsCategories() async {
+    try {
+      List<ProductCategoryModel> allProductCategories = [];
+      final response = supabaseClient.from('products_categories').select('*').order('id', ascending: true).asStream();
+
+      await for (final productCategories in response) {
+        productCategories.forEach((productCategory) => allProductCategories.add(ProductCategoryModel.fromSnapshot(productCategory)));
+      }
+
+      return allProductCategories;      
+    } catch (e) {
+      throw Exception('Error fetching product categories: $e');
+    }
+  } 
+
+  Future<List<ProductCategoryModel>> getAllProductCategories(String productId) async {
+    try {
+      List<ProductCategoryModel> allProductCategories = [];
+      final response = supabaseClient.from('products_categories').select('*').eq('productId', productId).order('id', ascending: true).asStream();
+
+      await for (final productCategories in response) {
+        productCategories.forEach((productCategory) => allProductCategories.add(ProductCategoryModel.fromSnapshot(productCategory)));
+      }
+
+      return allProductCategories;      
+    } catch (e) {
+      throw Exception('Error fetching product categories: $e');
+    }
+  }  
+
+
+  Future<List<ProductCategoryModel>> getCategoriesOfSpecificProduct(String productId) async {
+    try {
+      List<ProductCategoryModel> allProductCategories = [];
+      final response = supabaseClient.from('products_categories').select('*').eq('productId', productId).order('id', ascending: true).asStream();
+
+      await for (final productCategories in response) {
+        productCategories.forEach((productCategory) => allProductCategories.add(ProductCategoryModel.fromSnapshot(productCategory)));
+      }
+
+      return allProductCategories;      
+    } catch (e) {
+      throw Exception('Error fetching categories of product: $e');
+    }    
+  }
+
+  Future<void> deleteProduct(String? productId) async {
+    try {
+      await deleteProductCategories(productId);
+      await supabaseClient.from('products').delete().eq('id', productId ?? '');    
+    } catch (e) {
+      throw Exception('Error deleting products: $e');
+    }
+  }
+
+  Future<void> deleteProductCategory(String? id) async {
+    try {
+      await supabaseClient.from('products_categories').delete().eq('id', id ?? '');    
+    } catch (e) {
+      throw Exception('Error deleting product category: $e');
+    }
+  }
+
+  Future<void> removeProductCategory(String productId, String categoryId) async {
+    try {
+      await supabaseClient.from('products_categories').delete().eq('productId', productId).eq('categoryId', categoryId);    
+    } catch (e) {
+      throw Exception('Error deleting product category: $e');
+    }
+  }  
+
+  Future<void> deleteProductCategories(String? productId) async {
+    try {
+      await supabaseClient.from('products_categories').delete().eq('productId', productId ?? '');    
+    } catch (e) {
+      throw Exception('Error deleting product categories: $e');
+    }
+  }  
+
+  Future<String> createProduct(ProductModel product) async {
+    try {
+      final insertedRow = await supabaseClient.from('products').insert(product.toMap()).select('id');
+
+      //get insert id and return
+      return (insertedRow.first['id']).toString();
+    } catch(error) {
+      //print(error.toString());
+      throw error.toString();
+    }
+  }
+
+  Future<String> createProductCategory(ProductCategoryModel productCategory) async {
+    try {
+      final insertedRow = await supabaseClient.from('products_categories').insert(productCategory.toMap()).select('id');
+
+      //get insert id and return
+      return (insertedRow.first['id']).toString();
+    } catch(error) {
+      throw error.toString();
+    }
+  }
+
+  Future<void> updateProduct(ProductModel product) async {
+    try {
+      await supabaseClient.from('products').update(product.toMap()).eq('id', product.id ?? '');
+    } catch(error) {
+      throw error.toString();
+    }
+  }
+
+  Future<void> updateProductSpecificValue(id, Map<String, dynamic> data) async {
+    try {
+      await supabaseClient.from('products').update(data).eq('id', id );
+    } catch(error) {
+      throw error.toString();
+    }    
+  }
+}

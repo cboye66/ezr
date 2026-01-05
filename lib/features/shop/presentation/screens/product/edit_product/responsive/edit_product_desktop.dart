@@ -2,17 +2,17 @@ import 'package:easyriz/common/widgets/breadcrumbs/breadcrumbs_with_header.dart'
 import 'package:easyriz/common/widgets/containers/rounded_container.dart';
 import 'package:easyriz/features/shop/controllers/product/product_images_controller.dart';
 import 'package:easyriz/features/shop/models/products/product_model.dart';
-import 'package:easyriz/features/shop/presentation/screens/product/create_product/widgets/additional_images.dart';
-import 'package:easyriz/features/shop/presentation/screens/product/create_product/widgets/bottom_navigation.dart';
-import 'package:easyriz/features/shop/presentation/screens/product/create_product/widgets/product_attributes.dart';
-import 'package:easyriz/features/shop/presentation/screens/product/create_product/widgets/product_brand.dart';
-import 'package:easyriz/features/shop/presentation/screens/product/create_product/widgets/product_categories.dart';
-import 'package:easyriz/features/shop/presentation/screens/product/create_product/widgets/product_stock_pricing.dart';
-import 'package:easyriz/features/shop/presentation/screens/product/create_product/widgets/product_thumbnail.dart';
-import 'package:easyriz/features/shop/presentation/screens/product/create_product/widgets/product_type.dart';
-import 'package:easyriz/features/shop/presentation/screens/product/create_product/widgets/title_description.dart';
-import 'package:easyriz/features/shop/presentation/screens/product/create_product/widgets/variations.dart';
-import 'package:easyriz/features/shop/presentation/screens/product/create_product/widgets/visibility.dart';
+import 'package:easyriz/features/shop/presentation/screens/product/edit_product/widgets/additional_images.dart';
+import 'package:easyriz/features/shop/presentation/screens/product/edit_product/widgets/bottom_navigation.dart';
+import 'package:easyriz/features/shop/presentation/screens/product/edit_product/widgets/product_attributes.dart';
+import 'package:easyriz/features/shop/presentation/screens/product/edit_product/widgets/product_brand.dart';
+import 'package:easyriz/features/shop/presentation/screens/product/edit_product/widgets/product_categories.dart';
+import 'package:easyriz/features/shop/presentation/screens/product/edit_product/widgets/product_stock_pricing.dart';
+import 'package:easyriz/features/shop/presentation/screens/product/edit_product/widgets/product_thumbnail.dart';
+import 'package:easyriz/features/shop/presentation/screens/product/edit_product/widgets/product_type.dart';
+import 'package:easyriz/features/shop/presentation/screens/product/edit_product/widgets/title_description.dart';
+import 'package:easyriz/features/shop/presentation/screens/product/edit_product/widgets/variations.dart';
+import 'package:easyriz/features/shop/presentation/screens/product/edit_product/widgets/visibility.dart';
 import 'package:easyriz/routes/base_routes.dart';
 import 'package:easyriz/utils/constants/sizes.dart';
 import 'package:easyriz/utils/device/device_utility.dart';
@@ -28,14 +28,13 @@ class EditProductDesktopScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final controller = Get.put(ProductImagesController());
     return Scaffold(
-      bottomNavigationBar: const ProductBottomNavigationButtons(),
+      bottomNavigationBar: ProductBottomNavigationButtons(product: product),
       body: SingleChildScrollView(
         child: Padding(
           padding: const EdgeInsets.all(EasyRSizes.defaultSpace), 
           child: Column(
             children: [
               const EasyRBreadcrumbsWithHeader(
-                returnToPreviousScreen: true,
                 heading: 'Edit Product', 
                 breadcrumbItems: [BaseRoutes.product, 'Edit Product']
               ),
@@ -92,9 +91,9 @@ class EditProductDesktopScreen extends StatelessWidget {
                               Text('All Product Images', style: Theme.of(context).textTheme.headlineSmall),
                               const SizedBox(width: EasyRSizes.spaceBtwItems),
                               ProductAdditionalImages(
-                                additionalProductImageUrls: RxList<String>.empty(),
-                                onTapToAddImages: (){},
-                                onTapToRemoveImage: (index) {},
+                                additionalProductImageUrls: controller.additionalProductImageUrls,
+                                onTapToAddImages: () => controller.selectMultipleProductImages(),
+                                onTapToRemoveImage: (index) => controller.removeImage(index),
                               ),
                             ],
                           ),
@@ -105,7 +104,7 @@ class EditProductDesktopScreen extends StatelessWidget {
                         const SizedBox(height: EasyRSizes.spaceBtwSections),
 
                         //Product Categories
-                        const ProductCategories(),
+                        ProductCategories(product: product),
                         const SizedBox(height: EasyRSizes.spaceBtwSections),
 
                         //Product Visibility

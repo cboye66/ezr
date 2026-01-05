@@ -27,6 +27,7 @@ class CategoryRepository extends GetxController{
   Future<void> deleteCategory(String id) async {
     try {
       await deleteBrandCategories(id);
+      await deleteProductCategories(id);
       await supabaseClient.from('categories').delete().eq('id', id);    
     } catch (e) {
       throw Exception('Error deleting categories: $e');
@@ -39,7 +40,15 @@ class CategoryRepository extends GetxController{
     } catch (e) {
       throw Exception('Error deleting brand categories: $e');
     }
-  }    
+  } 
+
+  Future<void> deleteProductCategories(String categoryId) async {
+    try {
+      await supabaseClient.from('products_categories').delete().eq('categoryId', categoryId);    
+    } catch (e) {
+      throw Exception('Error deleting brand categories: $e');
+    }
+  }
 
   Future<String> createCategory(CategoryModel category) async {
     try {

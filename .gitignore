@@ -53,3 +53,9 @@ windows/flutter/generated_plugins.cmake
 macos/Flutter/GeneratedPluginRegistrant.swift
 macos/Flutter/GeneratedPluginRegistrant.swift
 lib/utils/constants/api_constants.dart
+
+ios/Podfile
+ios/Podfile.lock
+ios/Flutter/AppFrameworkInfo.plist
+ios/Runner.xcodeproj/project.pbxproj
+pubspec.lock

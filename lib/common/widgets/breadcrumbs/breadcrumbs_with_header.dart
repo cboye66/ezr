@@ -21,6 +21,14 @@ class EasyRBreadcrumbsWithHeader extends StatelessWidget {
       children: [
         Row(
           children: [
+            if(returnToPreviousScreen) IconButton(onPressed: () => Get.back(), icon: const Icon(Iconsax.arrow_left)),
+            returnToPreviousScreen ? const SizedBox(width: EasyRSizes.spaceBtwItems) : const SizedBox(width: 0),
+            EasyRPageHeading(heading: heading),
+          ],
+        ),        
+        const SizedBox(height: EasyRSizes.sm),
+        Row(
+          children: [
             InkWell(
               onTap:() => Get.offAllNamed(BaseRoutes.dashboard),
               child: Padding(
@@ -46,15 +54,6 @@ class EasyRBreadcrumbsWithHeader extends StatelessWidget {
 
           ],
         ),
-        SizedBox(height: EasyRSizes.sm),
-
-        Row(
-          children: [
-            if(returnToPreviousScreen) IconButton(onPressed: () => Get.back(), icon: Icon(Iconsax.arrow_left)),
-            returnToPreviousScreen ? const SizedBox(width: EasyRSizes.spaceBtwItems) : SizedBox(width: 0),
-            EasyRPageHeading(heading: heading),
-          ],
-        )
       ],
     );
   }

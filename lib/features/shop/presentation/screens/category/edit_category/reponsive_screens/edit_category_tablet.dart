@@ -20,7 +20,7 @@ class EditCategoryTabletScreen extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const EasyRBreadcrumbsWithHeader(returnToPreviousScreen: true, heading: ' Edit Category', breadcrumbItems: [BaseRoutes.categories, 'Edit Category']),
+              const EasyRBreadcrumbsWithHeader(heading: 'Edit Category', breadcrumbItems: [BaseRoutes.categories, 'Edit Category']),
               const SizedBox(height: EasyRSizes.spaceBtwSections),
 
               // Form for Creating Category

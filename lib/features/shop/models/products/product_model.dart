@@ -1,41 +1,139 @@
 // ignore_for_file: public_member_api_docs, sort_constructors_first
+import 'dart:convert';
+
+import 'package:easyriz/features/shop/models/brands/brand_model.dart';
+import 'package:easyriz/features/shop/models/products/product_attribute_model.dart';
+import 'package:easyriz/features/shop/models/products/product_variation_model.dart';
+import 'package:easyriz/utils/formatters/formatter.dart';
+
 class ProductModel {
-  String id;
+  String? id;
   int stock;
   String? sku;
   double price;
   String title;
-  DateTime? date;
+  DateTime? createdAt;
+  DateTime? updatedAt;
   double salePrice;
   String thumbnail;
   bool? isFeatured;
-  //BrandModel? brand;
+  BrandModel? brand;
   String? categoryId;
   String productType;
   String? description;
   List<String>? images;
   int soldQuantity;
- //List<ProductAttributeModel> productAttributes;
- // List<ProductVariationModel> productVariations;
+ 
+  List<ProductAttributeModel>? productAttributes;
+  List<ProductVariationModel>? productVariations;
 
   ProductModel({
-    required this.id,
+    this.id,
     required this.stock,
     this.sku,
     required this.price,
     required this.title,
-    this.date,
-    required this.salePrice,
+    this.createdAt,
+    this.updatedAt,
+    this.salePrice = 0.0,
     required this.thumbnail,
     this.isFeatured,
-   // this.brand,
+    this.brand,
     this.categoryId,
     required this.productType,
     this.description,
     this.images,
-    required this.soldQuantity,
-    //required this.productAttributes,
-    //required this.productVariations,
+    this.soldQuantity = 0,
+    this.productAttributes,
+    this.productVariations,
   });
 
+  static ProductModel empty() => ProductModel(stock: 0, price: 0.0, title: '', thumbnail: '', productType: '');
+
+  Map<String, dynamic> toMap() {
+    return <String, dynamic> {
+      'stock': stock.toString(),
+      'sku': sku ?? '',
+      'price': price.toString(),
+      'title': title,
+      'salePrice': salePrice.toString(),
+      'thumbnail': thumbnail,
+      'isFeatured': isFeatured,
+      'categoryId': (categoryId ?? 0).toString(),
+      'productType': productType,
+      'description': description ?? '',
+      'images': images ?? [],
+      'brand': brand!.toMap(),
+      'soldQuantity': soldQuantity.toString(),
+      'createdAt': createdAt?.toIso8601String(),
+      'updatedAt': updatedAt?.toIso8601String(),
+      'productAttributes': productAttributes != null ? productAttributes!.map((e) => e.toMap()).toList() : [],
+      'productVariations': productAttributes != null ? productVariations!.map((e) => e.toMap()).toList() : [],
+    };
+  }
+  Map<String, dynamic> toMapWithId() {
+    return <String, dynamic> {
+      'id': id,
+      'stock': stock.toString(),
+      'sku': sku ?? '',
+      'price': price.toString(),
+      'title': title,
+      'salePrice': salePrice.toString(),
+      'thumbnail': thumbnail,
+      'isFeatured': isFeatured,
+      'categoryId': (categoryId ?? 0).toString(),
+      'productType': productType,
+      'description': description ?? '',
+      'images': images ?? [],
+      'brand': brand!.toMap(),
+      'soldQuantity': soldQuantity.toString(),
+      'createdAt': createdAt?.toIso8601String(),
+      'updatedAt': updatedAt?.toIso8601String(),
+      'productAttributes': productAttributes != null ? productAttributes!.map((e) => e.toMap()).toList() : [],
+      'productVariations': productAttributes != null ? productVariations!.map((e) => e.toMap()).toList() : [],
+    };
+  }
+
+  factory ProductModel.fromSnapshot(Map<String, dynamic> data) {
+     
+    try {
+      List<String>? images = [];
+      List<ProductAttributeModel> pas = [];
+      List<ProductVariationModel> pvs = [];
+
+      data['images'].forEach((image) => images.add(image));
+      data['productAttributes'].forEach((item) => pas.add(ProductAttributeModel.fromMap(json.decode(item))));
+      data['productVariations'].forEach((item) => pvs.add(ProductVariationModel.fromMap(json.decode(item))));
+
+      final product = ProductModel(
+        id: data['id'].toString(),
+        stock: data['stock'],
+        sku: data['sku'] ?? '',
+        price: double.parse((data['price'] ?? 0.0).toString()),
+        title: data['title'],
+        salePrice: double.parse((data['salePrice'] ?? 0.0).toString()),
+        thumbnail: data['thumbnail'],
+        isFeatured: data['isFeatured'],
+        categoryId: data['categoryId'].toString(),
+        productType: data['productType'],
+        description: data['description'],
+        soldQuantity: data['soldQuantity'],
+        images: images,
+        brand: BrandModel.fromProductSnapshot(data['brand']),
+
+        productAttributes: pas,
+        productVariations: pvs,
+        createdAt: data['createdAt'] != null ? DateTime.parse(data['createdAt']) : null,
+        updatedAt: data['updatedAt'] != null ? DateTime.parse(data['updatedAt']) : null,
+      );
+
+      return product;
+    } catch(e) {
+      print('Maxs ${e.toString()}');
+      throw 'Error: ${e.toString()}';
+    }
+  }
+
+  String get formattedCreatedAt => EasyRFormatter.formatDate(createdAt);
+  String get formattedUpdatedAt => EasyRFormatter.formatDate(updatedAt);  
 }

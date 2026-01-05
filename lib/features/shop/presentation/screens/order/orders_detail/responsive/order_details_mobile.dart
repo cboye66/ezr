@@ -22,7 +22,7 @@ class OrderDetailsMobileScreen extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              EasyRBreadcrumbsWithHeader(returnToPreviousScreen: true, heading: 'Order No.: ${order.id}', breadcrumbItems: const [BaseRoutes.orders, 'Order Details']),
+              EasyRBreadcrumbsWithHeader(heading: 'Order No.: ${order.id}', breadcrumbItems: const [BaseRoutes.orders, 'Order Details']),
               const SizedBox(height: EasyRSizes.spaceBtwSections),
               OrderInfo(order: order),
               const SizedBox(height: EasyRSizes.spaceBtwSections),

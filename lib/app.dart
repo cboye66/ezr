@@ -25,7 +25,7 @@ class App extends StatelessWidget {
       getPages: PagesRoutes.pages,
       debugShowCheckedModeBanner: false,
       initialRoute: BaseRoutes.dashboard,
-      unknownRoute: GetPage(name: '/code-404', page: () => Route404Error()),
+      unknownRoute: GetPage(name: '/code-404', page: () => const Route404Error()),
       
       home: const OnboardingScreen(),
     );

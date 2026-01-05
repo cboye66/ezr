@@ -19,7 +19,7 @@ class DashboardDesktopScreen extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                'Dashboard - Desktop View',
+                'Dashboard',
                 style: Theme.of(context).textTheme.headlineLarge,
               ),
               const SizedBox(height: EasyRSizes.spaceBtwSections),

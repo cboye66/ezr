@@ -20,34 +20,35 @@ class SidebarOne extends StatelessWidget {
           border: Border(right: BorderSide(width: 1, color: EasyRColors.grey)),
           color: EasyRColors.white
         ),
-        child: SingleChildScrollView(
+        child: const SingleChildScrollView(
           child: Column(
             children: [
-              const EasyRCircularImage(width: 80, height: 80, image: EasyRImages.whiteAppLogo, backgroundColor: Colors.transparent),
-              const SizedBox(height: EasyRSizes.spaceBtwSections),
+              SizedBox(height: EasyRSizes.defaultSpace * 2) ,
+              EasyRCircularImage(width: 80, height: 80, image: EasyRImages.whiteAppLogo, backgroundColor: Colors.transparent),
+              SizedBox(height: EasyRSizes.spaceBtwSections),
               Padding(
-                padding: const EdgeInsets.all(EasyRSizes.sm),
+                padding: EdgeInsets.all(EasyRSizes.sm),
                 child: Column(
                   mainAxisSize:  MainAxisSize.min,
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     //Text("Menu", style: Theme.of(context).textTheme.bodySmall!.apply(letterSpacingDelta: 1.2)),
-                    const MenuItemOne(icon: Iconsax.home, route: BaseRoutes.dashboard, itemName: "Dashboard"),
-                    const MenuItemOne(icon: Iconsax.image, route: BaseRoutes.media, itemName: "Media"),
-                    const MenuItemOne(icon: Iconsax.category_2, route: BaseRoutes.categories, itemName: "Categories"),
-                    const MenuItemOne(icon: Iconsax.tag, route: BaseRoutes.banners, itemName: "Banners"),
-                    const MenuItemOne(icon: Iconsax.forward_item, route: BaseRoutes.product, itemName: "Products"),
-                    const MenuItemOne(icon: Iconsax.shopping_cart, route: BaseRoutes.orders, itemName: "Orders"),
-                    const MenuItemOne(icon: Iconsax.dcube, route: BaseRoutes.brands, itemName: "Brands"),
+                    MenuItemOne(icon: Iconsax.home, route: BaseRoutes.dashboard, itemName: "Dashboard"),
+                    MenuItemOne(icon: Iconsax.image, route: BaseRoutes.media, itemName: "Media"),
+                    MenuItemOne(icon: Iconsax.category_2, route: BaseRoutes.categories, itemName: "Categories"),
+                    MenuItemOne(icon: Iconsax.tag, route: BaseRoutes.banners, itemName: "Banners"),
+                    MenuItemOne(icon: Iconsax.forward_item, route: BaseRoutes.product, itemName: "Products"),
+                    MenuItemOne(icon: Iconsax.shopping_cart, route: BaseRoutes.orders, itemName: "Orders"),
+                    MenuItemOne(icon: Iconsax.dcube, route: BaseRoutes.brands, itemName: "Brands"),
                     //MenuItemOne(icon: Iconsax.people, route: BaseRoutes.tenants, itemName: "Tenants"),
                     //MenuItemOne(icon: Iconsax.cards5, route: BaseRoutes.payments, itemName: "Payments"),
-                    const SizedBox(height: EasyRSizes.spaceBtwSections * 1.5),
-                    Text('OTHER', style: Theme.of(context).textTheme.bodySmall!.apply(letterSpacingDelta: 1.2)),
+                    SizedBox(height: EasyRSizes.spaceBtwSections * 1.5),
+                    // Text('OTHER', style: Theme.of(context).textTheme.bodySmall!.apply(letterSpacingDelta: 1.2)),
 
-                    const Divider(color: EasyRColors.buttonPrimary),
-                    const MenuItemOne(icon: Iconsax.profile_circle, route: BaseRoutes.profile, itemName: "Profile"),
-                    const MenuItemOne(icon: Iconsax.setting_2, route: BaseRoutes.settings, itemName: "Settings"),
-                    const MenuItemOne(icon: Iconsax.logout, route: BaseRoutes.logout, itemName: "Logout"),
+                    Divider(color: EasyRColors.buttonPrimary),
+                    MenuItemOne(icon: Iconsax.profile_circle, route: BaseRoutes.profile, itemName: "Profile"),
+                    MenuItemOne(icon: Iconsax.setting_2, route: BaseRoutes.settings, itemName: "Settings"),
+                    MenuItemOne(icon: Iconsax.logout, route: BaseRoutes.logout, itemName: "Logout"),
                   ],
                 ),  
               )

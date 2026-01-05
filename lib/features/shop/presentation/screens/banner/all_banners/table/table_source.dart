@@ -10,7 +10,7 @@ import 'package:get/get.dart';
 import 'package:iconsax/iconsax.dart';
 
 import '../../../../../../../utils/constants/image_strings.dart';
-import '../../../../../models/Banners/banner_model.dart';
+import '../../../../../models/banners/banner_model.dart';
 
 class BannersRows extends DataTableSource {
   @override

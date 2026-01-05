@@ -9,7 +9,7 @@ class BannerScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const EResponsiveTemplate(
+    return const EResponsiveTemplate2(
       desktop: BannerDesktopScreen(),
       tablet: BannerTabletScreen(),
       mobile: BannerMobileScreen(),

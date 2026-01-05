@@ -35,7 +35,6 @@ class CreateBannerForm extends StatelessWidget {
                   child: const EasyRoundedImage(
                     width: 400,
                     height: 200,
-                    backgroundColor: EasyRColors.primary,
                     image: EasyRImages.defaultImage,
                     imageType: ImageType.asset,
                   ),

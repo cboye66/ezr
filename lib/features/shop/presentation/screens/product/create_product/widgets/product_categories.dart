@@ -1,7 +1,10 @@
 import 'package:easyriz/common/widgets/containers/rounded_container.dart';
-import 'package:easyriz/features/shop/models/categories/category_model.dart';
+import 'package:easyriz/common/widgets/shimmers/shimmer.dart';
+import 'package:easyriz/features/shop/controllers/category/category_controller.dart';
+import 'package:easyriz/features/shop/controllers/product/create_product_controller.dart';
 import 'package:easyriz/utils/constants/sizes.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'package:multi_select_flutter/multi_select_flutter.dart';
 
 class ProductCategories extends StatelessWidget {
@@ -9,21 +12,31 @@ class ProductCategories extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final categoriesController = Get.put(CategoryController());
+
+    if(categoriesController.allItems.isEmpty) {
+      categoriesController.fetchItems();
+    }
+
     return EasyRoundedContainer(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text('Categories', style: Theme.of(context).textTheme.headlineSmall),
           const SizedBox(height: EasyRSizes.spaceBtwItems),
-          MultiSelectDialogField(
-            buttonText: const Text("Select Categories"),
-            title: const Text("Categories"),
-            items: [
-              MultiSelectItem(CategoryModel(id: 'id', name: 'Shoes', image: 'image', isFeatured: true), 'Shoes'),
-              MultiSelectItem(CategoryModel(id: 'id', name: 'Shirts', image: 'image', isFeatured: false), 'Shirts')
-            ], 
-            onConfirm: (values) {},
-            listType: MultiSelectListType.CHIP,
+
+          Obx(
+            () => categoriesController.isLoading.value
+            ? const EasyRShimmerEffect(width: double.infinity, height: 50)
+            : MultiSelectDialogField(
+              buttonText: const Text("Select Categories"),
+              title: const Text("Categories"),
+              items: categoriesController.allItems.map((category) => MultiSelectItem(category, category.name)).toList(), 
+              onConfirm: (values) {
+                CreateProductController.instance.selectedCategories.assignAll(values);
+              },
+              listType: MultiSelectListType.CHIP,
+            ),
           ),
         ],
       ),

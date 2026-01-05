@@ -16,7 +16,7 @@ class CreateBrandDesktopScreen extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              EasyRBreadcrumbsWithHeader(returnToPreviousScreen: true, heading: 'Create Brand', breadcrumbItems: [BaseRoutes.brands, 'Create Brand']),
+              EasyRBreadcrumbsWithHeader(heading: 'Create Brand', breadcrumbItems: [BaseRoutes.brands, 'Create Brand']),
               SizedBox(height: EasyRSizes.spaceBtwSections),
 
               CreateBrandForm(),
