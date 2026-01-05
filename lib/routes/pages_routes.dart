@@ -1,7 +1,7 @@
 import 'package:easyriz/features/media/presentation/screens/media/media.dart';
 import 'package:easyriz/features/personalization/screens/profile/profile.dart';
 import 'package:easyriz/features/personalization/screens/settings/settings.dart';
-import 'package:easyriz/features/shop/presentation/screens/banner/all_banners/responsive_screens/banner_desktop.dart';
+import 'package:easyriz/features/shop/presentation/screens/banner/all_banners/banner.dart';
 import 'package:easyriz/features/shop/presentation/screens/banner/create_banner/create_banner.dart';
 import 'package:easyriz/features/shop/presentation/screens/banner/edit_banner/edit_banner.dart';
 import 'package:easyriz/features/shop/presentation/screens/brands/all_brands/brands.dart';
@@ -53,7 +53,7 @@ class PagesRoutes {
     GetPage(name: BaseRoutes.editCategory, page: () => const EditCategoryScreen()),
 
     // Banner Routes
-    GetPage(name: BaseRoutes.banners, page: () => const BannerDesktopScreen()),
+    GetPage(name: BaseRoutes.banners, page: () => const BannerScreen()),
     GetPage(name: BaseRoutes.createBanner, page: () => const CreateBannerScreen()),
     GetPage(name: BaseRoutes.editBanner, page: () => const EditBannerScreen()),
 
