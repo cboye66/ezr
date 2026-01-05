@@ -2,7 +2,6 @@ import 'package:easyriz/common/widgets/containers/rounded_container.dart';
 import 'package:easyriz/common/widgets/images/t_rounded_image.dart';
 import 'package:easyriz/features/shop/controllers/product/create_product_controller.dart';
 import 'package:easyriz/features/shop/controllers/product/product_attributes_controller.dart';
-import 'package:easyriz/features/shop/controllers/product/product_controller.dart';
 import 'package:easyriz/features/shop/controllers/product/product_variations_controller.dart';
 import 'package:easyriz/utils/constants/colors.dart';
 import 'package:easyriz/utils/constants/enums.dart';
@@ -193,7 +192,7 @@ class ProductAttributes extends StatelessWidget {
             subtitle: const Text('Green, Orange, Pink'),
             trailing: IconButton(
               onPressed: () {}, 
-              icon: Icon(Iconsax.trash, color: EasyRColors.error)
+              icon: const Icon(Iconsax.trash, color: EasyRColors.error)
             ),
           ),
         );
@@ -217,7 +216,7 @@ class ProductAttributes extends StatelessWidget {
             )
           ],
         ),
-        const SizedBox(height: EasyRSizes.spaceBtwItems),
+        SizedBox(height: EasyRSizes.spaceBtwItems),
         Text('There are no attributes added for this product'),
       ],
     );

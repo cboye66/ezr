@@ -40,13 +40,14 @@ class ProductVariationModel {
   }
 
   factory ProductVariationModel.fromMap(Map<String, dynamic> data) {
+    
     return ProductVariationModel(
       id: data['id'],//.toString(),
       stock: data['stock'] ?? 0,
       image: data['image'],
       sku: data['sku'],
-      price: data['price'] ?? 0.0,
-      salePrice: data['salePrice'] ?? 0.0,
+      price: double.parse((data['price'] ?? 0.0).toString()),
+      salePrice: double.parse((data['salePrice'] ?? 0.0).toString()),
       description: data['description'] ?? '',
       soldQuantity: data['soldQuantity'] ?? 0,
       attributeValues: Map<String, String>.from(data['attributeValues']),

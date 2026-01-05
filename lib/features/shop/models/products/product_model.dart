@@ -107,17 +107,17 @@ class ProductModel {
 
       final product = ProductModel(
         id: data['id'].toString(),
-        stock: 0, //data['stock'],
+        stock: data['stock'],
         sku: data['sku'] ?? '',
-        price: 0.0, // data['price'],
+        price: double.parse((data['price'] ?? 0.0).toString()),
         title: data['title'],
-        salePrice: 0.0, // data['salePrice'],
+        salePrice: double.parse((data['salePrice'] ?? 0.0).toString()),
         thumbnail: data['thumbnail'],
         isFeatured: data['isFeatured'],
         categoryId: data['categoryId'].toString(),
         productType: data['productType'],
         description: data['description'],
-        soldQuantity: 0, // data['soldQuantity'],
+        soldQuantity: data['soldQuantity'],
         images: images,
         brand: BrandModel.fromProductSnapshot(data['brand']),
 

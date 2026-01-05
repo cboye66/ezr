@@ -2,7 +2,6 @@ import 'package:easyriz/common/widgets/containers/rounded_container.dart';
 import 'package:easyriz/common/widgets/shimmers/shimmer.dart';
 import 'package:easyriz/features/shop/controllers/category/category_controller.dart';
 import 'package:easyriz/features/shop/controllers/product/create_product_controller.dart';
-import 'package:easyriz/features/shop/models/categories/category_model.dart';
 import 'package:easyriz/utils/constants/sizes.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
