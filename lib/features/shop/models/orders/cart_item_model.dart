@@ -1,0 +1,49 @@
+class CartItemModel {
+  final String productId;
+  final String title;
+  final int quantity;
+  final double price;
+  final String? image;
+  final String variationId;
+  String? brandName;
+  final Map<String, String>? selectedVariation;
+
+  CartItemModel({
+    required this.productId, 
+    required this.title, 
+    required this.quantity, 
+    this.price = 0.0, 
+    this.image, 
+    this.selectedVariation,
+    this.brandName,
+    this.variationId = '',
+  });
+
+  String get totalAmount => (price * quantity).toStringAsFixed(2);
+  
+  static CartItemModel empty() => CartItemModel(productId: '', title: '', quantity: 0);
+
+  Map<String, dynamic> toJson() {
+    return {
+      'productId': productId,
+      'title': title,
+      'image': image,
+      'quantity': quantity,
+      'price': price,
+      'variationId': variationId,
+      'brandName': brandName,
+    };
+  }
+
+  factory CartItemModel.fromSnapshot(Map<String, dynamic> data) {
+    return CartItemModel(
+      productId: data['productId'].toString(),
+      title: data['title'],
+      image: data['image'],
+      quantity: data['quantity'] ?? 0,
+      price: double.parse((data['price'] ?? 0.0).toString()),
+      variationId: data['variationId'],
+      brandName: data['brandName'],
+    );
+  }
+}

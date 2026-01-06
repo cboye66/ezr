@@ -17,7 +17,7 @@ class OrderRows extends DataTableSource {
     return DataRow2(
       cells: [
         DataCell(
-          Text(order.id, style: Theme.of(Get.context!).textTheme.bodyLarge!.apply(color: EasyRColors.primary))
+          Text(order.id!, style: Theme.of(Get.context!).textTheme.bodyLarge!.apply(color: EasyRColors.primary))
         ),
         DataCell(Text(order.formattedOrderDate)),
 

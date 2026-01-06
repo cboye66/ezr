@@ -1,5 +1,7 @@
 import 'dart:math';
 
+import 'package:easyriz/features/shop/models/orders/address_model.dart';
+import 'package:easyriz/features/shop/models/orders/cart_item_model.dart';
 import 'package:easyriz/features/shop/models/orders/order_model.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -148,16 +150,63 @@ class EasyRHelperFunctions {
       final day2 = day1 + ((day > day1) ? rng.nextInt(day - day1) : 5);
       
       final order = OrderModel(
-        id: "ER25-0${rng.nextInt(100000)}",
+        docId: "ER26-0${rng.nextInt(100000)}",
         status: OrderStatus.values[rng.nextInt(4)],
         totalAmount: rng.nextDouble() * 100 ,
         orderDate: DateTime(2025, 12, day1, rng.nextInt(23), rng.nextInt(59), rng.nextInt(59)),
-        deliveryDate: DateTime(2025, 12, day2, rng.nextInt(23), rng.nextInt(59), rng.nextInt(59)),
+        deliveryDate: DateTime(2025, 12, day2, rng.nextInt(23), rng.nextInt(59), rng.nextInt(59)), 
+        userId: 'user${rng.nextInt(99)}', 
+        taxCost: 0,
+        shippingCost: 0,
+        deliveryAddress: generateAddress(1),
+        billingAddressSameAsShipping: true ,
+        items: generateItems(rng.nextInt(5) + 1)
+
       );
       
       orders.add(order);
     }
     return orders;
+  }
+  
+  static List<CartItemModel> generateItems(int count) {
+    final items = <CartItemModel>[];
+    var rng = Random();
+    final brandNames = ['Nike','Adidas','Intel','Starlink', 'Gucci'];
+
+    for(var i=0; i< count; i+=1) {
+      final item = CartItemModel(
+        productId: "PdI26-0${rng.nextInt(100000)}", 
+        title: 'The product title ${rng.nextInt(3) + 52}', 
+        quantity: rng.nextInt(10) + 1,
+        price: (rng.nextDouble() + 0.1) * 100,
+        brandName: brandNames[rng.nextInt(brandNames.length)],
+        variationId: 'ER-V221',
+        selectedVariation: {'Size': 'EU32', 'Color': 'Blue'}
+      );
+      items.add(item);
+    }
+    return items;    
+  }
+
+  static AddressModel generateAddress(int count) {
+    final items = <AddressModel>[];
+    var rng = Random();
+    final city = ['Bamenda','Buea','Yaounde','Limbe', 'Douala'];
+
+    for(var i=0; i< count; i+=1) {
+      final item = AddressModel(
+        city: city[rng.nextInt(city.length)],
+        name: 'PRN Order', 
+        phoneNumber: '+237 ${rng.nextInt(10000005) + 7234567891}', 
+        street: 'Ste Idmwn', 
+        state: '', 
+        postalCode: '${rng.nextInt(10000) +20000}', 
+        country: 'Cameroon'
+      );
+      items.add(item);
+    }
+    return items[0];    
   }
 
   static String capitalize(String s) {

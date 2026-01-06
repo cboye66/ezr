@@ -111,7 +111,6 @@ class ProductRepository extends GetxController{
       //get insert id and return
       return (insertedRow.first['id']).toString();
     } catch(error) {
-      //print(error.toString());
       throw error.toString();
     }
   }

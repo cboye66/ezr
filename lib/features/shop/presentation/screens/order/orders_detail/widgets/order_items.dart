@@ -47,7 +47,7 @@ class OrderItems extends StatelessWidget {
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              Text(item.name, 
+                              Text(item.title, 
                                 style: Theme.of(context).textTheme.titleMedium!.apply(color: EasyRColors.primary),
                                 overflow: TextOverflow.ellipsis,
                               ),
@@ -62,8 +62,8 @@ class OrderItems extends StatelessWidget {
                   
                   const SizedBox(width: EasyRSizes.spaceBtwItems,),
                   SizedBox(
-                    width: EasyRSizes.xl,
-                    child: Text('x${item.price.toStringAsFixed(2)}', 
+                    width: EasyRDeviceUtils.isMobileScreen(context) ? EasyRSizes.xl * 1.2 : EasyRSizes.xl * 2,
+                    child: Text('x ${item.price.toStringAsFixed(2)}', 
                       style: Theme.of(context).textTheme.bodyLarge,
                       textAlign: TextAlign.center,
                     ),
@@ -112,7 +112,7 @@ class OrderItems extends StatelessWidget {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Text('Discount', style: Theme.of(context).textTheme.titleLarge),
-                    Text('\$$discount', style: Theme.of(context).textTheme.titleLarge),
+                    Text('\$${discount.toStringAsFixed(2)}', style: Theme.of(context).textTheme.titleLarge),
                   ],
                 ),
                 const SizedBox(height: EasyRSizes.spaceBtwItems,),
@@ -120,8 +120,8 @@ class OrderItems extends StatelessWidget {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Text('Shipping', style: Theme.of(context).textTheme.titleLarge),
-                    // Text('\$${order.shippingCost.toStringAsFixed(2)}', style: Theme.of(context).textTheme.titleLarge),
-                    Text('\$${EasyRPricingCalculator.calculateShippingCost(subTotal, '')}', style: Theme.of(context).textTheme.titleLarge),
+                    Text('\$${order.shippingCost.toStringAsFixed(2)}', style: Theme.of(context).textTheme.titleLarge),
+                    // Text('\$${EasyRPricingCalculator.calculateShippingCost(subTotal, '')}', style: Theme.of(context).textTheme.titleLarge),
                   ],
                 ),
                 const SizedBox(height: EasyRSizes.spaceBtwItems,),
@@ -129,7 +129,7 @@ class OrderItems extends StatelessWidget {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Text('Total', style: Theme.of(context).textTheme.headlineSmall),
-                    Text('\$${EasyRPricingCalculator.calculateTotalPrice(subTotal - discount, '')}', style: Theme.of(context).textTheme.headlineSmall),
+                    Text('\$${EasyRPricingCalculator.calculateTotalPrice(subTotal - discount, '').toStringAsFixed(2)}', style: Theme.of(context).textTheme.headlineSmall),
                   ],
                 ),
               ],

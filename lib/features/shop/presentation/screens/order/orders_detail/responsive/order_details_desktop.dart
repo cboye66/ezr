@@ -22,8 +22,8 @@ class OrderDetailsDesktopScreen extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              EasyRBreadcrumbsWithHeader(heading: 'Your order: ${order.id}', breadcrumbItems: const [BaseRoutes.orders, 'Order Details']),
-              const SizedBox(height: EasyRSizes.spaceBtwSections),
+              EasyRBreadcrumbsWithHeader(heading: 'Order: ${order.docId}', breadcrumbItems: const [BaseRoutes.orders, 'Order Details']),
+              const SizedBox(height: EasyRSizes.spaceBtwSections * 0.7),
               // Add more widgets here to display order details
 
               Row(
@@ -35,15 +35,15 @@ class OrderDetailsDesktopScreen extends StatelessWidget {
                     
                       children: [
                         OrderInfo(order: order),
-                        const SizedBox(height: EasyRSizes.spaceBtwSections),
+                        const SizedBox(height: EasyRSizes.spaceBtwSections * 0.7),
                         OrderItems(order: order),
-                        const SizedBox(height: EasyRSizes.spaceBtwSections),
+                        const SizedBox(height: EasyRSizes.spaceBtwSections * 0.7),
                         OrderTransaction(order: order),
                         // Add more order details as needed
                       ],
                     ),
                   ),
-                  const SizedBox(width: EasyRSizes.spaceBtwSections),
+                  const SizedBox(width: EasyRSizes.spaceBtwSections * 0.6),
                   Expanded(
                     child: Column(
                       children: [
