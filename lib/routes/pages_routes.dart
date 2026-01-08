@@ -10,6 +10,8 @@ import 'package:easyriz/features/shop/presentation/screens/brands/edit_brand/edi
 import 'package:easyriz/features/shop/presentation/screens/category/all_category/categories.dart';
 import 'package:easyriz/features/shop/presentation/screens/category/create_category/create_category.dart';
 import 'package:easyriz/features/shop/presentation/screens/category/edit_category/edit_category.dart';
+import 'package:easyriz/features/shop/presentation/screens/customer/all_customers/customers.dart';
+import 'package:easyriz/features/shop/presentation/screens/customer/customer_detail/customer_details.dart';
 import 'package:easyriz/features/shop/presentation/screens/dashboard/dashboard.dart';
 import 'package:easyriz/features/shop/presentation/screens/order/all_orders/orders.dart';
 import 'package:easyriz/features/shop/presentation/screens/order/orders_detail/order_details.dart';
@@ -65,6 +67,10 @@ class PagesRoutes {
     GetPage(name: BaseRoutes.brands, page: () => const BrandsScreen()),
     GetPage(name: BaseRoutes.createBrand, page: () => const CreateBrandScreen()),
     GetPage(name: BaseRoutes.editBrand, page: () => const EditBrandScreen()),
+
+    // Customer Routes
+    GetPage(name: BaseRoutes.customers, page: () => const CustomerScreen()),
+    GetPage(name: BaseRoutes.customerDetails, page: () => const CustomerDetailsScreen()),
 
     // User Profile and Settings
     GetPage(name: BaseRoutes.profile, page: () => const ProfileScreen()),

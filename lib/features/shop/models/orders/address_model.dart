@@ -2,7 +2,8 @@ import 'package:easyriz/utils/formatters/formatter.dart';
 
 class AddressModel {
   final String? id;
-  final String name;
+  final userId;
+  final String? name;
   final String phoneNumber;
   final String street;
   final String city;
@@ -13,7 +14,8 @@ class AddressModel {
   final DateTime? createdAt;
 
   AddressModel({
-    this.id, 
+    this.id,
+    required this.userId, 
     required this.name, 
     required this.phoneNumber, 
     required this.street, 
@@ -25,9 +27,29 @@ class AddressModel {
     this.createdAt,
   });
 
+  static AddressModel empty() => AddressModel(userId: '', name: '', phoneNumber: '', street: '', city: '', state: '', postalCode: '', country: '');
+  
   Map<String, dynamic> toMap() {
     return {
       'name': name,
+      'userId': userId,
+      'phoneNumber': phoneNumber,
+      'street': street,
+      'city': city,
+      'state': state,
+      'zipCode': postalCode,
+      'country': country,
+      'createdAt': createdAt?.toIso8601String(),
+    };
+  }
+
+  
+
+  Map<String, dynamic> toMapWithId() {
+    return {
+      'id': id,
+      'name': name,
+      'userId': userId,
       'phoneNumber': phoneNumber,
       'street': street,
       'city': city,
@@ -42,6 +64,7 @@ class AddressModel {
     return AddressModel(
       id: data['id'].toString(),
       name: data['name'], 
+      userId: data['userId'].toString(), 
       phoneNumber: data['phoneNumber'], 
       street: data['street'], 
       city: data['city'], 

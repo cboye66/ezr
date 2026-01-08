@@ -18,6 +18,7 @@ class HeaderOne extends StatelessWidget implements PreferredSizeWidget {
   Widget build(BuildContext context) {
     return Container(
       decoration: const BoxDecoration(
+        //gradient: LinearGradient(colors: [EasyRColors.primary, EasyRColors.accent, EasyRColors.hoverPrimary]),
         color: ColorPalette.whiteColor,
         border: Border(bottom: BorderSide(color: EasyRColors.grey, width: 1)),
       ),

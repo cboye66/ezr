@@ -1,5 +1,7 @@
+import 'package:easyriz/features/shop/models/orders/order_model.dart';
 import 'package:easyriz/features/shop/models/users/user_model.dart';
 import 'package:easyriz/init_dependencies.dart';
+import 'package:easyriz/utils/helpers/helper_functions.dart';
 import 'package:get/get.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
@@ -11,14 +13,50 @@ class UserRepository extends GetxController{
 
   Future<List<UserModel>> getAllUsers() async {
     try {
-      List<UserModel> allUsers = [];
-      final response = supabaseClient.from('users').select('*').order('id', ascending: true).asStream();
+      ////////////////////////////////////////
+      List<OrderModel> allOrders = [];
+      final response = supabaseClient.from('orders').select('*').order('id', ascending: true).asStream();
 
-      await for (final users in response) {
-        users.forEach((user) => allUsers.add(UserModel.fromSnapshot(user)));
-      }
+      await for (final orders in response) {
+        orders.forEach((order) => allOrders.add(OrderModel.fromSnapshot(order)));
+      }      
+      return EasyRHelperFunctions.generateUsers(36);
+      
+      /////////-remove-and-uncomment all below-//////////
 
-      return allUsers;      
+      // List<UserModel> allUsers = [];
+      // final response = supabaseClient.from('users').select('*').order('id', ascending: true).asStream();
+
+      // await for (final users in response) {
+      //   users.forEach((user) => allUsers.add(UserModel.fromSnapshot(user)));
+      // }
+
+      // return allUsers;      
+    } catch (e) {
+      throw Exception('Error fetching users: $e');
+    }
+  }
+
+  Future<List<OrderModel>> fetchUserOrders(String userId) async {
+    try {
+      ////////////////////////////////////////
+      List<OrderModel> allOrders = [];
+      final response = supabaseClient.from('orders').select('*').order('id', ascending: true).asStream();
+
+      await for (final orders in response) {
+        orders.forEach((order) => allOrders.add(OrderModel.fromSnapshot(order)));
+      }        
+      return EasyRHelperFunctions.generateOrders(5);
+      /////////-remove-and-uncomment all below-//////////
+
+      // List<OrderModel> allOrders = [];
+      // final response = supabaseClient.from('orders').select('*').eq('id', userId).order('id', ascending: true).asStream();
+
+      // await for (final users in response) {
+      //   users.forEach((user) => allOrders.add(OrderModel.fromSnapshot(user)));
+      // }
+
+      // return allOrders;      
     } catch (e) {
       throw Exception('Error fetching users: $e');
     }
