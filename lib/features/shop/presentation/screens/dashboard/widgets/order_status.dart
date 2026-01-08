@@ -40,7 +40,7 @@ class _OrderStatusPieChartState extends State<OrderStatusPieChart> {
                     int i = controller.orderStatusData.keys.toList().indexOf(entry.key);
                     final isTouched = i == touchedIndex;
                     final fontSize = isTouched ? 25.0 : 16.0;
-                    final radius = isTouched ? 85.0 : 70.0;
+                    final radius = isTouched ? 70.0 : 60.0;
                     const shadows = [Shadow(color: Colors.black, blurRadius: 2)]; 
 
                     return PieChartSectionData(
@@ -53,7 +53,7 @@ class _OrderStatusPieChartState extends State<OrderStatusPieChart> {
                     );
                   }
                 ).toList(),
-                centerSpaceRadius: 30,
+                centerSpaceRadius: 40,
                 sectionsSpace: 1.5,
                 pieTouchData: PieTouchData (
                   touchCallback: (FlTouchEvent event, pieTouchResponse) {

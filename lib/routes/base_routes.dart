@@ -34,6 +34,9 @@ class BaseRoutes {
   static const editBrand   = '/edit-brand';
   static const createBrand   = '/create-brand';
 
+  static const customers       = '/customers';
+  static const customerDetails  = '/customer-details';
+
   static const settings = '/settings';
   static const profile      = '/profile';
 
@@ -41,7 +44,7 @@ class BaseRoutes {
   static const media  = '/media';
 
   static List sideBarOneMenuItems = [
-    dashboard, media, categories, product, brands, orders
+    dashboard, media, categories, product, brands, orders, customers
   ];
 
   // External pages

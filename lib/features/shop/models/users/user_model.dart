@@ -1,6 +1,8 @@
 // ignore_for_file: public_member_api_docs, sort_constructors_first
 import 'dart:convert';
 
+import 'package:easyriz/features/shop/models/orders/address_model.dart';
+import 'package:easyriz/features/shop/models/orders/order_model.dart';
 import 'package:easyriz/utils/constants/enums.dart';
 import 'package:easyriz/utils/formatters/formatter.dart';
 
@@ -11,23 +13,27 @@ class UserModel {
   String username;
   String? lastName;
   String? firstName;
-  String profilePicture;
+  String? profilePicture;
   String phoneNumber;
   AppRole role;
   DateTime? createdAt;
   DateTime? updatedAt;
+  List<OrderModel>? orders;
+  List<AddressModel>? addresses;
 
   UserModel({
     this.id,
     required this.email,
     required this.username,
-    required this.profilePicture,
+    this.profilePicture,
     required this.phoneNumber,
     this.firstName,
     this.lastName,
     this.role = AppRole.user,
     this.createdAt,
     this.updatedAt,
+    this.orders,
+    this.addresses
   });
 
   static UserModel empty() => UserModel(id: '', email: '', username: '', profilePicture: '', phoneNumber: '');
@@ -43,6 +49,8 @@ class UserModel {
       'role': role.name.toString(),
       'createdAt': createdAt?.toIso8601String(),
       'updatedAt': updatedAt?.toIso8601String(),
+      'orders': orders != null ? orders!.map((e) => e.toMap()).toList() : [],
+      'address': addresses != null ? addresses!.map((e) => e.toMap()).toList() : [],
     };
   }
 
@@ -58,10 +66,20 @@ class UserModel {
       'role': role.name.toString(),
       'createdAt': createdAt?.toIso8601String(),
       'updatedAt': updatedAt?.toIso8601String(),
+      'orders': orders != null ? orders!.map((e) => e.toMap()).toList() : [],
+      'address': addresses != null ? addresses!.map((e) => e.toMap()).toList() : [],
     };
   }
 
   factory UserModel.fromSnapshot(Map<String, dynamic> data) {
+
+    List<OrderModel> uOrders = [];
+    List<AddressModel> uAddresses = [];
+
+
+    data['orders'].forEach((item) => uOrders.add(OrderModel.fromSnapshot(json.decode(item))));
+    data['addresses'].forEach((item) => uAddresses.add(AddressModel.fromSnapshot(json.decode(item))));
+
     return UserModel(
       id: data['id'].toString(),
       email: data['email'],
@@ -70,9 +88,12 @@ class UserModel {
       profilePicture: data['profilePicture'],
       lastName: data['lastName'],
       phoneNumber: data['phoneNumber'],
-      role: data['role'],
+      role: data['role'] == AppRole.admin.name.toString() ? AppRole.admin : AppRole.user,
       createdAt: data['createdAt'] != null ? DateTime.parse(data['createdAt']) : null,
       updatedAt: data['updatedAt'] != null ? DateTime.parse(data['updatedAt']) : null,
+
+      orders: uOrders,
+      addresses: uAddresses,
     );
   }
   

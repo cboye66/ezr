@@ -3,6 +3,7 @@ import 'dart:math';
 import 'package:easyriz/features/shop/models/orders/address_model.dart';
 import 'package:easyriz/features/shop/models/orders/cart_item_model.dart';
 import 'package:easyriz/features/shop/models/orders/order_model.dart';
+import 'package:easyriz/features/shop/models/users/user_model.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
@@ -158,7 +159,7 @@ class EasyRHelperFunctions {
         userId: 'user${rng.nextInt(99)}', 
         taxCost: 0,
         shippingCost: 0,
-        deliveryAddress: generateAddress(1),
+        deliveryAddress: generateAddress(),
         billingAddressSameAsShipping: true ,
         items: generateItems(rng.nextInt(5) + 1)
 
@@ -189,7 +190,11 @@ class EasyRHelperFunctions {
     return items;    
   }
 
-  static AddressModel generateAddress(int count) {
+  static AddressModel generateAddress() {
+    return generateAddresses(1).first;
+  }
+
+  static List<AddressModel> generateAddresses(int count) {
     final items = <AddressModel>[];
     var rng = Random();
     final city = ['Bamenda','Buea','Yaounde','Limbe', 'Douala'];
@@ -197,19 +202,44 @@ class EasyRHelperFunctions {
     for(var i=0; i< count; i+=1) {
       final item = AddressModel(
         city: city[rng.nextInt(city.length)],
-        name: 'PRN Order', 
+        name: 'PRN Order',
+        userId: rng.nextInt(100),
         phoneNumber: '+237 ${rng.nextInt(10000005) + 7234567891}', 
         street: 'Ste Idmwn', 
         state: '', 
         postalCode: '${rng.nextInt(10000) +20000}', 
-        country: 'Cameroon'
+        country: 'Cameroon',
+        selectedAddress: i == 0 ? true : false,
       );
       items.add(item);
     }
-    return items[0];    
-  }
+    return items;    
+  }  
 
   static String capitalize(String s) {
     return "${s[0].toUpperCase()}${s.substring(1)}";
+  }
+
+  static Future<List<UserModel>> generateUsers(int count) async {
+
+    final users = <UserModel>[];
+    var rng = Random();
+    
+    for (var i=0; i<count; i+=1) {
+      final user = UserModel(
+        id: i.toString(),
+        firstName: 'Fame $i',
+        lastName: 'Lame Jr. $i',
+        email: 'a$i.em@ke.com', 
+        username: 'user$i-name', 
+        phoneNumber: '+237 $i 12345 $i',
+        role: AppRole.user,
+        createdAt: DateTime.now(),
+        orders: generateOrders(rng.nextInt(10) + 1),
+        addresses: generateAddresses(rng.nextInt(3) + 1)
+      );
+      users.add(user);
+    }
+    return users;
   }
 }
