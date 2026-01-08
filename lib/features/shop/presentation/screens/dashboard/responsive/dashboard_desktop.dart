@@ -24,19 +24,21 @@ class DashboardDesktopScreen extends StatelessWidget {
               ),
               const SizedBox(height: EasyRSizes.spaceBtwSections),
               // Add more dashboard widgets here
-              const Row(
-                //crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Expanded(child: EasyRCard(title: 'Sales Total', subTitle: '\$366.3', stats: '12.5',)),
-                  SizedBox(width: EasyRSizes.spaceBtwItems),
-                  Expanded(child: EasyRCard(title: 'Average Sales', subTitle: '\$366.3', stats: '12.5',)),
-                  SizedBox(width: EasyRSizes.spaceBtwItems),
-                  Expanded(child: EasyRCard(title: 'Total orders', subTitle: '452', stats: '32',)),
-                  SizedBox(width: EasyRSizes.spaceBtwItems),
-                  Expanded(child: EasyRCard(title: 'Visitors', subTitle: '75,425', stats: '46',)),
-                ],
-              ),
-              SizedBox(height: EasyRSizes.spaceBtwSections),
+              // const Row(
+              //   //crossAxisAlignment: CrossAxisAlignment.start,
+              //   children: [
+              //     Expanded(child: EasyRCard(title: 'Sales Total', subTitle: '\$366.3', stats: '12.5',)),
+              //     SizedBox(width: EasyRSizes.spaceBtwItems),
+              //     Expanded(child: EasyRCard(title: 'Average Sales', subTitle: '\$366.3', stats: '12.5',)),
+              //     SizedBox(width: EasyRSizes.spaceBtwItems),
+              //     Expanded(child: EasyRCard(title: 'Total orders', subTitle: '452', stats: '32',)),
+              //     SizedBox(width: EasyRSizes.spaceBtwItems),
+              //     Expanded(child: EasyRCard(title: 'Visitors', subTitle: '75,425', stats: '46',)),
+              //   ],
+              // ),
+              // SizedBox(height: EasyRSizes.spaceBtwSections),
+
+
               // Graphs
               Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -45,6 +47,27 @@ class DashboardDesktopScreen extends StatelessWidget {
                     flex: 2,
                     child: Column(
                       children: [
+
+                        const Row(
+                          //crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Expanded(child: EasyRCard(title: 'Sales Total', subTitle: '\$366.3', stats: '12.5',)),
+                            SizedBox(width: EasyRSizes.spaceBtwItems),
+                            Expanded(child: EasyRCard(title: 'Average Sales', subTitle: '\$366.3', stats: '12.5',)),
+
+                          ],
+                        ),
+                        SizedBox(height: EasyRSizes.spaceBtwSections),
+                        const Row(
+                          //crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+
+                            Expanded(child: EasyRCard(title: 'Total orders', subTitle: '452', stats: '32',)),
+                            SizedBox(width: EasyRSizes.spaceBtwItems),
+                            Expanded(child: EasyRCard(title: 'Visitors', subTitle: '75,425', stats: '46',)),
+                          ],
+                        ),
+                        SizedBox(height: EasyRSizes.spaceBtwSections),
                         DashboardWeeklySalesGraph(),
                         SizedBox(height: EasyRSizes.spaceBtwSections),
                         DashboardRecentOrders(),

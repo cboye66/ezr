@@ -40,7 +40,7 @@ class SidebarOne extends StatelessWidget {
                     MenuItemOne(icon: Iconsax.forward_item, route: BaseRoutes.product, itemName: "Products"),
                     MenuItemOne(icon: Iconsax.shopping_cart, route: BaseRoutes.orders, itemName: "Orders"),
                     MenuItemOne(icon: Iconsax.dcube, route: BaseRoutes.brands, itemName: "Brands"),
-                    MenuItemOne(icon: Iconsax.dcube, route: BaseRoutes.customers, itemName: "Customers"),
+                    MenuItemOne(icon: Iconsax.people, route: BaseRoutes.customers, itemName: "Customers"),
                     //MenuItemOne(icon: Iconsax.people, route: BaseRoutes.tenants, itemName: "Tenants"),
                     //MenuItemOne(icon: Iconsax.cards5, route: BaseRoutes.payments, itemName: "Payments"),
                     SizedBox(height: EasyRSizes.spaceBtwSections * 1.5),

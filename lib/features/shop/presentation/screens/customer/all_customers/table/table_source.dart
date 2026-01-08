@@ -50,7 +50,7 @@ class CustomerRows extends DataTableSource {
 
         DataCell(
           EasyRTableActionButtons(
-            onEditPressed: () => Get.toNamed(BaseRoutes.customerDetails, arguments: customer),
+            onEditPressed: () => Get.toNamed(BaseRoutes.customerDetails, arguments: customer, parameters: {'q': customer.id!} ),
             onDeletePressed: () => controller.confirmDeleteItem(customer),
           )
         ),

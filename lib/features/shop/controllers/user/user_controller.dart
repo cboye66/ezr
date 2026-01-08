@@ -29,4 +29,8 @@ class CustomerController extends EasyRBaseController<UserModel> {
     return fetchedUsers;
   }
 
+  UserModel fetchItem(String id) {
+    return allItems.firstWhere((elt) => elt.id == id);
+  }
+
 }

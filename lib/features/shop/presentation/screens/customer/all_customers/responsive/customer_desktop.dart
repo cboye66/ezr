@@ -40,8 +40,8 @@ class CustomerDesktopScreen extends StatelessWidget {
                     
                     Obx( 
                       () { 
-                        if(controller.isLoading.value) { print('I was there for real'); return const EasyRLoaderAnimation(); }
-                        if(controller.isLoading.value) return EasyRAnimationLoaderWidget(animation: EasyRImages.loadingJuggleAnimation, text: 'No brands found', height: 200, width: 200); //const EasyRLoaderAnimation();
+                        if(controller.isLoading.value) return const EasyRLoaderAnimation();
+
                         return const CustomerTable();
                       }
                     )                    

@@ -5,7 +5,7 @@ import 'package:easyriz/features/shop/models/users/user_model.dart';
 import 'package:easyriz/utils/popups/loaders.dart';
 import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
-import 'package:supabase_flutter/supabase_flutter.dart';
+
 
 class CustomerDetailController extends GetxController {
 
