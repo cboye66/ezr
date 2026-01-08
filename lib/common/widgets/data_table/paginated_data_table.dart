@@ -77,6 +77,8 @@ class EasyRPaginatedDataTable extends StatelessWidget {
           headingRowColor: WidgetStateProperty.resolveWith((states) => EasyRColors.primaryBackground),
           empty: EasyRAnimationLoaderWidget(animation: EasyRImages.packageAnimation, text: 'Nothing Found', height: 200, width: 200),
           headingRowDecoration: const BoxDecoration(
+            //color: Color.fromARGB(255, 78, 100, 152),
+            //backgroundBlendMode: BlendMode.colorBurn,
             borderRadius: BorderRadius.only(
               topLeft: Radius.circular(EasyRSizes.borderRadiusMd),
               topRight: Radius.circular(EasyRSizes.borderRadiusMd),

@@ -10,6 +10,7 @@ class EasyRLoaderAnimation extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Center(child: Lottie.asset(EasyRImages.defaultLoaderAnimation, height: 200, width: 200));
+    //return Center(child: Lottie.asset(EasyRImages.defaultLoaderAnimation, height: 200, width: 200));
+    return Center(child: Lottie.asset(EasyRImages.loadingJuggleAnimation, height: 200, width: 200));
   }
 }

@@ -1,10 +1,12 @@
 import 'package:easyriz/common/widgets/containers/rounded_container.dart';
 import 'package:easyriz/common/widgets/images/t_rounded_image.dart';
+import 'package:easyriz/features/shop/controllers/order/order_detail_controller.dart';
 import 'package:easyriz/features/shop/models/orders/order_model.dart';
 import 'package:easyriz/utils/constants/enums.dart';
 import 'package:easyriz/utils/constants/image_strings.dart';
 import 'package:easyriz/utils/constants/sizes.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 
 class CustomerInfo extends StatelessWidget {
   const CustomerInfo({super.key, required this.order});
@@ -13,6 +15,10 @@ class CustomerInfo extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final controller = Get.put(OrderDetailController());
+    controller.order.value = order;
+    // see video at 30:16s
+    //controller.getCustomerOfCurrentOrder();
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -27,7 +33,10 @@ class CustomerInfo extends StatelessWidget {
                 mainAxisSize: MainAxisSize.min,
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  const EasyRoundedImage(imageType: ImageType.asset, image: EasyRImages.user),
+                  const EasyRoundedImage(
+                    imageType: ImageType.asset, //see 31:16
+                    image: EasyRImages.user //see 31:15
+                  ),
                   const SizedBox(width: EasyRSizes.xs),
                   Expanded(
                     child: Column(
@@ -44,7 +53,7 @@ class CustomerInfo extends StatelessWidget {
             ],
           ),
         ),
-        const SizedBox(height: EasyRSizes.spaceBtwSections),
+        const SizedBox(height: EasyRSizes.spaceBtwSections * 0.7),
 
         SizedBox(
           width: double.infinity,
@@ -62,7 +71,7 @@ class CustomerInfo extends StatelessWidget {
             ),
           ),
         ),
-        const SizedBox(height: EasyRSizes.spaceBtwSections),
+        const SizedBox(height: EasyRSizes.spaceBtwSections  * 0.7),
         
         SizedBox(
           width: double.infinity,
@@ -80,7 +89,7 @@ class CustomerInfo extends StatelessWidget {
             ),
           ),
         ),
-        const SizedBox(height: EasyRSizes.spaceBtwSections),
+        const SizedBox(height: EasyRSizes.spaceBtwSections  * 0.7),
         SizedBox(
           width: double.infinity,
           child: EasyRoundedContainer(

@@ -1,31 +1,45 @@
 import 'package:easyriz/common/widgets/breadcrumbs/breadcrumbs_with_header.dart';
 import 'package:easyriz/common/widgets/containers/rounded_container.dart';
 import 'package:easyriz/common/widgets/data_table/table_header.dart';
+import 'package:easyriz/common/widgets/loaders/animation_loader.dart';
+import 'package:easyriz/common/widgets/loaders/loader_animation.dart';
+import 'package:easyriz/features/shop/controllers/order/order_controller.dart';
 import 'package:easyriz/features/shop/presentation/screens/order/all_orders/table/data_table.dart';
+import 'package:easyriz/utils/constants/image_strings.dart';
 import 'package:easyriz/utils/constants/sizes.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 
 class OrdersDesktopScreen extends StatelessWidget {
   const OrdersDesktopScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return const Scaffold(
+    final controller = Get.put(OrderController());
+    return Scaffold(
       body: SingleChildScrollView(
         child: Padding(
-          padding: EdgeInsets.all(EasyRSizes.defaultSpace),
+          padding: const EdgeInsets.all(EasyRSizes.defaultSpace),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              EasyRBreadcrumbsWithHeader(heading: 'Orders', breadcrumbItems: ['Orders']),
-              SizedBox(height: EasyRSizes.spaceBtwSections,),
+              const EasyRBreadcrumbsWithHeader(heading: 'Orders', breadcrumbItems: ['Orders']),
+              const SizedBox(height: EasyRSizes.spaceBtwSections,),
 
               EasyRoundedContainer(
                 child: Column(
                   children: [
-                    EasyRTableHeader( showLeftWidget: false),
-                    SizedBox(height: EasyRSizes.spaceBtwItems),
-                    OrderTable(),
+                    EasyRTableHeader( showLeftWidget: false,
+                      searchTextController: controller.searchTextController,
+                      searchOnChanged: (query) => controller.searchQuery(query),                     
+                    ),
+                    const SizedBox(height: EasyRSizes.spaceBtwItems),
+                    Obx( () {
+                        if(controller.isLoading.value) return EasyRAnimationLoaderWidget(animation: EasyRImages.loadingJuggleAnimation, text: 'No orders found', height: 200, width: 200); 
+                        //const EasyRLoaderAnimation();
+                        return const OrderTable();
+                      }  
+                    ),
                   ],
                 )
               )

@@ -38,16 +38,19 @@ class EasyRTableActionButtons extends StatelessWidget {
       children: [
         if (view)
           IconButton(
+            iconSize: 18,
             onPressed: onViewPressed,
             icon: const Icon(Iconsax.eye, color: EasyRColors.darkerGrey),
           ),
         if (edit)
           IconButton(
+            iconSize: 18,
             onPressed: onEditPressed,
-            icon: const Icon(Iconsax.pen_add, color: EasyRColors.primary),
+            icon: const Icon(Iconsax.edit, color: EasyRColors.primary),
           ),
         if (delete)
           IconButton(
+            iconSize: 18,
             onPressed: onDeletePressed,
             icon: const Icon(Iconsax.trash, color: EasyRColors.error),
           ),

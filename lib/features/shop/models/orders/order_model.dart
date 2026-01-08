@@ -1,89 +1,89 @@
+import 'dart:convert' show json;
+
+import 'package:easyriz/features/shop/models/orders/address_model.dart';
+import 'package:easyriz/features/shop/models/orders/cart_item_model.dart';
 import 'package:easyriz/utils/constants/enums.dart';
-import 'package:easyriz/utils/helpers/helper_functions.dart';
+import 'package:easyriz/utils/formatters/formatter.dart';
 
 class OrderModel {
-  final String id;
+  final String? id;
   final String userId;
   String docId;
+  OrderStatus status;
+  final double shippingCost;
+  final double taxCost;
   AddressModel? deliveryAddress;
+  AddressModel? billingAddress;
   final double totalAmount;
   final String? paymentMethod;
   final DateTime orderDate;
   final List<CartItemModel> items;
   final DateTime? deliveryDate;
-  OrderStatus status;
+  final bool billingAddressSameAsShipping;
 
   OrderModel({
-    required this.id,
-    this.userId = '',
+    this.id = '',
+    required this.userId,
     this.docId = '',
     this.deliveryAddress,
-    this.paymentMethod = 'paypal',
+    this.billingAddress,
+    this.paymentMethod = 'Cash on Delivery',
     this.items = const [],
     required this.totalAmount,
+    required this.taxCost,
+    required this.shippingCost,
     required this.orderDate,
     required this.status, 
     this.deliveryDate,
+    this.billingAddressSameAsShipping = true,
   });
 
-  Map<String, dynamic> toJson() {
+  Map<String, dynamic> toMap() {
     return {
-      'id': id,
       'userId': userId,
       'docId': docId,
-      'deliveryAddress': deliveryAddress?.toJson(),
+      'deliveryAddress': deliveryAddress?.toMap(),
+      'billingAddress': billingAddress?.toMap(),
       'paymentMethod': paymentMethod,
       'items': items.map((item) => item.toJson()).toList(),
       'totalAmount': totalAmount,
-      'orderDate': orderDate,
-      'deliveryDate': deliveryDate,
+      'taxCost': taxCost,
+      'shippingCost': shippingCost,
+      'orderDate': orderDate.toIso8601String(),
+      'deliveryDate': deliveryDate?.toIso8601String(),
       'status': status,
+      'billingAddressSameAsShipping': billingAddressSameAsShipping
     };
   }
 
-  String get formattedOrderDate => EasyRHelperFunctions.getFormattedDate(orderDate);
+  static OrderModel empty() => OrderModel(userId: '', totalAmount: 0, taxCost: 0, shippingCost: 0, orderDate: DateTime.now(), status: OrderStatus.pending);
 
-  String get formattedDeliveryDate => deliveryDate != null ? EasyRHelperFunctions.getFormattedDate(deliveryDate!) : '';
+  String get orderStatusText => status == OrderStatus.delivered ? 'Delivered' 
+    : status == OrderStatus.shipped ? 'Shipment on the way' : 'Processing';
+  
 
-}
+  String get formattedOrderDate => EasyRFormatter.formatDate(orderDate);
+  String get formattedDeliveryDate => EasyRFormatter.formatDate(deliveryDate);
 
-class AddressModel {
-  final String street;
-  final String city;
-  final String state;
-  final String zipCode;
-  final String country;
-
-  AddressModel({required this.street, required this.city, required this.state, required this.zipCode, required this.country});
-
-  Map<String, dynamic> toJson() {
-    return {
-      'street': street,
-      'city': city,
-      'state': state,
-      'zipCode': zipCode,
-      'country': country,
-    };
-  }
-}
-
-class CartItemModel {
-  final String productId;
-  final String name;
-  final int quantity;
-  final double price;
-  final String? image;
-  final Map<String, String>? selectedVariation;
-
-  CartItemModel({required this.productId, required this.name, required this.quantity, required this.price, this.image, this.selectedVariation});
-
-  Map<String, dynamic> toJson() {
-    return {
-      'productId': productId,
-      'name': name,
-      'image': image,
-      'quantity': quantity,
-      'price': price,
-    };
-  }
+  factory OrderModel.fromSnapshot(Map<String, dynamic> data) {
+    List<CartItemModel> orderItems = [];
+    data['items'].forEach((item) => orderItems.add(CartItemModel.fromSnapshot(json.decode(item))));
+    return OrderModel(
+      id: data['id'].toString(),
+      userId: data['userId'],
+      docId: data['docId'],
+      deliveryAddress: AddressModel.fromSnapshot(data['deliveryAddress']),
+      billingAddress: AddressModel.fromSnapshot(data['billingAddress']),
+      paymentMethod: data['paymentMethod'],
+      //items: data['items'].map((item) => item.toJson()).toList(),
+      totalAmount: double.parse((data['totalAmount'] ?? 0.0).toString()),
+      taxCost: double.parse((data['taxCost'] ?? 0.0).toString()),
+      shippingCost: double.parse((data['shippingCost'] ?? 0.0).toString()),
+      orderDate: data['orderDate'].toIso8601String(),
+      deliveryDate: data['deliveryDate']?.toIso8601String(),
+      status: data['status'],
+      billingAddressSameAsShipping: data['billingAddressSameAsShipping'],
+      items: orderItems,
+    );
+  } 
 }

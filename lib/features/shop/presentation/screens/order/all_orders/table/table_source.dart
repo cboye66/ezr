@@ -1,30 +1,27 @@
 import 'package:data_table_2/data_table_2.dart';
 import 'package:easyriz/common/widgets/containers/rounded_container.dart';
 import 'package:easyriz/common/widgets/icons/table_action_icon_buttons.dart';
-import 'package:easyriz/features/shop/controllers/dashboard/dashboard_controller.dart';
-import 'package:easyriz/features/shop/models/orders/order_model.dart';
+import 'package:easyriz/features/shop/controllers/order/order_controller.dart';
 import 'package:easyriz/routes/base_routes.dart';
 import 'package:easyriz/utils/constants/colors.dart';
-import 'package:easyriz/utils/constants/enums.dart';
 import 'package:easyriz/utils/constants/sizes.dart';
 import 'package:easyriz/utils/helpers/helper_functions.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 class OrderRows extends DataTableSource {
+  final controller = OrderController.instance;
 
   @override
   DataRow? getRow(int index) {
-    //final data = controller.filteredDataList[index];
-    //final order = DashboardController.orders[index]; //
-    final order = OrderModel(id: 'id', status: OrderStatus.pending, totalAmount: 99.9, orderDate: DateTime.now(), items: []);
+    final order = controller.filteredItems[index];
     return DataRow2(
       onTap: () => Get.toNamed(BaseRoutes.orderDetails, arguments: order),
-      selected: false, // controller.selectedRows[index],
-      onSelectChanged: (value) {}, // => controller.selectedRows[index] = value ?? false
+      selected: controller.selectedRows[index],
+      onSelectChanged: (value) => controller.selectedRows[index] = value ?? false,
       cells: [
         DataCell(
-          Text(order.id, 
+          Text(order.docId, 
             style: Theme.of(Get.context!).textTheme.bodyLarge!.apply(color: EasyRColors.primary),
             overflow: TextOverflow.ellipsis,
           ),
@@ -52,8 +49,8 @@ class OrderRows extends DataTableSource {
           EasyRTableActionButtons(
             view: true,
             edit: false,
-            onViewPressed: () => Get.toNamed(BaseRoutes.orderDetails, arguments: order, parameters: {'id': order.id}),
-            onDeletePressed: () {},
+            onViewPressed: () => Get.toNamed(BaseRoutes.orderDetails, arguments: order),
+            onDeletePressed: () => controller.confirmDeleteItem(order),
           )
         ),
       ]
@@ -64,8 +61,8 @@ class OrderRows extends DataTableSource {
   bool get isRowCountApproximate => false;
   
   @override
-  int get rowCount => DashboardController.orders.length; // Example total rows
+  int get rowCount => controller.filteredItems.length; // Example total rows
   
   @override
-  int get selectedRowCount => 0;  
+  int get selectedRowCount => controller.selectedRows.where((selected) => selected).length;  
 }
