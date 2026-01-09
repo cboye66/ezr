@@ -2,6 +2,7 @@ import 'package:easyriz/data/repositories/banners/banners_repository.dart';
 import 'package:easyriz/features/media/controllers/media_controller.dart';
 import 'package:easyriz/features/media/models/image_model.dart';
 import 'package:easyriz/features/shop/controllers/banner/banner_controller.dart';
+import 'package:easyriz/init_dependencies.dart';
 import 'package:easyriz/utils/helpers/network_manager.dart';
 import 'package:easyriz/utils/popups/full_screen_loader.dart';
 import 'package:easyriz/utils/popups/loaders.dart';
@@ -33,7 +34,7 @@ class CreateBannerController extends GetxController {
     try {
       EasyRFullScreenLoader.popUpCircular();
 
-      final isConnected = await NetworkManager.instance.isConnected();
+      final isConnected = await sl<NetworkManager>().isConnected();
       if (!isConnected) {
         EasyRFullScreenLoader.stopLoading();
         return;
@@ -45,7 +46,6 @@ class CreateBannerController extends GetxController {
       }
 
       final newRecord = BannerModel(
-        id: '',
         active: isActive.value,
         imageUrl: imageURL.value,
         targetScreen: targetScreen.value,

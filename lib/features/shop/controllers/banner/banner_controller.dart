@@ -31,10 +31,7 @@ class BannerController extends EasyRBaseController<BannerModel> {
 
   @override
   bool containsSearchQuery(BannerModel item, String query) {
-    // final lowerCaseQuery = query.toLowerCase();
-    // return item.targetScreen.toLowerCase().contains(lowerCaseQuery) ||
-    //     item.imageUrl.toLowerCase().contains(lowerCaseQuery);
-
-    return false;
+    final lowerCaseQuery = query.toLowerCase();
+    return item.targetScreen.toLowerCase().contains(lowerCaseQuery);
   }
 }

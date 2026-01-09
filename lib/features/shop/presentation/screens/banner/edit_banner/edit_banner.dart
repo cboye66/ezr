@@ -13,7 +13,7 @@ class EditBannerScreen extends StatelessWidget {
 
     final banner = Get.arguments;
     
-    return EResponsiveTemplate(
+    return EResponsiveTemplate2(
       desktop: EditBannerDesktopScreen(banner: banner,),
       tablet: EditBannerTabletScreen(banner: banner,),
       mobile: EditBannerMobileScreen(banner: banner,),

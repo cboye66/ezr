@@ -34,7 +34,7 @@ class BannerRepository extends GetxController {
           .from('banners')
           .insert(banner.toMap())
           .select('id');
-      return insertedRow[0]['id'];
+      return (insertedRow[0]['id']).toString();
     } catch (e) {
       throw Exception('Error creating banner: $e');
     }

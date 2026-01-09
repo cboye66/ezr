@@ -90,7 +90,7 @@ class CreateBannerForm extends StatelessWidget {
               SizedBox(
                 width: double.infinity,
                 child: ElevatedButton(
-                  onPressed: () => controller.createBanner(),
+                  onPressed: () { controller.createBanner(); Get.back(); },
                   child: const Text('Create Banner'),
                 ),
               ),

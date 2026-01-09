@@ -70,7 +70,7 @@ class EditBannerForm extends StatelessWidget {
                 SizedBox(
                   width: double.infinity,
                   child: ElevatedButton(
-                    onPressed: () => controller.updateBanner(banner),
+                    onPressed: () {controller.updateBanner(banner); Get.back();},
                     child: const Text('Update Banner'),
                   ),
                 ),

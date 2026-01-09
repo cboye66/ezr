@@ -29,23 +29,26 @@ class BannerDesktopScreen extends StatelessWidget {
                   heading: 'Banner', breadcrumbItems: ['Banner']),
               const SizedBox(height: EasyRSizes.spaceBtwSections),
 
-              Obx(() {
-                if (controller.isLoading.value) return const EasyRLoaderAnimation();
-                
-                return EasyRoundedContainer(
-                  child: Column(
-                    children: [
-                      // Add table header and banner table here
-                      EasyRTableHeader(
-                        buttonText: 'New Banner',
-                        onPressed: () => Get.toNamed(BaseRoutes.createBanner),
-                      ),
-                      const SizedBox(height: EasyRSizes.spaceBtwItems),
-                      const BannersTable(),
-                    ],
-                  ),
-                );
-              })
+              EasyRoundedContainer(
+                child: Column(
+                  children: [
+                    // Add table header and banner table here
+                    EasyRTableHeader(
+                      buttonText: 'New Banner',
+                      onPressed: () => Get.toNamed(BaseRoutes.createBanner),
+                      searchTextController: controller.searchTextController,
+                      searchOnChanged: (query) => controller.searchQuery(query),
+                    ),
+                    const SizedBox(height: EasyRSizes.spaceBtwItems),
+                    Obx(() {
+                      if (controller.isLoading.value)
+                        return const EasyRLoaderAnimation();
+
+                      return const BannersTable();
+                    })
+                  ],
+                ),
+              ),
             ],
           ),
         ),

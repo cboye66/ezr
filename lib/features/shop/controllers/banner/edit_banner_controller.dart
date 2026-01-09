@@ -2,13 +2,13 @@ import 'package:easyriz/data/repositories/banners/banners_repository.dart';
 import 'package:easyriz/features/media/controllers/media_controller.dart';
 import 'package:easyriz/features/media/models/image_model.dart';
 import 'package:easyriz/features/shop/controllers/banner/banner_controller.dart';
+import 'package:easyriz/init_dependencies.dart';
 import 'package:easyriz/utils/helpers/network_manager.dart';
 import 'package:easyriz/utils/popups/full_screen_loader.dart';
 import 'package:easyriz/utils/popups/loaders.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
-import '../../../../routes/app_screens.dart';
 import '../../models/banners/banner_model.dart';
 
 class EditBannerController extends GetxController {
@@ -41,7 +41,7 @@ class EditBannerController extends GetxController {
     try {
       EasyRFullScreenLoader.popUpCircular();
 
-      final isConnected = await NetworkManager.instance.isConnected();
+      final isConnected = await sl<NetworkManager>().isConnected();
       if (!isConnected) {
         EasyRFullScreenLoader.stopLoading();
         return;
