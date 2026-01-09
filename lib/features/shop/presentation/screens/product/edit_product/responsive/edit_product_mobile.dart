@@ -35,7 +35,7 @@ class EditProductMobileScreen extends StatelessWidget {
             children: [
               const EasyRBreadcrumbsWithHeader(
                 heading: 'Edit Product', 
-                breadcrumbItems: [BaseRoutes.product, 'Edit Product']
+                breadcrumbItems: [BaseRoutes.products, 'Edit Product']
               ),
               const SizedBox(height: EasyRSizes.spaceBtwSections,),
         

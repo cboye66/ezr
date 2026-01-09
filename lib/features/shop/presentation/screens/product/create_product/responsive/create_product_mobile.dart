@@ -32,7 +32,7 @@ class CreateProductMobileScreen extends StatelessWidget {
             children: [
               const EasyRBreadcrumbsWithHeader(
                 heading: 'Create Product', 
-                breadcrumbItems: [BaseRoutes.product, 'Create Product']
+                breadcrumbItems: [BaseRoutes.products, 'Create Product']
               ),
               const SizedBox(height: EasyRSizes.spaceBtwSections,),
         

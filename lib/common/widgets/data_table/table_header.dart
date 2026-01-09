@@ -1,3 +1,4 @@
+import 'package:easyriz/l10n/app_localizations.dart';
 import 'package:easyriz/utils/constants/colors.dart';
 import 'package:easyriz/utils/device/device_utility.dart';
 import 'package:flutter/material.dart';
@@ -36,7 +37,7 @@ class EasyRTableHeader extends StatelessWidget {
           child: TextFormField(
             controller: searchTextController,
             onChanged: searchOnChanged,
-            decoration: const InputDecoration(hintText: 'Search here ...', prefixIcon: Icon(Iconsax.search_normal)),
+            decoration: InputDecoration(hintText: '${AppLocalizations.of(context)!.searchHere} ...', prefixIcon: Icon(Iconsax.search_normal)),
           ) 
         )
       ],

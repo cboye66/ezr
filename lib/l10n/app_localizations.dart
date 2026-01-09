@@ -112,6 +112,66 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Where do we go from here'**
   String get code404;
+
+  /// No description provided for @code404b.
+  ///
+  /// In en, this message translates to:
+  /// **'How did we move into an uncompleted building'**
+  String get code404b;
+
+  /// No description provided for @nSideBarItems.
+  ///
+  /// In en, this message translates to:
+  /// **'{value, select, media{Media} categories{Categories} banners{Banners} products{Products} orders{Orders} brands{Marques} customers{Customers} settings{Settings} profile{Profile} logout{Logout} other{{value}}}'**
+  String nSideBarItems(String value);
+
+  /// A translation for brands
+  ///
+  /// In en, this message translates to:
+  /// **'{value, select, 0{No brands} 1{Brand} name{Brand Name} create{Create Brand} select1{Select brand} select2{Select brands} new{New Brand} update{Update Brand} other{{value}}}'**
+  String nBrands(String value);
+
+  /// A translation for categories
+  ///
+  /// In en, this message translates to:
+  /// **'{value, select, 0{No categories} 1{Categories} name{Category Name} create{Create Category} select1{Select category} select2{Select categories} new{New Category} update{Update Category} other{{value}}}'**
+  String nCategories(String value);
+
+  /// No description provided for @create.
+  ///
+  /// In en, this message translates to:
+  /// **'Create'**
+  String get create;
+
+  /// No description provided for @save.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get save;
+
+  /// No description provided for @update.
+  ///
+  /// In en, this message translates to:
+  /// **'Update'**
+  String get update;
+
+  /// No description provided for @featured.
+  ///
+  /// In en, this message translates to:
+  /// **'Featured'**
+  String get featured;
+
+  /// No description provided for @name.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get name;
+
+  /// No description provided for @searchHere.
+  ///
+  /// In en, this message translates to:
+  /// **'Search here'**
+  String get searchHere;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

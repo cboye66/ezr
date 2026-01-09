@@ -5,5 +5,41 @@
   },
   "amount": "Amount",
   "code404"  : "Where do we go from here",
-  "code404b" : "How did we move into an uncompleted building"
+  "code404b" : "How did we move into an uncompleted building",
+
+  "nSideBarItems": "{value, select, media{Media} categories{Categories} banners{Banners} products{Products} orders{Orders} brands{Marques} customers{Customers} settings{Settings} profile{Profile} logout{Logout} other{{value}}}",
+  "@nSideBarItems": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },  
+
+  "nBrands": "{value, select, 0{No brands} 1{Brand} name{Brand Name} create{Create Brand} select1{Select brand} select2{Select brands} new{New Brand} update{Update Brand} other{{value}}}",
+  "@nBrands": {
+    "description": "A translation for brands",
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+
+  "nCategories": "{value, select, 0{No categories} 1{Categories} name{Category Name} create{Create Category} select1{Select category} select2{Select categories} new{New Category} update{Update Category} other{{value}}}",
+  "@nCategories": {
+    "description": "A translation for categories",
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  
+  "create": "Create",
+  "save": "Save",
+  "update": "Update",
+  "featured": "Featured",
+  "name": "Name",
+  "searchHere": "Search here"
 }

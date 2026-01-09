@@ -45,7 +45,7 @@ class PagesRoutes {
     GetPage(name: BaseRoutes.dashboard, page: () => const DashboardScreen()),
     GetPage(name: BaseRoutes.media, page: () => const MediaScreen()),
     //GetPage(name: BaseRoutes.properties, page: () => const ProductsScreen()),
-    GetPage(name: BaseRoutes.product, page: () => const ProductsScreen()),
+    GetPage(name: BaseRoutes.products, page: () => const ProductsScreen()),
     GetPage(name: BaseRoutes.createProduct, page: () => const CreateProductScreen()),
     GetPage(name: BaseRoutes.editProduct, page: () => const EditProductScreen()),
     

@@ -4,6 +4,7 @@ import 'package:easyriz/common/widgets/data_table/table_header.dart';
 import 'package:easyriz/common/widgets/loaders/animation_loader.dart';
 import 'package:easyriz/features/shop/controllers/brand/brand_controller.dart';
 import 'package:easyriz/features/shop/presentation/screens/brands/all_brands/table/brand_table.dart';
+import 'package:easyriz/l10n/app_localizations.dart';
 import 'package:easyriz/routes/base_routes.dart';
 import 'package:easyriz/utils/constants/image_strings.dart';
 import 'package:easyriz/utils/constants/sizes.dart';
@@ -23,13 +24,14 @@ class BrandsDesktopScreen extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const EasyRBreadcrumbsWithHeader(heading: 'Brands', breadcrumbItems: ['Brands']),
+              EasyRBreadcrumbsWithHeader(heading: AppLocalizations.of(context)!.nSideBarItems('brands'), 
+              breadcrumbItems: [AppLocalizations.of(context)!.nSideBarItems('brands')]),
               // Your desktop layout widgets go here
               const SizedBox(height: EasyRSizes.spaceBtwSections,),
               EasyRoundedContainer(
                 child: Column(
                   children: [
-                    EasyRTableHeader(buttonText: 'New Brand', 
+                    EasyRTableHeader(buttonText: AppLocalizations.of(context)!.nBrands('new'), 
                       onPressed: () => Get.toNamed(BaseRoutes.createBrand),
                       searchTextController: controller.searchTextController,
                       searchOnChanged: (query) => controller.searchQuery(query),                    

@@ -1,4 +1,5 @@
 import 'package:easyriz/common/widgets/texts/page_heading.dart';
+import 'package:easyriz/l10n/app_localizations.dart';
 import 'package:easyriz/routes/base_routes.dart';
 import 'package:easyriz/utils/constants/sizes.dart';
 import 'package:flutter/material.dart';
@@ -46,7 +47,8 @@ class EasyRBreadcrumbsWithHeader extends StatelessWidget {
                     onTap:() => i == breadcrumbItems.length - 1 ? null : Get.toNamed(breadcrumbItems[i]),
                     child: Padding(
                       padding: const EdgeInsets.all(EasyRSizes.xs),
-                      child: Text(i == breadcrumbItems.length - 1 ? breadcrumbItems[i].capitalize.toString() : capitalize(breadcrumbItems[i].substring(1)), style: Theme.of(context).textTheme.bodySmall!.apply(fontWeightDelta: -1)),
+                      child: Text(i == breadcrumbItems.length - 1 ? AppLocalizations.of(context)!.nSideBarItems(breadcrumbItems[i]).capitalize.toString() : capitalize(AppLocalizations.of(context)!.nSideBarItems(breadcrumbItems[i].substring(1))), style: Theme.of(context).textTheme.bodySmall!.apply(fontWeightDelta: -1)),
+                      //child: Text(i == breadcrumbItems.length - 1 ? breadcrumbItems[i].capitalize.toString() : capitalize(breadcrumbItems[i].substring(1)), style: Theme.of(context).textTheme.bodySmall!.apply(fontWeightDelta: -1)),
                     ),
                   ),
                 ],
