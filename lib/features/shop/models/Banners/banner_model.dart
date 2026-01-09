@@ -1,6 +1,8 @@
 import 'dart:convert';
 
-import 'package:easyriz/utils/formatters/formatter.dart';
+import '../../../../utils/formatters/formatter.dart';
+
+// import 'package:easyriz/utils/formatters/formatter.dart';
 
 class BannerModel {
   String? id;
@@ -27,8 +29,8 @@ class BannerModel {
       'imageUrl': imageUrl,
       'targetScreen': targetScreen,
       'active': active,
-      'createdAt': createdAt?.toIso8601String(),
-      'updatedAt': updatedAt?.toIso8601String(),
+      // 'createdAt': createdAt?.toIso8601String(),
+      // 'updatedAt': updatedAt?.toIso8601String(),
     };
   }
 
@@ -49,10 +51,10 @@ class BannerModel {
       imageUrl: map['imageUrl'],
       targetScreen: map['targetScreen'],
       active: map['active'],
-      createdAt:
-          map['createdAt'] != null ? DateTime.parse(map['createdAt']) : null,
-      updatedAt:
-          map['updatedAt'] != null ? DateTime.parse(map['updatedAt']) : null,
+      // createdAt:
+      //     map['createdAt'] != null ? DateTime.parse(map['createdAt']) : null,
+      // updatedAt:
+      //     map['updatedAt'] != null ? DateTime.parse(map['updatedAt']) : null,
     );
   }
 

@@ -4,7 +4,7 @@ class EasyRColors {
   // App theme colors
   static const Color primary = Color(0xFF6878D6);
   static const Color hoverPrimary = Color(0xFF60699C);
-  static const Color secondary = Color(0xFFFFE24B);
+  static const Color secondary = Color.fromRGBO(200, 115, 18, 1);
   static const Color accent = Color(0xFFb0c7ff);
 
   // Icon colors

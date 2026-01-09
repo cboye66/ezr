@@ -1,18 +1,22 @@
 import 'package:easyriz/common/widgets/breadcrumbs/breadcrumbs_with_header.dart';
+import 'package:easyriz/common/widgets/containers/rounded_container.dart';
+import 'package:easyriz/common/widgets/data_table/table_header.dart';
+import 'package:easyriz/common/widgets/loaders/loader_animation.dart';
 import 'package:easyriz/features/shop/presentation/screens/banner/all_banners/table/data_table.dart';
+import 'package:easyriz/utils/constants/sizes.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import '../../../../../../../common/widgets/containers/rounded_container.dart';
+import 'package:get/state_manager.dart';
 
-import '../../../../../../../common/widgets/data_table/table_header.dart';
 import '../../../../../../../routes/base_routes.dart';
-import '../../../../../../../utils/constants/sizes.dart';
+import '../../../../../controllers/banner/banner_controller.dart';
 
 class BannerMobileScreen extends StatelessWidget {
   const BannerMobileScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final controller = Get.put(BannerController());
     return Scaffold(
       body: SingleChildScrollView(
         child: Padding(
@@ -20,25 +24,32 @@ class BannerMobileScreen extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
+              // Add your desktop layout here
               const EasyRBreadcrumbsWithHeader(
-                  heading: 'Banners', breadcrumbItems: ['Banners']),
+                  heading: 'Banner', breadcrumbItems: ['Banner']),
               const SizedBox(height: EasyRSizes.spaceBtwSections),
-              EasyRoundedContainer(
+
+              Obx(() {
+                if (controller.isLoading.value) return const EasyRLoaderAnimation();
+                
+                return EasyRoundedContainer(
                   child: Column(
-                children: [
-                  EasyRTableHeader(
-                    buttonText: 'New Banner',
-                    onPressed: () => Get.toNamed(BaseRoutes.createBanner),
+                    children: [
+                      // Add table header and banner table here
+                      EasyRTableHeader(
+                        buttonText: 'New Banner',
+                        onPressed: () => Get.toNamed(BaseRoutes.createBanner),
+                      ),
+                      const SizedBox(height: EasyRSizes.spaceBtwItems),
+                      const BannersTable(),
+                    ],
                   ),
-                  const SizedBox(height: EasyRSizes.spaceBtwItems),
-                  const BannersTable(),
-                ],
-              )
-              ),
+                );
+              })
             ],
           ),
         ),
-      )
+      ),
     );
   }
 }

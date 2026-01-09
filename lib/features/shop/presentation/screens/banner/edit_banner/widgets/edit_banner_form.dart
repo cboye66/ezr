@@ -4,8 +4,11 @@ import 'package:easyriz/utils/constants/colors.dart';
 import 'package:easyriz/utils/constants/enums.dart';
 import 'package:easyriz/utils/constants/sizes.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 
 import '../../../../../../../utils/constants/image_strings.dart';
+import '../../../../../controllers/banner/edit_banner_controller.dart'
+    show EditBannerController;
 import '../../../../../models/banners/banner_model.dart';
 
 class EditBannerForm extends StatelessWidget {
@@ -15,6 +18,9 @@ class EditBannerForm extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final controller = Get.put(EditBannerController());
+
+    controller.init(banner);
     return EasyRoundedContainer(
       width: 500,
       padding: const EdgeInsets.all(EasyRSizes.defaultSpace),
@@ -64,7 +70,7 @@ class EditBannerForm extends StatelessWidget {
                 SizedBox(
                   width: double.infinity,
                   child: ElevatedButton(
-                    onPressed: () {},
+                    onPressed: () => controller.updateBanner(banner),
                     child: const Text('Update Banner'),
                   ),
                 ),
