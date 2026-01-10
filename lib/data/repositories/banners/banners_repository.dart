@@ -42,11 +42,17 @@ class BannerRepository extends GetxController {
 
   Future<void> updateBanner(BannerModel banner) async {
     try {
-      await supabaseClient
+      print('Updating banner with id: ${banner.id}');
+      print('Update data: ${banner.toMapForUpdate()}');
+
+      final result = await supabaseClient
           .from('banners')
-          .update(banner.toMap())
-          .eq('id', banner.id as Object);
+          .update(banner.toMapForUpdate())
+          .eq('id', int.parse(banner.id ?? '0'));
+
+      print('Update result: $result');
     } catch (e) {
+      print('Error details: $e');
       throw Exception('Error updating banner: $e');
     }
   }

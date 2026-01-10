@@ -75,8 +75,7 @@ class CreateBannerForm extends StatelessWidget {
               Obx(() {
                 return DropdownButton<String>(
                   value: controller.targetScreen.value,
-                  onChanged: (String? newValue) =>
-                      controller.targetScreen.value = newValue!,
+                  onChanged: (String? newValue) => controller.targetScreen.value = newValue!,
                   items: AppScreens.allAppScreensItems
                       .map<DropdownMenuItem<String>>((value) {
                     return DropdownMenuItem<String>(

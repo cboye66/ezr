@@ -1,5 +1,7 @@
 import 'package:easyriz/common/widgets/containers/rounded_container.dart';
 import 'package:easyriz/common/widgets/images/t_rounded_image.dart';
+import 'package:easyriz/features/shop/controllers/banner/edit_banner_controller.dart';
+import 'package:easyriz/routes/app_screens.dart';
 import 'package:easyriz/utils/constants/colors.dart';
 import 'package:easyriz/utils/constants/enums.dart';
 import 'package:easyriz/utils/constants/sizes.dart';
@@ -7,8 +9,6 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import '../../../../../../../utils/constants/image_strings.dart';
-import '../../../../../controllers/banner/edit_banner_controller.dart'
-    show EditBannerController;
 import '../../../../../models/banners/banner_model.dart';
 
 class EditBannerForm extends StatelessWidget {
@@ -25,6 +25,7 @@ class EditBannerForm extends StatelessWidget {
       width: 500,
       padding: const EdgeInsets.all(EasyRSizes.defaultSpace),
       child: Form(
+        key: controller.formKey,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -40,41 +41,61 @@ class EditBannerForm extends StatelessWidget {
             // Banner Image Field
             Column(
               children: [
-                GestureDetector(
-                  child: const EasyRoundedImage(
+                Obx(
+                  () => EasyRoundedImage(
                     width: 400,
                     height: 200,
                     backgroundColor: EasyRColors.primary,
-                    image: EasyRImages.defaultImage,
-                    imageType: ImageType.asset,
+                    image: controller.imageURL.value.isNotEmpty
+                        ? controller.imageURL.value
+                        : EasyRImages.defaultImage,
+                    imageType: controller.imageURL.value.isEmpty
+                        ? ImageType.asset
+                        : ImageType.network,
                   ),
                 ),
                 const SizedBox(height: EasyRSizes.spaceBtwItems),
-                TextButton(onPressed: () {}, child: const Text('Select Image')),
+                TextButton(
+                    onPressed: () => controller.pickImage(),
+                    child: const Text('Select Image')),
                 const SizedBox(height: EasyRSizes.spaceBtwInputFields),
                 Text('Make your Banner active or inactive',
                     style: Theme.of(context).textTheme.bodyMedium),
-                CheckboxMenuButton(
-                    value: true,
-                    onChanged: (value) {},
-                    child: const Text('Active')),
+                Obx(
+                  () => CheckboxMenuButton(
+                      value: controller.isActive.value,
+                      onChanged: (value) {
+                        controller.isActive.value = value ?? false;
+                      },
+                      child: const Text('Active')),
+                ),
                 const SizedBox(height: EasyRSizes.spaceBtwInputFields),
-                DropdownButton<String>(
-                    value: 'search',
-                    onChanged: (value) {},
-                    items: const [
-                      DropdownMenuItem(value: 'search', child: Text('Search')),
-                      DropdownMenuItem(value: 'home', child: Text('Home')),
-                    ]),
+                Obx(() {
+                  return DropdownButton<String>(
+                    value: controller.targetScreen.value,
+                    onChanged: (String? newValue) =>
+                        controller.targetScreen.value = newValue!,
+                    items: AppScreens.allAppScreensItems
+                        .map<DropdownMenuItem<String>>((value) {
+                      return DropdownMenuItem<String>(
+                        value: value,
+                        child: Text(value),
+                      );
+                    }).toList(),
+                  );
+                }),
                 const SizedBox(height: EasyRSizes.spaceBtwInputFields * 2),
                 SizedBox(
                   width: double.infinity,
                   child: ElevatedButton(
-                    onPressed: () {controller.updateBanner(banner); Get.back();},
+                    onPressed: () {
+                      controller.updateBanner(banner);
+                      Get.back();
+                    },
                     child: const Text('Update Banner'),
                   ),
                 ),
-                const SizedBox(height: EasyRSizes.spaceBtwInputFields)
+                const SizedBox(height: EasyRSizes.spaceBtwInputFields * 2),
               ],
             )
           ],

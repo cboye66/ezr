@@ -39,39 +39,64 @@ class EditBannerController extends GetxController {
 
   Future<void> updateBanner(BannerModel banner) async {
     try {
+      print('=== UPDATE BANNER STARTED ===');
+      print('Banner ID: ${banner.id}');
+      print('Current imageURL: ${banner.imageUrl}');
+      print('New imageURL: ${imageURL.value}');
+      print('Current targetScreen: ${banner.targetScreen}');
+      print('New targetScreen: ${targetScreen.value}');
+      print('Current active: ${banner.active}');
+      print('New active: ${isActive.value}');
+
       EasyRFullScreenLoader.popUpCircular();
 
       final isConnected = await sl<NetworkManager>().isConnected();
       if (!isConnected) {
+        print('No network connection');
         EasyRFullScreenLoader.stopLoading();
         return;
       }
+      print('Network connected');
 
-      if (!formKey.currentState!.validate()) {
-        EasyRFullScreenLoader.stopLoading();
-        return;
-      }
+      // Skip form validation since there are no input fields to validate
+      // if (!formKey.currentState!.validate()) {
+      //   print('Form validation failed');
+      //   EasyRFullScreenLoader.stopLoading();
+      //   return;
+      // }
+      print('Form validated (skipped)');
 
       if (banner.imageUrl != imageURL.value ||
           banner.targetScreen != targetScreen.value ||
           banner.active != isActive.value) {
+        print('Changes detected, updating...');
+
         banner.imageUrl = imageURL.value;
         banner.targetScreen = targetScreen.value;
         banner.active = isActive.value;
 
+        print('About to call repository.updateBanner');
         await repository.updateBanner(banner);
+        print('Repository update completed');
+      } else {
+        print('No changes detected');
       }
 
+      print('Updating controller lists');
       BannerController.instance.updateItemFromLists(banner);
 
       EasyRFullScreenLoader.stopLoading();
+      print('=== UPDATE BANNER SUCCESS ===');
 
       EasyRLoaders.successSnackBar(
           title: 'Success', message: 'Banner updated successfully');
-    } catch (e) {
+    } catch (e, stackTrace) {
+      print('=== UPDATE BANNER ERROR ===');
+      print('Error: $e');
+      print('StackTrace: $stackTrace');
       EasyRFullScreenLoader.stopLoading();
       EasyRLoaders.errorSnackBar(
-          title: 'Error', message: 'Failed to update banner');
+          title: 'Error', message: 'Failed to update banner: ${e.toString()}');
     }
   }
 }

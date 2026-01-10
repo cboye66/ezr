@@ -29,12 +29,21 @@ class BannerModel {
       'imageUrl': imageUrl,
       'targetScreen': targetScreen,
       'active': active,
-      // 'createdAt': createdAt?.toIso8601String(),
-      // 'updatedAt': updatedAt?.toIso8601String(),
+      'createdAt': createdAt?.toIso8601String(),
+      'updatedAt': updatedAt?.toIso8601String(),
+    };
+  }
+
+  Map<String, dynamic> toMapForUpdate() {
+    return <String, dynamic>{
+      'imageUrl': imageUrl,
+      'targetScreen': targetScreen,
+      'active': active,
     };
   }
 
   Map<String, dynamic> toMapWithId() {
+    print('$imageUrl, $targetScreen, $active,');
     return <String, dynamic>{
       'id': id,
       'imageUrl': imageUrl,
@@ -51,10 +60,10 @@ class BannerModel {
       imageUrl: map['imageUrl'],
       targetScreen: map['targetScreen'],
       active: map['active'],
-      // createdAt:
-      //     map['createdAt'] != null ? DateTime.parse(map['createdAt']) : null,
-      // updatedAt:
-      //     map['updatedAt'] != null ? DateTime.parse(map['updatedAt']) : null,
+      createdAt:
+          map['createdAt'] != null ? DateTime.parse(map['createdAt']) : null,
+      updatedAt:
+          map['updatedAt'] != null ? DateTime.parse(map['updatedAt']) : null,
     );
   }
 
