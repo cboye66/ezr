@@ -4,6 +4,7 @@ import 'package:easyriz/common/widgets/images/image_uploader.dart';
 import 'package:easyriz/features/shop/controllers/brand/edit_brand_controller.dart';
 import 'package:easyriz/features/shop/controllers/category/category_controller.dart';
 import 'package:easyriz/features/shop/models/brands/brand_model.dart';
+import 'package:easyriz/l10n/app_localizations.dart';
 import 'package:easyriz/utils/constants/colors.dart';
 import 'package:easyriz/utils/constants/enums.dart';
 import 'package:easyriz/utils/constants/image_strings.dart';
@@ -31,19 +32,19 @@ class EditBrandForm extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             const SizedBox(height: EasyRSizes.sm),
-            Text('Update Brand', style: Theme.of(context).textTheme.headlineMedium),
+            Text(AppLocalizations.of(context)!.nBrands('update'), style: Theme.of(context).textTheme.headlineMedium),
             const SizedBox(height: EasyRSizes.md),
             TextFormField(
               controller: editController.name,
-              validator: (value) => EasyRValidator.validateEmptyText('Name', value),
-              decoration: const InputDecoration(
-                labelText: 'Brand Name',
-                prefixIcon: Icon(Iconsax.box)
+              validator: (value) => EasyRValidator.validateEmptyText(AppLocalizations.of(context)!.name, value),
+              decoration: InputDecoration(
+                labelText: AppLocalizations.of(context)!.nBrands('name'),
+                prefixIcon: const Icon(Iconsax.box)
               ),
             ),
             const SizedBox(height: EasyRSizes.spaceBtwInputFields),
 
-            Text('Select Categories', style: Theme.of(context).textTheme.titleMedium),
+            Text(AppLocalizations.of(context)!.nCategories('select2'), style: Theme.of(context).textTheme.titleMedium),
 
             const SizedBox(height: EasyRSizes.spaceBtwInputFields / 2),
 
@@ -82,7 +83,7 @@ class EditBrandForm extends StatelessWidget {
               () => CheckboxMenuButton(
                 value: editController.isFeatured.value, 
                 onChanged: (value) => editController.isFeatured.value = value ?? false, 
-                child: const Text('Featured')
+                child: Text(AppLocalizations.of(context)!.featured,)
               ),
             ),
 
@@ -93,7 +94,7 @@ class EditBrandForm extends StatelessWidget {
               child: ElevatedButton(
                 style: ElevatedButton.styleFrom(backgroundColor: EasyRColors.buttonPrimary),
                 onPressed: () { editController.updateBrand(brand); Get.back(); },
-                child: const Text('Update'),
+                child: Text(AppLocalizations.of(context)!.update,),
               ),
             ),
             const SizedBox(height: EasyRSizes.spaceBtwInputFields * 2),

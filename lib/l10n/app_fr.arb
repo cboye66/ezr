@@ -1,6 +1,56 @@
 {
-    "helloWorld": "Bonjour Monde",
-    "amount": "Montant",
-    "code404": "Où allons-nous à partir d'ici ?",
-    "code404b": "Comment avons-nous pu emménager dans un bâtiment inachevé?"
+  "helloWorld": "Bonjour Monde",
+  "amount": "montant",
+  "code404": "Où allons-nous à partir d'ici ?",
+  "code404b": "Comment avons-nous pu emménager dans un bâtiment inachevé?",
+
+  "nSideBarItems": "{value, select, media{Médias} categories{Catégories} banners{Bannières} products{Produits} orders{Commandes} brands{Marques} customers{Clients} settings{Paramètres} profile{Profil} logout{Déconnexion} other{{value}}}",
+  "@nSideBarItems": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },  
+
+
+  "nBrands": "{value, select, 0{Aucune marques} 1{Marque} name{Nom de la marque} create{Créer une marque} select1{Sélectionner la marque} select2{Sélectionner les marques} new{Nouvelle marque} update{Modifier la marque} other{{value}}}",
+  "@nBrands": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+
+  "nCategories": "{value, select, 0{Aucune catégorie} 1{Catégorie} name{Nom de la catégorie} create{Créer une catégorie} select1{Sélectionner la catégorie} select2{Sélectionner les catégories} new{Nouvelle catégorie} update{Modifier la catégorie} other{{value}}}",
+  "@nCategories": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+
+  "create": "Créer",
+  "save": "Enregistrer",
+  "cancel": "Annuler",
+  "confirm": "Confirmer",
+  "update": "Modifier",
+  "featured": "À la une",
+  "name": "Nom",
+  "searchHere": "Rechercher ici",
+  "error": "Erreur",
+  "success": "Succès",
+  "fetchDataError": "Une erreur s'est produite lors de la récupération des données",
+  "deleteItemError": "Une erreur s'est produite lors de la suppression de l'élément",
+  "updateItemError": "Une erreur s'est produite lors de la mise à jour de l'élément",
+  "createItemError": "Une erreur s'est produite lors de la création de l'élément", 
+  "deleteItem": "Supprimer élément",
+  "deleteAsk": "Êtes-vous sûr de vouloir supprimer cet élément?",
+  "itemDeleted": "Élément supprimé",
+  "deleteSuccess": "L'élément a été supprimé avec succès.",
+  "updateSuccess": "L'élément mis à jour avec succès.",
+  "createSuccess": "L'élément créé avec succès."
+
 }

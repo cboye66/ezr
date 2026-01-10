@@ -1,5 +1,6 @@
 import 'package:easyriz/common/widgets/breadcrumbs/breadcrumbs_with_header.dart';
 import 'package:easyriz/features/shop/presentation/screens/brands/create_brand/widgets/create_brand_form.dart';
+import 'package:easyriz/l10n/app_localizations.dart';
 import 'package:easyriz/routes/base_routes.dart';
 import 'package:easyriz/utils/constants/sizes.dart';
 import 'package:flutter/material.dart';
@@ -9,17 +10,20 @@ class CreateBrandDesktopScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const Scaffold(
+    return Scaffold(
       body: SingleChildScrollView(
         child: Padding(
-          padding: EdgeInsets.all(EasyRSizes.defaultSpace),
+          padding: const EdgeInsets.all(EasyRSizes.defaultSpace),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              EasyRBreadcrumbsWithHeader(heading: 'Create Brand', breadcrumbItems: [BaseRoutes.brands, 'Create Brand']),
-              SizedBox(height: EasyRSizes.spaceBtwSections),
+              EasyRBreadcrumbsWithHeader(
+                heading: AppLocalizations.of(context)!.nBrands('create'), 
+                breadcrumbItems: [BaseRoutes.brands, AppLocalizations.of(context)!.nBrands('create')]
+              ),
+              const SizedBox(height: EasyRSizes.spaceBtwSections),
 
-              CreateBrandForm(),
+              const CreateBrandForm(),
             ],
           ),
         ),

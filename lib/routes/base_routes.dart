@@ -13,7 +13,7 @@ class BaseRoutes {
   // Internal pages
   static const dashboard    = '/dashboard';
   static const properties   = '/properties';
-  static const product   = '/products';
+  static const products   = '/products';
   static const editProduct   = '/edit-product';
   static const createProduct   = '/create-product';
   static const orders       = '/orders';
@@ -44,7 +44,7 @@ class BaseRoutes {
   static const media  = '/media';
 
   static List sideBarOneMenuItems = [
-    dashboard, media, categories, product, brands, orders, customers
+    dashboard, media, categories, products, brands, orders, customers
   ];
 
   // External pages

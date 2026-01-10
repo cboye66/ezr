@@ -1,3 +1,4 @@
+import 'package:easyriz/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:iconsax/iconsax.dart';
 import 'package:easyriz/common/widgets/images/t_circular_image.dart';
@@ -20,36 +21,36 @@ class SidebarOne extends StatelessWidget {
           border: Border(right: BorderSide(width: 1, color: EasyRColors.grey)),
           color: EasyRColors.white
         ),
-        child: const SingleChildScrollView(
+        child: SingleChildScrollView(
           child: Column(
             children: [
-              SizedBox(height: EasyRSizes.defaultSpace * 2) ,
-              EasyRCircularImage(width: 80, height: 80, image: EasyRImages.whiteAppLogo, backgroundColor: Colors.transparent),
-              SizedBox(height: EasyRSizes.spaceBtwSections),
+              const SizedBox(height: EasyRSizes.defaultSpace * 2) ,
+              const EasyRCircularImage(width: 80, height: 80, image: EasyRImages.whiteAppLogo, backgroundColor: Colors.transparent),
+              const SizedBox(height: EasyRSizes.spaceBtwSections),
               Padding(
-                padding: EdgeInsets.all(EasyRSizes.sm),
+                padding: const EdgeInsets.all(EasyRSizes.sm),
                 child: Column(
                   mainAxisSize:  MainAxisSize.min,
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     //Text("Menu", style: Theme.of(context).textTheme.bodySmall!.apply(letterSpacingDelta: 1.2)),
-                    MenuItemOne(icon: Iconsax.home, route: BaseRoutes.dashboard, itemName: "Dashboard"),
-                    MenuItemOne(icon: Iconsax.image, route: BaseRoutes.media, itemName: "Media"),
-                    MenuItemOne(icon: Iconsax.category_2, route: BaseRoutes.categories, itemName: "Categories"),
-                    MenuItemOne(icon: Iconsax.tag, route: BaseRoutes.banners, itemName: "Banners"),
-                    MenuItemOne(icon: Iconsax.forward_item, route: BaseRoutes.product, itemName: "Products"),
-                    MenuItemOne(icon: Iconsax.shopping_cart, route: BaseRoutes.orders, itemName: "Orders"),
-                    MenuItemOne(icon: Iconsax.dcube, route: BaseRoutes.brands, itemName: "Brands"),
-                    MenuItemOne(icon: Iconsax.people, route: BaseRoutes.customers, itemName: "Customers"),
+                    const MenuItemOne(icon: Iconsax.home, route: BaseRoutes.dashboard, itemName: "Dashboard"),
+                    MenuItemOne(icon: Iconsax.image, route: BaseRoutes.media, itemName: AppLocalizations.of(context)!.nSideBarItems('media')),
+                    MenuItemOne(icon: Iconsax.category_2, route: BaseRoutes.categories, itemName: AppLocalizations.of(context)!.nSideBarItems('categories')),
+                    MenuItemOne(icon: Iconsax.tag, route: BaseRoutes.banners, itemName: AppLocalizations.of(context)!.nSideBarItems('banners')),
+                    MenuItemOne(icon: Iconsax.forward_item, route: BaseRoutes.products, itemName: AppLocalizations.of(context)!.nSideBarItems('products')),
+                    MenuItemOne(icon: Iconsax.shopping_cart, route: BaseRoutes.orders, itemName: AppLocalizations.of(context)!.nSideBarItems('orders')),
+                    MenuItemOne(icon: Iconsax.dcube, route: BaseRoutes.brands, itemName: AppLocalizations.of(context)!.nSideBarItems('brands')),
+                    MenuItemOne(icon: Iconsax.people, route: BaseRoutes.customers, itemName: AppLocalizations.of(context)!.nSideBarItems('customers')),
                     //MenuItemOne(icon: Iconsax.people, route: BaseRoutes.tenants, itemName: "Tenants"),
                     //MenuItemOne(icon: Iconsax.cards5, route: BaseRoutes.payments, itemName: "Payments"),
-                    SizedBox(height: EasyRSizes.spaceBtwSections * 1.5),
+                    const SizedBox(height: EasyRSizes.spaceBtwSections * 1.5),
                     // Text('OTHER', style: Theme.of(context).textTheme.bodySmall!.apply(letterSpacingDelta: 1.2)),
 
-                    Divider(color: EasyRColors.buttonPrimary),
-                    MenuItemOne(icon: Iconsax.profile_circle, route: BaseRoutes.profile, itemName: "Profile"),
-                    MenuItemOne(icon: Iconsax.setting_2, route: BaseRoutes.settings, itemName: "Settings"),
-                    MenuItemOne(icon: Iconsax.logout, route: BaseRoutes.logout, itemName: "Logout"),
+                    const Divider(color: EasyRColors.buttonPrimary),
+                    MenuItemOne(icon: Iconsax.profile_circle, route: BaseRoutes.profile, itemName: AppLocalizations.of(context)!.nSideBarItems('profile')),
+                    MenuItemOne(icon: Iconsax.setting_2, route: BaseRoutes.settings, itemName: AppLocalizations.of(context)!.nSideBarItems('settings')),
+                    MenuItemOne(icon: Iconsax.logout, route: BaseRoutes.logout, itemName: AppLocalizations.of(context)!.nSideBarItems('logout')),
                   ],
                 ),  
               )

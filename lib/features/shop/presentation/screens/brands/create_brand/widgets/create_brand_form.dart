@@ -3,6 +3,7 @@ import 'package:easyriz/common/widgets/containers/rounded_container.dart';
 import 'package:easyriz/common/widgets/images/image_uploader.dart';
 import 'package:easyriz/features/shop/controllers/brand/create_brand_controller.dart';
 import 'package:easyriz/features/shop/controllers/category/category_controller.dart';
+import 'package:easyriz/l10n/app_localizations.dart';
 import 'package:easyriz/utils/constants/colors.dart';
 import 'package:easyriz/utils/constants/enums.dart';
 import 'package:easyriz/utils/constants/image_strings.dart';
@@ -27,19 +28,19 @@ class CreateBrandForm extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             const SizedBox(height: EasyRSizes.sm),
-            Text('Create New Brand', style: Theme.of(context).textTheme.headlineMedium),
+            Text(AppLocalizations.of(context)!.nBrands('new'), style: Theme.of(context).textTheme.headlineMedium),
             const SizedBox(height: EasyRSizes.spaceBtwSections),
             TextFormField(
               controller: createController.name,
               validator: (value) => EasyRValidator.validateEmptyText('Name', value),
-              decoration: const InputDecoration(
-                labelText: 'Brand Name',
-                prefixIcon: Icon(Iconsax.box)
+              decoration: InputDecoration(
+                labelText: AppLocalizations.of(context)!.nBrands('name'),
+                prefixIcon: const Icon(Iconsax.box)
               ),
             ),
             const SizedBox(height: EasyRSizes.spaceBtwInputFields),
 
-            Text('Select Categories', style: Theme.of(context).textTheme.titleMedium),
+            Text(AppLocalizations.of(context)!.nCategories('select2'), style: Theme.of(context).textTheme.titleMedium),
 
             const SizedBox(height: EasyRSizes.spaceBtwInputFields / 2),
 
@@ -79,7 +80,7 @@ class CreateBrandForm extends StatelessWidget {
               () => CheckboxMenuButton(
                 value: createController.isFeatured.value,
                 onChanged: (value) => createController.isFeatured.value = value ?? false, 
-                child: const Text('Featured')
+                child: Text(AppLocalizations.of(context)!.featured)
               ),
             ),
 
@@ -90,7 +91,7 @@ class CreateBrandForm extends StatelessWidget {
               child: ElevatedButton(
                 style: ElevatedButton.styleFrom(backgroundColor: EasyRColors.buttonPrimary),
                 onPressed: () { createController.createBrand(); Get.back(); },
-                child: const Text('Create'),
+                child: Text(AppLocalizations.of(context)!.create),
               ),
             ),
           ],

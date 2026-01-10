@@ -112,6 +112,150 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Where do we go from here'**
   String get code404;
+
+  /// No description provided for @code404b.
+  ///
+  /// In en, this message translates to:
+  /// **'How did we move into an uncompleted building'**
+  String get code404b;
+
+  /// No description provided for @nSideBarItems.
+  ///
+  /// In en, this message translates to:
+  /// **'{value, select, media{Media} categories{Categories} banners{Banners} products{Products} orders{Orders} brands{Marques} customers{Customers} settings{Settings} profile{Profile} logout{Logout} other{{value}}}'**
+  String nSideBarItems(String value);
+
+  /// A translation for brands
+  ///
+  /// In en, this message translates to:
+  /// **'{value, select, 0{No brands} 1{Brand} name{Brand Name} create{Create Brand} select1{Select brand} select2{Select brands} new{New Brand} update{Update Brand} other{{value}}}'**
+  String nBrands(String value);
+
+  /// A translation for categories
+  ///
+  /// In en, this message translates to:
+  /// **'{value, select, 0{No categories} 1{Categories} name{Category Name} create{Create Category} select1{Select category} select2{Select categories} new{New Category} update{Update Category} other{{value}}}'**
+  String nCategories(String value);
+
+  /// No description provided for @create.
+  ///
+  /// In en, this message translates to:
+  /// **'Create'**
+  String get create;
+
+  /// No description provided for @cancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get cancel;
+
+  /// No description provided for @confirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm'**
+  String get confirm;
+
+  /// No description provided for @save.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get save;
+
+  /// No description provided for @update.
+  ///
+  /// In en, this message translates to:
+  /// **'Update'**
+  String get update;
+
+  /// No description provided for @featured.
+  ///
+  /// In en, this message translates to:
+  /// **'Featured'**
+  String get featured;
+
+  /// No description provided for @name.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get name;
+
+  /// No description provided for @searchHere.
+  ///
+  /// In en, this message translates to:
+  /// **'Search here'**
+  String get searchHere;
+
+  /// No description provided for @error.
+  ///
+  /// In en, this message translates to:
+  /// **'Error'**
+  String get error;
+
+  /// No description provided for @success.
+  ///
+  /// In en, this message translates to:
+  /// **'Success'**
+  String get success;
+
+  /// No description provided for @fetchDataError.
+  ///
+  /// In en, this message translates to:
+  /// **'An error occurred while fetching data!'**
+  String get fetchDataError;
+
+  /// No description provided for @deleteItemError.
+  ///
+  /// In en, this message translates to:
+  /// **'An error occurred while deleting the item!'**
+  String get deleteItemError;
+
+  /// No description provided for @updateItemError.
+  ///
+  /// In en, this message translates to:
+  /// **'An error occurred while updating the item!'**
+  String get updateItemError;
+
+  /// No description provided for @createItemError.
+  ///
+  /// In en, this message translates to:
+  /// **'An error occurred while creating the item!'**
+  String get createItemError;
+
+  /// No description provided for @deleteItem.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete Item'**
+  String get deleteItem;
+
+  /// No description provided for @deleteAsk.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you sure you want to delete this item?'**
+  String get deleteAsk;
+
+  /// No description provided for @itemDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Item deleted'**
+  String get itemDeleted;
+
+  /// No description provided for @deleteSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'The item was successfully deleted'**
+  String get deleteSuccess;
+
+  /// No description provided for @updateSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'The item was successfully updated'**
+  String get updateSuccess;
+
+  /// No description provided for @createSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'The item was successfully created'**
+  String get createSuccess;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {
