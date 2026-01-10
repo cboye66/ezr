@@ -83,6 +83,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get create => 'Create';
 
   @override
+  String get cancel => 'Cancel';
+
+  @override
+  String get confirm => 'Confirm';
+
+  @override
   String get save => 'Save';
 
   @override
@@ -96,4 +102,40 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get searchHere => 'Search here';
+
+  @override
+  String get error => 'Error';
+
+  @override
+  String get success => 'Success';
+
+  @override
+  String get fetchDataError => 'An error occurred while fetching data!';
+
+  @override
+  String get deleteItemError => 'An error occurred while deleting the item!';
+
+  @override
+  String get updateItemError => 'An error occurred while updating the item!';
+
+  @override
+  String get createItemError => 'An error occurred while creating the item!';
+
+  @override
+  String get deleteItem => 'Delete Item';
+
+  @override
+  String get deleteAsk => 'Are you sure you want to delete this item?';
+
+  @override
+  String get itemDeleted => 'Item deleted';
+
+  @override
+  String get deleteSuccess => 'The item was successfully deleted';
+
+  @override
+  String get updateSuccess => 'The item was successfully updated';
+
+  @override
+  String get createSuccess => 'The item was successfully created';
 }

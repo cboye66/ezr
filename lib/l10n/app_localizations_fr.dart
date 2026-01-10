@@ -83,6 +83,12 @@ class AppLocalizationsFr extends AppLocalizations {
   String get create => 'Créer';
 
   @override
+  String get cancel => 'Annuler';
+
+  @override
+  String get confirm => 'Confirmer';
+
+  @override
   String get save => 'Enregistrer';
 
   @override
@@ -96,4 +102,40 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get searchHere => 'Rechercher ici';
+
+  @override
+  String get error => 'Erreur';
+
+  @override
+  String get success => 'Succès';
+
+  @override
+  String get fetchDataError => 'Une erreur s\'est produite lors de la récupération des données';
+
+  @override
+  String get deleteItemError => 'Une erreur s\'est produite lors de la suppression de l\'élément';
+
+  @override
+  String get updateItemError => 'Une erreur s\'est produite lors de la mise à jour de l\'élément';
+
+  @override
+  String get createItemError => 'Une erreur s\'est produite lors de la création de l\'élément';
+
+  @override
+  String get deleteItem => 'Supprimer élément';
+
+  @override
+  String get deleteAsk => 'Êtes-vous sûr de vouloir supprimer cet élément?';
+
+  @override
+  String get itemDeleted => 'Élément supprimé';
+
+  @override
+  String get deleteSuccess => 'L\'élément a été supprimé avec succès.';
+
+  @override
+  String get updateSuccess => 'L\'élément mis à jour avec succès.';
+
+  @override
+  String get createSuccess => 'L\'élément créé avec succès.';
 }

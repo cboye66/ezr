@@ -28,10 +28,10 @@ class BrandTable extends StatelessWidget {
               label: Text(AppLocalizations.of(context)!.nBrands('1')), onSort: (columnIndex, ascending) => controller.sortByName(columnIndex, ascending),
               fixedWidth: EasyRDeviceUtils.isMobileScreen(Get.context!) ? null : 200,
             ),
-            DataColumn2(label: Text(AppLocalizations.of(context)!.nCategories('other'))),
+            DataColumn2(label: Text(AppLocalizations.of(context)!.nSideBarItems('categories'))),
             DataColumn2(label: Text(AppLocalizations.of(context)!.featured), fixedWidth: EasyRDeviceUtils.isMobileScreen(Get.context!) ? null : 100),
             DataColumn2(label: const Text('Date'), fixedWidth: EasyRDeviceUtils.isMobileScreen(Get.context!) ? null : 200),
-            DataColumn2(label: const Text('Action'), fixedWidth: EasyRDeviceUtils.isMobileScreen(Get.context!) ? null : 110),
+            DataColumn2(label: const Text('Actions'), fixedWidth: EasyRDeviceUtils.isMobileScreen(Get.context!) ? null : 110),
           ], 
           source: BrandRows(),
           // You can customize other properties as needed

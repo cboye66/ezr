@@ -143,6 +143,18 @@ abstract class AppLocalizations {
   /// **'Create'**
   String get create;
 
+  /// No description provided for @cancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get cancel;
+
+  /// No description provided for @confirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm'**
+  String get confirm;
+
   /// No description provided for @save.
   ///
   /// In en, this message translates to:
@@ -172,6 +184,78 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Search here'**
   String get searchHere;
+
+  /// No description provided for @error.
+  ///
+  /// In en, this message translates to:
+  /// **'Error'**
+  String get error;
+
+  /// No description provided for @success.
+  ///
+  /// In en, this message translates to:
+  /// **'Success'**
+  String get success;
+
+  /// No description provided for @fetchDataError.
+  ///
+  /// In en, this message translates to:
+  /// **'An error occurred while fetching data!'**
+  String get fetchDataError;
+
+  /// No description provided for @deleteItemError.
+  ///
+  /// In en, this message translates to:
+  /// **'An error occurred while deleting the item!'**
+  String get deleteItemError;
+
+  /// No description provided for @updateItemError.
+  ///
+  /// In en, this message translates to:
+  /// **'An error occurred while updating the item!'**
+  String get updateItemError;
+
+  /// No description provided for @createItemError.
+  ///
+  /// In en, this message translates to:
+  /// **'An error occurred while creating the item!'**
+  String get createItemError;
+
+  /// No description provided for @deleteItem.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete Item'**
+  String get deleteItem;
+
+  /// No description provided for @deleteAsk.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you sure you want to delete this item?'**
+  String get deleteAsk;
+
+  /// No description provided for @itemDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Item deleted'**
+  String get itemDeleted;
+
+  /// No description provided for @deleteSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'The item was successfully deleted'**
+  String get deleteSuccess;
+
+  /// No description provided for @updateSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'The item was successfully updated'**
+  String get updateSuccess;
+
+  /// No description provided for @createSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'The item was successfully created'**
+  String get createSuccess;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

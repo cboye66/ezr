@@ -6,6 +6,7 @@ import 'package:easyriz/features/shop/models/brands/brand_category_model.dart';
 import 'package:easyriz/features/shop/models/brands/brand_model.dart';
 import 'package:easyriz/features/shop/models/categories/category_model.dart';
 import 'package:easyriz/init_dependencies.dart';
+import 'package:easyriz/l10n/app_localizations.dart';
 import 'package:easyriz/utils/helpers/network_manager.dart';
 import 'package:easyriz/utils/popups/full_screen_loader.dart';
 import 'package:easyriz/utils/popups/loaders.dart';
@@ -78,10 +79,10 @@ class CreateBrandController extends GetxController {
 
       EasyRFullScreenLoader.stopLoading();
 
-      EasyRLoaders.successSnackBar(title: 'Success', message: 'New brand successfully added');
+      EasyRLoaders.successSnackBar(title: AppLocalizations.of(Get.context!)!.success, message: AppLocalizations.of(Get.context!)!.createSuccess);
     } catch (e) {
       EasyRFullScreenLoader.stopLoading();
-      EasyRLoaders.errorSnackBar(title: 'Oh No!', message: 'Create new brand failed. ${e.toString()}');
+      EasyRLoaders.errorSnackBar(title: AppLocalizations.of(Get.context!)!.error, message: AppLocalizations.of(Get.context!)!.createItemError);
     }
   }
 

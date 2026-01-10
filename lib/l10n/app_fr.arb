@@ -34,9 +34,23 @@
 
   "create": "Créer",
   "save": "Enregistrer",
+  "cancel": "Annuler",
+  "confirm": "Confirmer",
   "update": "Modifier",
   "featured": "À la une",
   "name": "Nom",
-  "searchHere": "Rechercher ici"
+  "searchHere": "Rechercher ici",
+  "error": "Erreur",
+  "success": "Succès",
+  "fetchDataError": "Une erreur s'est produite lors de la récupération des données",
+  "deleteItemError": "Une erreur s'est produite lors de la suppression de l'élément",
+  "updateItemError": "Une erreur s'est produite lors de la mise à jour de l'élément",
+  "createItemError": "Une erreur s'est produite lors de la création de l'élément", 
+  "deleteItem": "Supprimer élément",
+  "deleteAsk": "Êtes-vous sûr de vouloir supprimer cet élément?",
+  "itemDeleted": "Élément supprimé",
+  "deleteSuccess": "L'élément a été supprimé avec succès.",
+  "updateSuccess": "L'élément mis à jour avec succès.",
+  "createSuccess": "L'élément créé avec succès."
 
 }

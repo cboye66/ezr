@@ -37,9 +37,25 @@
   },
   
   "create": "Create",
+  "cancel": "Cancel",
+  "confirm": "Confirm",
   "save": "Save",
   "update": "Update",
   "featured": "Featured",
   "name": "Name",
-  "searchHere": "Search here"
+  "searchHere": "Search here",
+  "error": "Error",
+  "success": "Success",
+  "fetchDataError": "An error occurred while fetching data!",
+  "deleteItemError": "An error occurred while deleting the item!",
+  "updateItemError": "An error occurred while updating the item!",
+  "createItemError": "An error occurred while creating the item!",   
+  "deleteItem": "Delete Item",
+  "deleteAsk": "Are you sure you want to delete this item?",
+  "itemDeleted": "Item deleted",
+  "deleteSuccess": "The item was successfully deleted",
+  "updateSuccess": "The item was successfully updated",
+  "createSuccess": "The item was successfully created"  
+  
+
 }

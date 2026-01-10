@@ -1,3 +1,4 @@
+import 'package:easyriz/l10n/app_localizations.dart';
 import 'package:easyriz/utils/constants/colors.dart';
 import 'package:easyriz/utils/constants/sizes.dart';
 import 'package:easyriz/utils/popups/full_screen_loader.dart';
@@ -48,7 +49,7 @@ abstract class EasyRBaseController<T> extends GetxController {
         isLoading.value = false;
       }
     } catch (e) {
-      EasyRLoaders.errorSnackBar(title: 'Oh Snap!', message: 'An error occurred while fetching data');
+      EasyRLoaders.errorSnackBar(title: AppLocalizations.of(Get.context!)!.error, message: AppLocalizations.of(Get.context!)!.fetchDataError);
     } 
   }
 
@@ -91,9 +92,9 @@ abstract class EasyRBaseController<T> extends GetxController {
 
   void confirmDeleteItem(T category) {
     Get.defaultDialog(
-      title: 'Delete Item',
+      title: AppLocalizations.of(Get.context!)!.deleteItem,
       titleStyle: const TextStyle(fontSize: EasyRSizes.lg, fontWeight: FontWeight.bold, ),
-      content: const Text('Are you sure you want to delete this item?', style: TextStyle(fontSize: EasyRSizes.md)),
+      content: Text(AppLocalizations.of(Get.context!)!.deleteAsk, style: TextStyle(fontSize: EasyRSizes.md)),
       confirm: SizedBox(
         width: 100,
         child: ElevatedButton(
@@ -103,7 +104,7 @@ abstract class EasyRBaseController<T> extends GetxController {
             padding: const EdgeInsets.symmetric(vertical: EasyRSizes.buttonHeight / 2),
             shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(EasyRSizes.buttonRadius))
           ),
-          child: const Text('Confirm')),
+          child: Text(AppLocalizations.of(Get.context!)!.confirm)),
       ),
       cancel: SizedBox(
         width: 100,
@@ -114,7 +115,7 @@ abstract class EasyRBaseController<T> extends GetxController {
             padding: const EdgeInsets.symmetric(vertical: EasyRSizes.buttonHeight / 2),
             shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(EasyRSizes.buttonRadius))
           ),
-          child: const Text('Cancel')),
+          child: Text(AppLocalizations.of(Get.context!)!.cancel)),
       )
     );
   }    
@@ -129,10 +130,10 @@ abstract class EasyRBaseController<T> extends GetxController {
 
       removeItemFromLists(item);
       EasyRFullScreenLoader.stopLoading();
-      EasyRLoaders.successSnackBar(title: 'Item Deleted', message: 'The item has been deleted');
+      EasyRLoaders.successSnackBar(title: AppLocalizations.of(Get.context!)!.itemDeleted, message: AppLocalizations.of(Get.context!)!.deleteSuccess);
     } catch (e) {
       EasyRFullScreenLoader.stopLoading();
-      EasyRLoaders.errorSnackBar(title: 'On No', message: 'Some went wrong while deleting item!!');
+      EasyRLoaders.errorSnackBar(title: AppLocalizations.of(Get.context!)!.error, message: AppLocalizations.of(Get.context!)!.deleteItemError);
     } 
 
   } 
