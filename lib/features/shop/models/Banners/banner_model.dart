@@ -1,6 +1,8 @@
 import 'dart:convert';
 
-import 'package:easyriz/utils/formatters/formatter.dart';
+import '../../../../utils/formatters/formatter.dart';
+
+// import 'package:easyriz/utils/formatters/formatter.dart';
 
 class BannerModel {
   String? id;
@@ -32,7 +34,16 @@ class BannerModel {
     };
   }
 
+  Map<String, dynamic> toMapForUpdate() {
+    return <String, dynamic>{
+      'imageUrl': imageUrl,
+      'targetScreen': targetScreen,
+      'active': active,
+    };
+  }
+
   Map<String, dynamic> toMapWithId() {
+    print('$imageUrl, $targetScreen, $active,');
     return <String, dynamic>{
       'id': id,
       'imageUrl': imageUrl,

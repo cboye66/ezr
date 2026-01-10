@@ -9,30 +9,37 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:iconsax/iconsax.dart';
 
-import '../../../../../../../utils/constants/image_strings.dart';
-import '../../../../../models/banners/banner_model.dart';
+import '../../../../../controllers/banner/banner_controller.dart';
 
 class BannersRows extends DataTableSource {
+  final controller = Get.put(BannerController());
+
   @override
   DataRow? getRow(int index) {
     // Implementation for fetching banner data and creating DataRow
+    final banner = controller.filteredItems[index];
     return DataRow2(
+      selected: controller.selectedRows[index],
+      onTap: () => Get.toNamed(BaseRoutes.editBanner, arguments: banner),
+      onSelectChanged: (value) =>
+          controller.selectedRows[index] = value ?? false,
       cells: [
-        const DataCell(EasyRoundedImage(
+        DataCell(EasyRoundedImage(
           width: 100,
           height: 50,
-          image: EasyRImages.defaultImage,
-          imageType: ImageType.asset,
+          padding: EasyRSizes.sm,
+          image: banner.imageUrl,
+          imageType: ImageType.network,
           borderRadius: EasyRSizes.borderRadiusMd,
           backgroundColor: EasyRColors.primaryBackground,
         )),
-        const DataCell(Text('Shop')),
-        const DataCell(Icon(Iconsax.eye, color: EasyRColors.primary)),
+        DataCell(Text(controller.formatRoute(banner.targetScreen))),
+        DataCell(Icon(banner.active ? Iconsax.eye : Iconsax.eye_slash,
+            color: EasyRColors.primary)),
         DataCell(EasyRTableActionButtons(
-          onEditPressed: () => Get.toNamed(BaseRoutes.editBanner,
-              arguments:
-                  BannerModel(imageUrl: '', active: false, targetScreen: '')),
-          onDeletePressed: () {},
+          onEditPressed: () =>
+              Get.toNamed(BaseRoutes.editBanner, arguments: banner),
+          onDeletePressed: () => controller.confirmDeleteItem(banner),
         ))
       ],
     );
@@ -42,8 +49,9 @@ class BannersRows extends DataTableSource {
   bool get isRowCountApproximate => false;
 
   @override
-  int get rowCount => 10; // Replace with actual row count
+  int get rowCount => controller.filteredItems.length;
 
   @override
-  int get selectedRowCount => 0;
+  int get selectedRowCount =>
+      controller.selectedRows.where((selected) => selected).length;
 }

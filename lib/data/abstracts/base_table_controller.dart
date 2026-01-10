@@ -7,7 +7,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 abstract class EasyRBaseController<T> extends GetxController {
-  RxBool isLoading = true.obs;
+  RxBool isLoading = false.obs;
 
   RxList<T> allItems = <T>[].obs;
   RxList<T> filteredItems = <T>[].obs;
@@ -34,18 +34,17 @@ abstract class EasyRBaseController<T> extends GetxController {
   bool containsSearchQuery(T item, String query);
 
   void fetchData() async {
-    
     try {
       isLoading.value = true;
       List<T> fetchedItems = [];
-      if(allItems.isEmpty) {
+      if (allItems.isEmpty) {
         fetchedItems = await fetchItems();
       }
       allItems.assignAll(fetchedItems);
       filteredItems.assignAll(allItems);
 
-      selectedRows.assignAll(List.generate(allItems.length,(_) => false));
-      if(allItems.isNotEmpty) {
+      selectedRows.assignAll(List.generate(allItems.length, (_) => false));
+      if (allItems.isNotEmpty) {
         isLoading.value = false;
       }
     } catch (e) {
@@ -54,15 +53,19 @@ abstract class EasyRBaseController<T> extends GetxController {
   }
 
   searchQuery(String query) {
-    filteredItems.assignAll(allItems.where((item) => containsSearchQuery(item, query)));
+    filteredItems
+        .assignAll(allItems.where((item) => containsSearchQuery(item, query)));
   }
 
-  void sortByProperty(int sortColumnIndex, bool ascending, Function(T) property ){
+  void sortByProperty(
+      int sortColumnIndex, bool ascending, Function(T) property) {
     this.sortColumnIndex.value = sortColumnIndex;
     sortAscending.value = ascending;
     filteredItems.sort((a, b) {
-      return ascending ? property(a).compareTo(property(b)) : property(b).compareTo(property(a));
-    });    
+      return ascending
+          ? property(a).compareTo(property(b))
+          : property(b).compareTo(property(a));
+    });
   }
 
   void removeItemFromLists(T item) {
@@ -81,10 +84,10 @@ abstract class EasyRBaseController<T> extends GetxController {
 
   void updateItemFromLists(T item) {
     final itemIndex = allItems.indexWhere((i) => i == item);
-    final filteredItemIndex  = filteredItems.indexWhere((i) => i == item);
+    final filteredItemIndex = filteredItems.indexWhere((i) => i == item);
 
-    if(itemIndex != -1) allItems[itemIndex] = item;
-    if(filteredItemIndex != -1) filteredItems[filteredItemIndex] = item;
+    if (itemIndex != -1) allItems[itemIndex] = item;
+    if (filteredItemIndex != -1) filteredItems[filteredItemIndex] = item;
 
     filteredItems.refresh();
     flipToRedrawObx.value = flipToRedrawObx.value ? false : true;

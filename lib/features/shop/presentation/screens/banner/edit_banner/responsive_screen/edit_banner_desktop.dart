@@ -26,9 +26,7 @@ class EditBannerDesktopScreen extends StatelessWidget {
                 breadcrumbItems: [BaseRoutes.banners, 'Edit Banner']),
             const SizedBox(height: EasyRSizes.spaceBtwSections),
 
-            EditBannerForm(
-              banner: banner,
-            ),
+            EditBannerForm(banner: banner),
           ],
         ),
       ),
