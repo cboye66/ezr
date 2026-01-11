@@ -46,7 +46,7 @@ class AppLocalizationsFr extends AppLocalizations {
     String _temp0 = intl.Intl.selectLogic(
       value,
       {
-        '0': 'Aucune marques',
+        '0': 'Aucune marques trouvée.',
         '1': 'Marque',
         'name': 'Nom de la marque',
         'create': 'Créer une marque',
@@ -65,7 +65,7 @@ class AppLocalizationsFr extends AppLocalizations {
     String _temp0 = intl.Intl.selectLogic(
       value,
       {
-        '0': 'Aucune catégorie',
+        '0': 'Aucune catégorie  trouvée.',
         '1': 'Catégorie',
         'name': 'Nom de la catégorie',
         'create': 'Créer une catégorie',
@@ -73,6 +73,38 @@ class AppLocalizationsFr extends AppLocalizations {
         'select2': 'Sélectionner les catégories',
         'new': 'Nouvelle catégorie',
         'update': 'Modifier la catégorie',
+        'other': '$value',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String nSettings(String value) {
+    String _temp0 = intl.Intl.selectLogic(
+      value,
+      {
+        '0': 'Aucun paramètre trouvé',
+        '1': 'Paramètre',
+        'all': 'Paramètres de la boutique',
+        'free': 'Seuil de livraison gratuite',
+        'tax': 'Taux de taxe',
+        'shipping': 'Frais de livraison',
+        'other': '$value',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String nProfiles(String value) {
+    String _temp0 = intl.Intl.selectLogic(
+      value,
+      {
+        '0': 'Aucun profil trouvé',
+        '1': 'Profil',
+        'uname': 'Utilisateur',
+        'status': 'Statut',
         'other': '$value',
       },
     );
@@ -99,6 +131,9 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get name => 'Nom';
+
+  @override
+  String get bizname => 'Nom de la boutique';
 
   @override
   String get searchHere => 'Rechercher ici';

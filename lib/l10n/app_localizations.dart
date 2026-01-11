@@ -128,14 +128,26 @@ abstract class AppLocalizations {
   /// A translation for brands
   ///
   /// In en, this message translates to:
-  /// **'{value, select, 0{No brands} 1{Brand} name{Brand Name} create{Create Brand} select1{Select brand} select2{Select brands} new{New Brand} update{Update Brand} other{{value}}}'**
+  /// **'{value, select, 0{No brands found.} 1{Brand} name{Brand Name} create{Create Brand} select1{Select brand} select2{Select brands} new{New Brand} update{Update Brand} other{{value}}}'**
   String nBrands(String value);
 
   /// A translation for categories
   ///
   /// In en, this message translates to:
-  /// **'{value, select, 0{No categories} 1{Categories} name{Category Name} create{Create Category} select1{Select category} select2{Select categories} new{New Category} update{Update Category} other{{value}}}'**
+  /// **'{value, select, 0{No categories found.} 1{Category} name{Category Name} create{Create Category} select1{Select category} select2{Select categories} new{New Category} update{Update Category} other{{value}}}'**
   String nCategories(String value);
+
+  /// A translation for settings
+  ///
+  /// In en, this message translates to:
+  /// **'{value, select, 0{No settings found} 1{Setting} all{Business settings} free{Free Shipping Threshold} tax{Tax Rate} shipping{Shipping Cost} other{{value}}}'**
+  String nSettings(String value);
+
+  /// A translation for profile
+  ///
+  /// In en, this message translates to:
+  /// **'{value, select, 0{No profile found} 1{Profile} uname{Username} status{Status} other{{value}}}'**
+  String nProfiles(String value);
 
   /// No description provided for @create.
   ///
@@ -178,6 +190,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Name'**
   String get name;
+
+  /// No description provided for @bizname.
+  ///
+  /// In en, this message translates to:
+  /// **'Business Name'**
+  String get bizname;
 
   /// No description provided for @searchHere.
   ///

@@ -1,0 +1,114 @@
+import 'package:easyriz/data/repositories/setting/setting_repository.dart';
+import 'package:easyriz/features/media/controllers/media_controller.dart';
+import 'package:easyriz/features/media/models/image_model.dart';
+import 'package:easyriz/features/personalization/models/settings/setting_model.dart';
+import 'package:easyriz/init_dependencies.dart';
+import 'package:easyriz/l10n/app_localizations.dart';
+import 'package:easyriz/utils/helpers/network_manager.dart';
+import 'package:easyriz/utils/popups/full_screen_loader.dart';
+import 'package:easyriz/utils/popups/loaders.dart';
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+
+class SettingsController extends GetxController {
+
+  static SettingsController get instance => Get.find();
+
+  RxBool loading = false.obs;
+  Rx<SettingsModel> settings = SettingsModel(userId: '').obs;
+
+  final formKey = GlobalKey<FormState>();
+  final businessNameController = TextEditingController();
+  final taxController = TextEditingController();
+  final shippingController = TextEditingController();
+  final freeShippingThresholdController = TextEditingController();
+
+  final settingsRepository = Get.put(SettingsRepository());
+
+  @override
+  void onInit() {
+    fetchSettingDetails();
+    super.onInit();
+  }
+
+  Future<SettingsModel> fetchSettingDetails() async {
+    try {
+      loading.value = true;
+      final settings = await settingsRepository.getSettings();
+      this.settings.value = settings;
+
+      businessNameController.text = settings.businessName;
+      taxController.text = settings.taxRate.toString();
+      shippingController.text = settings.shippingCost.toString();
+      freeShippingThresholdController.text = settings.freeShippingThreshold == null ? ''
+        : settings.freeShippingThreshold.toString();
+
+      loading.value = false;
+      return settings;
+    } catch (e) {
+      EasyRLoaders.errorSnackBar(title: AppLocalizations.of(Get.context!)!.error, message: AppLocalizations.of(Get.context!)!.fetchDataError);
+      return SettingsModel(userId: '');
+    }
+  }
+
+  void updateBusinessLogo() async {
+    try {
+      loading.value = true;
+      final controller = Get.put(MediaController());
+      List<ImageModel>? selectedImages = await controller.selectImagesFromMedia();
+      if(selectedImages !=null && selectedImages.isNotEmpty) {
+        ImageModel selectedImage = selectedImages.first;
+
+        await settingsRepository.updateSettingSpecificValue({'businessLogo': selectedImage.url});
+        settings.value.businessLogo = selectedImage.url;
+        settings.refresh();
+        EasyRLoaders.successSnackBar(title: AppLocalizations.of(Get.context!)!.success, message: AppLocalizations.of(Get.context!)!.updateSuccess);
+      }
+
+      loading.value = false;
+    } catch (e) {
+      loading.value = false;
+      EasyRLoaders.errorSnackBar(title: AppLocalizations.of(Get.context!)!.error, message: AppLocalizations.of(Get.context!)!.updateItemError);
+    }
+  }
+
+  void updateSettingInformation() async {
+    try {
+      loading.value = true;
+
+      final isConnected = await sl<NetworkManager>().isConnected();
+      if(!isConnected) {
+        EasyRFullScreenLoader.stopLoading();
+        return;
+      }
+
+      if(!formKey.currentState!.validate()) {
+        EasyRFullScreenLoader.stopLoading();
+        return;
+      }
+
+      settings.value.businessName = businessNameController.text.trim();
+      settings.value.taxRate = double.tryParse(taxController.text.trim()) ?? 0.0;
+      settings.value.shippingCost = double.tryParse(shippingController.text.trim()) ?? 0.0;
+      settings.value.freeShippingThreshold = double.tryParse(freeShippingThresholdController.text.trim()) ?? 0.0;
+
+      Map<String, dynamic> setting = {
+        "businessName": settings.value.businessName,
+        "taxRate": settings.value.taxRate,
+        "shippingCost": settings.value.shippingCost,
+        "freeShippingThreshold": settings.value.freeShippingThreshold
+      };
+      await settingsRepository.updateSettingSpecificValue(setting);
+
+      settings.refresh();
+
+      loading.value = false;
+      EasyRLoaders.successSnackBar(title: AppLocalizations.of(Get.context!)!.success, message: AppLocalizations.of(Get.context!)!.updateSuccess);
+
+    } catch (e) {
+      loading.value = false;
+      EasyRLoaders.errorSnackBar(title: AppLocalizations.of(Get.context!)!.error, message: AppLocalizations.of(Get.context!)!.updateItemError);
+    }
+  }
+
+}

@@ -39,7 +39,7 @@ class BrandsDesktopScreen extends StatelessWidget {
                     const SizedBox(height: EasyRSizes.spaceBtwSections,),
 
                     Obx(() {
-                        if(controller.isLoading.value) return EasyRAnimationLoaderWidget(animation: EasyRImages.loadingJuggleAnimation, text: 'No brands found', height: 200, width: 200); //const EasyRLoaderAnimation();
+                        if(controller.isLoading.value) return EasyRAnimationLoaderWidget(animation: EasyRImages.loadingJuggleAnimation, text: AppLocalizations.of(context)!.nBrands('0'), height: 200, width: 200); //const EasyRLoaderAnimation();
                         return const BrandTable();
                       }
                     ),
