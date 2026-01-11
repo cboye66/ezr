@@ -1,9 +1,12 @@
 import 'package:easyriz/common/widgets/containers/rounded_container.dart';
+import 'package:easyriz/features/personalization/controllers/settings/setting_controller.dart';
+import 'package:easyriz/init_dependencies.dart';
+import 'package:easyriz/l10n/app_localizations.dart';
 import 'package:easyriz/utils/constants/sizes.dart';
 import 'package:easyriz/utils/device/device_utility.dart';
-import 'package:easyriz/utils/helpers/helper_functions.dart';
 import 'package:easyriz/utils/validators/validation.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'package:iconsax/iconsax.dart';
 
 class SettingsForm extends StatelessWidget {
@@ -11,6 +14,9 @@ class SettingsForm extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    //final controller = Get.put(SettingsController());
+    //final controller =  SettingsController.instance;
+    final controller = sl<SettingsController>();
     return Column(
       children: [
         EasyRoundedContainer(
@@ -18,16 +24,18 @@ class SettingsForm extends StatelessWidget {
           child: Column(
             children: [
               Form(
+                key: controller.formKey,
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text('App Settings', style: Theme.of(context).textTheme.headlineSmall),
+                    Text(AppLocalizations.of(context)!.nSettings('all'), style: Theme.of(context).textTheme.headlineSmall),
                     const SizedBox(height: EasyRSizes.spaceBtwItems),
                     TextFormField(
-                      decoration: const InputDecoration(
-                        hintText: 'App Name',
-                        label: Text('App Name'),
-                        prefixIcon: Icon(Iconsax.user),
+                      controller: controller.businessNameController,
+                      decoration: InputDecoration(
+                        hintText: AppLocalizations.of(context)!.bizname,
+                        label: Text(AppLocalizations.of(context)!.bizname),
+                        prefixIcon: const Icon(Iconsax.tag),
                       ),
                       validator: (value) => EasyRValidator.validateEmptyText('App Name', value),
                     ),
@@ -36,11 +44,12 @@ class SettingsForm extends StatelessWidget {
                       children: [
                         Expanded(
                           child: TextFormField(
-                            decoration: const InputDecoration(
-                              hintText: 'Tax Rate',
-                              label: Text('Tax Rate (%)'),
+                            controller: controller.taxController,
+                            decoration: InputDecoration(
+                              hintText: AppLocalizations.of(context)!.nSettings("tax"),
+                              label: Text( '${AppLocalizations.of(context)!.nSettings("tax")} (%)'),
                               //enabled: false,
-                              prefixIcon: Icon(Iconsax.user),
+                              prefixIcon: const Icon(Iconsax.percentage_circle),
                             ),
                             validator: (value) => EasyRValidator.validateEmptyText('Tax Rate', value),
                           ),
@@ -49,10 +58,11 @@ class SettingsForm extends StatelessWidget {
               
                         Expanded(
                           child: TextFormField(
-                            decoration: const InputDecoration(
-                              hintText: 'Shipping Cost',
-                              label: Text('Shipping Cost'),
-                              prefixIcon: Icon(Iconsax.forward),
+                            controller: controller.shippingController,
+                            decoration: InputDecoration(
+                              hintText: AppLocalizations.of(context)!.nSettings("shipping"),
+                              label: Text(AppLocalizations.of(context)!.nSettings("shipping")),
+                              prefixIcon: const Icon(Iconsax.ship),
                               enabled: false,
                             ),
                             validator: (value) => EasyRValidator.validateEmptyText('Shipping Cost', value),
@@ -62,45 +72,49 @@ class SettingsForm extends StatelessWidget {
                         
                         Expanded(
                           child: TextFormField(
-                            decoration: const InputDecoration(
-                              hintText: 'Phone Number',
-                              label: Text('Phone Number'),
-                              prefixIcon: Icon(Iconsax.call),
+                            controller: controller.freeShippingThresholdController,
+                            decoration: InputDecoration(
+                              hintText: AppLocalizations.of(context)!.nSettings("free"),
+                              label: Text(AppLocalizations.of(context)!.nSettings("free")),
+                              prefixIcon: const Icon(Iconsax.maximize),
                               //enabled: false
                             ),
-                            validator: (value) => EasyRValidator.validateEmptyText('Phone Number', value),
+                            validator: (value) => EasyRValidator.validateEmptyText('Free Shipping Threshold', value),
                           ),
                         ),
                       ],
-                    ) : SizedBox.shrink(),
+                    ) : const SizedBox.shrink(),
                     EasyRDeviceUtils.isMobileScreen(context) ?
                       TextFormField(
-                        decoration: const InputDecoration(
-                          hintText: 'Tax Rate',
-                          label: Text('Tax Rate (%)'),
+                        controller: controller.taxController,
+                        decoration: InputDecoration(
+                          hintText: AppLocalizations.of(context)!.nSettings("tax"),
+                          label: Text( '${AppLocalizations.of(context)!.nSettings("tax")} (%)'),
                           //enabled: false,
-                          prefixIcon: Icon(Iconsax.user),
+                          prefixIcon: const Icon(Iconsax.percentage_circle),
                         ),
                         validator: (value) => EasyRValidator.validateEmptyText('Tax Rate', value),
                       ) : const SizedBox.shrink(),
                     const SizedBox(height: EasyRSizes.spaceBtwInputFields),
                     EasyRDeviceUtils.isMobileScreen(context) ?
                       TextFormField(
-                        decoration: const InputDecoration(
-                          hintText: 'Shipping Cost',
-                          label: Text('Shipping Cost'),
-                          prefixIcon: Icon(Iconsax.forward),
-                          enabled: false,
+                        controller: controller.shippingController,
+                        decoration: InputDecoration(
+                          hintText: AppLocalizations.of(context)!.nSettings("shipping"),
+                          label: Text(AppLocalizations.of(context)!.nSettings("shipping")),
+                          prefixIcon: const Icon(Iconsax.ship),
+                          //enabled: false,
                         ),
                         validator: (value) => EasyRValidator.validateEmptyText('Shipping Cost', value),
                       ) : const SizedBox.shrink(),
                     const SizedBox(height: EasyRSizes.spaceBtwInputFields),
                     EasyRDeviceUtils.isMobileScreen(context) ?
                       TextFormField(
-                        decoration: const InputDecoration(
-                          hintText: 'Phone Number',
-                          label: Text('Phone Number'),
-                          prefixIcon: Icon(Iconsax.call),
+                        controller: controller.freeShippingThresholdController,
+                        decoration: InputDecoration(
+                          hintText: AppLocalizations.of(context)!.nSettings("free"),
+                          label: Text(AppLocalizations.of(context)!.nSettings("free")),
+                          prefixIcon: const Icon(Iconsax.maximize),
                           //enabled: false
                         ),
                         validator: (value) => EasyRValidator.validateEmptyText('Phone Number', value),
@@ -108,11 +122,13 @@ class SettingsForm extends StatelessWidget {
                     const SizedBox(height: EasyRSizes.spaceBtwInputFields),
                     SizedBox(
                       width: double.infinity,
-                      child: ElevatedButton(
-                        onPressed: () {
-                          // Handle form submission
-                        },
-                        child: const Text('Update Settings'),
+                      child: Obx(
+                        () => ElevatedButton(
+                          onPressed: () {
+                            controller.loading.value ? () {} : controller.updateSettingInformation();
+                          },
+                          child: controller.loading.value ? const CircularProgressIndicator(color: Colors.white, strokeWidth: 2) : Text(AppLocalizations.of(context)!.save),
+                        ),
                       ),
                     ),                       
                   ],

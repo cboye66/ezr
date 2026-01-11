@@ -1,6 +1,7 @@
 import 'package:easyriz/common/widgets/breadcrumbs/breadcrumbs_with_header.dart';
 import 'package:easyriz/features/personalization/screens/settings/widgets/settings_form.dart';
 import 'package:easyriz/features/personalization/screens/settings/widgets/settings_image_meta.dart';
+import 'package:easyriz/l10n/app_localizations.dart';
 import 'package:easyriz/utils/constants/sizes.dart';
 import 'package:flutter/material.dart';
 
@@ -9,18 +10,21 @@ class SettingsMobileScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const Scaffold(
+    return Scaffold(
       body: SingleChildScrollView(
         child: Padding(
-          padding: EdgeInsets.all(EasyRSizes.defaultSpace),
+          padding: const EdgeInsets.all(EasyRSizes.defaultSpace),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               // Add your desktop profile screen widgets here
-              EasyRBreadcrumbsWithHeader(heading: 'Settings', breadcrumbItems: ['Settings']),
-              SizedBox(height: EasyRSizes.spaceBtwSections),
+              EasyRBreadcrumbsWithHeader(
+                heading: AppLocalizations.of(context)!.nSideBarItems('settings'), 
+                breadcrumbItems: [AppLocalizations.of(context)!.nSideBarItems('settings')]
+              ),
+              const SizedBox(height: EasyRSizes.spaceBtwSections),
 
-              Column(
+              const Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   SettingsImageAndMeta(),

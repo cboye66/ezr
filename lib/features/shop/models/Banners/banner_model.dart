@@ -43,7 +43,6 @@ class BannerModel {
   }
 
   Map<String, dynamic> toMapWithId() {
-    print('$imageUrl, $targetScreen, $active,');
     return <String, dynamic>{
       'id': id,
       'imageUrl': imageUrl,

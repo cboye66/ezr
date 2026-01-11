@@ -1,3 +1,5 @@
+import 'package:easyriz/features/personalization/controllers/profiles/profile_controller.dart';
+import 'package:easyriz/features/personalization/controllers/settings/setting_controller.dart';
 import 'package:easyriz/routes/auth_middleware.dart';
 import 'package:easyriz/utils/helpers/network_manager.dart';
 import 'package:get_it/get_it.dart';
@@ -43,5 +45,7 @@ void _initAuth() async {
 
 void _initUtils() async {
   sl
-  .registerLazySingleton(() => NetworkManager());
+  ..registerLazySingleton(() => NetworkManager())
+  .. registerLazySingleton(() => ProfilesController())
+  ..registerLazySingleton(() => SettingsController());
 }

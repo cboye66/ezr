@@ -1,5 +1,6 @@
 import 'dart:typed_data';
 
+import 'package:easyriz/common/widgets/containers/circular_container.dart';
 import 'package:easyriz/common/widgets/icons/t_circular_icon.dart';
 import 'package:easyriz/utils/constants/colors.dart';
 import 'package:easyriz/utils/constants/enums.dart';
@@ -25,7 +26,10 @@ class EasyRImageUploader extends StatelessWidget {
     this.bottom = 0,
     this.right,
     this.left = 0,
+    this.loading = false
   });
+
+  final bool loading;
 
   /// Whether to display the image in a circular shape
   final bool circular;
@@ -91,13 +95,19 @@ class EasyRImageUploader extends StatelessWidget {
           left: left,
           right: right,
           bottom: bottom,
-          child: EasyRCircularIcon(
-            icon: icon,
-            size: EasyRSizes.md,
-            color: Colors.white,
-            onPressed: onIconButtonPressed,
-            backgroundColor: EasyRColors.primary.withValues( alpha: 0.9),
-          ),
+          child: loading ? 
+            const EasyRCircularContainer(
+              width: EasyRSizes.xl,
+              height: EasyRSizes.xl,
+              child: CircularProgressIndicator(strokeWidth: 2, backgroundColor: EasyRColors.primary, color: EasyRColors.white),
+            )
+            : EasyRCircularIcon(
+              icon: icon,
+              size: EasyRSizes.md,
+              color: Colors.white,
+              onPressed: onIconButtonPressed,
+              backgroundColor: EasyRColors.primary.withValues( alpha: 0.9),
+            ),
         )
       ],
     );

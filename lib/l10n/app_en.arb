@@ -16,7 +16,7 @@
     }
   },  
 
-  "nBrands": "{value, select, 0{No brands} 1{Brand} name{Brand Name} create{Create Brand} select1{Select brand} select2{Select brands} new{New Brand} update{Update Brand} other{{value}}}",
+  "nBrands": "{value, select, 0{No brands found.} 1{Brand} name{Brand Name} create{Create Brand} select1{Select brand} select2{Select brands} new{New Brand} update{Update Brand} other{{value}}}",
   "@nBrands": {
     "description": "A translation for brands",
     "placeholders": {
@@ -26,7 +26,7 @@
     }
   },
 
-  "nCategories": "{value, select, 0{No categories} 1{Categories} name{Category Name} create{Create Category} select1{Select category} select2{Select categories} new{New Category} update{Update Category} other{{value}}}",
+  "nCategories": "{value, select, 0{No categories found.} 1{Category} name{Category Name} create{Create Category} select1{Select category} select2{Select categories} new{New Category} update{Update Category} other{{value}}}",
   "@nCategories": {
     "description": "A translation for categories",
     "placeholders": {
@@ -35,7 +35,27 @@
       }
     }
   },
-  
+
+  "nSettings": "{value, select, 0{No settings found} 1{Setting} all{Business settings} free{Free Shipping Threshold} tax{Tax Rate} shipping{Shipping Cost} other{{value}}}",
+  "@nSettings": {
+    "description": "A translation for settings",
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+
+  "nProfiles": "{value, select, 0{No profile found} 1{Profile} uname{Username} status{Status} other{{value}}}",
+  "@nProfiles": {
+    "description": "A translation for profile",
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },  
+
   "create": "Create",
   "cancel": "Cancel",
   "confirm": "Confirm",
@@ -43,6 +63,7 @@
   "update": "Update",
   "featured": "Featured",
   "name": "Name",
+  "bizname": "Business Name",
   "searchHere": "Search here",
   "error": "Error",
   "success": "Success",
