@@ -10,6 +10,8 @@ import 'package:easyriz/utils/constants/sizes.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import '../../../../../../../l10n/app_localizations.dart';
+
 class CustomerDesktopScreen extends StatelessWidget {
   const CustomerDesktopScreen({super.key});
 
@@ -18,40 +20,40 @@ class CustomerDesktopScreen extends StatelessWidget {
     final controller = Get.put(CustomerController());
     return Scaffold(
       body: SingleChildScrollView(
-        child: Padding (
-          padding: const EdgeInsets.all(EasyRSizes.defaultSpace),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              const EasyRBreadcrumbsWithHeader(heading: 'Customers', breadcrumbItems: ['Customers']),
-              const SizedBox(height: EasyRSizes.spaceBtwSections),
-
-              EasyRoundedContainer(
-                child: Column(
-                  children: [
-                    EasyRTableHeader(
-                      showLeftWidget: false,
-                      searchTextController: controller.searchTextController,
-                      searchOnChanged: (query) => controller.searchQuery(query),
-                    ),
-
-                    SizedBox(height: EasyRSizes.spaceBtwItems,),
-
-                    
-                    Obx( 
-                      () { 
-                        if(controller.isLoading.value) return const EasyRLoaderAnimation();
+          child: Padding(
+              padding: const EdgeInsets.all(EasyRSizes.defaultSpace),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  EasyRBreadcrumbsWithHeader(
+                      heading: AppLocalizations.of(context)!
+                          .nSideBarItems('customers'),
+                      breadcrumbItems: [
+                        AppLocalizations.of(context)!.nSideBarItems('customers')
+                      ]),
+                  const SizedBox(height: EasyRSizes.spaceBtwSections),
+                  EasyRoundedContainer(
+                      child: Column(
+                    children: [
+                      EasyRTableHeader(
+                        showLeftWidget: false,
+                        searchTextController: controller.searchTextController,
+                        searchOnChanged: (query) =>
+                            controller.searchQuery(query),
+                      ),
+                      SizedBox(
+                        height: EasyRSizes.spaceBtwItems,
+                      ),
+                      Obx(() {
+                        if (controller.isLoading.value)
+                          return const EasyRLoaderAnimation();
 
                         return const CustomerTable();
-                      }
-                    )                    
-                  ],
-                )
-              )
-            ],
-          )
-        )
-      ),
+                      })
+                    ],
+                  ))
+                ],
+              ))),
     );
   }
 }

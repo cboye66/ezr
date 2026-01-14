@@ -8,6 +8,7 @@ import 'package:easyriz/utils/constants/sizes.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import '../../../../../../../l10n/app_localizations.dart';
 import '../../../../../../../utils/constants/image_strings.dart';
 import '../../../../../models/banners/banner_model.dart';
 
@@ -33,7 +34,7 @@ class EditBannerForm extends StatelessWidget {
             const SizedBox(
               height: EasyRSizes.sm,
             ),
-            const Text('Edit Banner'),
+            Text(AppLocalizations.of(context)!.nBanners('update')),
             const SizedBox(
               height: EasyRSizes.spaceBtwSections,
             ),
@@ -57,7 +58,7 @@ class EditBannerForm extends StatelessWidget {
                 const SizedBox(height: EasyRSizes.spaceBtwItems),
                 TextButton(
                     onPressed: () => controller.pickImage(),
-                    child: const Text('Select Image')),
+                    child: Text(AppLocalizations.of(context)!.nBanners('image'))),
                 const SizedBox(height: EasyRSizes.spaceBtwInputFields),
                 Text('Make your Banner active or inactive',
                     style: Theme.of(context).textTheme.bodyMedium),
@@ -67,7 +68,7 @@ class EditBannerForm extends StatelessWidget {
                       onChanged: (value) {
                         controller.isActive.value = value ?? false;
                       },
-                      child: const Text('Active')),
+                      child: Text(AppLocalizations.of(context)!.nBanners('active'))),
                 ),
                 const SizedBox(height: EasyRSizes.spaceBtwInputFields),
                 Obx(() {
@@ -92,7 +93,7 @@ class EditBannerForm extends StatelessWidget {
                       controller.updateBanner(banner);
                       Get.back();
                     },
-                    child: const Text('Update Banner'),
+                    child: Text(AppLocalizations.of(context)!.nBanners('update')),
                   ),
                 ),
                 const SizedBox(height: EasyRSizes.spaceBtwInputFields * 2),

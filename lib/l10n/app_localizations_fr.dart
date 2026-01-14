@@ -61,6 +61,31 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String nBanners(String value) {
+    String _temp0 = intl.Intl.selectLogic(
+      value,
+      {
+        '0': 'Aucune bannière trouvée.',
+        '1': 'Bannière',
+        'name': 'Nom de la bannière',
+        'title': 'Titre de la bannière',
+        'create': 'Créer une bannière',
+        'select1': 'Sélectionner la bannière',
+        'select2': 'Sélectionner les bannières',
+        'new': 'Nouvelle bannière',
+        'update': 'Modifier la bannière',
+        'image': 'Image de la bannière',
+        'url': 'URL cible',
+        'active': 'Actif',
+        'startDate': 'Date de début',
+        'endDate': 'Date de fin',
+        'other': '$value',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
   String nCategories(String value) {
     String _temp0 = intl.Intl.selectLogic(
       value,
@@ -73,6 +98,61 @@ class AppLocalizationsFr extends AppLocalizations {
         'select2': 'Sélectionner les catégories',
         'new': 'Nouvelle catégorie',
         'update': 'Modifier la catégorie',
+        'other': '$value',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String nOrders(String value) {
+    String _temp0 = intl.Intl.selectLogic(
+      value,
+      {
+        '0': 'Aucune commande trouvée.',
+        '1': 'Commande',
+        'number': 'Numéro de commande',
+        'create': 'Créer une commande',
+        'select1': 'Sélectionner la commande',
+        'select2': 'Sélectionner les commandes',
+        'new': 'Nouvelle commande',
+        'update': 'Modifier la commande',
+        'orderStatus': 'Statut de la commande',
+        'orderDate': 'Date de commande',
+        'orderTotal': 'Total de la commande',
+        'customer': 'Client',
+        'items': 'Articles',
+        'pending': 'En attente',
+        'processing': 'En traitement',
+        'shipped': 'Expédié',
+        'delivered': 'Livré',
+        'cancelled': 'Annulé',
+        'other': '$value',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String nCustomers(String value) {
+    String _temp0 = intl.Intl.selectLogic(
+      value,
+      {
+        '0': 'Aucun client trouvé.',
+        '1': 'Client',
+        'name': 'Nom du client',
+        'email': 'Courriel',
+        'phone': 'Téléphone',
+        'address': 'Adresse',
+        'create': 'Créer un client',
+        'select1': 'Sélectionner le client',
+        'select2': 'Sélectionner les clients',
+        'new': 'Nouveau client',
+        'update': 'Modifier le client',
+        'details': 'Détails du client',
+        'contact': 'Coordonnées',
+        'shipping': 'Adresse de livraison',
+        'billing': 'Adresse de facturation',
         'other': '$value',
       },
     );

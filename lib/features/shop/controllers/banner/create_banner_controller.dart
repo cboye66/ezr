@@ -57,11 +57,10 @@ class CreateBannerController extends GetxController {
 
       EasyRFullScreenLoader.stopLoading();
 
-      EasyRLoaders.successSnackBar(
-          title: 'Congratulations', message: 'Banner created successfully');
+      EasyRLoaders.successSnackBar(title: 'success', message: 'createSuccess');
     } catch (e) {
       EasyRFullScreenLoader.stopLoading();
-      EasyRLoaders.errorSnackBar(title: 'Oh Snap!', message: e.toString());
+      EasyRLoaders.errorSnackBar(title: 'error', message: e.toString());
     }
   }
 }

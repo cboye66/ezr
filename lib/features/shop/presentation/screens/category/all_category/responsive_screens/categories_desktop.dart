@@ -10,6 +10,8 @@ import 'package:flutter/material.dart';
 import 'package:easyriz/utils/constants/sizes.dart';
 import 'package:get/get.dart';
 
+import '../../../../../../../l10n/app_localizations.dart';
+
 class CategoriesDesktopScreen extends StatelessWidget {
   const CategoriesDesktopScreen({super.key});
 
@@ -22,8 +24,12 @@ class CategoriesDesktopScreen extends StatelessWidget {
           padding: const EdgeInsets.all(EasyRSizes.defaultSpace),
           child:
               Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            const EasyRBreadcrumbsWithHeader(
-                heading: 'Categories', breadcrumbItems: ['Categories']),
+            EasyRBreadcrumbsWithHeader(
+                heading:
+                    AppLocalizations.of(context)!.nSideBarItems('categories'),
+                breadcrumbItems: [
+                  AppLocalizations.of(context)!.nSideBarItems('categories')
+                ]),
             const SizedBox(height: EasyRSizes.spaceBtwSections),
 
             // The table layout for categories
@@ -31,7 +37,8 @@ class CategoriesDesktopScreen extends StatelessWidget {
               child: Column(
                 children: [
                   EasyRTableHeader(
-                    buttonText: 'New Category',
+                    buttonText:
+                        AppLocalizations.of(context)!.nCategories('new'),
                     onPressed: () => Get.toNamed(BaseRoutes.createCategory),
                     searchTextController: controller.searchTextController,
                     searchOnChanged: (query) => controller.searchQuery(query),
@@ -41,12 +48,15 @@ class CategoriesDesktopScreen extends StatelessWidget {
                   ),
 
                   // Example Tables rows
-                  Obx( 
-                    () { 
-                      if(controller.isLoading.value) return EasyRAnimationLoaderWidget(animation: EasyRImages.packageAnimation, text: 'No categories found', height: 200, width: 200); //const EasyRLoaderAnimation();
-                      return const CategoryTable();
-                    }
-                  ) // Add const here
+                  Obx(() {
+                    if (controller.isLoading.value)
+                      return EasyRAnimationLoaderWidget(
+                          animation: EasyRImages.packageAnimation,
+                          text: 'No categories found',
+                          height: 200,
+                          width: 200); //const EasyRLoaderAnimation();
+                    return const CategoryTable();
+                  }) // Add const here
                 ],
               ),
             )

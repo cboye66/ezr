@@ -9,6 +9,8 @@ import 'package:easyriz/utils/constants/sizes.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import '../../../../../../../l10n/app_localizations.dart';
+
 class CustomerDetailsDesktopScreen extends StatelessWidget {
   const CustomerDetailsDesktopScreen({super.key, required this.customer});
 
@@ -19,38 +21,36 @@ class CustomerDetailsDesktopScreen extends StatelessWidget {
     final controller = Get.put(CustomerDetailController());
     controller.customer.value = customer;
     return Scaffold(
-      body: SingleChildScrollView(
-        child: Padding(
-          padding: EdgeInsets.all(EasyRSizes.defaultSpace),
-          child: Column(
-            children: [
-              EasyRBreadcrumbsWithHeader(
-                heading: customer.fullName, breadcrumbItems: const [BaseRoutes.customers, 'Details']),
-            
-              const SizedBox(height: EasyRSizes.spaceBtwSections,),
-
-              Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Expanded(
-                    child: Column(
-                      children: [
-                        CustomerInfo(customer: customer),
-                        const SizedBox(height: EasyRSizes.spaceBtwSections),
-
-                        const ShippingAddress(),
-                      ],
-                    )
-
+        body: SingleChildScrollView(
+            child: Padding(
+                padding: EdgeInsets.all(EasyRSizes.defaultSpace),
+                child: Column(children: [
+                  EasyRBreadcrumbsWithHeader(
+                      heading: customer.fullName,
+                      breadcrumbItems: [
+                        BaseRoutes.customers,
+                        AppLocalizations.of(context)!.nCustomers('details')
+                      ]),
+                  const SizedBox(
+                    height: EasyRSizes.spaceBtwSections,
                   ),
-                  const SizedBox(width: EasyRSizes.spaceBtwSections,),
-                  const Expanded(flex: 2, child: CustomerOrders())
-                ],
-              ),
-            ]
-          )
-        )
-      )
-    );
+                  Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Expanded(
+                          child: Column(
+                        children: [
+                          CustomerInfo(customer: customer),
+                          const SizedBox(height: EasyRSizes.spaceBtwSections),
+                          const ShippingAddress(),
+                        ],
+                      )),
+                      const SizedBox(
+                        width: EasyRSizes.spaceBtwSections,
+                      ),
+                      const Expanded(flex: 2, child: CustomerOrders())
+                    ],
+                  ),
+                ]))));
   }
 }

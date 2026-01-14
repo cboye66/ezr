@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:data_table_2/data_table_2.dart';
 import 'package:get/get.dart';
 
+import '../../../../../../../l10n/app_localizations.dart';
 import '../../../../../controllers/banner/banner_controller.dart';
 
 class BannersTable extends StatelessWidget {
@@ -23,11 +24,11 @@ class BannersTable extends StatelessWidget {
           dataRowHeight: 110,
           sortAscending: controller.sortAscending.value,
           sortColumnIndex: controller.sortColumnIndex.value,
-          columns: const [
-            DataColumn2(label: Text('Banner Title')),
-            DataColumn2(label: Text('Redirect Screen')),
-            DataColumn2(label: Text('Active')),
-            DataColumn2(label: Text('Actions'), fixedWidth: 110),
+          columns: [
+            DataColumn2(label: Text(AppLocalizations.of(context)!.nBanners('title'))),
+            DataColumn2(label: Text(AppLocalizations.of(context)!.nBanners('url'))),
+            DataColumn2(label: Text(AppLocalizations.of(context)!.nBanners('active'))),
+            const DataColumn2(label: Text('Actions'), fixedWidth: 110),
           ],
           source: BannersRows(),
         );

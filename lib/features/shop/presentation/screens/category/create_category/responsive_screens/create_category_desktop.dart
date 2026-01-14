@@ -4,23 +4,30 @@ import 'package:easyriz/routes/base_routes.dart';
 import 'package:easyriz/utils/constants/sizes.dart';
 import 'package:flutter/material.dart';
 
+import '../../../../../../../l10n/app_localizations.dart';
+
 class CreateCategoryDesktopScreen extends StatelessWidget {
   const CreateCategoryDesktopScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return const Scaffold(
+    return Scaffold(
       body: SingleChildScrollView(
         child: Padding(
-          padding: EdgeInsets.all(EasyRSizes.defaultSpace),
+          padding: const EdgeInsets.all(EasyRSizes.defaultSpace),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              EasyRBreadcrumbsWithHeader(heading: 'Create Category', breadcrumbItems: [BaseRoutes.categories, 'Create Category']),
-              SizedBox(height: EasyRSizes.spaceBtwSections),
+              EasyRBreadcrumbsWithHeader(
+                  heading: AppLocalizations.of(context)!.nCategories('create'),
+                  breadcrumbItems: [
+                    BaseRoutes.categories,
+                    AppLocalizations.of(context)!.nCategories('create')
+                  ]),
+              const SizedBox(height: EasyRSizes.spaceBtwSections),
 
               // Form for Creating Category
-              CreateCategoryForm(),
+              const CreateCategoryForm(),
             ],
           ),
         ),

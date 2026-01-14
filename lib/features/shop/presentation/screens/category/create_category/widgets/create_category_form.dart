@@ -11,12 +11,13 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:iconsax/iconsax.dart';
 
+import '../../../../../../../l10n/app_localizations.dart';
+
 class CreateCategoryForm extends StatelessWidget {
   const CreateCategoryForm({super.key});
 
   @override
   Widget build(BuildContext context) {
-
     final createController = Get.put(CreateCategoryController());
     final categoryController = Get.put(CategoryController());
 
@@ -29,64 +30,71 @@ class CreateCategoryForm extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             const SizedBox(height: EasyRSizes.sm),
-            Text('Create New Category',
+            Text(AppLocalizations.of(context)!.nCategories('create'),
                 style: Theme.of(context).textTheme.headlineMedium),
             const SizedBox(height: EasyRSizes.spaceBtwSections),
             TextFormField(
               controller: createController.name,
-              validator: (value) =>
-                  EasyRValidator.validateEmptyText('Name', value),
-              decoration: const InputDecoration(
-                labelText: 'Category Name',
-                prefixIcon: Icon(Iconsax.category),
+              validator: (value) => EasyRValidator.validateEmptyText(
+                  AppLocalizations.of(context)!.name, value),
+              decoration: InputDecoration(
+                labelText: AppLocalizations.of(context)!.nCategories('name'),
+                prefixIcon: const Icon(Iconsax.category),
               ),
             ),
             const SizedBox(height: EasyRSizes.spaceBtwInputFields),
             Obx(
-              () => categoryController.isLoading.value ? const EasyRShimmerEffect(width: double.infinity, height: 55)
-              : DropdownButtonFormField(
-                decoration: const InputDecoration(
-                  hintText: 'Parent Category',
-                  labelText: 'Parent Category',
-                  prefixIcon: Icon(Iconsax.bezier),
-                ),
-                onChanged: (newValue) => createController.selectedParent.value = newValue!,
-                items: categoryController.allItems.map(
-                  (item) => DropdownMenuItem(
-                      value: item,
-                      child: Row(
-                        crossAxisAlignment: CrossAxisAlignment.end,
-                        children: [ Text(item.name) ],
-                      )
-                    )
-                ).toList()
-              ),
+              () => categoryController.isLoading.value
+                  ? const EasyRShimmerEffect(width: double.infinity, height: 55)
+                  : DropdownButtonFormField(
+                      decoration: const InputDecoration(
+                        hintText: 'Parent Category',
+                        labelText: 'Parent Category',
+                        prefixIcon: Icon(Iconsax.bezier),
+                      ),
+                      onChanged: (newValue) =>
+                          createController.selectedParent.value = newValue!,
+                      items: categoryController.allItems
+                          .map((item) => DropdownMenuItem(
+                              value: item,
+                              child: Row(
+                                crossAxisAlignment: CrossAxisAlignment.end,
+                                children: [Text(item.name)],
+                              )))
+                          .toList()),
             ),
             const SizedBox(height: EasyRSizes.spaceBtwInputFields),
             Obx(
               () => EasyRImageUploader(
                 width: 80,
                 height: 80,
-                image: createController.imageURL.value.isNotEmpty ? createController.imageURL.value : EasyRImages.defaultImage,
-                imageType: createController.imageURL.value.isNotEmpty ? ImageType.network : ImageType.asset,
+                image: createController.imageURL.value.isNotEmpty
+                    ? createController.imageURL.value
+                    : EasyRImages.defaultImage,
+                imageType: createController.imageURL.value.isNotEmpty
+                    ? ImageType.network
+                    : ImageType.asset,
                 onIconButtonPressed: () => createController.pickImage(),
               ),
             ),
             const SizedBox(height: EasyRSizes.spaceBtwInputFields),
-
             Obx(
               () => CheckboxMenuButton(
-                value: createController.isFeatured.value, 
-                onChanged: (value) => createController.isFeatured.value = value ?? false, 
-                child: const Text('Featured')
-              ),
+                  value: createController.isFeatured.value,
+                  onChanged: (value) =>
+                      createController.isFeatured.value = value ?? false,
+                  child: Text(AppLocalizations.of(context)!.featured)),
             ),
             const SizedBox(height: EasyRSizes.spaceBtwInputFields),
             SizedBox(
               width: double.infinity,
               child: ElevatedButton(
-                  onPressed: () { createController.createCategory(); Get.back();},
-                  child: const Text('Create Category')),
+                  onPressed: () {
+                    createController.createCategory();
+                    Get.back();
+                  },
+                  child: Text(
+                      AppLocalizations.of(context)!.nCategories('create'))),
             ),
           ],
         ),

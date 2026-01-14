@@ -21,24 +21,28 @@ class CreateCategoryController extends GetxController {
   final name = TextEditingController();
   final formKey = GlobalKey<FormState>();
 
-
-
   Future<void> createCategory() async {
     try {
       EasyRFullScreenLoader.popUpCircular();
       final isConnected = await sl<NetworkManager>().isConnected();
 
-      if(!isConnected) {
+      if (!isConnected) {
         EasyRFullScreenLoader.stopLoading();
         return;
       }
 
-      if(!formKey.currentState!.validate()) {
+      if (!formKey.currentState!.validate()) {
         EasyRFullScreenLoader.stopLoading();
         return;
       }
 
-      final category = CategoryModel(id: '', image: imageURL.value, name: name.text.trim(), createdAt: DateTime.now(), isFeatured: isFeatured.value, parentId: selectedParent.value.id);
+      final category = CategoryModel(
+          id: '',
+          image: imageURL.value,
+          name: name.text.trim(),
+          createdAt: DateTime.now(),
+          isFeatured: isFeatured.value,
+          parentId: selectedParent.value.id);
 
       category.id = await CategoryRepository.instance.createCategory(category);
 
@@ -48,10 +52,10 @@ class CreateCategoryController extends GetxController {
 
       EasyRFullScreenLoader.stopLoading();
 
-      EasyRLoaders.successSnackBar(title: 'Success', message: 'New category successfully added');
+      EasyRLoaders.successSnackBar(title: 'success', message: 'createSuccess');
     } catch (e) {
       EasyRFullScreenLoader.stopLoading();
-      EasyRLoaders.errorSnackBar(title: 'Oh No!', message: 'Create new category failed. ${e.toString()}');
+      EasyRLoaders.errorSnackBar(title: 'error', message: e.toString());
     }
   }
 
@@ -60,7 +64,7 @@ class CreateCategoryController extends GetxController {
 
     List<ImageModel>? selectedImages = await controller.selectImagesFromMedia();
 
-    if(selectedImages != null && selectedImages.isNotEmpty) {
+    if (selectedImages != null && selectedImages.isNotEmpty) {
       ImageModel selectedImage = selectedImages.first;
 
       imageURL.value = selectedImage.url;
@@ -74,5 +78,4 @@ class CreateCategoryController extends GetxController {
     name.clear();
     imageURL.value = '';
   }
-
 }
