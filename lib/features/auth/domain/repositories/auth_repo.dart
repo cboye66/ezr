@@ -14,7 +14,12 @@ abstract interface class AuthRepo {
     required String email, 
     required String password,
   });
-  
+
+  Future<Either<Failure, UserEntity>> otpVerify ({
+    required String email, 
+    required String otpCode,
+  });
+
   Future<Either<Failure, void>> signingOut();
   Future<Either<Failure, UserEntity>> currentUser();
 }

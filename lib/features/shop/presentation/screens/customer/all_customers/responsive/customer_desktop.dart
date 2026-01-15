@@ -1,11 +1,9 @@
 import 'package:easyriz/common/widgets/breadcrumbs/breadcrumbs_with_header.dart';
 import 'package:easyriz/common/widgets/containers/rounded_container.dart';
 import 'package:easyriz/common/widgets/data_table/table_header.dart';
-import 'package:easyriz/common/widgets/loaders/animation_loader.dart';
 import 'package:easyriz/common/widgets/loaders/loader_animation.dart';
 import 'package:easyriz/features/shop/controllers/user/user_controller.dart';
 import 'package:easyriz/features/shop/presentation/screens/customer/all_customers/table/customer_table.dart';
-import 'package:easyriz/utils/constants/image_strings.dart';
 import 'package:easyriz/utils/constants/sizes.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';

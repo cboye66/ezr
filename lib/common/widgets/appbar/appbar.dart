@@ -33,6 +33,7 @@ class EasyRAppBar extends StatelessWidget implements PreferredSizeWidget {
   Widget build(BuildContext context) {
     final dark = EasyRHelperFunctions.isDarkMode(context);
     return AppBar(
+      backgroundColor: Colors.transparent,
       automaticallyImplyLeading: false,
       leading: showBackArrow
           ? IconButton(onPressed: () => Get.back(), icon: Icon(Iconsax.arrow_left, color: dark ? EasyRColors.white : EasyRColors.dark))

@@ -1,5 +1,4 @@
 import 'dart:io';
-import 'dart:typed_data';
 import 'package:easyriz/common/widgets/loaders/circular_loader.dart';
 import 'package:easyriz/features/media/controllers/media_repository.dart';
 import 'package:easyriz/features/media/models/image_model.dart';

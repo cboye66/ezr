@@ -2,7 +2,6 @@ import 'package:easyriz/common/widgets/containers/rounded_container.dart';
 import 'package:easyriz/common/widgets/loaders/animation_loader.dart';
 import 'package:easyriz/common/widgets/loaders/loader_animation.dart';
 import 'package:easyriz/features/shop/controllers/user/user_detail_controller.dart';
-import 'package:easyriz/features/shop/presentation/screens/customer/all_customers/table/customer_table.dart';
 import 'package:easyriz/features/shop/presentation/screens/customer/customer_detail/table/customer_order_table.dart';
 import 'package:easyriz/utils/constants/colors.dart';
 import 'package:easyriz/utils/constants/image_strings.dart';

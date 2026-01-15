@@ -1,5 +1,6 @@
 
 import 'package:easyriz/common/core/use_case/use_case.dart';
+import 'package:easyriz/features/auth/domain/usecases/user_otp_verify.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:get/get.dart' as gt;
@@ -15,12 +16,14 @@ part 'auth_event.dart';
 part 'auth_state.dart';
 
 class AuthBloc extends Bloc<AuthEvent, AuthState> {
+  final UserOTPVerify _userOTPVerify;
   final UserSignUp _userSignUp;
   final UserSignIn _userSignIn;
   final UserSignOut _userSignOut;
   final CurrentUser _currentUser;
   final AppUserCubit _appUserCubit;
-  AuthBloc({required UserSignUp userSignUp, required UserSignIn userSignIn, required CurrentUser currentUser, required AppUserCubit appUserCubit, required UserSignOut userSignOut})  : 
+  AuthBloc({required UserOTPVerify userOTPVerify, required UserSignUp userSignUp, required UserSignIn userSignIn, required CurrentUser currentUser, required AppUserCubit appUserCubit, required UserSignOut userSignOut})  : 
+    _userOTPVerify = userOTPVerify,
     _userSignUp = userSignUp, 
     _userSignIn = userSignIn, 
     _userSignOut = userSignOut, 
@@ -28,6 +31,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
     _appUserCubit = appUserCubit, 
     super(AuthInitial()) {
     //on<AuthEvent>((_, emit) => emit(AuthLoading()));
+    on<AuthOTPVerify>(_onAuthOTPVerify);
     on<AuthSignUp>(_onAuthSignUp);
     on<AuthSignIn>(_onAuthSignIn);
     on<AuthSignOut>(_onAuthSignOut);
@@ -48,6 +52,20 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
     //emit(AuthLoading());
     final res = await _userSignUp(
       UserSignUpParams(email: event.email,  username: event.username, password: event.password)
+    );
+    
+    res.fold(
+      (l) => emit(AuthFailure(l.message)), 
+      (user) { _emitAuthSuccess(user, emit); // emit(AuthSuccess(user))
+        //  gt.Get.to(() => const SignInPage(), transition: gt.Transition.fade, duration: const Duration(seconds: 1));
+      }
+    );
+  }
+
+  void _onAuthOTPVerify (AuthOTPVerify event, Emitter<AuthState> emit) async {
+    //emit(AuthLoading());
+    final res = await _userOTPVerify(
+      UserOTPVerifyParams(email: event.email,  otpCode: event.otpCode)
     );
     
     res.fold(

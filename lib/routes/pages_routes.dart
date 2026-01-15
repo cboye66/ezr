@@ -1,3 +1,4 @@
+import 'package:easyriz/common/widgets/layouts/botton_navigation_menu.dart';
 import 'package:easyriz/features/media/presentation/screens/media/media.dart';
 import 'package:easyriz/features/personalization/screens/profile/profile.dart';
 import 'package:easyriz/features/personalization/screens/settings/settings.dart';
@@ -34,15 +35,18 @@ class PagesRoutes {
   static List<GetPage> pages = [
     GetPage(name: BaseRoutes.login, page: () => const LoginScreen()),
     GetPage(name: BaseRoutes.signIn, page: () => const LoginScreen()),
-    GetPage(name: BaseRoutes.signUp, page: () => const LoginScreen()),
+    GetPage(name: BaseRoutes.signUp, page: () => const SignUpScreen()),
     GetPage(name: BaseRoutes.forgotPasswd, page: () => const ForgotPasswdScreen()),
     GetPage(name: BaseRoutes.resetPasswd, page: () => const ResetPasswdScreen()),
+    GetPage(name: BaseRoutes.verifyEmail, page: () => const EmailVerifyScreen()),
     //GetPage(name: BaseRoutes.dashboard, page: () => const DashboardScreen(), middlewares: []),
-    GetPage(name: BaseRoutes.landing, page: () => const CarLand()),
+    //GetPage(name: BaseRoutes.landing, page: () => const CarLand()),
+    GetPage(name: BaseRoutes.appHome, page: () => const BottomNavigationMenu()),
+
 
     // with middleware
     GetPage(name: BaseRoutes.fake, page: () => const Landing(), middlewares: [AuthMiddleware()]),
-    GetPage(name: BaseRoutes.dashboard, page: () => const DashboardScreen()),
+    GetPage(name: BaseRoutes.dashboard, page: () => const DashboardScreen(), middlewares: [AuthMiddleware()]),
     GetPage(name: BaseRoutes.media, page: () => const MediaScreen()),
     //GetPage(name: BaseRoutes.properties, page: () => const ProductsScreen()),
     GetPage(name: BaseRoutes.products, page: () => const ProductsScreen()),

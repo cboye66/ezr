@@ -9,7 +9,6 @@ import 'package:easyriz/utils/helpers/helper_functions.dart';
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:get_storage/get_storage.dart';
 
 class OrderInfo extends StatelessWidget {
   const OrderInfo({super.key, required this.order});

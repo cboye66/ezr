@@ -6,7 +6,6 @@ import 'package:easyriz/features/shop/presentation/screens/banner/all_banners/ta
 import 'package:easyriz/utils/constants/sizes.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:get/state_manager.dart';
 
 import '../../../../../../../routes/base_routes.dart';
 import '../../../../../controllers/banner/banner_controller.dart';
