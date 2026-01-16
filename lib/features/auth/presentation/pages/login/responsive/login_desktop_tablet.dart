@@ -1,6 +1,7 @@
 import 'package:easyriz/common/widgets/design/login_template.dart';
 import 'package:easyriz/features/auth/presentation/pages/login/widgets/login_form.dart';
 import 'package:easyriz/features/auth/presentation/pages/login/widgets/login_header.dart';
+import 'package:easyriz/utils/constants/text_strings.dart';
 import 'package:flutter/material.dart';
 
 class LoginDesktopTablet extends StatelessWidget {
@@ -13,7 +14,7 @@ class LoginDesktopTablet extends StatelessWidget {
         // mainAxisSize: MainAxisSize.min,
         // crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          EasyRLoginHeader(),
+          EasyRLoginHeader(title: EasyRTexts.loginTitle, subTitle: EasyRTexts.loginSubTitle,),
           EasyRLoginForm()
         ]
       )

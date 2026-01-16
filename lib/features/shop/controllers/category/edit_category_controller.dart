@@ -4,11 +4,13 @@ import 'package:easyriz/features/media/models/image_model.dart';
 import 'package:easyriz/features/shop/controllers/category/category_controller.dart';
 import 'package:easyriz/features/shop/models/categories/category_model.dart';
 import 'package:easyriz/init_dependencies.dart';
+import 'package:easyriz/l10n/app_localizations.dart';
 import 'package:easyriz/utils/helpers/network_manager.dart';
 import 'package:easyriz/utils/popups/full_screen_loader.dart';
 import 'package:easyriz/utils/popups/loaders.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 
 class EditCategoryController extends GetxController {
   static EditCategoryController get instance => Get.find();
@@ -20,6 +22,9 @@ class EditCategoryController extends GetxController {
   final isFeatured = false.obs;
   final name = TextEditingController();
   final formKey = GlobalKey<FormState>();
+
+  final SupabaseClient supabaseClient = sl();
+
 
   void init(CategoryModel category) {
     name.text = category.name;
@@ -54,13 +59,9 @@ class EditCategoryController extends GetxController {
       }
 
       category = CategoryModel(
-          id: category.id,
-          image: imageURL.value,
-          name: name.text.trim(),
-          isFeatured: isFeatured.value,
-          parentId: selectedParent.value.id,
-          createdAt: category.createdAt,
-          updatedAt: DateTime.now());
+        id: category.id,
+        userId: supabaseClient.auth.currentUser!.id, 
+        image: imageURL.value, name: name.text.trim(), isFeatured: isFeatured.value, parentId: selectedParent.value.id, createdAt: category.createdAt, updatedAt: DateTime.now());
 
       await CategoryRepository.instance.updateCategory(category);
 
@@ -70,7 +71,7 @@ class EditCategoryController extends GetxController {
 
       EasyRFullScreenLoader.stopLoading();
 
-      EasyRLoaders.successSnackBar(title: 'success', message: 'updateSuccess');
+      EasyRLoaders.errorSnackBar(title: AppLocalizations.of(Get.context!)!.success, message: AppLocalizations.of(Get.context!)!.updateSuccess);
     } catch (e) {
       EasyRFullScreenLoader.stopLoading();
       EasyRLoaders.errorSnackBar(title: AppLocalizations.of(Get.context!)!.error, message: AppLocalizations.of(Get.context!)!.updateItemError);

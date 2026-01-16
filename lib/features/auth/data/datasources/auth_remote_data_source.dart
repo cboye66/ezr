@@ -16,6 +16,11 @@ abstract interface class AuthRemoteDataSource {
     required String password,
   });
 
+  Future<UserModel> otpVerify({
+    required String email,
+    required String otpCode,
+  });
+
   Future<void> signingOut();
 
   Future<UserModel?> getCurrentUserData();
@@ -35,13 +40,14 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
     required String password,
   }) async {
     try {
-      final response = await supabaseClient.auth.signUp(
+      final response = await supabaseClient.auth.signUp( // signUp(
         password: password, 
         email: email,
         data: {
           'username': username,
         }
       );
+      //final response = await supabaseClient.auth.resend(type: OtpType.email)
       //return response.session!.accessToken;
       
       if(response.user == null) {
@@ -49,6 +55,7 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
       }
       return UserModel.fromJson(response.user!.toJson());
     } on AuthException catch (e) {
+      
       if(e.statusCode == "422") {
         throw const ServerException("This user already exist. Please login.");
       }
@@ -75,6 +82,38 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
       }
       return UserModel.fromJson(response.user!.toJson());
     } on AuthException catch (e) {
+      if(e.statusCode == "400") {
+        rethrow;
+      } else {
+        throw ServerException(e.message);
+      }      
+    } catch(e) {
+      throw ServerException(e.toString());
+    }
+  }
+
+  @override
+  Future<UserModel> otpVerify ({
+    required String email,
+    required String otpCode,
+  }) async {
+    try {
+    
+      final response = await supabaseClient.auth.verifyOTP(
+        email: email,
+        token: otpCode,
+        type: OtpType.email
+      );
+      // final response = await supabaseClient.auth.signInWithPassword(
+      //   opt: otpCode, 
+      //   email: email,
+      // );
+     
+      if(response.user == null) {
+        throw const ServerException("User is empty");
+      }
+      return UserModel.fromJson(response.user!.toJson());
+    } on AuthException catch (e) {
       // Also alternative
       // if(e.statusCode == "400") {
       //   throw const ServerException("This user already exist. Please login.");
@@ -83,7 +122,7 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
     } catch(e) {
       throw ServerException(e.toString());
     }
-  }
+  }  
 
   @override
   Future<void> signingOut () async {

@@ -1,4 +1,7 @@
 
+import 'package:easyriz/l10n/app_localizations.dart';
+import 'package:easyriz/utils/constants/colors.dart';
+import 'package:easyriz/utils/popups/loaders.dart';
 import 'package:get/get.dart' as gt;
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -6,7 +9,6 @@ import 'package:iconsax/iconsax.dart';
 import 'package:easyriz/common/widgets/appbar/loader.dart';
 import 'package:easyriz/features/auth/presentation/widgets/auth_button.dart';
 import 'package:easyriz/features/auth/presentation/widgets/auth_field.dart';
-import 'package:easyriz/common/snackbar/show_snackbar.dart';
 import 'package:easyriz/features/auth/presentation/bloc/auth_bloc.dart';
 import 'package:easyriz/routes/base_routes.dart';
 import 'package:easyriz/utils/constants/sizes.dart';
@@ -40,9 +42,14 @@ class _EasyRLoginFormState extends State<EasyRLoginForm> {
       child: BlocConsumer<AuthBloc, AuthState>(
         listener: (context, state) {
           if(state is AuthFailure) {
-            showSnackBar(context, state.message);
+            // showSnackBar(context, state.message);
+            if(state.message == "Email not confirmed") {
+              gt.Get.toNamed(BaseRoutes.verifyEmail, arguments:  emailController.text.trim().toLowerCase());
+            } else {
+              EasyRLoaders.errorSnackBar(title: AppLocalizations.of(context)!.error, message: AppLocalizations.of(gt.Get.context!)!.createItemError);
+            }
           } else if(state is AuthSuccess) {
-            gt.Get.toNamed(BaseRoutes.landing);
+            gt.Get.toNamed(BaseRoutes.dashboard);
             //gt.Get.off(() => const SearchResultsPage(), transition: gt.Transition.fade, duration: const Duration(seconds: 1));
             //gt.Get.off(() => const CaratasLand(), transition: gt.Transition.fade, duration: const Duration(seconds: 1));
           }
@@ -59,25 +66,11 @@ class _EasyRLoginFormState extends State<EasyRLoginForm> {
               child: Column(
                 children: [
                   //const SizedBox(height: EasyRSizes.spaceBtwSections),
-                  AuthField(prefixIcon: const Icon(Iconsax.direct), labelText: EasyRTexts.email, controller: emailController),
-                  // TextFormField(
-                  //   decoration: const InputDecoration(
-                  //     prefixIcon: Icon(Iconsax.direct),
-                  //     labelText: EasyRTexts.email,
-                  //     border: OutlineInputBorder(),
-                  //   ),
-                  // ),
+                  AuthField(prefixIcon: const Icon(Iconsax.message_square), labelText: EasyRTexts.email, controller: emailController),
+
                   const SizedBox(height: EasyRSizes.spaceBtwInputFields),
                   AuthField(prefixIcon: const Icon(Iconsax.security), labelText: EasyRTexts.password, controller: passwordController, isObscureText: true),
-                  // TextFormField(
-                  //   obscureText: true,
-                  //   decoration: const InputDecoration(
-                  //     prefixIcon: Icon(Iconsax.security),
-                  //     labelText: EasyRTexts.password,
-                  //     suffixIcon: Icon(Iconsax.eye_slash),
-                  //     border: OutlineInputBorder(),
-                  //   ),
-                  // ),
+
                   const SizedBox(height: EasyRSizes.spaceBtwInputFields / 2),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -128,7 +121,7 @@ class _EasyRLoginFormState extends State<EasyRLoginForm> {
                       //   context,
                       //   SignUpPage.route(),
                       // );
-                      gt.Get.toNamed(BaseRoutes.landing);
+                      gt.Get.toNamed(BaseRoutes.signUp);
                       //  gt.Get.toNamed(BaseRoutes.landing, transition: gt.Transition.fade, duration: const Duration(seconds: 1));
                     },
                     child: RichText(
@@ -137,13 +130,14 @@ class _EasyRLoginFormState extends State<EasyRLoginForm> {
                           style: Theme.of(context).textTheme.titleMedium,
                           children: [
                             TextSpan(
-                              text: "SignUp",
+                              text: "Sign Up",
                               style: Theme.of(context)
                                   .textTheme
                                   .titleMedium
                                   ?.copyWith(
                                     //color: ColorPalette.gradient2,
                                     fontWeight: FontWeight.bold,
+                                    color: EasyRColors.primary
                                   ),
                             )
                           ]),

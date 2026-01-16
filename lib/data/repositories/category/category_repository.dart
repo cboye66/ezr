@@ -12,7 +12,7 @@ class CategoryRepository extends GetxController{
   Future<List<CategoryModel>> getAllCategories() async {
     try {
       List<CategoryModel> allCategories = [];
-      final response = supabaseClient.from('categories').select('*').order('id', ascending: true).asStream();
+      final response = supabaseClient.from('categories').select('*').eq('userId', supabaseClient.auth.currentUser!.id).order('id', ascending: true).asStream();
 
       await for (final categories in response) {
         categories.forEach((category) => allCategories.add(CategoryModel.fromSnapshot(category)));

@@ -8,7 +8,11 @@ class BaseRoutes {
   static const signIn = '/sign-in';
   static const forgotPasswd = '/forgot-passwd/';
   static const resetPasswd = '/reset-passwd';
+  static const verifyEmail = '/verify-email';
   static const fake   = '/fake';
+
+  // bottom navigation
+  static const appHome = '/app-home';
 
   // Internal pages
   static const dashboard    = '/dashboard';

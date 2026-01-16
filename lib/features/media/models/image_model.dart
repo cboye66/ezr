@@ -13,6 +13,7 @@ class ImageModel {
   String id;
   final String url;
   final String folder;
+  final String userId;
   final int? sizeBytes;
   String mediaCategory;
   final String filename;
@@ -26,9 +27,9 @@ class ImageModel {
   final RxBool isSelected = false.obs;
   final Uint8List? localImageToDisplay;
 
-  ImageModel({this.id = '', required this.url, required this.folder, this.sizeBytes, required this.filename, this.fullPath, this.createdAt, this.updatedAt, this.contentType, this.file, this.fileDI, this.localImageToDisplay, this.mediaCategory = ''});
+  ImageModel({this.id = '', required this.userId, required this.url, required this.folder, this.sizeBytes, required this.filename, this.fullPath, this.createdAt, this.updatedAt, this.contentType, this.file, this.fileDI, this.localImageToDisplay, this.mediaCategory = ''});
 
-  static ImageModel empty() => ImageModel(url: '', folder: '', filename: '');
+  static ImageModel empty() => ImageModel(url: '', userId: '', folder: '', filename: '');
   
   String get createdAtFormatted => EasyRHelperFunctions.getFormattedDate(createdAt!);
   String get updatedAtFormatted => EasyRHelperFunctions.getFormattedDate(updatedAt!);
@@ -37,6 +38,7 @@ class ImageModel {
     return {
       'url' : url,
       'folder': folder,
+      'userId': userId,
       'sizeBytes': sizeBytes,
       'mediaCategory': mediaCategory,
       'filename': filename,
@@ -51,6 +53,7 @@ class ImageModel {
       id: data['id'].toString(),
       url: data['url'] ?? '',
       folder: data['folder'],
+      userId: data['userId'],
       sizeBytes: data['sizeBytes'] ?? 0,
       mediaCategory: data['mediaCategory'],
       filename: data['filename'],
@@ -61,7 +64,7 @@ class ImageModel {
     );
   }
 
-  factory ImageModel.fromMetadata(FileObjectV2 metadata, imageName, url, fullPath, folder) {
-    return ImageModel(url: url, folder: folder, filename: imageName, fullPath: fullPath, sizeBytes: metadata.size , contentType: metadata.contentType);
+  factory ImageModel.fromMetadata(FileObjectV2 metadata, imageName, url, userId, fullPath, folder) {
+    return ImageModel(url: url, userId: userId, folder: folder, filename: imageName, fullPath: fullPath, sizeBytes: metadata.size , contentType: metadata.contentType);
   }
 }

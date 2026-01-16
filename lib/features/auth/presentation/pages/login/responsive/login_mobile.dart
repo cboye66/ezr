@@ -1,3 +1,4 @@
+import 'package:easyriz/utils/constants/text_strings.dart';
 import 'package:flutter/material.dart';
 import 'package:easyriz/features/auth/presentation/pages/login/widgets/login_form.dart';
 import 'package:easyriz/features/auth/presentation/pages/login/widgets/login_header.dart';
@@ -15,7 +16,7 @@ class LoginMobile extends StatelessWidget {
           padding: EdgeInsets.all(EasyRSizes.defaultSpace),
           child: Column(
             children: [
-              EasyRLoginHeader(),
+              EasyRLoginHeader(title: EasyRTexts.loginTitle, subTitle: EasyRTexts.loginSubTitle,),
               EasyRLoginForm()
             ],
           )

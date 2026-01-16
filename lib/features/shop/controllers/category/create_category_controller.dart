@@ -4,11 +4,13 @@ import 'package:easyriz/features/media/models/image_model.dart';
 import 'package:easyriz/features/shop/controllers/category/category_controller.dart';
 import 'package:easyriz/features/shop/models/categories/category_model.dart';
 import 'package:easyriz/init_dependencies.dart';
+import 'package:easyriz/l10n/app_localizations.dart';
 import 'package:easyriz/utils/helpers/network_manager.dart';
 import 'package:easyriz/utils/popups/full_screen_loader.dart';
 import 'package:easyriz/utils/popups/loaders.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 
 class CreateCategoryController extends GetxController {
   static CreateCategoryController get instance => Get.find();
@@ -20,6 +22,8 @@ class CreateCategoryController extends GetxController {
   final isFeatured = false.obs;
   final name = TextEditingController();
   final formKey = GlobalKey<FormState>();
+
+  final SupabaseClient supabaseClient = sl();
 
   Future<void> createCategory() async {
     try {
@@ -37,12 +41,10 @@ class CreateCategoryController extends GetxController {
       }
 
       final category = CategoryModel(
-          id: '',
-          image: imageURL.value,
-          name: name.text.trim(),
-          createdAt: DateTime.now(),
-          isFeatured: isFeatured.value,
-          parentId: selectedParent.value.id);
+        id: '',
+        userId: supabaseClient.auth.currentUser!.id, 
+        image: 
+        imageURL.value, name: name.text.trim(), createdAt: DateTime.now(), isFeatured: isFeatured.value, parentId: selectedParent.value.id);
 
       category.id = await CategoryRepository.instance.createCategory(category);
 

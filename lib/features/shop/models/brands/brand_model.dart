@@ -7,6 +7,7 @@ import 'package:easyriz/utils/formatters/formatter.dart';
 class BrandModel {
 
   String? id;
+  String userId;
   String name;
   String image;
   bool isFeatured;
@@ -18,6 +19,7 @@ class BrandModel {
 
   BrandModel({
     this.id,
+    required this.userId,
     required this.name,
     required this.image,
     this.isFeatured = false,
@@ -26,11 +28,12 @@ class BrandModel {
     this.updatedAt,
   });
 
-  static BrandModel empty() => BrandModel(id: '', name: '', image: '', isFeatured: false);
+  static BrandModel empty() => BrandModel(id: '', name: '', userId: '', image: '', isFeatured: false);
 
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'name': name,
+      'userId': userId,
       'image': image,
       'isFeatured': isFeatured,
       'productsCount': (productsCount ?? 0).toString(),
@@ -42,6 +45,7 @@ class BrandModel {
   Map<String, dynamic> toMapWithId() {
     return <String, dynamic>{
       'id': id?.toString(),
+      'userId': userId,
       'name': name,
       'image': image,
       'isFeatured': isFeatured,
@@ -54,6 +58,7 @@ class BrandModel {
   factory BrandModel.fromSnapshot(Map<String, dynamic> data) {
     return BrandModel(
       id: data['id'].toString(),
+      userId: data['userId'],
       name: data['name'],
       image: data['image'],
       isFeatured: data['isFeatured'],
@@ -66,6 +71,7 @@ class BrandModel {
   factory BrandModel.fromProductSnapshot(Map<String, dynamic> data) {
     return BrandModel(
       id: data['id'].toString(),
+      userId: data['userId'],
       name: data['name'],
       image: data['image'],
       isFeatured: data['isFeatured'],

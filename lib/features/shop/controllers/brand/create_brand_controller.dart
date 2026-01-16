@@ -12,6 +12,7 @@ import 'package:easyriz/utils/popups/full_screen_loader.dart';
 import 'package:easyriz/utils/popups/loaders.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 
 class CreateBrandController extends GetxController {
   static CreateBrandController get instance => Get.find();
@@ -24,6 +25,8 @@ class CreateBrandController extends GetxController {
   final name = TextEditingController();
   final formKey = GlobalKey<FormState>();
   final List<CategoryModel> selectedCategories = <CategoryModel>[].obs;
+
+  final SupabaseClient supabaseClient = sl();
 
   void toggleSelection(CategoryModel category) {
     if(selectedCategories.contains(category)) {
@@ -51,7 +54,8 @@ class CreateBrandController extends GetxController {
       }
 
       final brand = BrandModel(
-        id: '', 
+        id: '',
+        userId: supabaseClient.auth.currentUser!.id,
         image: imageURL.value, 
         name: name.text.trim(), 
         createdAt: DateTime.now(), 
