@@ -47,7 +47,7 @@ class OrdersDesktopScreen extends StatelessWidget {
                     if (controller.isLoading.value)
                       return EasyRAnimationLoaderWidget(
                           animation: EasyRImages.loadingJuggleAnimation,
-                          text: 'No orders found',
+                          text:  AppLocalizations.of(context)!.nOrders('0')
                           height: 200,
                           width: 200);
                     //const EasyRLoaderAnimation();

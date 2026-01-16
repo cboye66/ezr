@@ -73,7 +73,7 @@ class EditCategoryController extends GetxController {
       EasyRLoaders.successSnackBar(title: 'success', message: 'updateSuccess');
     } catch (e) {
       EasyRFullScreenLoader.stopLoading();
-      EasyRLoaders.errorSnackBar(title: 'error', message: e.toString());
+      EasyRLoaders.errorSnackBar(title: AppLocalizations.of(Get.context!)!.error, message: AppLocalizations.of(Get.context!)!.updateItemError);
     }
   }
 
