@@ -25,7 +25,7 @@ class App extends StatelessWidget {
       darkTheme: EasyRAppTheme.darkTheme,
       getPages: PagesRoutes.pages,
       debugShowCheckedModeBanner: false,
-      initialRoute: BaseRoutes.dashboard,
+      initialRoute: BaseRoutes.appHome,
       unknownRoute: GetPage(name: '/code-404', page: () => const Route404Error()),
       
       home: const OnboardingScreen(),
