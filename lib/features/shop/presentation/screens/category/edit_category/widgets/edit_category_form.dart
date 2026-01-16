@@ -13,6 +13,8 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:iconsax/iconsax.dart';
 
+import '../../../../../../../l10n/app_localizations.dart';
+
 class EditCategoryForm extends StatelessWidget {
   const EditCategoryForm({super.key, required this.category});
 
@@ -32,71 +34,81 @@ class EditCategoryForm extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             const SizedBox(height: EasyRSizes.sm),
-            Text('Update Category',
+            Text(AppLocalizations.of(context)!.nCategories('update'),
                 style: Theme.of(context).textTheme.headlineMedium),
             const SizedBox(height: EasyRSizes.spaceBtwSections),
             TextFormField(
               controller: editController.name,
-              validator: (value) =>
-                  EasyRValidator.validateEmptyText('Name', value),
-              decoration: const InputDecoration(
-                labelText: 'Category Name',
-                prefixIcon: Icon(Iconsax.category),
+              validator: (value) => EasyRValidator.validateEmptyText(
+                  AppLocalizations.of(context)!.name, value),
+              decoration: InputDecoration(
+                labelText: AppLocalizations.of(context)!.nCategories('name'),
+                prefixIcon: const Icon(Iconsax.category),
               ),
               //onChanged: (value) => editController.name = value!,
               //initialValue: category.name,
             ),
             const SizedBox(height: EasyRSizes.spaceBtwInputFields),
             Obx(
-              () => categoryController.isLoading.value ? const EasyRShimmerEffect(width: double.infinity, height: 55)
-              : DropdownButtonFormField(
-                decoration: const InputDecoration(
-                  hintText: 'Parent Category',
-                  labelText: 'Parent Category',
-                  prefixIcon: Icon(Iconsax.hierarchy_square),
-                ),
-                //initialValue: editController.selectedParent.value,
-                 
-                initialValue: editController.selectedParent.value.id!.isNotEmpty ? editController.selectedParent.value : null, 
-                onChanged: (newValue) => editController.selectedParent.value = newValue!,
-                items: categoryController.allItems.map(
-                  (item) => DropdownMenuItem(
-                      value: item,
-                      child: Row(
-                        crossAxisAlignment: CrossAxisAlignment.end,
-                        children: [ Text(item.name) ],
-                      )
-                    )
-                ).toList()
-              ),
+              () => categoryController.isLoading.value
+                  ? const EasyRShimmerEffect(width: double.infinity, height: 55)
+                  : DropdownButtonFormField(
+                      decoration: const InputDecoration(
+                        hintText: 'Parent Category',
+                        labelText: 'Parent Category',
+                        prefixIcon: Icon(Iconsax.hierarchy_square),
+                      ),
+                      //initialValue: editController.selectedParent.value,
+
+                      initialValue:
+                          editController.selectedParent.value.id!.isNotEmpty
+                              ? editController.selectedParent.value
+                              : null,
+                      onChanged: (newValue) =>
+                          editController.selectedParent.value = newValue!,
+                      items: categoryController.allItems
+                          .map((item) => DropdownMenuItem(
+                              value: item,
+                              child: Row(
+                                crossAxisAlignment: CrossAxisAlignment.end,
+                                children: [Text(item.name)],
+                              )))
+                          .toList()),
             ),
             const SizedBox(height: EasyRSizes.spaceBtwInputFields),
             Obx(
               () => EasyRImageUploader(
                 width: 80,
                 height: 80,
-                image: editController.imageURL.value.isNotEmpty ? editController.imageURL.value : EasyRImages.defaultImage,
-                imageType: editController.imageURL.value.isNotEmpty ? ImageType.network : ImageType.asset,
+                image: editController.imageURL.value.isNotEmpty
+                    ? editController.imageURL.value
+                    : EasyRImages.defaultImage,
+                imageType: editController.imageURL.value.isNotEmpty
+                    ? ImageType.network
+                    : ImageType.asset,
                 onIconButtonPressed: () => editController.pickImage(),
               ),
             ),
             const SizedBox(height: EasyRSizes.spaceBtwInputFields),
-
             Obx(
               () => CheckboxMenuButton(
-                value: editController.isFeatured.value, 
-                onChanged: (value) => editController.isFeatured.value = value ?? false, 
-                child: const Text('Featured')
-              ),
+                  value: editController.isFeatured.value,
+                  onChanged: (value) =>
+                      editController.isFeatured.value = value ?? false,
+                  child: Text(AppLocalizations.of(context)!.featured)),
             ),
             const SizedBox(height: EasyRSizes.spaceBtwInputFields),
             SizedBox(
               width: double.infinity,
               child: ElevatedButton(
-                style: ElevatedButton.styleFrom(backgroundColor: EasyRColors.buttonPrimary),
-                onPressed: () { editController.updateCategory(category); Get.back();},
-                child: const Text('Update Category')
-              ),
+                  style: ElevatedButton.styleFrom(
+                      backgroundColor: EasyRColors.buttonPrimary),
+                  onPressed: () {
+                    editController.updateCategory(category);
+                    Get.back();
+                  },
+                  child: Text(
+                      AppLocalizations.of(context)!.nCategories('update'))),
             ),
           ],
         ),

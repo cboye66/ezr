@@ -10,6 +10,8 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:iconsax/iconsax.dart';
 
+import '../../../../../../../l10n/app_localizations.dart';
+
 class CustomerOrders extends StatelessWidget {
   const CustomerOrders({super.key});
 
@@ -18,15 +20,18 @@ class CustomerOrders extends StatelessWidget {
     final controller = CustomerDetailController.instance;
     controller.getCustomerOrders();
     return EasyRoundedContainer(
-      padding: const EdgeInsets.all(EasyRSizes.defaultSpace),
-      child: Obx(
-        () {
-          if(controller.ordersLoading.value) return const EasyRLoaderAnimation();
-          if(controller.allCustomerOrders.isEmpty) {
-            return EasyRAnimationLoaderWidget(text: 'No Orders Found', animation: EasyRImages.loadingJuggleAnimation);
+        padding: const EdgeInsets.all(EasyRSizes.defaultSpace),
+        child: Obx(() {
+          if (controller.ordersLoading.value)
+            return const EasyRLoaderAnimation();
+          if (controller.allCustomerOrders.isEmpty) {
+            return EasyRAnimationLoaderWidget(
+                text: 'No Orders Found',
+                animation: EasyRImages.loadingJuggleAnimation);
           }
 
-          final totalAmount = controller.allCustomerOrders.fold(0.0, (prev, elt) => prev + elt.totalAmount);
+          final totalAmount = controller.allCustomerOrders
+              .fold(0.0, (prev, elt) => prev + elt.totalAmount);
 
           return Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -34,33 +39,40 @@ class CustomerOrders extends StatelessWidget {
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Text('Orders', style: Theme.of(context).textTheme.headlineMedium),
-                  Text.rich(
-                    TextSpan (
-                      children: [
-                        const TextSpan(text: 'Total Spent '),
-                        TextSpan(
-                          text: '\$${totalAmount.toStringAsFixed(2) }',
-                          style: Theme.of(context).textTheme.bodyLarge!.apply(color: EasyRColors.primary)),
-
-                        TextSpan(text: ' on ${controller.allCustomerOrders.length} Orders', style: Theme.of(context).textTheme.bodyLarge),
-                      ]
-                    )
-                  )
+                  Text(AppLocalizations.of(context)!.nSideBarItems('orders'),
+                      style: Theme.of(context).textTheme.headlineMedium),
+                  Text.rich(TextSpan(children: [
+                    const TextSpan(text: 'Total Spent '),
+                    TextSpan(
+                        text: '\$${totalAmount.toStringAsFixed(2)}',
+                        style: Theme.of(context)
+                            .textTheme
+                            .bodyLarge!
+                            .apply(color: EasyRColors.primary)),
+                    TextSpan(
+                        text:
+                            ' on ${controller.allCustomerOrders.length} ${AppLocalizations.of(context)!.nSideBarItems('orders')}',
+                        style: Theme.of(context).textTheme.bodyLarge),
+                  ]))
                 ],
               ),
-              const SizedBox(height: EasyRSizes.spaceBtwItems,),
+              const SizedBox(
+                height: EasyRSizes.spaceBtwItems,
+              ),
               TextFormField(
                 controller: controller.searchTextController,
                 onChanged: (query) => controller.searchQuery(query),
-                decoration: const InputDecoration(hintText: 'Search Orders', prefixIcon: Icon(Iconsax.search_normal)),
+                decoration: InputDecoration(
+                    hintText:
+                        '${AppLocalizations.of(context)!.searchHere} ${AppLocalizations.of(context)!.nSideBarItems('orders')}',
+                    prefixIcon: const Icon(Iconsax.search_normal)),
               ),
-              const SizedBox(height: EasyRSizes.spaceBtwItems,),
+              const SizedBox(
+                height: EasyRSizes.spaceBtwItems,
+              ),
               const CustomerOrderTable()
             ],
           );
-        }
-      )
-    );
+        }));
   }
 }

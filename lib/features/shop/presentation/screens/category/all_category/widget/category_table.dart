@@ -5,31 +5,35 @@ import 'package:easyriz/features/shop/presentation/screens/category/all_category
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import '../../../../../../../l10n/app_localizations.dart';
+
 class CategoryTable extends StatelessWidget {
   const CategoryTable({super.key});
 
   @override
   Widget build(BuildContext context) {
     final controller = Get.put(CategoryController());
-    return Obx( 
-      () {
-        Text(controller.filteredItems.length.toString());
-        Text(controller.selectedRows.length.toString());
-        Text(controller.flipToRedrawObx.toString());
-        return EasyRPaginatedDataTable(
-          //sortAscending: controller.sortAscending.value,
-          //sortColumnIndex: controller.sortColumnIndex.value,
-          minWidth: 700,
-          columns: [
-            DataColumn2(label: const Text('Category Name'), onSort: (columnIndex, ascending) => controller.sortByName(columnIndex, ascending)),
-            const DataColumn2(label: Text('Parent Category')),
-            const DataColumn2(label: Text('Featured')),
-            const DataColumn2(label: Text('Date')),
-            const DataColumn2(label: Text('Actions'), fixedWidth: 110),
-          ],
-          source: CategoryRows(),
-        );
-      }
-    );
+    return Obx(() {
+      Text(controller.filteredItems.length.toString());
+      Text(controller.selectedRows.length.toString());
+      Text(controller.flipToRedrawObx.toString());
+      return EasyRPaginatedDataTable(
+        //sortAscending: controller.sortAscending.value,
+        //sortColumnIndex: controller.sortColumnIndex.value,
+        minWidth: 700,
+        columns: [
+          DataColumn2(
+              label: Text(AppLocalizations.of(context)!.nCategories('name')),
+              onSort: (columnIndex, ascending) =>
+                  controller.sortByName(columnIndex, ascending)),
+          DataColumn2(
+              label: Text(AppLocalizations.of(context)!.nCategories('name'))),
+          DataColumn2(label: Text(AppLocalizations.of(context)!.featured)),
+          const DataColumn2(label: Text('Date')),
+          const DataColumn2(label: Text('Actions'), fixedWidth: 110),
+        ],
+        source: CategoryRows(),
+      );
+    });
   }
 }

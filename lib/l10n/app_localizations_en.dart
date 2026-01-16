@@ -61,6 +61,31 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String nBanners(String value) {
+    String _temp0 = intl.Intl.selectLogic(
+      value,
+      {
+        '0': 'No banners found.',
+        '1': 'Banner',
+        'name': 'Banner Name',
+        'title': 'Banner Title',
+        'create': 'Create Banner',
+        'select1': 'Select banner',
+        'select2': 'Select banners',
+        'new': 'New Banner',
+        'update': 'Update Banner',
+        'image': 'Banner Image',
+        'url': 'Target URL',
+        'active': 'Active',
+        'startDate': 'Start Date',
+        'endDate': 'End Date',
+        'other': '$value',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
   String nCategories(String value) {
     String _temp0 = intl.Intl.selectLogic(
       value,
@@ -73,6 +98,61 @@ class AppLocalizationsEn extends AppLocalizations {
         'select2': 'Select categories',
         'new': 'New Category',
         'update': 'Update Category',
+        'other': '$value',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String nOrders(String value) {
+    String _temp0 = intl.Intl.selectLogic(
+      value,
+      {
+        '0': 'No orders found.',
+        '1': 'Order',
+        'number': 'Order Number',
+        'create': 'Create Order',
+        'select1': 'Select order',
+        'select2': 'Select orders',
+        'new': 'New Order',
+        'update': 'Update Order',
+        'orderStatus': 'Order Status',
+        'orderDate': 'Order Date',
+        'orderTotal': 'Order Total',
+        'customer': 'Customer',
+        'items': 'Items',
+        'pending': 'Pending',
+        'processing': 'Processing',
+        'shipped': 'Shipped',
+        'delivered': 'Delivered',
+        'cancelled': 'Cancelled',
+        'other': '$value',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String nCustomers(String value) {
+    String _temp0 = intl.Intl.selectLogic(
+      value,
+      {
+        '0': 'No customers found.',
+        '1': 'Customer',
+        'name': 'Customer Name',
+        'email': 'Email',
+        'phone': 'Phone',
+        'address': 'Address',
+        'create': 'Create Customer',
+        'select1': 'Select customer',
+        'select2': 'Select customers',
+        'new': 'New Customer',
+        'update': 'Update Customer',
+        'details': 'Customer Details',
+        'contact': 'Contact Details',
+        'shipping': 'Shipping Address',
+        'billing': 'Billing Address',
         'other': '$value',
       },
     );

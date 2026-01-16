@@ -3,6 +3,7 @@ import 'package:easyriz/features/media/controllers/media_controller.dart';
 import 'package:easyriz/features/media/models/image_model.dart';
 import 'package:easyriz/features/shop/controllers/banner/banner_controller.dart';
 import 'package:easyriz/init_dependencies.dart';
+import 'package:easyriz/l10n/app_localizations.dart';
 import 'package:easyriz/utils/helpers/network_manager.dart';
 import 'package:easyriz/utils/popups/full_screen_loader.dart';
 import 'package:easyriz/utils/popups/loaders.dart';
@@ -60,11 +61,10 @@ class CreateBannerController extends GetxController {
 
       EasyRFullScreenLoader.stopLoading();
 
-      EasyRLoaders.successSnackBar(
-          title: 'Congratulations', message: 'Banner created successfully');
+      EasyRLoaders.successSnackBar(title: AppLocalizations.of(Get.context!)!.success, message: AppLocalizations.of(Get.context!)!.createSuccess);
     } catch (e) {
       EasyRFullScreenLoader.stopLoading();
-      EasyRLoaders.errorSnackBar(title: 'Oh Snap!', message: e.toString());
+      EasyRLoaders.errorSnackBar(title: AppLocalizations.of(Get.context!)!.error, message: AppLocalizations.of(Get.context!)!.createItemError);
     }
   }
 }

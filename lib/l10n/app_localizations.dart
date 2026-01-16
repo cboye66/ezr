@@ -131,11 +131,29 @@ abstract class AppLocalizations {
   /// **'{value, select, 0{No brands found.} 1{Brand} name{Brand Name} create{Create Brand} select1{Select brand} select2{Select brands} new{New Brand} update{Update Brand} other{{value}}}'**
   String nBrands(String value);
 
+  /// A translation for banners
+  ///
+  /// In en, this message translates to:
+  /// **'{value, select, 0{No banners found.} 1{Banner} name{Banner Name} title{Banner Title} create{Create Banner} select1{Select banner} select2{Select banners} new{New Banner} update{Update Banner} image{Banner Image} url{Target URL} active{Active} startDate{Start Date} endDate{End Date} other{{value}}}'**
+  String nBanners(String value);
+
   /// A translation for categories
   ///
   /// In en, this message translates to:
   /// **'{value, select, 0{No categories found.} 1{Category} name{Category Name} create{Create Category} select1{Select category} select2{Select categories} new{New Category} update{Update Category} other{{value}}}'**
   String nCategories(String value);
+
+  /// A translation for orders
+  ///
+  /// In en, this message translates to:
+  /// **'{value, select, 0{No orders found.} 1{Order} number{Order Number} create{Create Order} select1{Select order} select2{Select orders} new{New Order} update{Update Order} orderStatus{Order Status} orderDate{Order Date} orderTotal{Order Total} customer{Customer} items{Items} pending{Pending} processing{Processing} shipped{Shipped} delivered{Delivered} cancelled{Cancelled} other{{value}}}'**
+  String nOrders(String value);
+
+  /// A translation for customers
+  ///
+  /// In en, this message translates to:
+  /// **'{value, select, 0{No customers found.} 1{Customer} name{Customer Name} email{Email} phone{Phone} address{Address} create{Create Customer} select1{Select customer} select2{Select customers} new{New Customer} update{Update Customer} details{Customer Details} contact{Contact Details} shipping{Shipping Address} billing{Billing Address} other{{value}}}'**
+  String nCustomers(String value);
 
   /// A translation for settings
   ///

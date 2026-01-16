@@ -4,6 +4,7 @@ import 'package:easyriz/features/media/models/image_model.dart';
 import 'package:easyriz/features/shop/controllers/category/category_controller.dart';
 import 'package:easyriz/features/shop/models/categories/category_model.dart';
 import 'package:easyriz/init_dependencies.dart';
+import 'package:easyriz/l10n/app_localizations.dart';
 import 'package:easyriz/utils/helpers/network_manager.dart';
 import 'package:easyriz/utils/popups/full_screen_loader.dart';
 import 'package:easyriz/utils/popups/loaders.dart';
@@ -34,27 +35,25 @@ class EditCategoryController extends GetxController {
     //   if(parents.isNotEmpty) {
     //     selectedParent.value = parents.single;
     //   }
-    // }      
-    final parents = CategoryController.instance.allItems.where((c) => c.id == category.parentId);
-    if(parents.isNotEmpty) {
+    // }
+    final parents = CategoryController.instance.allItems
+        .where((c) => c.id == category.parentId);
+    if (parents.isNotEmpty) {
       selectedParent.value = parents.single;
     }
   }
 
-
-
   Future<void> updateCategory(CategoryModel category) async {
     try {
-
       EasyRFullScreenLoader.popUpCircular();
       final isConnected = await sl<NetworkManager>().isConnected();
 
-      if(!isConnected) {
+      if (!isConnected) {
         EasyRFullScreenLoader.stopLoading();
         return;
       }
 
-      if(!formKey.currentState!.validate()) {
+      if (!formKey.currentState!.validate()) {
         EasyRFullScreenLoader.stopLoading();
         return;
       }
@@ -72,11 +71,10 @@ class EditCategoryController extends GetxController {
 
       EasyRFullScreenLoader.stopLoading();
 
-      EasyRLoaders.successSnackBar(title: 'Yay', message: 'Category successfully updated');
-      
+      EasyRLoaders.errorSnackBar(title: AppLocalizations.of(Get.context!)!.success, message: AppLocalizations.of(Get.context!)!.updateSuccess);
     } catch (e) {
       EasyRFullScreenLoader.stopLoading();
-      EasyRLoaders.errorSnackBar(title: 'Oh No!', message: 'Updating category failed. ${e.toString()}');
+      EasyRLoaders.errorSnackBar(title: AppLocalizations.of(Get.context!)!.error, message: AppLocalizations.of(Get.context!)!.updateItemError);
     }
   }
 
@@ -85,7 +83,7 @@ class EditCategoryController extends GetxController {
 
     List<ImageModel>? selectedImages = await controller.selectImagesFromMedia();
 
-    if(selectedImages != null && selectedImages.isNotEmpty) {
+    if (selectedImages != null && selectedImages.isNotEmpty) {
       ImageModel selectedImage = selectedImages.first;
 
       imageURL.value = selectedImage.url;
@@ -99,5 +97,4 @@ class EditCategoryController extends GetxController {
     name.clear();
     imageURL.value = '';
   }
-
 }

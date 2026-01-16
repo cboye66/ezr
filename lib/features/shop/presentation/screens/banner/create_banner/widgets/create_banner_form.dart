@@ -9,6 +9,8 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:easyriz/utils/constants/image_strings.dart';
 
+import '../../../../../../../l10n/app_localizations.dart';
+
 class CreateBannerForm extends StatelessWidget {
   const CreateBannerForm({super.key});
 
@@ -28,7 +30,7 @@ class CreateBannerForm extends StatelessWidget {
               const SizedBox(
                 height: EasyRSizes.sm,
               ),
-              const Text('Create Banner'),
+              Text(AppLocalizations.of(context)!.nBanners('create')),
               const SizedBox(
                 height: EasyRSizes.spaceBtwSections,
               ),
@@ -55,7 +57,7 @@ class CreateBannerForm extends StatelessWidget {
                   const SizedBox(height: EasyRSizes.spaceBtwItems),
                   TextButton(
                       onPressed: () => controller.pickImage(),
-                      child: const Text('Select Image')),
+                      child: Text(AppLocalizations.of(context)!.nBanners('image'))),
                 ],
               ),
               const SizedBox(height: EasyRSizes.spaceBtwInputFields),
@@ -68,7 +70,7 @@ class CreateBannerForm extends StatelessWidget {
                     onChanged: (value) {
                       controller.isActive.value = value ?? false;
                     },
-                    child: const Text('Active')),
+                    child: Text(AppLocalizations.of(context)!.nBanners('active'))),
               ),
               const SizedBox(height: EasyRSizes.spaceBtwInputFields),
 
@@ -90,7 +92,7 @@ class CreateBannerForm extends StatelessWidget {
                 width: double.infinity,
                 child: ElevatedButton(
                   onPressed: () { controller.createBanner(); Get.back(); },
-                  child: const Text('Create Banner'),
+                  child: Text(AppLocalizations.of(context)!.nBanners('create')),
                 ),
               ),
               const SizedBox(height: EasyRSizes.spaceBtwInputFields * 2)
