@@ -88,15 +88,13 @@ class EditBannerController extends GetxController {
       EasyRFullScreenLoader.stopLoading();
       print('=== UPDATE BANNER SUCCESS ===');
 
-      EasyRLoaders.successSnackBar(
-          title: 'Success', message: 'Banner updated successfully');
+      EasyRLoaders.successSnackBar(title: AppLocalizations.of(Get.context!)!.success, message: AppLocalizations.of(Get.context!)!.updateSuccess);
     } catch (e, stackTrace) {
       print('=== UPDATE BANNER ERROR ===');
       print('Error: $e');
       print('StackTrace: $stackTrace');
       EasyRFullScreenLoader.stopLoading();
-      EasyRLoaders.errorSnackBar(
-          title: 'Error', message: 'Failed to update banner: ${e.toString()}');
+      EasyRLoaders.errorSnackBar(title: AppLocalizations.of(Get.context!)!.error, message: AppLocalizations.of(Get.context!)!.updateItemError);
     }
   }
 }

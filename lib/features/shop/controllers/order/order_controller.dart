@@ -9,59 +9,65 @@ class OrderController extends EasyRBaseController<OrderModel> {
   static OrderController get instance => Get.find();
 
   final _orderRepository = Get.put(OrderRepository());
-  
+
   RxBool statusLoader = false.obs;
   var orderStatus = OrderStatus.delivered.obs;
-  
 
   sortById(int columnIndex, bool ascending) {
-    sortByProperty(columnIndex, ascending, (OrderModel order) => order.docId.toLowerCase());
+    sortByProperty(columnIndex, ascending,
+        (OrderModel order) => order.docId.toLowerCase());
   }
 
   sortByItems(int columnIndex, bool ascending) {
-    sortByProperty(columnIndex, ascending, (OrderModel order) => order.items.length);
+    sortByProperty(
+        columnIndex, ascending, (OrderModel order) => order.items.length);
   }
+
   sortByDate(int columnIndex, bool ascending) {
-    sortByProperty(columnIndex, ascending, (OrderModel order) => order.orderDate);
+    sortByProperty(
+        columnIndex, ascending, (OrderModel order) => order.orderDate);
   }
 
   sortByAmount(int columnIndex, bool ascending) {
-    sortByProperty(columnIndex, ascending, (OrderModel order) => order.totalAmount);
+    sortByProperty(
+        columnIndex, ascending, (OrderModel order) => order.totalAmount);
   }
 
   sortByStatus(int columnIndex, bool ascending) {
-    sortByProperty(columnIndex, ascending, (OrderModel order) => order.status.toString());
+    sortByProperty(
+        columnIndex, ascending, (OrderModel order) => order.status.toString());
   }
 
   @override
   bool containsSearchQuery(OrderModel order, String query) {
     return order.id!.toLowerCase().contains(query.toLowerCase());
   }
-  
+
   @override
   Future<void> deleteItem(OrderModel order) async {
     await _orderRepository.deleteOrder(order.id);
   }
-  
+
   @override
   Future<List<OrderModel>> fetchItems() async {
     return await _orderRepository.getAllOrders();
   }
 
-  Future<void> updateOrderStatus (OrderModel order, OrderStatus newStatus) async {
+  Future<void> updateOrderStatus(
+      OrderModel order, OrderStatus newStatus) async {
     try {
       statusLoader.value = true;
       order.status = newStatus;
 
-      await _orderRepository.updateOrderSpecificValue(order.id!, {'status': newStatus.toString()});
+      await _orderRepository.updateOrderSpecificValue(
+          order.id!, {'status': newStatus.toString()});
       updateItemFromLists(order);
       orderStatus.value = newStatus;
-      EasyRLoaders.successSnackBar(title: 'Updated', message: 'Order Status Updated');
+      EasyRLoaders.successSnackBar(title: AppLocalizations.of(Get.context!)!.success, message: AppLocalizations.of(Get.context!)!.updateSuccess);
     } catch (e) {
-      EasyRLoaders.warningSnackBar(title: 'Ooops', message: 'Error updating status');
+      EasyRLoaders.warningSnackBar(title: AppLocalizations.of(Get.context)!.error, message: AppLocalizations.of(Get.context!)!.updateItemError );
     } finally {
       statusLoader.value = false;
     }
   }
-
 }

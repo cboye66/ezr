@@ -3,6 +3,7 @@ import 'package:easyriz/features/shop/presentation/screens/banner/create_banner/
 import 'package:easyriz/utils/constants/sizes.dart';
 import 'package:flutter/material.dart';
 
+import '../../../../../../../l10n/app_localizations.dart';
 import '../../../../../../../routes/base_routes.dart';
 
 class CreateBannerDesktopScreen extends StatelessWidget {
@@ -10,20 +11,20 @@ class CreateBannerDesktopScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const Scaffold(
+    return Scaffold(
       body: SingleChildScrollView(
         child: Padding(
-          padding: EdgeInsets.all(EasyRSizes.defaultSpace),
+          padding: const EdgeInsets.all(EasyRSizes.defaultSpace),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               // Add your desktop layout here
               EasyRBreadcrumbsWithHeader(
-                  heading: 'Create Banner',
-                  breadcrumbItems: [BaseRoutes.banners, 'Create Banner']),
-              SizedBox(height: EasyRSizes.spaceBtwSections),
+                  heading: AppLocalizations.of(context)!.nBanners('create'),
+                  breadcrumbItems: [BaseRoutes.banners, AppLocalizations.of(context)!.nBanners('create')]),
+              const SizedBox(height: EasyRSizes.spaceBtwSections),
 
-              CreateBannerForm(),
+              const CreateBannerForm(),
             ],
           ),
         ),

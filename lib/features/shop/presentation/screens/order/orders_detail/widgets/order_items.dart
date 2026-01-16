@@ -9,6 +9,8 @@ import 'package:easyriz/utils/device/device_utility.dart';
 import 'package:easyriz/utils/helpers/pricing_calculator.dart';
 import 'package:flutter/material.dart';
 
+import '../../../../../../../l10n/app_localizations.dart';
+
 class OrderItems extends StatelessWidget {
   const OrderItems({super.key, required this.order});
 
@@ -16,14 +18,14 @@ class OrderItems extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final subTotal = order.items.fold<double>(0.00, (previousValue, item) => previousValue + (item.price * item.quantity));
+    final subTotal = order.items.fold<double>(0.00,
+        (previousValue, item) => previousValue + (item.price * item.quantity));
     final discount = 0.05 * subTotal;
     return EasyRoundedContainer(
-      padding: const EdgeInsets.all(EasyRSizes.defaultSpace),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text('Order Items', style: Theme.of(context).textTheme.headlineMedium),
+        padding: const EdgeInsets.all(EasyRSizes.defaultSpace),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Text(AppLocalizations.of(context)!.nOrders('items'),
+              style: Theme.of(context).textTheme.headlineMedium),
           const SizedBox(height: EasyRSizes.spaceBtwSections),
           ListView.separated(
             shrinkWrap: true,
@@ -39,48 +41,81 @@ class OrderItems extends StatelessWidget {
                       children: [
                         EasyRoundedImage(
                           backgroundColor: EasyRColors.primaryBackground,
-                          imageType: item.image != null ? ImageType.network : ImageType.asset,
+                          imageType: item.image != null
+                              ? ImageType.network
+                              : ImageType.asset,
                           image: item.image ?? EasyRImages.defaultImage,
                         ),
-                        const SizedBox(width: EasyRSizes.spaceBtwItems,),
+                        const SizedBox(
+                          width: EasyRSizes.spaceBtwItems,
+                        ),
                         Expanded(
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              Text(item.title, 
-                                style: Theme.of(context).textTheme.titleMedium!.apply(color: EasyRColors.primary),
+                              Text(
+                                item.title,
+                                style: Theme.of(context)
+                                    .textTheme
+                                    .titleMedium!
+                                    .apply(color: EasyRColors.primary),
                                 overflow: TextOverflow.ellipsis,
                               ),
-                              if(item.selectedVariation != null)
-                                Text(item.selectedVariation!.entries.map((e) => '${e.key}: ${e.value}').join(', '), style: Theme.of(context).textTheme.bodyMedium),
+                              if (item.selectedVariation != null)
+                                Text(
+                                    item.selectedVariation!.entries
+                                        .map((e) => '${e.key}: ${e.value}')
+                                        .join(', '),
+                                    style:
+                                        Theme.of(context).textTheme.bodyMedium),
                             ],
                           ),
                         )
                       ],
                     ),
                   ),
-                  
-                  const SizedBox(width: EasyRSizes.spaceBtwItems,),
+                  const SizedBox(
+                    width: EasyRSizes.spaceBtwItems,
+                  ),
                   SizedBox(
-                    width: EasyRDeviceUtils.isMobileScreen(context) ? EasyRSizes.xl * 1.2 : EasyRSizes.xl * 2,
-                    child: Text('x ${item.price.toStringAsFixed(2)}', 
+                    width: EasyRDeviceUtils.isMobileScreen(context)
+                        ? EasyRSizes.xl * 1.2
+                        : EasyRSizes.xl * 2,
+                    child: Text(
+                      'x ${item.price.toStringAsFixed(2)}',
                       style: Theme.of(context).textTheme.bodyLarge,
                       textAlign: TextAlign.center,
                     ),
                   ),
-                  const SizedBox(width: EasyRSizes.spaceBtwItems,),
+                  const SizedBox(
+                    width: EasyRSizes.spaceBtwItems,
+                  ),
                   SizedBox(
-                    width: EasyRDeviceUtils.isMobileScreen(context) ? EasyRSizes.xl * 1.2 : EasyRSizes.xl * 2,
-                    child: Text('${item.quantity}', 
-                      style: Theme.of(context).textTheme.bodyLarge?.copyWith(fontWeight: FontWeight.bold),
+                    width: EasyRDeviceUtils.isMobileScreen(context)
+                        ? EasyRSizes.xl * 1.2
+                        : EasyRSizes.xl * 2,
+                    child: Text(
+                      '${item.quantity}',
+                      style: Theme.of(context)
+                          .textTheme
+                          .bodyLarge
+                          ?.copyWith(fontWeight: FontWeight.bold),
                       textAlign: TextAlign.end,
                     ),
                   ),
-                  const SizedBox(width: EasyRSizes.spaceBtwItems,),
+                  const SizedBox(
+                    width: EasyRSizes.spaceBtwItems,
+                  ),
                   SizedBox(
-                    width: EasyRDeviceUtils.isMobileScreen(context) ? EasyRSizes.xl * 1.2 : EasyRSizes.xl * 2,
-                    child: Text((item.price * item.quantity).toStringAsFixed(2), 
-                      style: Theme.of(context).textTheme.bodyLarge?.copyWith(fontWeight: FontWeight.bold),
+                    width: EasyRDeviceUtils.isMobileScreen(context)
+                        ? EasyRSizes.xl * 1.2
+                        : EasyRSizes.xl * 2,
+                    child: Text(
+                      (item.price * item.quantity).toStringAsFixed(2),
+                      style: Theme.of(context)
+                          .textTheme
+                          .bodyLarge
+                          ?.copyWith(fontWeight: FontWeight.bold),
                       textAlign: TextAlign.end,
                     ),
                   ),
@@ -93,7 +128,6 @@ class OrderItems extends StatelessWidget {
             },
           ),
           const SizedBox(height: EasyRSizes.spaceBtwSections),
-
           EasyRoundedContainer(
             backgroundColor: EasyRColors.primary.withValues(alpha: 0.05),
             padding: const EdgeInsets.all(EasyRSizes.defaultSpace),
@@ -103,40 +137,53 @@ class OrderItems extends StatelessWidget {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Text('Subtotal', style: Theme.of(context).textTheme.titleLarge),
-                    Text('\$${subTotal.toStringAsFixed(2)}', style: Theme.of(context).textTheme.titleLarge),
+                    Text('Subtotal',
+                        style: Theme.of(context).textTheme.titleLarge),
+                    Text('\$${subTotal.toStringAsFixed(2)}',
+                        style: Theme.of(context).textTheme.titleLarge),
                   ],
                 ),
-                const SizedBox(height: EasyRSizes.spaceBtwItems,),
+                const SizedBox(
+                  height: EasyRSizes.spaceBtwItems,
+                ),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Text('Discount', style: Theme.of(context).textTheme.titleLarge),
-                    Text('\$${discount.toStringAsFixed(2)}', style: Theme.of(context).textTheme.titleLarge),
+                    Text('Discount',
+                        style: Theme.of(context).textTheme.titleLarge),
+                    Text('\$${discount.toStringAsFixed(2)}',
+                        style: Theme.of(context).textTheme.titleLarge),
                   ],
                 ),
-                const SizedBox(height: EasyRSizes.spaceBtwItems,),
+                const SizedBox(
+                  height: EasyRSizes.spaceBtwItems,
+                ),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Text('Shipping', style: Theme.of(context).textTheme.titleLarge),
-                    Text('\$${order.shippingCost.toStringAsFixed(2)}', style: Theme.of(context).textTheme.titleLarge),
+                    Text('Shipping',
+                        style: Theme.of(context).textTheme.titleLarge),
+                    Text('\$${order.shippingCost.toStringAsFixed(2)}',
+                        style: Theme.of(context).textTheme.titleLarge),
                     // Text('\$${EasyRPricingCalculator.calculateShippingCost(subTotal, '')}', style: Theme.of(context).textTheme.titleLarge),
                   ],
                 ),
-                const SizedBox(height: EasyRSizes.spaceBtwItems,),
+                const SizedBox(
+                  height: EasyRSizes.spaceBtwItems,
+                ),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Text('Total', style: Theme.of(context).textTheme.headlineSmall),
-                    Text('\$${EasyRPricingCalculator.calculateTotalPrice(subTotal - discount, '').toStringAsFixed(2)}', style: Theme.of(context).textTheme.headlineSmall),
+                    Text('Total',
+                        style: Theme.of(context).textTheme.headlineSmall),
+                    Text(
+                        '\$${EasyRPricingCalculator.calculateTotalPrice(subTotal - discount, '').toStringAsFixed(2)}',
+                        style: Theme.of(context).textTheme.headlineSmall),
                   ],
                 ),
               ],
             ),
           )
-        ]
-      )
-    );
+        ]));
   }
 }

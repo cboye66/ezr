@@ -5,6 +5,8 @@ import 'package:easyriz/routes/base_routes.dart';
 import 'package:easyriz/utils/constants/sizes.dart';
 import 'package:flutter/material.dart';
 
+import '../../../../../../../l10n/app_localizations.dart';
+
 class EditCategoryDesktopScreen extends StatelessWidget {
   const EditCategoryDesktopScreen({super.key, required this.category});
 
@@ -13,21 +15,27 @@ class EditCategoryDesktopScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: SingleChildScrollView(
-        child: Padding(
-          padding: const EdgeInsets.all(EasyRSizes.defaultSpace),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              const EasyRBreadcrumbsWithHeader(heading: 'Update Category', breadcrumbItems: [BaseRoutes.categories, 'Edit Category']),
-              const SizedBox(height: EasyRSizes.spaceBtwSections),
+        body: SingleChildScrollView(
+      child: Padding(
+        padding: const EdgeInsets.all(EasyRSizes.defaultSpace),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            EasyRBreadcrumbsWithHeader(
+                heading: AppLocalizations.of(context)!.nCategories('update'),
+                breadcrumbItems: [
+                  BaseRoutes.categories,
+                  AppLocalizations.of(context)!.nCategories('update')
+                ]),
+            const SizedBox(height: EasyRSizes.spaceBtwSections),
 
-              // Form for Creating Category
-              EditCategoryForm(category: category,),
-            ],
-          ),
+            // Form for Creating Category
+            EditCategoryForm(
+              category: category,
+            ),
+          ],
         ),
-      )
-    );
+      ),
+    ));
   }
 }

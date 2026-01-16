@@ -21,7 +21,6 @@ class EditCategoryController extends GetxController {
   final name = TextEditingController();
   final formKey = GlobalKey<FormState>();
 
-
   void init(CategoryModel category) {
     name.text = category.name;
     isFeatured.value = category.isFeatured;
@@ -31,32 +30,37 @@ class EditCategoryController extends GetxController {
     //   if(parents.isNotEmpty) {
     //     selectedParent.value = parents.single;
     //   }
-    // }      
-    final parents = CategoryController.instance.allItems.where((c) => c.id == category.parentId);
-    if(parents.isNotEmpty) {
+    // }
+    final parents = CategoryController.instance.allItems
+        .where((c) => c.id == category.parentId);
+    if (parents.isNotEmpty) {
       selectedParent.value = parents.single;
     }
   }
 
-
-
   Future<void> updateCategory(CategoryModel category) async {
     try {
-
       EasyRFullScreenLoader.popUpCircular();
       final isConnected = await sl<NetworkManager>().isConnected();
 
-      if(!isConnected) {
+      if (!isConnected) {
         EasyRFullScreenLoader.stopLoading();
         return;
       }
 
-      if(!formKey.currentState!.validate()) {
+      if (!formKey.currentState!.validate()) {
         EasyRFullScreenLoader.stopLoading();
         return;
       }
 
-      category = CategoryModel(id: category.id, image: imageURL.value, name: name.text.trim(), isFeatured: isFeatured.value, parentId: selectedParent.value.id, createdAt: category.createdAt, updatedAt: DateTime.now());
+      category = CategoryModel(
+          id: category.id,
+          image: imageURL.value,
+          name: name.text.trim(),
+          isFeatured: isFeatured.value,
+          parentId: selectedParent.value.id,
+          createdAt: category.createdAt,
+          updatedAt: DateTime.now());
 
       await CategoryRepository.instance.updateCategory(category);
 
@@ -66,11 +70,10 @@ class EditCategoryController extends GetxController {
 
       EasyRFullScreenLoader.stopLoading();
 
-      EasyRLoaders.successSnackBar(title: 'Yay', message: 'Category successfully updated');
-      
+      EasyRLoaders.successSnackBar(title: 'success', message: 'updateSuccess');
     } catch (e) {
       EasyRFullScreenLoader.stopLoading();
-      EasyRLoaders.errorSnackBar(title: 'Oh No!', message: 'Updating category failed. ${e.toString()}');
+      EasyRLoaders.errorSnackBar(title: AppLocalizations.of(Get.context!)!.error, message: AppLocalizations.of(Get.context!)!.updateItemError);
     }
   }
 
@@ -79,7 +82,7 @@ class EditCategoryController extends GetxController {
 
     List<ImageModel>? selectedImages = await controller.selectImagesFromMedia();
 
-    if(selectedImages != null && selectedImages.isNotEmpty) {
+    if (selectedImages != null && selectedImages.isNotEmpty) {
       ImageModel selectedImage = selectedImages.first;
 
       imageURL.value = selectedImage.url;
@@ -93,5 +96,4 @@ class EditCategoryController extends GetxController {
     name.clear();
     imageURL.value = '';
   }
-
 }

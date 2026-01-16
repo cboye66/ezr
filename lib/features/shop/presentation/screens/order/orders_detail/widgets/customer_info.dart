@@ -8,6 +8,8 @@ import 'package:easyriz/utils/constants/sizes.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import '../../../../../../../l10n/app_localizations.dart';
+
 class CustomerInfo extends StatelessWidget {
   const CustomerInfo({super.key, required this.order});
 
@@ -27,34 +29,37 @@ class CustomerInfo extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text('Customer Details', style: Theme.of(context).textTheme.headlineMedium),
+              Text(AppLocalizations.of(context)!.nOrders('customer'),
+                  style: Theme.of(context).textTheme.headlineMedium),
               const SizedBox(height: EasyRSizes.spaceBtwSections),
               Row(
                 mainAxisSize: MainAxisSize.min,
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   const EasyRoundedImage(
-                    imageType: ImageType.asset, //see 31:16
-                    image: EasyRImages.user //see 31:15
-                  ),
+                      imageType: ImageType.asset, //see 31:16
+                      image: EasyRImages.user //see 31:15
+                      ),
                   const SizedBox(width: EasyRSizes.xs),
                   Expanded(
                     child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [    
-                        Text('Customer Noma', style: Theme.of(context).textTheme.titleLarge, overflow: TextOverflow.ellipsis, maxLines: 1),
-                        //const Text('customer.noma@easyriz.com', overflow: TextOverflow.ellipsis, maxLines: 1),
-                      ]
-                    ),
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text('Customer Noma',
+                              style: Theme.of(context).textTheme.titleLarge,
+                              overflow: TextOverflow.ellipsis,
+                              maxLines: 1),
+                          //const Text('customer.noma@easyriz.com', overflow: TextOverflow.ellipsis, maxLines: 1),
+                        ]),
                   )
                 ],
               ),
-              const Text('customer.noma@easyriz.com', overflow: TextOverflow.ellipsis, maxLines: 1),
+              const Text('customer.noma@easyriz.com',
+                  overflow: TextOverflow.ellipsis, maxLines: 1),
             ],
           ),
         ),
         const SizedBox(height: EasyRSizes.spaceBtwSections * 0.7),
-
         SizedBox(
           width: double.infinity,
           child: EasyRoundedContainer(
@@ -62,17 +67,19 @@ class CustomerInfo extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('Contact Details', style: Theme.of(context).textTheme.headlineMedium),
+                Text('Contact Details',
+                    style: Theme.of(context).textTheme.headlineMedium),
                 const SizedBox(height: EasyRSizes.spaceBtwSections),
-                Text( 'customer.noma@easyriz.com', style: Theme.of(context).textTheme.titleSmall),
+                Text('customer.noma@easyriz.com',
+                    style: Theme.of(context).textTheme.titleSmall),
                 const SizedBox(height: EasyRSizes.spaceBtwItems),
-                Text('(+237) * **** ****', style: Theme.of(context).textTheme.titleSmall),
+                Text('(+237) * **** ****',
+                    style: Theme.of(context).textTheme.titleSmall),
               ],
             ),
           ),
         ),
-        const SizedBox(height: EasyRSizes.spaceBtwSections  * 0.7),
-        
+        const SizedBox(height: EasyRSizes.spaceBtwSections * 0.7),
         SizedBox(
           width: double.infinity,
           child: EasyRoundedContainer(
@@ -80,16 +87,19 @@ class CustomerInfo extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('Shipping Address', style: Theme.of(context).textTheme.headlineMedium),
+                Text('Shipping Address',
+                    style: Theme.of(context).textTheme.headlineMedium),
                 const SizedBox(height: EasyRSizes.spaceBtwSections),
-                Text( 'EasyRiz Street 28', style: Theme.of(context).textTheme.titleSmall),
+                Text('EasyRiz Street 28',
+                    style: Theme.of(context).textTheme.titleSmall),
                 const SizedBox(height: EasyRSizes.spaceBtwItems),
-                Text('02413 Molyko, Buea', style: Theme.of(context).textTheme.titleSmall),
+                Text('02413 Molyko, Buea',
+                    style: Theme.of(context).textTheme.titleSmall),
               ],
             ),
           ),
         ),
-        const SizedBox(height: EasyRSizes.spaceBtwSections  * 0.7),
+        const SizedBox(height: EasyRSizes.spaceBtwSections * 0.7),
         SizedBox(
           width: double.infinity,
           child: EasyRoundedContainer(
@@ -97,11 +107,14 @@ class CustomerInfo extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('Billing Address', style: Theme.of(context).textTheme.headlineMedium),
+                Text('Billing Address',
+                    style: Theme.of(context).textTheme.headlineMedium),
                 const SizedBox(height: EasyRSizes.spaceBtwSections),
-                Text( 'EasyRiz Street 28', style: Theme.of(context).textTheme.titleSmall),
+                Text('EasyRiz Street 28',
+                    style: Theme.of(context).textTheme.titleSmall),
                 const SizedBox(height: EasyRSizes.spaceBtwItems),
-                Text('02413 Molyko, Buea', style: Theme.of(context).textTheme.titleSmall),
+                Text('02413 Molyko, Buea',
+                    style: Theme.of(context).textTheme.titleSmall),
               ],
             ),
           ),

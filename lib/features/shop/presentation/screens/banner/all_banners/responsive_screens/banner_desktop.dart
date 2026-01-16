@@ -8,6 +8,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:get/state_manager.dart';
 
+import '../../../../../../../l10n/app_localizations.dart';
 import '../../../../../../../routes/base_routes.dart';
 import '../../../../../controllers/banner/banner_controller.dart';
 
@@ -25,8 +26,9 @@ class BannerDesktopScreen extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               // Add your desktop layout here
-              const EasyRBreadcrumbsWithHeader(
-                  heading: 'Banner', breadcrumbItems: ['Banner']),
+              EasyRBreadcrumbsWithHeader(
+                  heading: AppLocalizations.of(context)!.nSideBarItems('banners'),
+                  breadcrumbItems: [AppLocalizations.of(context)!.nSideBarItems('banners')]),
               const SizedBox(height: EasyRSizes.spaceBtwSections),
 
               EasyRoundedContainer(
@@ -34,7 +36,7 @@ class BannerDesktopScreen extends StatelessWidget {
                   children: [
                     // Add table header and banner table here
                     EasyRTableHeader(
-                      buttonText: 'New Banner',
+                      buttonText: AppLocalizations.of(context)!.nBanners('new'),
                       onPressed: () => Get.toNamed(BaseRoutes.createBanner),
                       searchTextController: controller.searchTextController,
                       searchOnChanged: (query) => controller.searchQuery(query),
