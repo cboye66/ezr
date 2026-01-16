@@ -20,7 +20,7 @@ class VerificationPin extends StatefulWidget {
 }
 
 class _VerificationPinState extends State<VerificationPin> {
-  final email = gt.Get.parameters['email'] ?? '';
+  final String email = gt.Get.arguments ?? '';
   @override
   Widget build(BuildContext context) {
     final defaultPinTheme = PinTheme(
@@ -56,7 +56,7 @@ class _VerificationPinState extends State<VerificationPin> {
             padding: const EdgeInsets.all(EasyRSizes.defaultSpace),
             child: Column(
               children: [
-                Text(email!.toLowerCase(), style: Theme.of(context).textTheme.headlineMedium),
+                Text(email.toLowerCase(), style: Theme.of(context).textTheme.headlineMedium),
                 const SizedBox(height: EasyRSizes.spaceBtwSections),
                 EasyRoundedContainer(
                   width: double.infinity,

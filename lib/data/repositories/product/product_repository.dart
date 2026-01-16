@@ -14,7 +14,7 @@ class ProductRepository extends GetxController{
     try {
       
       List<ProductModel> allProducts = [];
-      final response = supabaseClient.from('products').select('*').order('id', ascending: true).asStream();
+      final response = supabaseClient.from('products').select('*').eq('userId', supabaseClient.auth.currentUser!.id).order('id', ascending: true).asStream();
 
       await for (final products in response) {
         products.forEach((product) => allProducts.add(ProductModel.fromSnapshot(product)));

@@ -47,7 +47,7 @@ class _EasyRSignUpFormState extends State<EasyRSignUpForm> {
             // showSnackBar(context, state.message);
             EasyRLoaders.errorSnackBar(title: AppLocalizations.of(gt.Get.context!)!.error, message: AppLocalizations.of(gt.Get.context!)!.createItemError);
           } else if(state is AuthSuccess) {
-            gt.Get.toNamed(BaseRoutes.verifyEmail, parameters: {'email': emailController.text.trim().toLowerCase()});
+            gt.Get.toNamed(BaseRoutes.verifyEmail, arguments: emailController.text.trim().toLowerCase());
           }
         },
         builder: (context, state) {

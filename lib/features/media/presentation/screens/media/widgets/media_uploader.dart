@@ -28,7 +28,7 @@ class MediaUploader extends StatelessWidget {
             height: 250,
             borderColor: EasyRColors.borderPrimary,
             backgroundColor: EasyRColors.primaryBackground,
-            padding: EdgeInsets.all(EasyRSizes.defaultSpace),
+            padding: const EdgeInsets.all(EasyRSizes.defaultSpace),
             child: Column(
               mainAxisSize: MainAxisSize.max,
               children: [
@@ -51,6 +51,7 @@ class MediaUploader extends StatelessWidget {
                             final bytes = await controller.dropzoneController.getFileData(file);
                             final image = ImageModel(
                               url: '',
+                              userId: '',
                               //file: File(bytes.toString()),
                               fileDI: file,
                               folder: '',
@@ -65,7 +66,7 @@ class MediaUploader extends StatelessWidget {
                         },
                         onDropInvalid: (value) => print('Drop invalid MIME $value'),
                         onDropFiles: (value) => print('Drop multiple $value'),
-                      ) : SizedBox(width: double.infinity),
+                      ) : const SizedBox(width: double.infinity),
                      
                       Column(
                         mainAxisSize: MainAxisSize.min,
@@ -73,9 +74,9 @@ class MediaUploader extends StatelessWidget {
                           Image.asset(EasyRImages.defaultMultiImageIcon, color: const Color.fromARGB(255, 5, 57, 147), width: 50, height: 50), 
                           //IconButton(onPressed: () => controller.selectLocalImages(fromCamera: true), icon: Icon(Iconsax.camera)),
                           const SizedBox(height: EasyRSizes.spaceBtwItems),
-                          kIsWeb ? const Text('Drag and Drop Images here') : Text('Add Images'),
+                          kIsWeb ? const Text('Drag and Drop Images here') : const Text('Add Images'),
                           const SizedBox(height: EasyRSizes.spaceBtwItems),
-                          OutlinedButton(onPressed: () => controller.selectLocalImages(), child: Text('Select Images')),
+                          OutlinedButton(onPressed: () => controller.selectLocalImages(), child: const Text('Select Images')),
                         ],
                       )
                     ],
@@ -108,20 +109,20 @@ class MediaUploader extends StatelessWidget {
                       Row(
                         children: [
                           TextButton(onPressed:() => controller.selectedImagesToUpload.clear(), child: const Text('Remove All')),
-                          SizedBox(height: EasyRSizes.spaceBtwItems,),
+                          const SizedBox(height: EasyRSizes.spaceBtwItems,),
                           EasyRDeviceUtils.isMobileScreen(context) 
-                          ? SizedBox.shrink() 
+                          ? const SizedBox.shrink() 
                           : SizedBox(width: EasyRSizes.buttonWidth, 
                           child: ElevatedButton(
                               onPressed: () => controller.uploadImagesConfirmation(), 
-                              child: Text('Upload')
+                              child: const Text('Upload')
                             )
                           )
                         ],
                       ),
                     ],
                   ),
-                  SizedBox(height: EasyRSizes.spaceBtwSections,),
+                  const SizedBox(height: EasyRSizes.spaceBtwSections,),
                   Wrap(
                     alignment: WrapAlignment.start,
                     spacing: EasyRSizes.spaceBtwItems / 2,
@@ -150,13 +151,13 @@ class MediaUploader extends StatelessWidget {
                     //   );
                     // })
                   ),
-                  SizedBox(height: EasyRSizes.spaceBtwSections,),
+                  const SizedBox(height: EasyRSizes.spaceBtwSections,),
                   EasyRDeviceUtils.isMobileScreen(context) ? SizedBox(width: double.infinity, child: ElevatedButton(onPressed: () => controller.uploadImagesConfirmation(), child: const Text('Upload'))) : const SizedBox.shrink(),
                 ],
               ),
             )
         ],
-      ) : SizedBox.shrink(),
+      ) : const SizedBox.shrink(),
     );
   }
 }

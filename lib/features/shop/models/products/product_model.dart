@@ -11,6 +11,7 @@ class ProductModel {
   int stock;
   String? sku;
   double price;
+  String userId;
   String title;
   DateTime? createdAt;
   DateTime? updatedAt;
@@ -33,6 +34,7 @@ class ProductModel {
     this.sku,
     required this.price,
     required this.title,
+    required this.userId,
     this.createdAt,
     this.updatedAt,
     this.salePrice = 0.0,
@@ -48,7 +50,7 @@ class ProductModel {
     this.productVariations,
   });
 
-  static ProductModel empty() => ProductModel(stock: 0, price: 0.0, title: '', thumbnail: '', productType: '');
+  static ProductModel empty() => ProductModel(stock: 0, price: 0.0, title: '', userId: '', thumbnail: '', productType: '');
 
   Map<String, dynamic> toMap() {
     return <String, dynamic> {
@@ -56,6 +58,7 @@ class ProductModel {
       'sku': sku ?? '',
       'price': price.toString(),
       'title': title,
+      'userId': userId,
       'salePrice': salePrice.toString(),
       'thumbnail': thumbnail,
       'isFeatured': isFeatured,
@@ -78,6 +81,7 @@ class ProductModel {
       'sku': sku ?? '',
       'price': price.toString(),
       'title': title,
+      'userId': userId,
       'salePrice': salePrice.toString(),
       'thumbnail': thumbnail,
       'isFeatured': isFeatured,
@@ -108,6 +112,7 @@ class ProductModel {
       final product = ProductModel(
         id: data['id'].toString(),
         stock: data['stock'],
+        userId: data['userId'],
         sku: data['sku'] ?? '',
         price: double.parse((data['price'] ?? 0.0).toString()),
         title: data['title'],
@@ -129,7 +134,6 @@ class ProductModel {
 
       return product;
     } catch(e) {
-      print('Maxs ${e.toString()}');
       throw 'Error: ${e.toString()}';
     }
   }

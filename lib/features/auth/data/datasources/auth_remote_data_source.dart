@@ -55,13 +55,12 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
       }
       return UserModel.fromJson(response.user!.toJson());
     } on AuthException catch (e) {
-      print(e.toString());
+      
       if(e.statusCode == "422") {
         throw const ServerException("This user already exist. Please login.");
       }
       throw ServerException(e.message);
     } catch (e) {
-      print(e.toString());
       throw ServerException(e.toString());
     }
   }
@@ -83,11 +82,11 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
       }
       return UserModel.fromJson(response.user!.toJson());
     } on AuthException catch (e) {
-      // Also alternative
-      // if(e.statusCode == "400") {
-      //   throw const ServerException("This user already exist. Please login.");
-      // }
-      throw ServerException(e.message);      
+      if(e.statusCode == "400") {
+        rethrow;
+      } else {
+        throw ServerException(e.message);
+      }      
     } catch(e) {
       throw ServerException(e.toString());
     }

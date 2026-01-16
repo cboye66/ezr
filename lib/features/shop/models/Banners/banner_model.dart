@@ -6,6 +6,7 @@ import '../../../../utils/formatters/formatter.dart';
 
 class BannerModel {
   String? id;
+  String userId;
   String imageUrl;
   String targetScreen;
   bool active;
@@ -14,6 +15,7 @@ class BannerModel {
 
   BannerModel({
     this.id,
+    required this.userId,
     required this.imageUrl,
     required this.targetScreen,
     this.active = false,
@@ -22,11 +24,12 @@ class BannerModel {
   });
 
   static BannerModel empty() =>
-      BannerModel(id: '', imageUrl: '', targetScreen: '', active: false);
+      BannerModel(id: '', imageUrl: '', userId: '', targetScreen: '', active: false);
 
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'imageUrl': imageUrl,
+      'userId': userId,
       'targetScreen': targetScreen,
       'active': active,
       'createdAt': createdAt?.toIso8601String(),
@@ -37,6 +40,7 @@ class BannerModel {
   Map<String, dynamic> toMapForUpdate() {
     return <String, dynamic>{
       'imageUrl': imageUrl,
+      'userId': userId,
       'targetScreen': targetScreen,
       'active': active,
     };
@@ -46,6 +50,7 @@ class BannerModel {
     return <String, dynamic>{
       'id': id,
       'imageUrl': imageUrl,
+      'userId': userId,
       'targetScreen': targetScreen,
       'active': active,
       'createdAt': createdAt?.toIso8601String(),
@@ -57,6 +62,7 @@ class BannerModel {
     return BannerModel(
       id: map['id'].toString(),
       imageUrl: map['imageUrl'],
+      userId: map['userId'],
       targetScreen: map['targetScreen'],
       active: map['active'],
       createdAt:

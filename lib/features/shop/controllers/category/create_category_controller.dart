@@ -9,6 +9,7 @@ import 'package:easyriz/utils/popups/full_screen_loader.dart';
 import 'package:easyriz/utils/popups/loaders.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 
 class CreateCategoryController extends GetxController {
   static CreateCategoryController get instance => Get.find();
@@ -20,6 +21,8 @@ class CreateCategoryController extends GetxController {
   final isFeatured = false.obs;
   final name = TextEditingController();
   final formKey = GlobalKey<FormState>();
+
+  final SupabaseClient supabaseClient = sl();
 
 
 
@@ -38,7 +41,11 @@ class CreateCategoryController extends GetxController {
         return;
       }
 
-      final category = CategoryModel(id: '', image: imageURL.value, name: name.text.trim(), createdAt: DateTime.now(), isFeatured: isFeatured.value, parentId: selectedParent.value.id);
+      final category = CategoryModel(
+        id: '',
+        userId: supabaseClient.auth.currentUser!.id, 
+        image: 
+        imageURL.value, name: name.text.trim(), createdAt: DateTime.now(), isFeatured: isFeatured.value, parentId: selectedParent.value.id);
 
       category.id = await CategoryRepository.instance.createCategory(category);
 

@@ -35,6 +35,7 @@ class PagesRoutes {
   static List<GetPage> pages = [
     GetPage(name: BaseRoutes.login, page: () => const LoginScreen()),
     GetPage(name: BaseRoutes.signIn, page: () => const LoginScreen()),
+    GetPage(name: BaseRoutes.logout, page: () => const LoginScreen()),
     GetPage(name: BaseRoutes.signUp, page: () => const SignUpScreen()),
     GetPage(name: BaseRoutes.forgotPasswd, page: () => const ForgotPasswdScreen()),
     GetPage(name: BaseRoutes.resetPasswd, page: () => const ResetPasswdScreen()),
