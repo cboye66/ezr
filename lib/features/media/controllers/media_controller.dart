@@ -5,6 +5,7 @@ import 'package:easyriz/features/media/controllers/media_repository.dart';
 import 'package:easyriz/features/media/models/image_model.dart';
 import 'package:easyriz/features/media/presentation/screens/media/widgets/media_content.dart';
 import 'package:easyriz/features/media/presentation/screens/media/widgets/media_uploader.dart';
+import 'package:easyriz/l10n/app_localizations.dart';
 import 'package:easyriz/utils/constants/colors.dart';
 import 'package:easyriz/utils/constants/enums.dart';
 import 'package:easyriz/utils/constants/image_strings.dart';
@@ -19,14 +20,13 @@ import 'package:flutter_dropzone/flutter_dropzone.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:image_size_getter/image_size_getter.dart';
-class MediaController extends GetxController {
 
+class MediaController extends GetxController {
   static MediaController get instance => Get.find<MediaController>();
 
   final initialLoadCount = 10;
   final loadMoreCount = 15;
 
- 
   RxBool loading = false.obs;
   late DropzoneViewController dropzoneController;
   final ImagePicker imagePicker = ImagePicker();
@@ -47,83 +47,89 @@ class MediaController extends GetxController {
     try {
       loading.value = true;
       RxList<ImageModel> targetList = <ImageModel>[].obs;
-      if(selectedPath.value == MediaCategory.banners) {
+      if (selectedPath.value == MediaCategory.banners) {
         targetList = allBannerImages;
-      } else if(selectedPath.value == MediaCategory.products) {
+      } else if (selectedPath.value == MediaCategory.products) {
         targetList = allProductImages;
-      } else if(selectedPath.value == MediaCategory.brands) {
+      } else if (selectedPath.value == MediaCategory.brands) {
         targetList = allBrandImages;
-      } else if(selectedPath.value == MediaCategory.categories) {
+      } else if (selectedPath.value == MediaCategory.categories) {
         targetList = allCategoryImages;
       } else {
         targetList = allUserImages;
       }
-      
 
-      final images = await mediaRepository.fetchImagesByMediaCategoryFromDb(selectedPath.value, initialLoadCount);
+      final images = await mediaRepository.fetchImagesByMediaCategoryFromDb(
+          selectedPath.value, initialLoadCount);
       targetList.assignAll(images);
 
       loading.value = false;
     } catch (error) {
       loading.value = false;
-      EasyRLoaders.errorSnackBar(title: "Load error", message: "Error getting images from database ${error.toString()}");
+      EasyRLoaders.errorSnackBar(
+          title: AppLocalizations.of(Get.context!)!.error,
+          message: AppLocalizations.of(Get.context!)!.nMedia('loadError'));
     }
   }
-
-
 
   void loadMoreImages() async {
     try {
       loading.value = true;
       RxList<ImageModel> targetList = <ImageModel>[].obs;
-      if(selectedPath.value == MediaCategory.banners) {
+      if (selectedPath.value == MediaCategory.banners) {
         targetList = allBannerImages;
-      } else if(selectedPath.value == MediaCategory.products) {
+      } else if (selectedPath.value == MediaCategory.products) {
         targetList = allProductImages;
-      } else if(selectedPath.value == MediaCategory.brands) {
+      } else if (selectedPath.value == MediaCategory.brands) {
         targetList = allBrandImages;
-      } else if(selectedPath.value == MediaCategory.categories) {
+      } else if (selectedPath.value == MediaCategory.categories) {
         targetList = allCategoryImages;
       } else {
         targetList = allUserImages;
       }
 
-      final images = await mediaRepository.fetchMoreImagesByMediaCategoryFromDb(selectedPath.value, initialLoadCount, targetList.last.createdAt ?? DateTime.now());
+      final images = await mediaRepository.fetchMoreImagesByMediaCategoryFromDb(
+          selectedPath.value,
+          initialLoadCount,
+          targetList.last.createdAt ?? DateTime.now());
       targetList.assignAll(images);
 
       loading.value = false;
     } catch (error) {
       loading.value = false;
-      EasyRLoaders.errorSnackBar(title: "Load error", message: "Error getting imagese from database");
+      EasyRLoaders.errorSnackBar(
+          title: AppLocalizations.of(Get.context!)!.error,
+          message: AppLocalizations.of(Get.context!)!.nMedia('loadError'));
     }
   }
 
-  Future<void> selectLocalImages ({bool fromCamera = false}) async {
-
-    if(kIsWeb){
-      final files = await dropzoneController.pickFiles(multiple: true, mime: ['image/jpeg', 'image/png']);
+  Future<void> selectLocalImages({bool fromCamera = false}) async {
+    if (kIsWeb) {
+      final files = await dropzoneController
+          .pickFiles(multiple: true, mime: ['image/jpeg', 'image/png']);
       if (files.isNotEmpty) {
-        for( var file in files) {
+        for (var file in files) {
           //if (file is html.File) {
-            final bytes = await dropzoneController.getFileData(file);
-            final image = ImageModel(
-              url: '',
-              fileDI: file,
-              folder: '',
-              filename: file.name,
-              localImageToDisplay: Uint8List.fromList(bytes),
-            );
-            selectedImagesToUpload.add(image);
-        //  }
+          final bytes = await dropzoneController.getFileData(file);
+          final image = ImageModel(
+            url: '',
+            fileDI: file,
+            folder: '',
+            filename: file.name,
+            localImageToDisplay: Uint8List.fromList(bytes),
+          );
+          selectedImagesToUpload.add(image);
+          //  }
         }
-     }
-    } else{
-
-      final XFile? xFile = await imagePicker.pickImage(source: fromCamera ? ImageSource.camera : ImageSource.gallery);
-      final result = await ImageSizeGetter.getSizeResult(MemoryInput(await xFile!.readAsBytes()));
+      }
+    } else {
+      final XFile? xFile = await imagePicker.pickImage(
+          source: fromCamera ? ImageSource.camera : ImageSource.gallery);
+      final result = await ImageSizeGetter.getSizeResult(
+          MemoryInput(await xFile!.readAsBytes()));
       final size = result.size;
       print('Width: ${size.width}, Height: ${size.height}');
-      if(xFile != null) {
+      if (xFile != null) {
         final image = ImageModel(
           url: '',
           folder: '',
@@ -137,15 +143,18 @@ class MediaController extends GetxController {
   }
 
   void uploadImagesConfirmation() {
-    if(selectedPath.value == MediaCategory.folders) {
-      EasyRLoaders.warningSnackBar(title: 'Select Folder', message: 'Please select the folder to upload images');
+    if (selectedPath.value == MediaCategory.folders) {
+      EasyRLoaders.warningSnackBar(
+          title: AppLocalizations.of(Get.context!)!.nMedia('selectFolder'),
+          message:
+              AppLocalizations.of(Get.context!)!.nMedia('selectFolderMessage'));
       return;
     }
     EasyRDialogs.defaultDialog(
       context: Get.context!,
-      title: 'Upload Images',
-      confirmText: 'Upload',
-      content: "Are you sure you want to upload all the images to ${selectedPath.value.name.toUpperCase()} folder?",
+      title: AppLocalizations.of(Get.context!)!.nMedia('upload'),
+      confirmText: AppLocalizations.of(Get.context!)!.nMedia('upload'),
+      content: AppLocalizations.of(Get.context!)!.nMedia('uploadConfirm'),
       onConfirm: () async => await uploadImages(),
       onCancel: () {
         Get.back();
@@ -153,7 +162,7 @@ class MediaController extends GetxController {
     );
   }
 
-  Future<void> uploadImages () async{
+  Future<void> uploadImages() async {
     try {
       Get.back();
 
@@ -180,27 +189,28 @@ class MediaController extends GetxController {
           targetList = allUserImages;
           break;
         default:
-          return;                                            
+          return;
       }
 
       // using reverse loop to avoid concurrent modification during iteration error
-      for(int i = selectedImagesToUpload.length -1; i >=0; i--) {
+      for (int i = selectedImagesToUpload.length - 1; i >= 0; i--) {
         var selectedImage = selectedImagesToUpload[i];
         //final image = selectedImage.file!;
         final bytes = selectedImage.localImageToDisplay!;
-        
+
         //Upload to storage
-        final ImageModel uploadedImage = await mediaRepository.uploadImageFileInStorage( 
-          file8: bytes,
-          folder: getSelectedPath(),
-          imageName: selectedImage.filename,
-          file: selectedImage.file
-        );
+        final ImageModel uploadedImage =
+            await mediaRepository.uploadImageFileInStorage(
+                file8: bytes,
+                folder: getSelectedPath(),
+                imageName: selectedImage.filename,
+                file: selectedImage.file);
 
         uploadedImage.mediaCategory = selectedCategory.name;
-        
-        final id = await mediaRepository.uploadImageFileInDatabase(iM: uploadedImage);
-        
+
+        final id =
+            await mediaRepository.uploadImageFileInDatabase(iM: uploadedImage);
+
         uploadedImage.id = id.toString();
 
         selectedImagesToUpload.removeAt(i);
@@ -209,15 +219,17 @@ class MediaController extends GetxController {
       }
 
       EasyRFullScreenLoader.stopLoading();
-    } catch(error) {
+    } catch (error) {
       print('${error.toString()} is 1');
       EasyRFullScreenLoader.stopLoading();
 
-      EasyRLoaders.warningSnackBar(title: 'Error Uploading Images', message: 'Something went wrong while uploading your images');
+      EasyRLoaders.warningSnackBar(
+          title: AppLocalizations.of(Get.context!)!.error,
+          message: AppLocalizations.of(Get.context!)!.nMedia('uploadError'));
     }
   }
 
-  String getSelectedPath(){
+  String getSelectedPath() {
     String path = '';
     switch (selectedPath.value) {
       case MediaCategory.banners:
@@ -236,37 +248,36 @@ class MediaController extends GetxController {
         path = EasyRTexts.usersStoragePath;
         break;
       default:
-        path = 'Others';        
+        path = 'Others';
     }
-    return path; 
+    return path;
   }
 
   void uploadImagesLoader() {
     showDialog(
-      context: Get.context!,
-      barrierDismissible: false,
-      builder: (context) => PopScope(
-        canPop: false,
-        child: AlertDialog(
-          title: const Text('Uploading Images'),
-          content: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Image.asset(EasyRImages.uploadingImageIllustration, height: 300, width: 300),
-              const SizedBox(height: EasyRSizes.spaceBtwItems),
-              const Text('Hang on, your images are uploading ...')
-            ],
-          )
-        )
-      
-      )
-    );
+        context: Get.context!,
+        barrierDismissible: false,
+        builder: (context) => PopScope(
+            canPop: false,
+            child: AlertDialog(
+                title: Text(
+                    AppLocalizations.of(Get.context!)!.nMedia('uploading')),
+                content: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Image.asset(EasyRImages.uploadingImageIllustration,
+                        height: 300, width: 300),
+                    const SizedBox(height: EasyRSizes.spaceBtwItems),
+                    Text(AppLocalizations.of(Get.context!)!
+                        .nMedia('uploadingMessage'))
+                  ],
+                ))));
   }
 
-  void removeCloudImageConfirmation (ImageModel image) {
+  void removeCloudImageConfirmation(ImageModel image) {
     EasyRDialogs.defaultDialog(
       context: Get.context!,
-      content: 'Are you sure you want to delete this image?',
+      content: AppLocalizations.of(Get.context!)!.nMedia('deleteConfirm'),
       onConfirm: () {
         Get.back();
         removeCloudImage(image);
@@ -276,85 +287,87 @@ class MediaController extends GetxController {
       },
     );
   }
-  
+
   void removeCloudImage(ImageModel image) async {
     try {
-    Get.back();
+      Get.back();
 
-    Get.defaultDialog(
-      title: '',
-      barrierDismissible: false,
-      backgroundColor: Colors.transparent,
-      content: const PopScope(
-        canPop: false,
-        child: SizedBox(
-          width: 150,
-          height: 150,
-          child: EasyRCircularLoader(),
-        )
-      ),
-    );
+      Get.defaultDialog(
+        title: '',
+        barrierDismissible: false,
+        backgroundColor: Colors.transparent,
+        content: const PopScope(
+            canPop: false,
+            child: SizedBox(
+              width: 150,
+              height: 150,
+              child: EasyRCircularLoader(),
+            )),
+      );
 
-    await mediaRepository.deleteFileFromStorage(image);
+      await mediaRepository.deleteFileFromStorage(image);
 
-    RxList<ImageModel> targetList;
+      RxList<ImageModel> targetList;
 
-    switch (selectedPath.value) {
-      case MediaCategory.banners:
-        targetList = allBannerImages;
-        break;
-      case MediaCategory.brands:
-        targetList = allBrandImages;
-        break;
-      case MediaCategory.categories:
-        targetList = allCategoryImages;
-        break;
-      case MediaCategory.products:
-        targetList = allProductImages;
-        break;
-      case MediaCategory.users:
-        targetList = allUserImages;
-        break;
-      default:
-        return;                                            
-    }
+      switch (selectedPath.value) {
+        case MediaCategory.banners:
+          targetList = allBannerImages;
+          break;
+        case MediaCategory.brands:
+          targetList = allBrandImages;
+          break;
+        case MediaCategory.categories:
+          targetList = allCategoryImages;
+          break;
+        case MediaCategory.products:
+          targetList = allProductImages;
+          break;
+        case MediaCategory.users:
+          targetList = allUserImages;
+          break;
+        default:
+          return;
+      }
 
-    targetList.remove(image);
-    update();
+      targetList.remove(image);
+      update();
 
-    EasyRFullScreenLoader.stopLoading();
-    EasyRLoaders.successSnackBar(title: 'Image Deleted', message: 'Image successfully deleted from storage');
+      EasyRFullScreenLoader.stopLoading();
+      EasyRLoaders.successSnackBar(
+          title: AppLocalizations.of(Get.context!)!.success,
+          message: AppLocalizations.of(Get.context!)!.nMedia('deleteSuccess'));
     } catch (e) {
       EasyRFullScreenLoader.stopLoading();
-      EasyRLoaders.errorSnackBar(title: 'Oh no!', message: 'Deleting image failed.');
+      EasyRLoaders.errorSnackBar(
+          title: AppLocalizations.of(Get.context!)!.error,
+          message: AppLocalizations.of(Get.context!)!.nMedia('deleteError'));
     }
   }
 
-  Future<List<ImageModel>?> selectImagesFromMedia({List<String>? selectedUrls, bool allowSelection = true, bool multipleSelection = false}) async {
+  Future<List<ImageModel>?> selectImagesFromMedia(
+      {List<String>? selectedUrls,
+      bool allowSelection = true,
+      bool multipleSelection = false}) async {
     showImagesUploaderSection.value = true;
 
     List<ImageModel>? selectedImages = await Get.bottomSheet<List<ImageModel>>(
-      isScrollControlled: true,
-      backgroundColor: EasyRColors.primaryBackground,
-      FractionallySizedBox(
-        heightFactor: 1,
-        child: SingleChildScrollView(
-          child: Padding(
-            padding: const EdgeInsets.all(EasyRSizes.defaultSpace),
-            child: Column(
-              children: [
-                const MediaUploader(), 
-                MediaContent(
-                  allowSelection: allowSelection,
-                  allowMultipleSelection: multipleSelection,
-                  alreadySelectedUrls: selectedUrls ?? []
-                )
-              ],
-            ),
-          )
-        )
-      )
-    );
+        isScrollControlled: true,
+        backgroundColor: EasyRColors.primaryBackground,
+        FractionallySizedBox(
+            heightFactor: 1,
+            child: SingleChildScrollView(
+                child: Padding(
+              padding: const EdgeInsets.all(EasyRSizes.defaultSpace),
+              child: Column(
+                children: [
+                  const MediaUploader(),
+                  MediaContent(
+                      allowSelection: allowSelection,
+                      allowMultipleSelection: multipleSelection,
+                      alreadySelectedUrls: selectedUrls ?? [])
+                ],
+              ),
+            ))));
 
     return selectedImages;
   }

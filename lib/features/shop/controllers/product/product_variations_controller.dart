@@ -1,22 +1,26 @@
 import 'package:easyriz/features/shop/controllers/product/product_attributes_controller.dart';
 import 'package:easyriz/features/shop/models/products/product_variation_model.dart';
+import 'package:easyriz/l10n/app_localizations.dart';
 import 'package:easyriz/utils/popups/dialogs.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 class ProductVariationController extends GetxController {
-
   static ProductVariationController get instance => Get.find();
 
   final isLoading = false.obs;
 
-  final RxList<ProductVariationModel> productVariations = <ProductVariationModel>[].obs;
+  final RxList<ProductVariationModel> productVariations =
+      <ProductVariationModel>[].obs;
 
-  List<Map<ProductVariationModel, TextEditingController>> stockControllersList = [];
-  List<Map<ProductVariationModel, TextEditingController>> priceControllersList = [];
-  List<Map<ProductVariationModel, TextEditingController>> salePriceControllersList = [];
-  List<Map<ProductVariationModel, TextEditingController>> descriptionControllersList = [];
-
+  List<Map<ProductVariationModel, TextEditingController>> stockControllersList =
+      [];
+  List<Map<ProductVariationModel, TextEditingController>> priceControllersList =
+      [];
+  List<Map<ProductVariationModel, TextEditingController>>
+      salePriceControllersList = [];
+  List<Map<ProductVariationModel, TextEditingController>>
+      descriptionControllersList = [];
 
   final attributesController = Get.put(ProductAttributeController());
 
@@ -26,47 +30,50 @@ class ProductVariationController extends GetxController {
     salePriceControllersList.clear();
     descriptionControllersList.clear();
 
-
-    for( var variation in variations) {
+    for (var variation in variations) {
       Map<ProductVariationModel, TextEditingController> stockControllers = {};
-      stockControllers[variation] = TextEditingController(text: variation.stock.toString());
+      stockControllers[variation] =
+          TextEditingController(text: variation.stock.toString());
       stockControllersList.add(stockControllers);
-      
+
       Map<ProductVariationModel, TextEditingController> priceControllers = {};
-      priceControllers[variation] = TextEditingController(text: variation.price.toString());
+      priceControllers[variation] =
+          TextEditingController(text: variation.price.toString());
       priceControllersList.add(priceControllers);
 
-      Map<ProductVariationModel, TextEditingController> salePriceControllers = {};
-      salePriceControllers[variation] = TextEditingController(text: variation.salePrice.toString());
+      Map<ProductVariationModel, TextEditingController> salePriceControllers =
+          {};
+      salePriceControllers[variation] =
+          TextEditingController(text: variation.salePrice.toString());
       salePriceControllersList.add(salePriceControllers);
 
-      Map<ProductVariationModel, TextEditingController> descriptionControllers = {};
-      descriptionControllers[variation] = TextEditingController(text: variation.description);
+      Map<ProductVariationModel, TextEditingController> descriptionControllers =
+          {};
+      descriptionControllers[variation] =
+          TextEditingController(text: variation.description);
       descriptionControllersList.add(descriptionControllers);
-
     }
   }
 
   void removeVariations(BuildContext context) {
     EasyRDialogs.defaultDialog(
-      context: context,
-      title: 'Remove Variations',
-      onConfirm: () {
-        productVariations.value = [];
-        resetAllValues();
-        Navigator.of(context).pop();
-      }  
-      
-    );
+        context: context,
+        title: AppLocalizations.of(context)!.nProducts('removeVariations'),
+        onConfirm: () {
+          productVariations.value = [];
+          resetAllValues();
+          Navigator.of(context).pop();
+        });
   }
 
-  void combine(List<List<String>> lists, int index, List<String> current, List<List<String>> result) {
-    if(index == lists.length) {
+  void combine(List<List<String>> lists, int index, List<String> current,
+      List<List<String>> result) {
+    if (index == lists.length) {
       result.add(List.from(current));
       return;
     }
 
-    for( final item in lists[index]) {
+    for (final item in lists[index]) {
       final List<String> updated = List.from(current)..add(item);
 
       combine(lists, index + 1, updated, result);
@@ -81,38 +88,47 @@ class ProductVariationController extends GetxController {
     descriptionControllersList.clear();
   }
 
-
   void generateVariationsConfirmation(BuildContext context) {
     EasyRDialogs.defaultDialog(
       context: context,
-      confirmText: 'Generate',
-      title: 'Generate Variations',
-      content: 'Once the variations are created, you cannot add more attributes. In order to add more attributes, you have to delete any of the attributes.',
+      confirmText: AppLocalizations.of(context)!.nProducts('generate'),
+      title: AppLocalizations.of(context)!.nProducts('generateVariations'),
+      content:
+          AppLocalizations.of(context)!.nProducts('generateVariationsMessage'),
       onConfirm: () => generateVariationsFromAttributes(),
     );
   }
 
-  void generateVariationsFromAttributes () {
+  void generateVariationsFromAttributes() {
     Get.back();
 
     final List<ProductVariationModel> variations = [];
 
-    if(attributesController.productAttributes.isNotEmpty) {
-      final List<List<String>> attributeCombinations = 
-        getCombinations(attributesController.productAttributes.map((attr) => attr.values ?? <String>[]).toList());
+    if (attributesController.productAttributes.isNotEmpty) {
+      final List<List<String>> attributeCombinations = getCombinations(
+          attributesController.productAttributes
+              .map((attr) => attr.values ?? <String>[])
+              .toList());
 
-      for(final combination in attributeCombinations ){
-        final Map<String, String> attributeValues = 
-          Map.fromIterables(attributesController.productAttributes.map((attr) => attr.name ?? ''), combination);
+      for (final combination in attributeCombinations) {
+        final Map<String, String> attributeValues = Map.fromIterables(
+            attributesController.productAttributes
+                .map((attr) => attr.name ?? ''),
+            combination);
 
-        final ProductVariationModel variation = ProductVariationModel(id: UniqueKey().toString(), attributeValues: attributeValues);
+        final ProductVariationModel variation = ProductVariationModel(
+            id: UniqueKey().toString(), attributeValues: attributeValues);
 
         variations.add(variation);
 
-        final Map<ProductVariationModel, TextEditingController> stockControllers = {};
-        final Map<ProductVariationModel, TextEditingController> priceControllers = {};
-        final Map<ProductVariationModel, TextEditingController> salePriceControllers = {};
-        final Map<ProductVariationModel, TextEditingController> descriptionControllers = {};
+        final Map<ProductVariationModel, TextEditingController>
+            stockControllers = {};
+        final Map<ProductVariationModel, TextEditingController>
+            priceControllers = {};
+        final Map<ProductVariationModel, TextEditingController>
+            salePriceControllers = {};
+        final Map<ProductVariationModel, TextEditingController>
+            descriptionControllers = {};
 
         stockControllers[variation] = TextEditingController();
         priceControllers[variation] = TextEditingController();
@@ -123,18 +139,16 @@ class ProductVariationController extends GetxController {
         priceControllersList.add(priceControllers);
         salePriceControllersList.add(salePriceControllers);
         descriptionControllersList.add(descriptionControllers);
-        
       }
     }
 
     productVariations.assignAll(variations);
   }
-  
+
   List<List<String>> getCombinations(List<List<String>> lists) {
     final List<List<String>> result = [];
     combine(lists, 0, <String>[], result);
 
     return result;
   }
-
 }

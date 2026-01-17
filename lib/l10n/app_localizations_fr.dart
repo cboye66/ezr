@@ -160,6 +160,104 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String nProducts(String value) {
+    String _temp0 = intl.Intl.selectLogic(
+      value,
+      {
+        '0': 'Aucun produit trouvé.',
+        '1': 'Produit',
+        'name': 'Nom du produit',
+        'title': 'Titre du produit',
+        'description': 'Description',
+        'price': 'Prix',
+        'salePrice': 'Prix de vente',
+        'stock': 'Stock',
+        'sku': 'SKU',
+        'create': 'Créer un produit',
+        'select1': 'Sélectionner un produit',
+        'select2': 'Sélectionner des produits',
+        'new': 'Nouveau produit',
+        'update': 'Mettre à jour le produit',
+        'edit': 'Modifier le produit',
+        'image': 'Image du produit',
+        'images': 'Images du produit',
+        'thumbnail': 'Miniature',
+        'brand': 'Marque',
+        'category': 'Catégorie',
+        'categories': 'Catégories',
+        'variations': 'Variations',
+        'attributes': 'Attributs',
+        'creating': 'Création du produit',
+        'congratulations': 'Félicitations',
+        'goToProducts': 'Aller aux produits',
+        'removeVariations': 'Supprimer les variations',
+        'generateVariations': 'Générer les variations',
+        'generateVariationsMessage': 'Une fois les variations créées, vous ne pouvez plus ajouter d\'attributs. Pour ajouter plus d\'attributs, vous devez supprimer l\'un des attributs.',
+        'generate': 'Générer',
+        'thumbnailImage': 'Image miniature',
+        'additionalImages': 'Images supplémentaires',
+        'sold': 'Vendu',
+        'productDate': 'Date',
+        'actions': 'Actions',
+        'stockPricing': 'Stock et tarification',
+        'allImages': 'Toutes les images du produit',
+        'basicInformation': 'Informations de base',
+        'productTitle': 'Titre du produit',
+        'productDescription': 'Description du produit',
+        'addProductDescription': 'Ajoutez la description de votre produit ici...',
+        'productThumbnail': 'Miniature du produit',
+        'addThumbnail': 'Ajouter une miniature',
+        'updateThumbnail': 'Mettre à jour la miniature',
+        'productType': 'Type de produit',
+        'single': 'Simple',
+        'variable': 'Variable',
+        'selectCategories': 'Sélectionner des catégories',
+        'productVariations': 'Variations du produit',
+        'noVariations': 'Il n\'y a aucune variation ajoutée pour ce produit',
+        'visibility': 'Visibilité',
+        'discard': 'Annuler',
+        'saveChanges': 'Enregistrer les modifications',
+        'other': '$value',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String nMedia(String value) {
+    String _temp0 = intl.Intl.selectLogic(
+      value,
+      {
+        '0': 'Aucun média trouvé.',
+        '1': 'Média',
+        'upload': 'Télécharger un média',
+        'selectMedia': 'Sélectionner un média',
+        'folder': 'Dossier',
+        'file': 'Fichier',
+        'image': 'Image',
+        'video': 'Vidéo',
+        'document': 'Document',
+        'selectImages': 'Sélectionner des images',
+        'uploadImages': 'Télécharger des images',
+        'selectFolder': 'Sélectionner le dossier',
+        'selectFolderMessage': 'Veuillez sélectionner le dossier pour télécharger les images',
+        'uploadConfirm': 'Êtes-vous sûr de vouloir télécharger toutes les images?',
+        'uploading': 'Téléchargement des images',
+        'uploadingMessage': 'Veuillez patienter, vos images sont en cours de téléchargement...',
+        'deleteConfirm': 'Êtes-vous sûr de vouloir supprimer cette image?',
+        'uploadError': 'Une erreur s\'est produite lors du téléchargement de vos images',
+        'dragDrop': 'Glisser-déposer les images ici',
+        'addImages': 'Ajouter des images',
+        'loadError': 'Erreur lors du chargement des images depuis la base de données',
+        'deleteSuccess': 'Image supprimée avec succès du stockage',
+        'deleteError': 'La suppression de l\'image a échoué',
+        'other': '$value',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
   String nSettings(String value) {
     String _temp0 = intl.Intl.selectLogic(
       value,

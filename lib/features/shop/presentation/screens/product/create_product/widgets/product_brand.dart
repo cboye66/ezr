@@ -2,6 +2,7 @@ import 'package:easyriz/common/widgets/containers/rounded_container.dart';
 import 'package:easyriz/common/widgets/shimmers/shimmer.dart';
 import 'package:easyriz/features/shop/controllers/brand/brand_controller.dart';
 import 'package:easyriz/features/shop/controllers/product/create_product_controller.dart';
+import 'package:easyriz/l10n/app_localizations.dart';
 import 'package:easyriz/utils/constants/sizes.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -21,41 +22,39 @@ class ProductBrand extends StatelessWidget {
     }
 
     return EasyRoundedContainer(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text('Brand', style: Theme.of(context).textTheme.headlineSmall),
-          const SizedBox(width: EasyRSizes.spaceBtwItems),
-
-          Obx(
-            () => brandController.isLoading.value 
-            ? const EasyRShimmerEffect(width: double.infinity, height: 50) 
-            : TypeAheadField(
-              builder: (context, ctr, focusNode) {
-                return TextFormField (
-                  focusNode: focusNode,
-                  controller: controller.brandTextField = ctr,
-                  decoration: const InputDecoration(
-                    border: OutlineInputBorder(),
-                    labelText: 'Select Brand',
-                    suffixIcon: Icon(Iconsax.box)
-                  ),
-                );
-              },
-              suggestionsCallback: (pattern) {
-                return brandController.allItems.where((brand) => brand.name.toLowerCase().contains(pattern.toLowerCase())).toList();
-              },
-              itemBuilder: (context, suggestion) {
-                return ListTile(title: Text(suggestion.name));
-              },
-              onSelected: (suggestion) {
-                controller.selectedBrand.value = suggestion;
-                controller.brandTextField.text = suggestion.name;
-              }
-            ),
-          ),
-        ],
-      )
-    );
+        child: Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(AppLocalizations.of(context)!.nProducts('brand'),
+            style: Theme.of(context).textTheme.headlineSmall),
+        const SizedBox(width: EasyRSizes.spaceBtwItems),
+        Obx(
+          () => brandController.isLoading.value
+              ? const EasyRShimmerEffect(width: double.infinity, height: 50)
+              : TypeAheadField(builder: (context, ctr, focusNode) {
+                  return TextFormField(
+                    focusNode: focusNode,
+                    controller: controller.brandTextField = ctr,
+                    decoration: InputDecoration(
+                        border: OutlineInputBorder(),
+                        labelText:
+                            AppLocalizations.of(context)!.nProducts('brand'),
+                        suffixIcon: Icon(Iconsax.box)),
+                  );
+                }, suggestionsCallback: (pattern) {
+                  return brandController.allItems
+                      .where((brand) => brand.name
+                          .toLowerCase()
+                          .contains(pattern.toLowerCase()))
+                      .toList();
+                }, itemBuilder: (context, suggestion) {
+                  return ListTile(title: Text(suggestion.name));
+                }, onSelected: (suggestion) {
+                  controller.selectedBrand.value = suggestion;
+                  controller.brandTextField.text = suggestion.name;
+                }),
+        ),
+      ],
+    ));
   }
 }
