@@ -1,5 +1,6 @@
 import 'package:easyriz/common/widgets/containers/primary_header_container.dart';
 import 'package:easyriz/common/widgets/containers/search_container.dart';
+import 'package:easyriz/common/widgets/products/product_card_vertical.dart';
 import 'package:easyriz/common/widgets/texts/area_section_heading.dart';
 import 'package:easyriz/features/frontshop/screens/home/widgets/home_appbar.dart';
 import 'package:easyriz/features/frontshop/screens/home/widgets/home_categories.dart';
@@ -15,11 +16,11 @@ class HomeScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const Scaffold(
+    return Scaffold(
       body: SingleChildScrollView(
           child: Column(
         children: [
-          EasyRPrimaryHeaderContainer(
+          const EasyRPrimaryHeaderContainer(
               //child: Container(),
               child: Column(
             children: [
@@ -46,13 +47,33 @@ class HomeScreen extends StatelessWidget {
             ],
           )),
           Padding(
-            padding: EdgeInsets.all(EasyRSizes.defaultSpace),
-            child: EasyRPromoSlider(banners: [EasyRImages.promoBanner1, EasyRImages.promoBanner2, EasyRImages.promoBanner3],),
+            padding: const EdgeInsets.all(EasyRSizes.defaultSpace),
+            child: Column(children: [
+              const EasyRPromoSlider(
+                banners: [
+                  EasyRImages.promoBanner1,
+                  EasyRImages.promoBanner2,
+                  EasyRImages.promoBanner3
+                ],
+              ),
+              const SizedBox(height: EasyRSizes.spaceBtwSections),
+              GridView.builder(
+                itemCount: 4,
+                shrinkWrap: true,
+                padding: EdgeInsets.zero,
+                physics: const NeverScrollableScrollPhysics(),
+                gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                  crossAxisCount: 2,
+                  mainAxisSpacing: EasyRSizes.gridViewSpacing,
+                  crossAxisSpacing: EasyRSizes.gridViewSpacing,
+                  mainAxisExtent: 340,
+                ),
+                itemBuilder: (_, index) => const EasyRProductCardVertical(),
+              )
+            ]),
           )
         ],
       )),
     );
   }
 }
-
-
