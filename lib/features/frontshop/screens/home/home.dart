@@ -9,6 +9,7 @@ import 'package:easyriz/utils/constants/image_strings.dart';
 import 'package:easyriz/utils/constants/sizes.dart';
 import 'package:flutter/material.dart';
 
+import '../../../../common/widgets/layouts/grid_layout.dart';
 import 'widgets/promo_slider.dart';
 
 class HomeScreen extends StatelessWidget {
@@ -57,19 +58,7 @@ class HomeScreen extends StatelessWidget {
                 ],
               ),
               const SizedBox(height: EasyRSizes.spaceBtwSections),
-              GridView.builder(
-                itemCount: 4,
-                shrinkWrap: true,
-                padding: EdgeInsets.zero,
-                physics: const NeverScrollableScrollPhysics(),
-                gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                  crossAxisCount: 2,
-                  mainAxisSpacing: EasyRSizes.gridViewSpacing,
-                  crossAxisSpacing: EasyRSizes.gridViewSpacing,
-                  mainAxisExtent: 340,
-                ),
-                itemBuilder: (_, index) => const EasyRProductCardVertical(),
-              )
+              EasyRGridLayout(itemCount: 2, itemBuilder: (_, index) => const EasyRProductCardVertical())
             ]),
           )
         ],
