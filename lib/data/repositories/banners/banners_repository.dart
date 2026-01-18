@@ -14,6 +14,7 @@ class BannerRepository extends GetxController {
       final response = supabaseClient
           .from('banners')
           .select('*')
+          .eq('userId', supabaseClient.auth.currentUser!.id)
           .order('id', ascending: true)
           .asStream();
 

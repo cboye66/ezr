@@ -32,6 +32,27 @@ class AuthRepoImpl implements AuthRepo {
     // }
   }
 
+
+  @override
+  Future<Either<Failure, UserEntity>> otpVerify ({
+    required String email, 
+    required String otpCode,
+  }) async {
+    return _getUser(
+      () async => await authRemoteDataSource.otpVerify(
+        email: email, 
+        otpCode: otpCode
+      ),
+    );
+    // Alternative   
+    // try {
+    //   final user = await authRemoteDataSource.signingIn(email: email, password: password);
+    //   return right(user);
+    // } on ServerException catch (e) {
+    //   return left(Failure(e.message));
+    // }
+  }
+
   @override
   Future<Either<Failure, UserEntity>> signingIn ({
     required String email, 

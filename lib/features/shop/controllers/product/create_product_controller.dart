@@ -18,10 +18,13 @@ import 'package:easyriz/utils/popups/loaders.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 
 class CreateProductController extends GetxController {
   static CreateProductController get instance => Get.find();
 
+  final SupabaseClient supabaseClient = sl();
+  
   final isLoading = false.obs;
   final productType = ProductType.single.obs;
   final productVisibility = ProductVisibility.hidden.obs;
@@ -120,6 +123,7 @@ class CreateProductController extends GetxController {
       final product = ProductModel(
         sku: '',
         isFeatured: true,
+        userId: supabaseClient.auth.currentUser!.id,  
         title: title.text.trim(),
         brand: selectedBrand.value,
         productVariations: variations,

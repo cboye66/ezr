@@ -37,10 +37,10 @@ class MediaRepository extends GetxController {
         );
       }
 
-      final url = await supabaseClient.storage.from('easyriz-bkt').getPublicUrl(fullPath);
+      final url = supabaseClient.storage.from('easyriz-bkt').getPublicUrl(fullPath);
       final metadata = await supabaseClient.storage.from('easyriz-bkt').info(fullPath);
 
-      return ImageModel.fromMetadata(metadata, imageName, url, fullPath, folder);
+      return ImageModel.fromMetadata(metadata, imageName, url, supabaseClient.auth.currentUser!.id, fullPath, folder);
     } catch(error) {
       throw error.toString();
     }
@@ -50,6 +50,7 @@ class MediaRepository extends GetxController {
     try {
       final insertedRow = await supabaseClient.from('images_metadata').insert({
         'url': iM.url,
+        'userId': supabaseClient.auth.currentUser!.id,
         'sizeBytes': iM.sizeBytes,
         'contentType': iM.contentType,
         'filename': iM.filename,

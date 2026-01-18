@@ -52,7 +52,7 @@ class CategoriesDesktopScreen extends StatelessWidget {
                     if (controller.isLoading.value)
                       return EasyRAnimationLoaderWidget(
                           animation: EasyRImages.packageAnimation,
-                          text: 'No categories found',
+                          text: AppLocalizations.of(context)!.nCategories('0'),
                           height: 200,
                           width: 200); //const EasyRLoaderAnimation();
                     return const CategoryTable();

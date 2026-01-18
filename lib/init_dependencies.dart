@@ -1,3 +1,4 @@
+import 'package:easyriz/features/auth/domain/usecases/user_otp_verify.dart';
 import 'package:easyriz/features/personalization/controllers/profiles/profile_controller.dart';
 import 'package:easyriz/features/personalization/controllers/settings/setting_controller.dart';
 import 'package:easyriz/routes/auth_middleware.dart';
@@ -34,12 +35,13 @@ void _initAuth() async {
   sl
   ..registerFactory<AuthRemoteDataSource>(() => AuthRemoteDataSourceImpl(sl()))
   ..registerFactory<AuthRepo>(() => AuthRepoImpl(sl()))
+  ..registerFactory(() => UserOTPVerify(sl()))
   ..registerFactory(() => UserSignUp(sl()))
   ..registerFactory(() => UserSignIn(sl()))
   ..registerFactory(() => UserSignOut(sl()))
   ..registerFactory(() => CurrentUser(sl()))
   ..registerFactory(() => AuthMiddleware())
-  ..registerLazySingleton(() => AuthBloc(userSignUp: sl(), userSignIn: sl(), currentUser: sl(), appUserCubit: sl(), userSignOut: sl()));
+  ..registerLazySingleton(() => AuthBloc(userOTPVerify: sl(), userSignUp: sl(), userSignIn: sl(), currentUser: sl(), appUserCubit: sl(), userSignOut: sl()));
   
 }
 

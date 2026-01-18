@@ -8,7 +8,7 @@ class EasyRImages {
   // static const String darkAppLogo = "assets/logos/t-store-splash-logo-black.png";
   // static const String lightAppLogo = "assets/logos/t-store-splash-logo-white.png";
   static const String darkAppLogo = "assets/logos/easyriz-logo-one.png";
-  static const String whiteAppLogo = "assets/logos/easyriz-logo-one.png";
+  static const String whiteAppLogo = "assets/logos/easyriz-logo-two.png";
   static const String blueAppLogo = "assets/logos/er-logo-blue.png";
   static const String deepBlueAppLogo = "assets/logos/er-logo-deepblue.png";
   static const String greyAppLogo = "assets/logos/er-logo-grey.png";

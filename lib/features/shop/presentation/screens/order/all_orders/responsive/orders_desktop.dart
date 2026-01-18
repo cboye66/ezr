@@ -2,7 +2,6 @@ import 'package:easyriz/common/widgets/breadcrumbs/breadcrumbs_with_header.dart'
 import 'package:easyriz/common/widgets/containers/rounded_container.dart';
 import 'package:easyriz/common/widgets/data_table/table_header.dart';
 import 'package:easyriz/common/widgets/loaders/animation_loader.dart';
-import 'package:easyriz/common/widgets/loaders/loader_animation.dart';
 import 'package:easyriz/features/shop/controllers/order/order_controller.dart';
 import 'package:easyriz/features/shop/presentation/screens/order/all_orders/table/data_table.dart';
 import 'package:easyriz/utils/constants/image_strings.dart';
@@ -44,12 +43,13 @@ class OrdersDesktopScreen extends StatelessWidget {
                   ),
                   const SizedBox(height: EasyRSizes.spaceBtwItems),
                   Obx(() {
-                    if (controller.isLoading.value)
+                    if (controller.isLoading.value) {
                       return EasyRAnimationLoaderWidget(
                           animation: EasyRImages.loadingJuggleAnimation,
-                          text: 'No orders found',
+                          text:  AppLocalizations.of(context)!.nOrders('0'),
                           height: 200,
                           width: 200);
+                    }
                     //const EasyRLoaderAnimation();
                     return const OrderTable();
                   }),

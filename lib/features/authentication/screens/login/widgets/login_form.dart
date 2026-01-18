@@ -3,7 +3,6 @@ import 'package:easyriz/utils/constants/sizes.dart';
 import 'package:easyriz/utils/constants/text_strings.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:get/get_core/src/get_main.dart';
 import 'package:iconsax/iconsax.dart';
 
 class EasyRLoginForm extends StatelessWidget {
@@ -60,7 +59,7 @@ class EasyRLoginForm extends StatelessWidget {
                 style: ElevatedButton.styleFrom(
                   minimumSize: const Size.fromHeight(50),
                 ),
-                child: const Text(EasyRTexts.signIn),
+                child: const Text(EasyRTexts.signIn + 'check'),
               ),
             ),
           ],

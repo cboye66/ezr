@@ -1,3 +1,4 @@
+import 'package:easyriz/utils/constants/colors.dart';
 import 'package:flutter/material.dart';
 import 'package:easyriz/common/theme/color_palette.dart';
 
@@ -24,7 +25,7 @@ class AuthButton extends StatelessWidget {
         onPressed: onPressed, 
         style: ElevatedButton.styleFrom(
           fixedSize: const Size(150, 60),
-          backgroundColor: ColorPalette.transparentColor,
+          backgroundColor: EasyRColors.primary,
           shadowColor: ColorPalette.transparentColor,
           //minimumSize: const Size.fromHeight(50),
           //surfaceTintColor: const Color.fromARGB(14, 200, 200, 78)

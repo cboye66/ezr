@@ -3,6 +3,7 @@ import 'package:easyriz/features/media/controllers/media_controller.dart';
 import 'package:easyriz/features/media/models/image_model.dart';
 import 'package:easyriz/features/shop/controllers/banner/banner_controller.dart';
 import 'package:easyriz/init_dependencies.dart';
+import 'package:easyriz/l10n/app_localizations.dart';
 import 'package:easyriz/utils/helpers/network_manager.dart';
 import 'package:easyriz/utils/popups/full_screen_loader.dart';
 import 'package:easyriz/utils/popups/loaders.dart';
@@ -10,6 +11,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:easyriz/routes/app_screens.dart';
 import 'package:easyriz/features/shop/models/banners/banner_model.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 
 class CreateBannerController extends GetxController {
   static CreateBannerController get instance => Get.find();
@@ -19,6 +21,7 @@ class CreateBannerController extends GetxController {
   final isActive = false.obs;
   final RxString targetScreen = AppScreens.allAppScreensItems[0].obs;
   final formKey = GlobalKey<FormState>();
+  final SupabaseClient supabaseClient = sl();
 
   void pickImage() async {
     final controller = Get.put(MediaController());
@@ -46,6 +49,7 @@ class CreateBannerController extends GetxController {
       }
 
       final newRecord = BannerModel(
+        userId: supabaseClient.auth.currentUser!.id,
         active: isActive.value,
         imageUrl: imageURL.value,
         targetScreen: targetScreen.value,
@@ -57,10 +61,10 @@ class CreateBannerController extends GetxController {
 
       EasyRFullScreenLoader.stopLoading();
 
-      EasyRLoaders.successSnackBar(title: 'success', message: 'createSuccess');
+      EasyRLoaders.successSnackBar(title: AppLocalizations.of(Get.context!)!.success, message: AppLocalizations.of(Get.context!)!.createSuccess);
     } catch (e) {
       EasyRFullScreenLoader.stopLoading();
-      EasyRLoaders.errorSnackBar(title: 'error', message: e.toString());
+      EasyRLoaders.errorSnackBar(title: AppLocalizations.of(Get.context!)!.error, message: AppLocalizations.of(Get.context!)!.createItemError);
     }
   }
 }

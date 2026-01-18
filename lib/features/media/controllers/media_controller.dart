@@ -1,10 +1,10 @@
 import 'dart:io';
-import 'dart:typed_data';
 import 'package:easyriz/common/widgets/loaders/circular_loader.dart';
 import 'package:easyriz/features/media/controllers/media_repository.dart';
 import 'package:easyriz/features/media/models/image_model.dart';
 import 'package:easyriz/features/media/presentation/screens/media/widgets/media_content.dart';
 import 'package:easyriz/features/media/presentation/screens/media/widgets/media_uploader.dart';
+import 'package:easyriz/init_dependencies.dart';
 import 'package:easyriz/l10n/app_localizations.dart';
 import 'package:easyriz/utils/constants/colors.dart';
 import 'package:easyriz/utils/constants/enums.dart';
@@ -20,7 +20,7 @@ import 'package:flutter_dropzone/flutter_dropzone.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:image_size_getter/image_size_getter.dart';
-
+import 'package:supabase_flutter/supabase_flutter.dart';
 class MediaController extends GetxController {
   static MediaController get instance => Get.find<MediaController>();
 
@@ -42,6 +42,8 @@ class MediaController extends GetxController {
   final RxList<ImageModel> allUserImages = <ImageModel>[].obs;
 
   final MediaRepository mediaRepository = MediaRepository();
+
+  final SupabaseClient supabaseClient = sl();
 
   void getMediaImages() async {
     try {
@@ -103,23 +105,24 @@ class MediaController extends GetxController {
     }
   }
 
-  Future<void> selectLocalImages({bool fromCamera = false}) async {
-    if (kIsWeb) {
-      final files = await dropzoneController
-          .pickFiles(multiple: true, mime: ['image/jpeg', 'image/png']);
+  Future<void> selectLocalImages ({bool fromCamera = false}) async {
+    final User? user = supabaseClient.auth.currentUser;
+    if(kIsWeb){
+      final files = await dropzoneController.pickFiles(multiple: true, mime: ['image/jpeg', 'image/png']);
       if (files.isNotEmpty) {
         for (var file in files) {
           //if (file is html.File) {
-          final bytes = await dropzoneController.getFileData(file);
-          final image = ImageModel(
-            url: '',
-            fileDI: file,
-            folder: '',
-            filename: file.name,
-            localImageToDisplay: Uint8List.fromList(bytes),
-          );
-          selectedImagesToUpload.add(image);
-          //  }
+            final bytes = await dropzoneController.getFileData(file);
+            final image = ImageModel(
+              url: '',
+              userId: user!.id,
+              fileDI: file,
+              folder: '',
+              filename: file.name,
+              localImageToDisplay: Uint8List.fromList(bytes),
+            );
+            selectedImagesToUpload.add(image);
+        //  }
         }
       }
     } else {
@@ -128,10 +131,11 @@ class MediaController extends GetxController {
       final result = await ImageSizeGetter.getSizeResult(
           MemoryInput(await xFile!.readAsBytes()));
       final size = result.size;
-      print('Width: ${size.width}, Height: ${size.height}');
-      if (xFile != null) {
+      //print('Width: ${size.width}, Height: ${size.height}');
+      if(xFile != null) {
         final image = ImageModel(
           url: '',
+          userId: user!.id,
           folder: '',
           file: File(xFile.path),
           filename: xFile.name,

@@ -1,7 +1,6 @@
 import 'package:easyriz/common/widgets/containers/rounded_container.dart';
 import 'package:easyriz/common/widgets/images/t_rounded_image.dart';
 import 'package:easyriz/common/widgets/loaders/animation_loader.dart';
-import 'package:easyriz/common/widgets/loaders/loader_animation.dart';
 import 'package:easyriz/features/media/controllers/media_controller.dart';
 import 'package:easyriz/features/media/models/image_model.dart';
 import 'package:easyriz/features/media/presentation/screens/media/widgets/media_folder_drop_down.dart';

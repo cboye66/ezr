@@ -1,6 +1,7 @@
 import 'package:easyriz/data/abstracts/base_table_controller.dart';
 import 'package:easyriz/data/repositories/order/order_repository.dart';
 import 'package:easyriz/features/shop/models/orders/order_model.dart';
+import 'package:easyriz/l10n/app_localizations.dart';
 import 'package:easyriz/utils/constants/enums.dart';
 import 'package:easyriz/utils/popups/loaders.dart';
 import 'package:get/get.dart';
@@ -63,9 +64,9 @@ class OrderController extends EasyRBaseController<OrderModel> {
           order.id!, {'status': newStatus.toString()});
       updateItemFromLists(order);
       orderStatus.value = newStatus;
-      EasyRLoaders.successSnackBar(title: 'success', message: 'updateSuccess');
+      EasyRLoaders.successSnackBar(title: AppLocalizations.of(Get.context!)!.success, message: AppLocalizations.of(Get.context!)!.updateSuccess);
     } catch (e) {
-      EasyRLoaders.warningSnackBar(title: 'error', message: 'updateItemError');
+      EasyRLoaders.warningSnackBar(title: AppLocalizations.of(Get.context!)!.error, message: AppLocalizations.of(Get.context!)!.updateItemError );
     } finally {
       statusLoader.value = false;
     }
