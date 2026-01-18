@@ -1,4 +1,5 @@
 import 'package:easyriz/features/shop/controllers/product/edit_product_controller.dart';
+import 'package:easyriz/l10n/app_localizations.dart';
 import 'package:easyriz/utils/constants/enums.dart';
 import 'package:easyriz/utils/constants/sizes.dart';
 import 'package:flutter/material.dart';
@@ -13,25 +14,23 @@ class ProductTypeWidget extends StatelessWidget {
     return Obx(
       () => Row(
         children: [
-          Text('Product Type', style: Theme.of(context).textTheme.bodyMedium),
+          Text(AppLocalizations.of(context)!.nProducts('productType'),
+              style: Theme.of(context).textTheme.bodyMedium),
           const SizedBox(height: EasyRSizes.spaceBtwItems),
-      
           RadioMenuButton(
-            value: ProductType.single, 
-            groupValue: editController.productType.value, 
-            onChanged: (value) {
-              editController.productType.value = value ?? ProductType.single;
-            }, 
-            child: const Text('Single')
-          ),
+              value: ProductType.single,
+              groupValue: editController.productType.value,
+              onChanged: (value) {
+                editController.productType.value = value ?? ProductType.single;
+              },
+              child: Text(AppLocalizations.of(context)!.nProducts('single'))),
           RadioMenuButton(
-            value: ProductType.variable,
-            groupValue: editController.productType.value,
-            onChanged: (value) {
-              editController.productType.value = value ?? ProductType.single;
-            },
-            child: const Text('Variable')
-          ),
+              value: ProductType.variable,
+              groupValue: editController.productType.value,
+              onChanged: (value) {
+                editController.productType.value = value ?? ProductType.single;
+              },
+              child: Text(AppLocalizations.of(context)!.nProducts('variable'))),
         ],
       ),
     );

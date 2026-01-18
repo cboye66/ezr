@@ -3,6 +3,7 @@ import 'package:easyriz/common/widgets/images/t_rounded_image.dart';
 import 'package:easyriz/features/media/controllers/media_controller.dart';
 import 'package:easyriz/features/media/models/image_model.dart';
 import 'package:easyriz/features/media/presentation/screens/media/widgets/media_folder_drop_down.dart';
+import 'package:easyriz/l10n/app_localizations.dart';
 import 'package:easyriz/utils/constants/colors.dart';
 import 'package:easyriz/utils/constants/enums.dart';
 import 'package:easyriz/utils/constants/image_strings.dart';

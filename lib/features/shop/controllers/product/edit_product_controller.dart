@@ -9,6 +9,7 @@ import 'package:easyriz/features/shop/models/products/product_category_model.dar
 import 'package:easyriz/features/shop/models/products/product_model.dart';
 import 'package:easyriz/features/shop/models/categories/category_model.dart';
 import 'package:easyriz/init_dependencies.dart';
+import 'package:easyriz/l10n/app_localizations.dart';
 import 'package:easyriz/utils/constants/enums.dart';
 import 'package:easyriz/utils/constants/image_strings.dart';
 import 'package:easyriz/utils/constants/sizes.dart';
@@ -22,7 +23,6 @@ import 'package:get/get.dart';
 class EditProductController extends GetxController {
   static EditProductController get instance => Get.find();
 
-  
   final isLoading = false.obs;
   final selectedCategoriesLoader = false.obs;
   final productType = ProductType.single.obs;
@@ -38,7 +38,6 @@ class EditProductController extends GetxController {
   TextEditingController description = TextEditingController();
   TextEditingController brandTextField = TextEditingController();
 
-
   final attributesController = Get.put(ProductAttributeController());
   final variationsController = Get.put(ProductVariationController());
   final imagesController = Get.put(ProductImagesController());
@@ -46,7 +45,7 @@ class EditProductController extends GetxController {
 
   final titleDescriptionFormKey = GlobalKey<FormState>();
   final stockPriceFormKey = GlobalKey<FormState>();
-  
+
   final Rx<BrandModel?> selectedBrand = Rx<BrandModel?>(null);
   final RxList<CategoryModel> selectedCategories = <CategoryModel>[].obs;
   final List<CategoryModel> alreadyAddedCategories = <CategoryModel>[];
@@ -57,13 +56,12 @@ class EditProductController extends GetxController {
   RxBool categoriesRelationshipUploader = false.obs;
 
   void toggleSelection(CategoryModel category) {
-    if(selectedCategories.contains(category)) {
+    if (selectedCategories.contains(category)) {
       selectedCategories.remove(category);
     } else {
       selectedCategories.add(category);
     }
   }
-
 
   void initProductData(ProductModel product) {
     try {
@@ -71,9 +69,11 @@ class EditProductController extends GetxController {
 
       title.text = product.title;
       description.text = product.description ?? '';
-      productType.value = product.productType == ProductType.single.toString() ? ProductType.single : ProductType.variable;
+      productType.value = product.productType == ProductType.single.toString()
+          ? ProductType.single
+          : ProductType.variable;
 
-      if(product.productType == ProductType.single.toString()){
+      if (product.productType == ProductType.single.toString()) {
         stock.text = product.stock.toString();
         price.text = product.price.toString();
         salePrice.text = product.salePrice.toString();
@@ -82,20 +82,23 @@ class EditProductController extends GetxController {
       selectedBrand.value = product.brand;
       brandTextField.text = product.brand?.name ?? '';
 
-      if(product.images != null) {
+      if (product.images != null) {
         imagesController.selectedThumbnailImageUrl.value = product.thumbnail;
 
-        imagesController.additionalProductImageUrls.assignAll(product.images ?? []);
+        imagesController.additionalProductImageUrls
+            .assignAll(product.images ?? []);
       }
 
-      attributesController.productAttributes.assignAll(product.productAttributes ?? []);
-      variationsController.productVariations.assignAll(product.productVariations ?? []);
-      variationsController.initializeVariationControllers(product.productVariations ?? []);
+      attributesController.productAttributes
+          .assignAll(product.productAttributes ?? []);
+      variationsController.productVariations
+          .assignAll(product.productVariations ?? []);
+      variationsController
+          .initializeVariationControllers(product.productVariations ?? []);
 
       isLoading.value = false;
 
       update();
-
     } catch (e) {
       throw e.toString();
     }
@@ -103,26 +106,27 @@ class EditProductController extends GetxController {
 
   Future<List<CategoryModel>> loadSelectedCategories(String productId) async {
     selectedCategoriesLoader.value = true;
-    final productCategories = await productRepository.getAllProductCategories(productId);
+    final productCategories =
+        await productRepository.getAllProductCategories(productId);
 
     final categoriesController = Get.put(CategoryController());
-    
-    if(categoriesController.allItems.isEmpty) await categoriesController.fetchItems();
+
+    if (categoriesController.allItems.isEmpty)
+      await categoriesController.fetchItems();
 
     final categoriesIds = productCategories.map((e) => e.categoryId).toList();
-    final categories = categoriesController.allItems.where((e) => categoriesIds.contains(e.id)).toList();
+    final categories = categoriesController.allItems
+        .where((e) => categoriesIds.contains(e.id))
+        .toList();
 
     selectedCategories.assignAll(categories);
 
     alreadyAddedCategories.assignAll(categories);
 
     selectedCategoriesLoader.value = false;
-    
+
     return categories;
-
   }
-
-
 
   Future<void> editProduct(ProductModel product) async {
     try {
@@ -131,98 +135,109 @@ class EditProductController extends GetxController {
 
       final isConnected = await sl<NetworkManager>().isConnected();
 
-      if(!isConnected) {
+      if (!isConnected) {
         EasyRFullScreenLoader.stopLoading();
         return;
       }
 
-      if(!titleDescriptionFormKey.currentState!.validate()) {
+      if (!titleDescriptionFormKey.currentState!.validate()) {
         EasyRFullScreenLoader.stopLoading();
         return;
       }
 
-      if(productType.value == ProductType.single && !stockPriceFormKey.currentState!.validate()) {
+      if (productType.value == ProductType.single &&
+          !stockPriceFormKey.currentState!.validate()) {
         EasyRFullScreenLoader.stopLoading();
         return;
       }
 
-      if(selectedBrand.value == null ) throw 'Select Brand for this product';
+      if (selectedBrand.value == null) throw 'Select Brand for this product';
 
-      if(productType.value == ProductType.variable && ProductVariationController.instance.productVariations.isEmpty) {
+      if (productType.value == ProductType.variable &&
+          ProductVariationController.instance.productVariations.isEmpty) {
         throw 'There are no variations for the Product Type Variable. Edit some variations or change Product Type';
       }
 
-      if(productType.value == ProductType.variable) {
-        final variationCheckFailed = ProductVariationController.instance.productVariations.any((element) => 
-          element.price.isNaN || element.price < 0 || 
-          element.salePrice.isNaN || element.salePrice < 0 || 
-          element.stock.isNaN || element.stock < 0 || 
-          element.image.value.isEmpty
-        );
+      if (productType.value == ProductType.variable) {
+        final variationCheckFailed = ProductVariationController
+            .instance.productVariations
+            .any((element) =>
+                element.price.isNaN ||
+                element.price < 0 ||
+                element.salePrice.isNaN ||
+                element.salePrice < 0 ||
+                element.stock.isNaN ||
+                element.stock < 0 ||
+                element.image.value.isEmpty);
 
-        if(variationCheckFailed) throw 'Variation data is not accurate. Please recheck variations';
-
+        if (variationCheckFailed)
+          throw 'Variation data is not accurate. Please recheck variations';
       }
 
-      thumbnailUploader.value = true; 
-      
+      thumbnailUploader.value = true;
+
       final imagesController = ProductImagesController.instance;
-      if(imagesController.selectedThumbnailImageUrl.value == null || imagesController.selectedThumbnailImageUrl.value!.isEmpty) { 
+      if (imagesController.selectedThumbnailImageUrl.value == null ||
+          imagesController.selectedThumbnailImageUrl.value!.isEmpty) {
         throw 'Upload Product Thumbnail Image';
       }
 
       additionalImagesUploader.value = true;
 
       final variations = ProductVariationController.instance.productVariations;
-      if(productType.value == ProductType.single && variations.isNotEmpty) {
+      if (productType.value == ProductType.single && variations.isNotEmpty) {
         ProductVariationController.instance.resetAllValues();
         variations.value = [];
       }
 
-
       //final product = ProductModel(
       product.sku = '';
-      product.isFeatured = true;  
+      product.isFeatured = true;
       product.title = title.text.trim();
       product.brand = selectedBrand.value;
       product.productVariations = variations;
       product.description = description.text.trim();
       product.productType = productType.value.toString();
       product.createdAt = product.createdAt;
-      product.updatedAt= DateTime.now();
-      product.stock = int.tryParse(stock.text.trim()) ?? 0; 
+      product.updatedAt = DateTime.now();
+      product.stock = int.tryParse(stock.text.trim()) ?? 0;
       product.price = double.tryParse(price.text.trim()) ?? 0;
-      product.images = imagesController.additionalProductImageUrls; 
+      product.images = imagesController.additionalProductImageUrls;
       product.salePrice = double.tryParse(salePrice.text.trim()) ?? 0;
-      product.thumbnail = imagesController.selectedThumbnailImageUrl.value ?? ''; 
-      product.productAttributes = ProductAttributeController.instance.productAttributes;
+      product.thumbnail =
+          imagesController.selectedThumbnailImageUrl.value ?? '';
+      product.productAttributes =
+          ProductAttributeController.instance.productAttributes;
       //);
 
       productDataUploader.value = true;
 
       await ProductRepository.instance.updateProduct(product);
 
-      if(selectedCategories.isNotEmpty) {
-        if(product.id!.isEmpty) throw 'Error storing relational data';
+      if (selectedCategories.isNotEmpty) {
+        if (product.id!.isEmpty) throw 'Error storing relational data';
 
         categoriesRelationshipUploader.value = true;
 
-        List<String> existingCategoryIds = alreadyAddedCategories.map((cat) => cat.id!).toList();
+        List<String> existingCategoryIds =
+            alreadyAddedCategories.map((cat) => cat.id!).toList();
 
-
-        for(var category in selectedCategories) {
-          if(!existingCategoryIds.contains(category.id)) {
-            final productCategory = ProductCategoryModel(productId: product.id!, categoryId: category.id!, createdAt: DateTime.now());            
-            await ProductRepository.instance.createProductCategory(productCategory);
+        for (var category in selectedCategories) {
+          if (!existingCategoryIds.contains(category.id)) {
+            final productCategory = ProductCategoryModel(
+                productId: product.id!,
+                categoryId: category.id!,
+                createdAt: DateTime.now());
+            await ProductRepository.instance
+                .createProductCategory(productCategory);
           }
         }
 
-
-        for(var existingCatId in existingCategoryIds) {
-
-          if(!selectedCategories.any((cat) => cat.id == existingCatId)) {
-            await ProductRepository.instance.removeProductCategory(product.id ?? '', existingCatId);
-          } 
+        for (var existingCatId in existingCategoryIds) {
+          if (!selectedCategories.any((cat) => cat.id == existingCatId)) {
+            await ProductRepository.instance
+                .removeProductCategory(product.id ?? '', existingCatId);
+          }
         }
       }
 
@@ -232,12 +247,14 @@ class EditProductController extends GetxController {
       resetFields();
 
       EasyRFullScreenLoader.stopLoading();
-      
+
       //EasyRLoaders.successSnackBar(title: 'Success', message: 'New product successfully added');
       showCompletionDialog();
     } catch (e) {
       EasyRFullScreenLoader.stopLoading();
-      EasyRLoaders.errorSnackBar(title: 'Oh No!', message: 'Editing product failed. ${e.toString()}');
+      EasyRLoaders.errorSnackBar(
+          title: AppLocalizations.of(Get.context!)!.error,
+          message: AppLocalizations.of(Get.context!)!.updateItemError);
     }
   }
 
@@ -277,45 +294,47 @@ class EditProductController extends GetxController {
     categoriesRelationshipUploader.value = false;
   }
 
-
   void showProgressDialog() {
     showDialog(
-      context: Get.context!, 
-      barrierDismissible:  false,
-      
-      builder: (context) => PopScope (
-        child: AlertDialog (
-          title: const Text('Creating Product'),
-          content: Obx(
-            () => Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Image.asset(EasyRImages.creatingProductIllustration, height: 200, width: 200),
-                const SizedBox(height: EasyRSizes.spaceBtwItems),
-                buildCheckBox('Thumbnail Image', thumbnailUploader),
-                buildCheckBox('Additional Images', additionalImagesUploader),
-                buildCheckBox('Product Data, Attributes and Variations', productDataUploader),
-                buildCheckBox('Product Categories', categoriesRelationshipUploader),
-
-                const SizedBox(height: EasyRSizes.spaceBtwItems),
-                const Text('Sit Tight, Your product is being updated'),
-
-              ],
-            )
-          )
-        )
-      ) 
-    );
+        context: Get.context!,
+        barrierDismissible: false,
+        builder: (context) => PopScope(
+            child: AlertDialog(
+                title: Text(
+                    AppLocalizations.of(Get.context!)!.nProducts('creating')),
+                content: Obx(() => Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Image.asset(EasyRImages.creatingProductIllustration,
+                            height: 200, width: 200),
+                        const SizedBox(height: EasyRSizes.spaceBtwItems),
+                        buildCheckBox(
+                            AppLocalizations.of(Get.context!)!
+                                .nProducts('thumbnailImage'),
+                            thumbnailUploader),
+                        buildCheckBox(
+                            AppLocalizations.of(Get.context!)!
+                                .nProducts('additionalImages'),
+                            additionalImagesUploader),
+                        buildCheckBox('Product Data, Attributes and Variations',
+                            productDataUploader),
+                        buildCheckBox('Product Categories',
+                            categoriesRelationshipUploader),
+                        const SizedBox(height: EasyRSizes.spaceBtwItems),
+                        const Text('Sit Tight, Your product is being updated'),
+                      ],
+                    )))));
   }
-  
+
   buildCheckBox(String label, RxBool value) {
     return Row(
       children: [
         AnimatedSwitcher(
           duration: const Duration(seconds: 2),
           child: value.value
-            ? const Icon(CupertinoIcons.checkmark_alt_circle_fill, color: Colors.blue)
-            : const Icon(CupertinoIcons.checkmark_alt_circle),
+              ? const Icon(CupertinoIcons.checkmark_alt_circle_fill,
+                  color: Colors.blue)
+              : const Icon(CupertinoIcons.checkmark_alt_circle),
         ),
         const SizedBox(width: EasyRSizes.spaceBtwItems),
         Text(label),
@@ -324,24 +343,29 @@ class EditProductController extends GetxController {
   }
 
   void showCompletionDialog() {
-    Get.dialog(
-      AlertDialog(
-        title: const Text('Congratulations'),
-        actions : [
-          TextButton(onPressed: () { Get.back(); Get.back(); }, child: const Text('Go to Products'))
+    Get.dialog(AlertDialog(
+        title: Text(
+            AppLocalizations.of(Get.context!)!.nProducts('congratulations')),
+        actions: [
+          TextButton(
+              onPressed: () {
+                Get.back();
+                Get.back();
+              },
+              child: Text(
+                  AppLocalizations.of(Get.context!)!.nProducts('goToProducts')))
         ],
         content: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Image.asset(EasyRImages.productsIllustration, height: 200, width: 200),
+            Image.asset(EasyRImages.productsIllustration,
+                height: 200, width: 200),
             const SizedBox(height: EasyRSizes.spaceBtwItems),
-            Text('Congratulations', style: Theme.of(Get.context!).textTheme.headlineSmall),
+            Text('Congratulations',
+                style: Theme.of(Get.context!).textTheme.headlineSmall),
             const SizedBox(height: EasyRSizes.spaceBtwItems),
             const Text('Your Product has been updated'),
           ],
-        )
-      )
-    );
+        )));
   }
-
 }
