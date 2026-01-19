@@ -1,6 +1,5 @@
 import 'package:easyriz/common/widgets/containers/primary_header_container.dart';
 import 'package:easyriz/common/widgets/containers/search_container.dart';
-import 'package:easyriz/common/widgets/image_texts/vertical_image_text.dart';
 import 'package:easyriz/common/widgets/texts/area_section_heading.dart';
 import 'package:easyriz/features/frontshop/screens/home/widgets/home_appbar.dart';
 import 'package:easyriz/features/frontshop/screens/home/widgets/home_categories.dart';
@@ -9,6 +8,8 @@ import 'package:easyriz/utils/constants/image_strings.dart';
 import 'package:easyriz/utils/constants/sizes.dart';
 import 'package:flutter/material.dart';
 
+import 'widgets/promo_slider.dart';
+
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
 
@@ -16,41 +17,42 @@ class HomeScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return const Scaffold(
       body: SingleChildScrollView(
-        child: Column(
-          children: [
-            EasyRPrimaryHeaderContainer(
+          child: Column(
+        children: [
+          EasyRPrimaryHeaderContainer(
               //child: Container(),
               child: Column(
-                children: [
-                  EasyRHomeAppBar(),
-                  SizedBox(height: EasyRSizes.spaceBtwSections / 2),
-                  EasyRSearchContainer(text: 'Search here ...',),
-                  SizedBox(height: EasyRSizes.spaceBtwSections ),
-
-                  Padding(
-                    padding: EdgeInsetsGeometry.only(left: EasyRSizes.defaultSpace * 0.7),
-                    child: Column(
-                      children: [
-                        EasyRAreaSectionHeading(title: 'Popular Categories', textColor: EasyRColors.white, showActionButton: false),
-                        SizedBox(height: EasyRSizes.spaceBtwItems),
-                        HomeCategories()                        
-                      ]
-
-                    ),
-                  
-                  )
-                ],
-              )
-            ),
-          ],
-        )
-      ),
+            children: [
+              EasyRHomeAppBar(),
+              SizedBox(height: EasyRSizes.spaceBtwSections / 2),
+              EasyRSearchContainer(
+                text: 'Search here ...',
+              ),
+              SizedBox(height: EasyRSizes.spaceBtwSections),
+              Padding(
+                padding: EdgeInsetsGeometry.only(
+                    left: EasyRSizes.defaultSpace * 0.7),
+                child: Column(
+                  children: [
+                    EasyRAreaSectionHeading(
+                        title: 'Popular Categories',
+                        textColor: EasyRColors.white,
+                        showActionButton: false),
+                    SizedBox(height: EasyRSizes.spaceBtwItems),
+                    HomeCategories()
+                  ],
+                ),
+              ),
+            ],
+          )),
+          Padding(
+            padding: EdgeInsets.all(EasyRSizes.defaultSpace),
+            child: EasyRPromoSlider(banners: [EasyRImages.promoBanner1, EasyRImages.promoBanner2, EasyRImages.promoBanner3],),
+          )
+        ],
+      )),
     );
   }
 }
-
-
-
-
 
 
