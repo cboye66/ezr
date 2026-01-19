@@ -1,16 +1,12 @@
 import 'package:easyriz/common/widgets/appbar/appbar.dart';
 import 'package:easyriz/common/widgets/appbar/tabbar.dart';
-import 'package:easyriz/common/widgets/brands/brand_carta.dart';
-import 'package:easyriz/common/widgets/brands/brand_showcase.dart';
-import 'package:easyriz/common/widgets/containers/rounded_container.dart';
+import 'package:easyriz/common/widgets/brands/brand_card.dart';
 import 'package:easyriz/common/widgets/containers/search_container.dart';
-import 'package:easyriz/common/widgets/images/t_circular_image.dart';
-import 'package:easyriz/common/widgets/layouts/grid_layout_old.dart';
+import 'package:easyriz/common/widgets/layouts/grid_layout.dart';
 import 'package:easyriz/common/widgets/products/cart/cart_menu_icon.dart';
 import 'package:easyriz/common/widgets/texts/area_section_heading.dart';
 import 'package:easyriz/features/frontshop/screens/store/widgets/category_tab.dart';
 import 'package:easyriz/utils/constants/colors.dart';
-import 'package:easyriz/utils/constants/image_strings.dart';
 import 'package:easyriz/utils/constants/sizes.dart';
 import 'package:easyriz/utils/helpers/helper_functions.dart';
 import 'package:flutter/material.dart';
@@ -52,7 +48,7 @@ class StoreScreen extends StatelessWidget {
                       const SizedBox(height: EasyRSizes.spaceBtwItems / 1.5),
       
       
-                      EasyRGridLayoutOld(
+                      EasyRGridLayout(
                         itemCount: 4,
                         mainAxisExtent: 80,
                         itemBuilder: (_, index){ 

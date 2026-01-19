@@ -1,4 +1,4 @@
-import 'package:easyriz/common/widgets/brands/brand_carta.dart';
+import 'package:easyriz/common/widgets/brands/brand_card.dart';
 import 'package:easyriz/common/widgets/containers/rounded_container.dart';
 import 'package:easyriz/utils/constants/colors.dart';
 import 'package:easyriz/utils/constants/sizes.dart';

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
-class EasyRProductTitleTextOld extends StatelessWidget {
-  const EasyRProductTitleTextOld({
+class EasyRProductTitleText extends StatelessWidget {
+  const EasyRProductTitleText({
     super.key, required this.title, this.smallSize = false, this.maxLines = 2, this.textAlign = TextAlign.left,
   });
   final String title;

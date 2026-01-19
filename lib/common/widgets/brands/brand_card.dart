@@ -1,6 +1,8 @@
 import 'package:easyriz/common/widgets/containers/rounded_container.dart';
 import 'package:easyriz/common/widgets/images/t_circular_image.dart';
+import 'package:easyriz/common/widgets/texts/brand_title_text_verified_icon.dart';
 import 'package:easyriz/utils/constants/colors.dart';
+import 'package:easyriz/utils/constants/enums.dart';
 import 'package:easyriz/utils/constants/image_strings.dart';
 import 'package:easyriz/utils/constants/sizes.dart';
 import 'package:easyriz/utils/helpers/helper_functions.dart';
@@ -25,7 +27,7 @@ class EasyRBrandCard extends StatelessWidget {
           children: [
             Flexible(
               child: EasyRCircularImage(
-                image: EasyRImages.defaultImage,
+                image: EasyRImages.productImage1,
                 backgroundColor: Colors.transparent,
                 overlayColor: EasyRHelperFunctions.isDarkMode(context) ? EasyRColors.white : EasyRColors.black,
               ),
@@ -36,7 +38,8 @@ class EasyRBrandCard extends StatelessWidget {
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Text('Nike', style: Theme.of(context).textTheme.titleLarge,), //EasyRBrandTitleWithVerified(title: 'Nike', brandTextSize: TextSizes.large),
+                  //Text('Nike', style: Theme.of(context).textTheme.titleLarge,), 
+                  const EasyRBrandTitleWithVerifiedIcon(title: 'Nike', brandTextSize: TextSizes.large),
                   Text(
                     '256 products',
                     overflow: TextOverflow.ellipsis,

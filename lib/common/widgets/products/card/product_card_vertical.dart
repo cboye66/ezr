@@ -7,8 +7,8 @@ import 'package:easyriz/utils/constants/image_strings.dart';
 import 'package:easyriz/utils/helpers/helper_functions.dart';
 import 'package:flutter/material.dart';
 
-import '../../../utils/constants/sizes.dart';
-import '../../styles/shadows.dart';
+import '../../../../utils/constants/sizes.dart';
+import '../../../styles/shadows.dart';
 
 class EasyRProductCardVertical extends StatelessWidget {
   const EasyRProductCardVertical({super.key});
@@ -56,7 +56,7 @@ class EasyRProductCardVertical extends StatelessWidget {
                     top: 12,
                     child: EasyRoundedContainer(
                       radius: EasyRSizes.sm,
-                      backgroundColor: EasyRColors.secondary.withOpacity(0.8),
+                      backgroundColor: const Color.fromARGB(255, 176, 200, 18).withAlpha(120),
                       padding: const EdgeInsets.symmetric(
                           horizontal: EasyRSizes.sm, vertical: EasyRSizes.xs),
                       child: Text('25%',
