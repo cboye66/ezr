@@ -13,6 +13,7 @@ import 'package:easyriz/features/shop/presentation/screens/product/edit_product/
 import 'package:easyriz/features/shop/presentation/screens/product/edit_product/widgets/title_description.dart';
 import 'package:easyriz/features/shop/presentation/screens/product/edit_product/widgets/variations.dart';
 import 'package:easyriz/features/shop/presentation/screens/product/edit_product/widgets/visibility.dart';
+import 'package:easyriz/l10n/app_localizations.dart';
 import 'package:easyriz/routes/base_routes.dart';
 import 'package:easyriz/utils/constants/sizes.dart';
 import 'package:easyriz/utils/device/device_utility.dart';
@@ -28,58 +29,69 @@ class EditProductDesktopScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final controller = Get.put(ProductImagesController());
     return Scaffold(
-      bottomNavigationBar: ProductBottomNavigationButtons(product: product),
-      body: SingleChildScrollView(
-        child: Padding(
-          padding: const EdgeInsets.all(EasyRSizes.defaultSpace), 
-          child: Column(
-            children: [
-              const EasyRBreadcrumbsWithHeader(
-                heading: 'Edit Product', 
-                breadcrumbItems: [BaseRoutes.products, 'Edit Product']
-              ),
-              const SizedBox(height: EasyRSizes.spaceBtwSections,),
+        bottomNavigationBar: ProductBottomNavigationButtons(product: product),
+        body: SingleChildScrollView(
+          child: Padding(
+            padding: const EdgeInsets.all(EasyRSizes.defaultSpace),
+            child: Column(
+              children: [
+                EasyRBreadcrumbsWithHeader(
+                    heading: AppLocalizations.of(context)!.nProducts('edit'),
+                    breadcrumbItems: [
+                      BaseRoutes.products,
+                      AppLocalizations.of(context)!.nProducts('edit')
+                    ]),
+                const SizedBox(
+                  height: EasyRSizes.spaceBtwSections,
+                ),
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Expanded(
+                      flex: EasyRDeviceUtils.isTabletScreen(context) ? 2 : 3,
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          const ProductTitleAndDescription(),
+                          const SizedBox(height: EasyRSizes.spaceBtwSections),
+                          EasyRoundedContainer(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  AppLocalizations.of(context)!
+                                      .nProducts('stockPricing'),
+                                  style:
+                                      Theme.of(context).textTheme.headlineSmall,
+                                ),
+                                const SizedBox(
+                                  height: EasyRSizes.spaceBtwItems,
+                                ),
 
-              Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Expanded(
-                    flex: EasyRDeviceUtils.isTabletScreen(context) ? 2 : 3,
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        const ProductTitleAndDescription(),
-                        const SizedBox(height: EasyRSizes.spaceBtwSections),
+                                const ProductTypeWidget(),
+                                const SizedBox(
+                                    height: EasyRSizes.spaceBtwInputFields),
 
-                        EasyRoundedContainer(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text('Stock & Pricing', style: Theme.of(context).textTheme.headlineSmall,),
-                              const SizedBox(height: EasyRSizes.spaceBtwItems,),
+                                //stock
+                                const ProductStockAndPricing(),
+                                const SizedBox(
+                                    height: EasyRSizes.spaceBtwSections),
 
-                              const ProductTypeWidget(),
-                              const SizedBox(height: EasyRSizes.spaceBtwInputFields),
-
-                              //stock
-                              const ProductStockAndPricing(),
-                              const SizedBox(height: EasyRSizes.spaceBtwSections),
-
-                              //Attributes
-                              const ProductAttributes(),
-                              const SizedBox(height: EasyRSizes.spaceBtwSections),
-
-                            ],
+                                //Attributes
+                                const ProductAttributes(),
+                                const SizedBox(
+                                    height: EasyRSizes.spaceBtwSections),
+                              ],
+                            ),
                           ),
-                        ),
-                        const SizedBox(height: EasyRSizes.spaceBtwSections),
-                        const ProductVariations(),
-                      ],
+                          const SizedBox(height: EasyRSizes.spaceBtwSections),
+                          const ProductVariations(),
+                        ],
+                      ),
                     ),
-                  ),
-                  const SizedBox(width: EasyRSizes.defaultSpace),
-                  Expanded(
-                    child: Column(
+                    const SizedBox(width: EasyRSizes.defaultSpace),
+                    Expanded(
+                        child: Column(
                       children: [
                         const ProductThumbnailImage(),
                         const SizedBox(height: EasyRSizes.spaceBtwSections),
@@ -88,12 +100,20 @@ class EditProductDesktopScreen extends StatelessWidget {
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              Text('All Product Images', style: Theme.of(context).textTheme.headlineSmall),
+                              Text(
+                                  AppLocalizations.of(context)!
+                                      .nProducts('allImages'),
+                                  style: Theme.of(context)
+                                      .textTheme
+                                      .headlineSmall),
                               const SizedBox(width: EasyRSizes.spaceBtwItems),
                               ProductAdditionalImages(
-                                additionalProductImageUrls: controller.additionalProductImageUrls,
-                                onTapToAddImages: () => controller.selectMultipleProductImages(),
-                                onTapToRemoveImage: (index) => controller.removeImage(index),
+                                additionalProductImageUrls:
+                                    controller.additionalProductImageUrls,
+                                onTapToAddImages: () =>
+                                    controller.selectMultipleProductImages(),
+                                onTapToRemoveImage: (index) =>
+                                    controller.removeImage(index),
                               ),
                             ],
                           ),
@@ -111,14 +131,12 @@ class EditProductDesktopScreen extends StatelessWidget {
                         const ProductVisibilityWidget(),
                         const SizedBox(height: EasyRSizes.spaceBtwSections),
                       ],
-                    )
-                  ),
-                ],
-              )
-            ],
+                    )),
+                  ],
+                )
+              ],
+            ),
           ),
-        ),
-      )
-    );
+        ));
   }
 }

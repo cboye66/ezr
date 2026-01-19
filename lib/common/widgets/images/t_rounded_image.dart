@@ -25,6 +25,7 @@ class EasyRoundedImage extends StatelessWidget {
     this.fit = BoxFit.contain,
     this.applyImageRadius = true,
     this.borderRadius = EasyRSizes.md,
+    this.onTap,
   });
 
   final bool applyImageRadius;
@@ -39,16 +40,20 @@ class EasyRoundedImage extends StatelessWidget {
   final Uint8List? memoryImage;
   final double width, height, padding;
   final double? margin;
+  final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      width: width,
-      height: height,
-      margin: margin != null ? EdgeInsets.all(margin!) : null,
-      padding: EdgeInsets.all(padding),
-      decoration: BoxDecoration(border: border, color: backgroundColor, borderRadius: BorderRadius.circular(borderRadius)),
-      child: _buildImageWidget(),
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        width: width,
+        height: height,
+        margin: margin != null ? EdgeInsets.all(margin!) : null,
+        padding: EdgeInsets.all(padding),
+        decoration: BoxDecoration(border: border, color: backgroundColor, borderRadius: BorderRadius.circular(borderRadius)),
+        child: _buildImageWidget(),
+      ),
     );
   }
 

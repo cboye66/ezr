@@ -155,6 +155,18 @@ abstract class AppLocalizations {
   /// **'{value, select, 0{No customers found.} 1{Customer} name{Customer Name} email{Email} phone{Phone} address{Address} create{Create Customer} select1{Select customer} select2{Select customers} new{New Customer} update{Update Customer} details{Customer Details} contact{Contact Details} shipping{Shipping Address} billing{Billing Address} other{{value}}}'**
   String nCustomers(String value);
 
+  /// A translation for products
+  ///
+  /// In en, this message translates to:
+  /// **'{value, select, 0{No products found.} 1{Product} name{Product Name} title{Product Title} description{Description} price{Price} salePrice{Sale Price} stock{Stock} sku{SKU} create{Create Product} select1{Select product} select2{Select products} new{New Product} update{Update Product} edit{Edit Product} image{Product Image} images{Product Images} thumbnail{Thumbnail} brand{Brand} category{Category} categories{Categories} variations{Variations} attributes{Attributes} creating{Creating Product} congratulations{Congratulations} goToProducts{Go to Products} removeVariations{Remove Variations} generateVariations{Generate Variations} generateVariationsMessage{Once the variations are created, you cannot add more attributes. In order to add more attributes, you have to delete any of the attributes.} generate{Generate} thumbnailImage{Thumbnail Image} additionalImages{Additional Images} sold{Sold} productDate{Date} actions{Actions} stockPricing{Stock & Pricing} allImages{All Product Images} basicInformation{Basic Information} productTitle{Product Title} productDescription{Product Description} addProductDescription{Add your Product Description here...} productThumbnail{Product Thumbnail} addThumbnail{Add Thumbnail} updateThumbnail{Update Thumbnail} productType{Product Type} single{Single} variable{Variable} selectCategories{Select Categories} productVariations{Product Variations} noVariations{There are no variations added for this product} visibility{Visibility} discard{Discard} saveChanges{Save Changes} other{{value}}}'**
+  String nProducts(String value);
+
+  /// A translation for media
+  ///
+  /// In en, this message translates to:
+  /// **'{value, select, 0{No media found.} 1{Media} upload{Upload Media} selectMedia{Select Media} folder{Folder} file{File} image{Image} video{Video} document{Document} selectImages{Select Images} uploadImages{Upload Images} selectFolder{Select Folder} selectFolderMessage{Please select the folder to upload images} uploadConfirm{Are you sure you want to upload all the images?} uploading{Uploading Images} uploadingMessage{Hang on, your images are uploading...} deleteConfirm{Are you sure you want to delete this image?} uploadError{Something went wrong while uploading your images} dragDrop{Drag and Drop Images here} addImages{Add Images} loadError{Error getting images from database} deleteSuccess{Image successfully deleted from storage} deleteError{Deleting image failed} other{{value}}}'**
+  String nMedia(String value);
+
   /// A translation for settings
   ///
   /// In en, this message translates to:

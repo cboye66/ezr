@@ -13,30 +13,44 @@ class BrandTable extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final controller = Get.put(BrandController());
-    return Obx(
-      () {
-        Text(controller.filteredItems.length.toString());
-        Text(controller.selectedRows.length.toString());
+    return Obx(() {
+      Text(controller.filteredItems.length.toString());
+      Text(controller.selectedRows.length.toString());
 
-        final lgTable = controller.filteredItems.any((element) => element.brandCategories != null && element.brandCategories!.length > 2);
-        return EasyRPaginatedDataTable(
-          minWidth: 700,
-          dataRowHeight: lgTable ? 96 : 64,
-          tableHeight: lgTable ? 96 * 12 : 760,
-          columns: [
-            DataColumn2(
-              label: Text(AppLocalizations.of(context)!.nBrands('1')), onSort: (columnIndex, ascending) => controller.sortByName(columnIndex, ascending),
-              fixedWidth: EasyRDeviceUtils.isMobileScreen(Get.context!) ? null : 200,
-            ),
-            DataColumn2(label: Text(AppLocalizations.of(context)!.nSideBarItems('categories'))),
-            DataColumn2(label: Text(AppLocalizations.of(context)!.featured), fixedWidth: EasyRDeviceUtils.isMobileScreen(Get.context!) ? null : 100),
-            DataColumn2(label: const Text('Date'), fixedWidth: EasyRDeviceUtils.isMobileScreen(Get.context!) ? null : 200),
-            DataColumn2(label: const Text('Actions'), fixedWidth: EasyRDeviceUtils.isMobileScreen(Get.context!) ? null : 110),
-          ], 
-          source: BrandRows(),
-          // You can customize other properties as needed
-        );
-      }
-    );
+      final lgTable = controller.filteredItems.any((element) =>
+          element.brandCategories != null &&
+          element.brandCategories!.length > 2);
+      return EasyRPaginatedDataTable(
+        minWidth: 700,
+        dataRowHeight: lgTable ? 96 : 64,
+        tableHeight: lgTable ? 96 * 12 : 760,
+        columns: [
+          DataColumn2(
+            label: Text(AppLocalizations.of(context)!.nBrands('1')),
+            onSort: (columnIndex, ascending) =>
+                controller.sortByName(columnIndex, ascending),
+            fixedWidth:
+                EasyRDeviceUtils.isMobileScreen(Get.context!) ? null : 200,
+          ),
+          DataColumn2(
+              label: Text(
+                  AppLocalizations.of(context)!.nSideBarItems('categories'))),
+          DataColumn2(
+              label: Text(AppLocalizations.of(context)!.featured),
+              fixedWidth:
+                  EasyRDeviceUtils.isMobileScreen(Get.context!) ? null : 100),
+          DataColumn2(
+              label: Text(AppLocalizations.of(context)!.nBrands('date')),
+              fixedWidth:
+                  EasyRDeviceUtils.isMobileScreen(Get.context!) ? null : 200),
+          DataColumn2(
+              label: Text(AppLocalizations.of(context)!.nBrands('actions')),
+              fixedWidth:
+                  EasyRDeviceUtils.isMobileScreen(Get.context!) ? null : 110),
+        ],
+        source: BrandRows(),
+        // You can customize other properties as needed
+      );
+    });
   }
 }

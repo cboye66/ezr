@@ -1,4 +1,5 @@
 import 'package:easyriz/features/shop/controllers/product/create_product_controller.dart';
+import 'package:easyriz/l10n/app_localizations.dart';
 import 'package:easyriz/utils/constants/enums.dart';
 import 'package:easyriz/utils/constants/sizes.dart';
 import 'package:easyriz/utils/validators/validation.dart';
@@ -13,51 +14,75 @@ class ProductStockAndPricing extends StatelessWidget {
   Widget build(BuildContext context) {
     final createController = CreateProductController.instance;
     return Obx(
-      () => createController.productType.value == ProductType.single 
-      ? Form (
-        key: createController.stockPriceFormKey,
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            FractionallySizedBox(
-              widthFactor: 0.45,
-              child: TextFormField(
-                controller: createController.stock,
-                decoration: const InputDecoration(labelText: 'Stock', hintText: 'Add Stock, only numbers are allowed'),
-                validator: (value) => EasyRValidator.validateEmptyText('Stock', value),
-                keyboardType: TextInputType.number,
-                inputFormatters: <TextInputFormatter>[FilteringTextInputFormatter.digitsOnly],
+      () => createController.productType.value == ProductType.single
+          ? Form(
+              key: createController.stockPriceFormKey,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  FractionallySizedBox(
+                    widthFactor: 0.45,
+                    child: TextFormField(
+                      controller: createController.stock,
+                      decoration: InputDecoration(
+                          labelText:
+                              AppLocalizations.of(context)!.nProducts('stock'),
+                          hintText: 'Add Stock, only numbers are allowed'),
+                      validator: (value) => EasyRValidator.validateEmptyText(
+                          AppLocalizations.of(context)!.nProducts('stock'),
+                          value),
+                      keyboardType: TextInputType.number,
+                      inputFormatters: <TextInputFormatter>[
+                        FilteringTextInputFormatter.digitsOnly
+                      ],
+                    ),
+                  ),
+                  const SizedBox(height: EasyRSizes.spaceBtwInputFields),
+                  Row(
+                    children: [
+                      Expanded(
+                          child: TextFormField(
+                        controller: createController.price,
+                        decoration: InputDecoration(
+                            labelText: AppLocalizations.of(context)!
+                                .nProducts('price'),
+                            hintText: 'Price with up to 2 decimals'),
+                        validator: (value) => EasyRValidator.validateEmptyText(
+                            AppLocalizations.of(context)!.nProducts('price'),
+                            value),
+                        keyboardType: const TextInputType.numberWithOptions(
+                            decimal: true),
+                        inputFormatters: <TextInputFormatter>[
+                          FilteringTextInputFormatter.allow(
+                              RegExp(r'^\d+\.?\d{0,2}$'))
+                        ],
+                      )),
+                      const SizedBox(
+                        width: EasyRSizes.spaceBtwInputFields,
+                      ),
+                      Expanded(
+                          child: TextFormField(
+                        controller: createController.salePrice,
+                        decoration: InputDecoration(
+                            labelText: AppLocalizations.of(context)!
+                                .nProducts('salePrice'),
+                            hintText: 'Price with up to 2 decimals'),
+                        validator: (value) => EasyRValidator.validateEmptyText(
+                            AppLocalizations.of(context)!.nProducts('price'),
+                            value),
+                        keyboardType: const TextInputType.numberWithOptions(
+                            decimal: true),
+                        inputFormatters: <TextInputFormatter>[
+                          FilteringTextInputFormatter.allow(
+                              RegExp(r'^\d+\.?\d{0,2}$'))
+                        ],
+                      )),
+                    ],
+                  ),
+                ],
               ),
-            ),
-            const SizedBox(height: EasyRSizes.spaceBtwInputFields),
-      
-            Row(
-              children: [
-                Expanded(
-                  child: TextFormField(
-                    controller: createController.price,
-                    decoration: const InputDecoration(labelText: 'Price', hintText: 'Price with up to 2 decimals'),
-                    validator: (value) => EasyRValidator.validateEmptyText('Price', value),
-                    keyboardType: const TextInputType.numberWithOptions(decimal: true),
-                    inputFormatters: <TextInputFormatter>[FilteringTextInputFormatter.allow(RegExp(r'^\d+\.?\d{0,2}$'))],                  
-                  )
-                ),
-                const SizedBox(width: EasyRSizes.spaceBtwInputFields,),
-                Expanded(
-                  child: TextFormField(
-                    controller: createController.salePrice,
-                    decoration: const InputDecoration(labelText: 'Discounted Price', hintText: 'Price with up to 2 decimals'),
-                    validator: (value) => EasyRValidator.validateEmptyText('Price', value),
-                    keyboardType: const TextInputType.numberWithOptions(decimal: true),
-                    inputFormatters: <TextInputFormatter>[FilteringTextInputFormatter.allow(RegExp(r'^\d+\.?\d{0,2}$'))],                  
-                  )
-                ),
-      
-              ],
-            ),
-          ],
-        ),
-      ) : const SizedBox.shrink(),
+            )
+          : const SizedBox.shrink(),
     );
   }
 }

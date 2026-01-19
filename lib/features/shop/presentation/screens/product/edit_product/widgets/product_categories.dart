@@ -3,6 +3,7 @@ import 'package:easyriz/features/shop/controllers/category/category_controller.d
 import 'package:easyriz/features/shop/controllers/product/edit_product_controller.dart';
 import 'package:easyriz/features/shop/models/categories/category_model.dart';
 import 'package:easyriz/features/shop/models/products/product_model.dart';
+import 'package:easyriz/l10n/app_localizations.dart';
 import 'package:easyriz/utils/constants/sizes.dart';
 import 'package:easyriz/utils/helpers/cloud_helper_functions.dart';
 import 'package:flutter/material.dart';
@@ -21,26 +22,34 @@ class ProductCategories extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('Categories', style: Theme.of(context).textTheme.headlineSmall),
+          Text(AppLocalizations.of(context)!.nProducts('categories'),
+              style: Theme.of(context).textTheme.headlineSmall),
           const SizedBox(height: EasyRSizes.spaceBtwItems),
 
-            FutureBuilder(
+          FutureBuilder(
               future: editProductController.loadSelectedCategories(product.id!),
               builder: (context, asyncSnapshot) {
-                final widget = EasyRCloudHelperFunctions.checkMultiRecordState(snapshot: asyncSnapshot);
-                if(widget != null) return widget;
+                final widget = EasyRCloudHelperFunctions.checkMultiRecordState(
+                    snapshot: asyncSnapshot);
+                if (widget != null) return widget;
                 return MultiSelectDialogField(
-                  buttonText: const Text("Select Categories"),
-                  title: const Text("Categories"),
-                  initialValue: List<CategoryModel>.from(editProductController.selectedCategories),
-                  items: CategoryController.instance.allItems.map((category) => MultiSelectItem(category, category.name)).toList(), 
+                  buttonText: Text(AppLocalizations.of(context)!
+                      .nProducts('selectCategories')),
+                  title: Text(
+                      AppLocalizations.of(context)!.nProducts('categories')),
+                  initialValue: List<CategoryModel>.from(
+                      editProductController.selectedCategories),
+                  items: CategoryController.instance.allItems
+                      .map((category) =>
+                          MultiSelectItem(category, category.name))
+                      .toList(),
                   onConfirm: (values) {
-                    EditProductController.instance.selectedCategories.assignAll(values);
+                    EditProductController.instance.selectedCategories
+                        .assignAll(values);
                   },
                   listType: MultiSelectListType.CHIP,
                 );
-              }
-            ),
+              }),
           //),
         ],
       ),

@@ -12,6 +12,7 @@ import 'package:easyriz/features/shop/presentation/screens/product/create_produc
 import 'package:easyriz/features/shop/presentation/screens/product/create_product/widgets/title_description.dart';
 import 'package:easyriz/features/shop/presentation/screens/product/create_product/widgets/variations.dart';
 import 'package:easyriz/features/shop/presentation/screens/product/create_product/widgets/visibility.dart';
+import 'package:easyriz/l10n/app_localizations.dart';
 import 'package:easyriz/routes/base_routes.dart';
 import 'package:easyriz/utils/constants/sizes.dart';
 import 'package:flutter/material.dart';
@@ -24,78 +25,89 @@ class CreateProductMobileScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final controller = Get.put(ProductImagesController());
     return Scaffold(
-      bottomNavigationBar: const ProductBottomNavigationButtons(),
-      body: SingleChildScrollView(
-        child: Padding(
-          padding: const EdgeInsets.all(EasyRSizes.defaultSpace), 
-          child: Column(
-            children: [
-              const EasyRBreadcrumbsWithHeader(
-                heading: 'Create Product', 
-                breadcrumbItems: [BaseRoutes.products, 'Create Product']
-              ),
-              const SizedBox(height: EasyRSizes.spaceBtwSections,),
-        
-              const ProductTitleAndDescription(),
-              const SizedBox(height: EasyRSizes.spaceBtwSections),
-        
-              EasyRoundedContainer(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text('Stock & Pricing', style: Theme.of(context).textTheme.headlineSmall,),
-                    const SizedBox(height: EasyRSizes.spaceBtwItems,),
-        
-                    const ProductTypeWidget(),
-                    const SizedBox(height: EasyRSizes.spaceBtwInputFields),
-        
-                    //stock
-                    const ProductStockAndPricing(),
-                    const SizedBox(height: EasyRSizes.spaceBtwSections),
-        
-                    //Attributes
-                    const ProductAttributes(),
-                    const SizedBox(height: EasyRSizes.spaceBtwSections),
-        
-                  ],
+        bottomNavigationBar: const ProductBottomNavigationButtons(),
+        body: SingleChildScrollView(
+          child: Padding(
+            padding: const EdgeInsets.all(EasyRSizes.defaultSpace),
+            child: Column(
+              children: [
+                EasyRBreadcrumbsWithHeader(
+                    heading: AppLocalizations.of(context)!.nProducts('create'),
+                    breadcrumbItems: [
+                      BaseRoutes.products,
+                      AppLocalizations.of(context)!.nProducts('create')
+                    ]),
+                const SizedBox(
+                  height: EasyRSizes.spaceBtwSections,
                 ),
-              ),
-              const SizedBox(height: EasyRSizes.spaceBtwSections),
-              const ProductVariations(),    
-              const SizedBox(height: EasyRSizes.spaceBtwSections),  
-              const ProductThumbnailImage(),
-              const SizedBox(height: EasyRSizes.spaceBtwSections),
-        
-              EasyRoundedContainer(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text('All Product Images', style: Theme.of(context).textTheme.headlineSmall),
-                    const SizedBox(height: EasyRSizes.spaceBtwItems),
-                    ProductAdditionalImages(
-                      additionalProductImageUrls: controller.additionalProductImageUrls,
-                      onTapToAddImages: () => controller.selectMultipleProductImages(),
-                      onTapToRemoveImage: (index) => controller.removeImage(index),
-                    ),
-                  ],
+
+                const ProductTitleAndDescription(),
+                const SizedBox(height: EasyRSizes.spaceBtwSections),
+
+                EasyRoundedContainer(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        AppLocalizations.of(context)!.nProducts('stockPricing'),
+                        style: Theme.of(context).textTheme.headlineSmall,
+                      ),
+                      const SizedBox(
+                        height: EasyRSizes.spaceBtwItems,
+                      ),
+
+                      const ProductTypeWidget(),
+                      const SizedBox(height: EasyRSizes.spaceBtwInputFields),
+
+                      //stock
+                      const ProductStockAndPricing(),
+                      const SizedBox(height: EasyRSizes.spaceBtwSections),
+
+                      //Attributes
+                      const ProductAttributes(),
+                      const SizedBox(height: EasyRSizes.spaceBtwSections),
+                    ],
+                  ),
                 ),
-              ),
-              const SizedBox(height: EasyRSizes.spaceBtwSections),
-        
-              const ProductBrand(),
-              const SizedBox(height: EasyRSizes.spaceBtwSections),
-        
-              //Product Categories
-              const ProductCategories(),
-              const SizedBox(height: EasyRSizes.spaceBtwSections),
-        
-              //Product Visibility
-              const ProductVisibilityWidget(),
-              const SizedBox(height: EasyRSizes.spaceBtwSections),
-            ],
+                const SizedBox(height: EasyRSizes.spaceBtwSections),
+                const ProductVariations(),
+                const SizedBox(height: EasyRSizes.spaceBtwSections),
+                const ProductThumbnailImage(),
+                const SizedBox(height: EasyRSizes.spaceBtwSections),
+
+                EasyRoundedContainer(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(AppLocalizations.of(context)!.nProducts('allImages'),
+                          style: Theme.of(context).textTheme.headlineSmall),
+                      const SizedBox(height: EasyRSizes.spaceBtwItems),
+                      ProductAdditionalImages(
+                        additionalProductImageUrls:
+                            controller.additionalProductImageUrls,
+                        onTapToAddImages: () =>
+                            controller.selectMultipleProductImages(),
+                        onTapToRemoveImage: (index) =>
+                            controller.removeImage(index),
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(height: EasyRSizes.spaceBtwSections),
+
+                const ProductBrand(),
+                const SizedBox(height: EasyRSizes.spaceBtwSections),
+
+                //Product Categories
+                const ProductCategories(),
+                const SizedBox(height: EasyRSizes.spaceBtwSections),
+
+                //Product Visibility
+                const ProductVisibilityWidget(),
+                const SizedBox(height: EasyRSizes.spaceBtwSections),
+              ],
+            ),
           ),
-        ),
-      )
-    );
+        ));
   }
 }
