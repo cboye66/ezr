@@ -1,11 +1,9 @@
 import 'package:easyriz/common/widgets/containers/primary_header_container.dart';
 import 'package:easyriz/common/widgets/containers/search_container.dart';
-import 'package:easyriz/common/widgets/image_texts/vertical_image_text.dart';
 import 'package:easyriz/common/widgets/texts/area_section_heading.dart';
 import 'package:easyriz/features/frontshop/screens/home/widgets/home_appbar.dart';
 import 'package:easyriz/features/frontshop/screens/home/widgets/home_categories.dart';
 import 'package:easyriz/utils/constants/colors.dart';
-import 'package:easyriz/utils/constants/image_strings.dart';
 import 'package:easyriz/utils/constants/sizes.dart';
 import 'package:flutter/material.dart';
 

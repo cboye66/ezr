@@ -1,4 +1,5 @@
 import 'package:easyriz/features/frontshop/screens/home/home.dart';
+import 'package:easyriz/features/frontshop/screens/store/store.dart';
 import 'package:easyriz/utils/constants/colors.dart';
 import 'package:easyriz/utils/helpers/helper_functions.dart';
 import 'package:flutter/material.dart';
@@ -40,9 +41,10 @@ class NavigationController extends GetxController {
   final Rx<int> selectedIndex = 0.obs;
 
   final screens = [ 
-    HomeScreen(), 
+    const HomeScreen(), 
     //Container(color: Colors.green),
-    Container(color: Colors.red),
+    const StoreScreen(),
+    //Container(color: Colors.red),
     Container(color: Colors.blue),
     Container(color: Colors.yellow),
     Container(color: Colors.purple),
