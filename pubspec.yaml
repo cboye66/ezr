@@ -78,6 +78,7 @@ flutter:
     - assets/images/animations/
     - assets/icons/payment_methods/
     - assets/images/banners/
+    - assets/images/products/
 
   #--------------- LOCAL FONTS ------------------#
   fonts:

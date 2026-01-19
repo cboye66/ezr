@@ -2,7 +2,7 @@ import 'package:easyriz/utils/constants/colors.dart';
 import 'package:flutter/material.dart';
 
 
-class TShadowStyle {
+class EasyRShadowStyle {
   static final verticalProductShadow = BoxShadow(
     color: EasyRColors.darkGrey.withValues( alpha: 0.1),
     blurRadius: 50,

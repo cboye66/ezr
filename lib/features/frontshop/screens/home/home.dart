@@ -1,5 +1,6 @@
 import 'package:easyriz/common/widgets/containers/primary_header_container.dart';
 import 'package:easyriz/common/widgets/containers/search_container.dart';
+import 'package:easyriz/common/widgets/products/product_card_vertical.dart';
 import 'package:easyriz/common/widgets/texts/area_section_heading.dart';
 import 'package:easyriz/features/frontshop/screens/home/widgets/home_appbar.dart';
 import 'package:easyriz/features/frontshop/screens/home/widgets/home_categories.dart';
@@ -8,6 +9,7 @@ import 'package:easyriz/utils/constants/image_strings.dart';
 import 'package:easyriz/utils/constants/sizes.dart';
 import 'package:flutter/material.dart';
 
+import '../../../../common/widgets/layouts/grid_layout.dart';
 import 'widgets/promo_slider.dart';
 
 class HomeScreen extends StatelessWidget {
@@ -15,11 +17,11 @@ class HomeScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const Scaffold(
+    return Scaffold(
       body: SingleChildScrollView(
           child: Column(
         children: [
-          EasyRPrimaryHeaderContainer(
+          const EasyRPrimaryHeaderContainer(
               //child: Container(),
               child: Column(
             children: [
@@ -46,13 +48,21 @@ class HomeScreen extends StatelessWidget {
             ],
           )),
           Padding(
-            padding: EdgeInsets.all(EasyRSizes.defaultSpace),
-            child: EasyRPromoSlider(banners: [EasyRImages.promoBanner1, EasyRImages.promoBanner2, EasyRImages.promoBanner3],),
+            padding: const EdgeInsets.all(EasyRSizes.defaultSpace),
+            child: Column(children: [
+              const EasyRPromoSlider(
+                banners: [
+                  EasyRImages.promoBanner1,
+                  EasyRImages.promoBanner2,
+                  EasyRImages.promoBanner3
+                ],
+              ),
+              const SizedBox(height: EasyRSizes.spaceBtwSections),
+              EasyRGridLayout(itemCount: 2, itemBuilder: (_, index) => const EasyRProductCardVertical())
+            ]),
           )
         ],
       )),
     );
   }
 }
-
-
