@@ -7,12 +7,19 @@ import 'package:iconsax/iconsax.dart';
 
 class EasyRSearchContainer extends StatelessWidget {
   const EasyRSearchContainer({
-    super.key, required this.text, this.icon = Iconsax.search_normal, this.showBackground = true, this.showBorder = true, this.onTap,
+    super.key, 
+    required this.text, 
+    this.icon = Iconsax.search_normal, 
+    this.showBackground = true, 
+    this.showBorder = true, 
+    this.onTap,
+    this.padding = const EdgeInsets.symmetric(horizontal: EasyRSizes.defaultSpace),
   });
   final String text;
   final IconData? icon;
   final bool showBackground, showBorder;
   final VoidCallback? onTap;
+  final EdgeInsetsGeometry padding;
 
   @override
   Widget build(BuildContext context) {
@@ -20,7 +27,7 @@ class EasyRSearchContainer extends StatelessWidget {
     return GestureDetector(
       onTap: onTap,
       child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: EasyRSizes.defaultSpace),
+        padding: padding, //const EdgeInsets.symmetric(horizontal: EasyRSizes.defaultSpace),
         child: Container(
           width: EasyRDeviceUtils.getScreenWidth(context),
           padding: const EdgeInsets.all(EasyRSizes.md),

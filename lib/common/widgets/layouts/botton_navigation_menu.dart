@@ -1,4 +1,5 @@
 import 'package:easyriz/features/frontshop/screens/home/home.dart';
+import 'package:easyriz/features/frontshop/screens/store/store.dart';
 import 'package:easyriz/utils/constants/colors.dart';
 import 'package:easyriz/utils/helpers/helper_functions.dart';
 import 'package:flutter/material.dart';
@@ -24,9 +25,9 @@ class BottomNavigationMenu extends StatelessWidget {
           indicatorShape: const StarBorder.polygon(sides: 12, squash: 0.1 ),
           destinations: const [
             NavigationDestination(icon: Icon(Iconsax.home), label: 'Home'),
-            NavigationDestination(icon: Icon(Iconsax.search_favorite), label: 'Bookmarked'),
-            NavigationDestination(icon: Icon(Iconsax.barcode), label: 'Brands'),
-            NavigationDestination(icon: Icon(Iconsax.category), label: 'Categories'),
+            NavigationDestination(icon: Icon(Iconsax.shop), label: 'Store'),
+            NavigationDestination(icon: Icon(Iconsax.gallery_favorite), label: 'Favorite'),
+            NavigationDestination(icon: Icon(Iconsax.people), label: 'Sellers'),
             NavigationDestination(icon: Icon(Iconsax.user_octagon), label: 'You'),
           ]
         ),
@@ -40,9 +41,10 @@ class NavigationController extends GetxController {
   final Rx<int> selectedIndex = 0.obs;
 
   final screens = [ 
-    HomeScreen(), 
+    const HomeScreen(), 
     //Container(color: Colors.green),
-    Container(color: Colors.red),
+    const StoreScreen(),
+    //Container(color: Colors.red),
     Container(color: Colors.blue),
     Container(color: Colors.yellow),
     Container(color: Colors.purple),

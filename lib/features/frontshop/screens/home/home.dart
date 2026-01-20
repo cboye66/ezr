@@ -1,6 +1,6 @@
 import 'package:easyriz/common/widgets/containers/primary_header_container.dart';
 import 'package:easyriz/common/widgets/containers/search_container.dart';
-import 'package:easyriz/common/widgets/products/product_card_vertical.dart';
+import 'package:easyriz/common/widgets/products/card/product_card_vertical.dart';
 import 'package:easyriz/common/widgets/texts/area_section_heading.dart';
 import 'package:easyriz/features/frontshop/screens/home/widgets/home_appbar.dart';
 import 'package:easyriz/features/frontshop/screens/home/widgets/home_categories.dart';

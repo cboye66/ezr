@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:easyriz/common/widgets/products/product_card_vertical.dart';
 import 'package:easyriz/utils/constants/sizes.dart';
 
 class EasyRGridLayout extends StatelessWidget {
