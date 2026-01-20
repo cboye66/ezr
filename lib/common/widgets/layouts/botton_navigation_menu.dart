@@ -6,6 +6,8 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:iconsax/iconsax.dart';
 
+import '../../../features/frontshop/screens/wishlist/wishlist.dart';
+
 class BottomNavigationMenu extends StatelessWidget {
   const BottomNavigationMenu({super.key});
 
@@ -45,7 +47,7 @@ class NavigationController extends GetxController {
     //Container(color: Colors.green),
     const StoreScreen(),
     //Container(color: Colors.red),
-    Container(color: Colors.blue),
+    const FavouriteScreen(),
     Container(color: Colors.yellow),
     Container(color: Colors.purple),
   ];

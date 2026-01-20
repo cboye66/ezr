@@ -58,7 +58,7 @@ class HomeScreen extends StatelessWidget {
                 ],
               ),
               const SizedBox(height: EasyRSizes.spaceBtwSections),
-              EasyRGridLayout(itemCount: 2, itemBuilder: (_, index) => const EasyRProductCardVertical())
+              EasyRGridLayout(itemCount: 4, itemBuilder: (_, index) => const EasyRProductCardVertical())
             ]),
           )
         ],
