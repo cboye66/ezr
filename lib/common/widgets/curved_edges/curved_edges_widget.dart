@@ -1,21 +1,19 @@
 import 'package:flutter/material.dart';
 
-class EasyCurvedEdge extends StatelessWidget {
-  const EasyCurvedEdge({
-    super.key, this.child,
+import 'curve_edges.dart';
+
+class EasyRCurvedEdgesWidget extends StatelessWidget {
+  const EasyRCurvedEdgesWidget({
+    super.key,
+    required this.child,
   });
 
-  final Widget? child;
+  final Widget child;
 
   @override
   Widget build(BuildContext context) {
-    return ClipRRect(
-      borderRadius: const BorderRadius.only(
-        topLeft: Radius.circular(0.0),
-        topRight: Radius.circular(0.0),
-        bottomRight: Radius.circular(30.0),
-        bottomLeft: Radius.circular(30.0),
-      ),             
+    return ClipPath(
+      clipper: EasyRCustomCurvedEdge(),
       child: child,
     );
   }

@@ -6,7 +6,9 @@ import 'package:easyriz/utils/constants/enums.dart';
 import 'package:easyriz/utils/constants/image_strings.dart';
 import 'package:easyriz/utils/helpers/helper_functions.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 
+import '../../../../features/frontshop/screens/product_details/product_detail.dart';
 import '../../../../utils/constants/sizes.dart';
 import '../../../styles/shadows.dart';
 
@@ -18,7 +20,7 @@ class EasyRProductCardVertical extends StatelessWidget {
     final dark = EasyRHelperFunctions.isDarkMode(context);
 
     return GestureDetector(
-      onTap: () {},
+      onTap: () => Get.to(const ProductDetailScreen()),
       child: Container(
         width: 180,
         padding: const EdgeInsets.all(1),
