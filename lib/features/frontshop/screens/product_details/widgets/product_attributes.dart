@@ -45,7 +45,7 @@ class EasyRProductAttributes extends StatelessWidget {
                           const SizedBox(width: EasyRSizes.spaceBtwItems),
 
                           /// Sale Price
-                          const EasyRProductText(price: '175'),
+                          const EasyRProductPriceText(price: '175'),
                         ],
                       ),
 

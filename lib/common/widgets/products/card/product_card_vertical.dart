@@ -1,6 +1,7 @@
 import 'package:easyriz/common/widgets/containers/rounded_container.dart';
 import 'package:easyriz/common/widgets/icons/t_circular_icon.dart';
 import 'package:easyriz/common/widgets/images/t_rounded_image.dart';
+import 'package:easyriz/common/widgets/texts/product_price_text.dart';
 import 'package:easyriz/utils/constants/colors.dart';
 import 'package:easyriz/utils/constants/enums.dart';
 import 'package:easyriz/utils/constants/image_strings.dart';
@@ -114,47 +115,32 @@ class EasyRProductCardVertical extends StatelessWidget {
                       ),
                       const SizedBox(width: EasyRSizes.xs / 2),
                       const Icon(Icons.verified,
-                          color: EasyRColors.primary, size: 16),
+                          color: EasyRColors.primary, size: EasyRSizes.iconXs),
                     ],
                   ),
-                ],
-              ),
-            ),
 
-            const SizedBox(height: EasyRSizes.spaceBtwItems),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      const EasyRProductPriceText(price: '35.15'),
 
-            /// Price Row
-            Padding(
-              padding: const EdgeInsets.only(bottom: 1),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  /// Price
-                  Padding(
-                    padding: const EdgeInsets.only(left: EasyRSizes.sm),
-                    child: Text(
-                      '\$35.5',
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: Theme.of(context).textTheme.headlineSmall,
-                    ),
-                  ),
-
-                  /// Add to Cart Button
-                  Container(
-                    decoration: const BoxDecoration(
-                      color: EasyRColors.dark,
-                      borderRadius: BorderRadius.only(
-                        topLeft: Radius.circular(EasyRSizes.cardRadiusMd),
-                        bottomRight:
-                            Radius.circular(EasyRSizes.productImageRadius),
+                      /// Add to Cart Button
+                      Container(
+                        decoration: const BoxDecoration(
+                          color: EasyRColors.dark,
+                          borderRadius: BorderRadius.only(
+                            topLeft: Radius.circular(EasyRSizes.cardRadiusMd),
+                            bottomRight:
+                                Radius.circular(EasyRSizes.productImageRadius),
+                          ),
+                        ),
+                        child: const SizedBox(
+                          width: EasyRSizes.iconLg * 1.2,
+                          height: EasyRSizes.iconLg * 1.2,
+                          child: Icon(Icons.add, color: EasyRColors.white),
+                        ),
                       ),
-                    ),
-                    child: const SizedBox(
-                      width: EasyRSizes.iconLg * 1.2,
-                      height: EasyRSizes.iconLg * 1.2,
-                      child: Icon(Icons.add, color: EasyRColors.white),
-                    ),
+                    ],
                   ),
                 ],
               ),

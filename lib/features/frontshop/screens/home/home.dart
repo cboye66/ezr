@@ -58,6 +58,9 @@ class HomeScreen extends StatelessWidget {
                 ],
               ),
               const SizedBox(height: EasyRSizes.spaceBtwSections),
+              EasyRAreaSectionHeading(title: 'Popular Products', onPressed: () {},),
+
+              const SizedBox(height: EasyRSizes.spaceBtwItems),
               EasyRGridLayout(itemCount: 4, itemBuilder: (_, index) => const EasyRProductCardVertical())
             ]),
           )
