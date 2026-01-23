@@ -4,13 +4,15 @@ import 'package:easyriz/features/frontshop/screens/product_details/widgets/produ
 import 'package:easyriz/features/frontshop/screens/product_details/widgets/rating_share_widget.dart';
 import 'package:easyriz/features/frontshop/screens/product_details/widgets/product_attributes.dart';
 import 'package:easyriz/features/frontshop/screens/product_details/widgets/product_description.dart';
-import 'package:easyriz/features/frontshop/screens/product_details/widgets/product_reviews.dart';
+import 'package:easyriz/features/frontshop/screens/product_review/widgets/product_reviews.dart';
 
 import 'package:easyriz/utils/constants/sizes.dart';
 import 'package:easyriz/utils/helpers/helper_functions.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 
 import '../../../../common/widgets/texts/section_heading.dart';
+import '../product_review/product_review.dart';
 
 class ProductDetailScreen extends StatelessWidget {
   const ProductDetailScreen({super.key});
@@ -55,7 +57,7 @@ class ProductDetailScreen extends StatelessWidget {
                     children: [
                       const EasyRSectionHeading(title: 'Reviews (199)',),
                       IconButton(
-                        onPressed: () {},
+                        onPressed: () =>  Get.to(() => const EasyRProductReviewScreen()),
                         icon: const Icon(Icons.arrow_forward),
                       ),
                     ],
