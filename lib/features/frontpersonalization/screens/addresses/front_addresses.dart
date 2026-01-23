@@ -15,8 +15,9 @@ class FrontUserAddressesScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       floatingActionButton: FloatingActionButton(
+        backgroundColor: EasyRColors.primary,
         onPressed: () => Get.to(() => const AddNewAddressScreen()),
-        child: Icon(Iconsax.add, color: EasyRColors.white),
+        child: const Icon(Iconsax.add, color: EasyRColors.white, size: EasyRSizes.iconLg,),
       ),
       appBar: EasyRAppBar(
         showBackArrow: true,
