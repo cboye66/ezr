@@ -40,6 +40,7 @@ dependencies:
   # Icons
   iconsax: ^0.0.8
   cupertino_icons: ^1.0.8
+  flutter_rating_bar: ^4.0.1
 
   # State Management
   get: ^4.7.2

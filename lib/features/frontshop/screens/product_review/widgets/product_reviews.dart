@@ -1,27 +1,24 @@
 import 'package:easyriz/common/widgets/texts/section_heading.dart';
+import 'package:easyriz/utils/constants/colors.dart';
 import 'package:easyriz/utils/constants/sizes.dart';
 import 'package:flutter/material.dart';
+import 'package:readmore/readmore.dart';
 
 class EasyRProductReviews extends StatelessWidget {
   const EasyRProductReviews({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return Column(
+    return const Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const EasyRSectionHeading(title: 'Reviews (199)',),
-        const SizedBox(height: EasyRSizes.spaceBtwItems),
-
-        /// Reviews List
-        ListView.separated(
-          shrinkWrap: true,
-          physics: const NeverScrollableScrollPhysics(),
-          itemCount: 3,
-          separatorBuilder: (_, __) =>
-              const SizedBox(height: EasyRSizes.spaceBtwItems),
-          itemBuilder: (_, index) => const EasyRUserReviewCard(),
+        EasyRSectionHeading(
+          title: 'Reviews (199)',
         ),
+        SizedBox(height: EasyRSizes.spaceBtwItems),
+
+        EasyRUserReviewCard(),
+        EasyRUserReviewCard()
       ],
     );
   }
@@ -68,7 +65,7 @@ class EasyRUserReviewCard extends StatelessWidget {
                 5,
                 (index) => Icon(
                       index < 4 ? Icons.star : Icons.star_border,
-                      color: Colors.amber,
+                      color: EasyRColors.primary,
                       size: 20,
                     )),
           ],
@@ -76,9 +73,14 @@ class EasyRUserReviewCard extends StatelessWidget {
         const SizedBox(height: EasyRSizes.spaceBtwItems / 2),
 
         /// Review Text
-        const Text(
-          'Great product! Really satisfied with the quality and fast delivery. Highly recommend to everyone.',
-          style: TextStyle(fontSize: 14),
+        const ReadMoreText(
+          'Great product! this is the best thing so far Really satisfied with the quality and fast delivery. Highly recommend to everyone.',
+          trimLines: 2,
+          trimMode: TrimMode.Line,
+          trimExpandedText: 'show less',
+          trimCollapsedText: 'Read more',
+          moreStyle: TextStyle(fontSize: 14, fontWeight: FontWeight.bold, color: EasyRColors.primary),
+          lessStyle: TextStyle(fontSize: 14, fontWeight: FontWeight.bold, color: EasyRColors.primary),
         ),
         const SizedBox(height: EasyRSizes.spaceBtwItems),
 
@@ -102,13 +104,19 @@ class EasyRUserReviewCard extends StatelessWidget {
                 ],
               ),
               const SizedBox(height: EasyRSizes.spaceBtwItems / 2),
-              const Text(
-                'Thank you for your review! We appreciate your feedback.',
-                style: TextStyle(fontSize: 13),
+              const ReadMoreText(
+                'Thank you for your review! We appreciate your feedback. You are the best user and best user deserve good things from us.',
+                trimLines: 2,
+                trimMode: TrimMode.Line,
+                trimExpandedText: 'show less',
+                trimCollapsedText: 'Read more',
+                moreStyle: TextStyle(fontSize: 14, fontWeight: FontWeight.bold, color: EasyRColors.primary),
+                lessStyle: TextStyle(fontSize: 14, fontWeight: FontWeight.bold, color: EasyRColors.primary),
               ),
             ],
           ),
         ),
+        const SizedBox(height: EasyRSizes.spaceBtwSections),
       ],
     );
   }
