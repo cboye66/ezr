@@ -50,6 +50,7 @@ class SidebarOne extends StatelessWidget {
                     const Divider(color: EasyRColors.buttonPrimary),
                     MenuItemOne(icon: Iconsax.profile_circle, route: BaseRoutes.profile, itemName: AppLocalizations.of(context)!.nSideBarItems('profile')),
                     MenuItemOne(icon: Iconsax.setting_2, route: BaseRoutes.settings, itemName: AppLocalizations.of(context)!.nSideBarItems('settings')),
+                    MenuItemOne(icon: Iconsax.back_square, route: BaseRoutes.appHome, itemName: AppLocalizations.of(context)!.nSideBarItems('Switch to Buyer')),
                     MenuItemOne(icon: Iconsax.logout, route: BaseRoutes.logout, itemName: AppLocalizations.of(context)!.nSideBarItems('logout')),
                   ],
                 ),  

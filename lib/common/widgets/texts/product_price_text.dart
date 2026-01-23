@@ -1,7 +1,8 @@
+import 'package:easyriz/utils/constants/sizes.dart';
 import 'package:flutter/material.dart';
 
-class EasyRProductText extends StatelessWidget {
-  const EasyRProductText({super.key, this.currencySing = '\$', required this.price, this.maxLines = 1, this.isLarge = false, this.lineThrough = false});
+class EasyRProductPriceText extends StatelessWidget {
+  const EasyRProductPriceText({super.key, this.currencySing = '\$', required this.price, this.maxLines = 1, this.isLarge = false, this.lineThrough = false});
 
   final String currencySing;
   final String price;
@@ -11,19 +12,22 @@ class EasyRProductText extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Text(
-      currencySing + price,
-      maxLines: maxLines,
-      overflow: TextOverflow.ellipsis,
-      style: isLarge
-          ? Theme.of(context).textTheme.headlineMedium!.apply(
-                decoration:
-                    lineThrough ? TextDecoration.lineThrough : null,
-              )
-          : Theme.of(context).textTheme.bodyMedium!.apply(
-                decoration:
-                    lineThrough ? TextDecoration.lineThrough : null,
-              ),
+    return Padding(
+      padding: const EdgeInsets.only(left: EasyRSizes.sm),
+      child: Text(
+        currencySing + price,
+        maxLines: maxLines,
+        overflow: TextOverflow.ellipsis,
+        style: isLarge
+            ? Theme.of(context).textTheme.headlineMedium!.apply(
+                  decoration:
+                      lineThrough ? TextDecoration.lineThrough : null,
+                )
+            : Theme.of(context).textTheme.bodyMedium!.apply(
+                  decoration:
+                      lineThrough ? TextDecoration.lineThrough : null,
+                ),
+      ),
     );
   }
 }

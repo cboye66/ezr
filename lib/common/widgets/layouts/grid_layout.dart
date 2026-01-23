@@ -5,7 +5,7 @@ class EasyRGridLayout extends StatelessWidget {
   const EasyRGridLayout({
     super.key,
     required this.itemCount,
-    this.mainAxisExtent = 340,
+    this.mainAxisExtent = 312,
     required this.itemBuilder,
   });
 

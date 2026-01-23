@@ -38,7 +38,7 @@ class EasyRProductMetaData extends StatelessWidget {
 
             Text('\$250', style: Theme.of(context).textTheme.titleSmall!.apply(decoration: TextDecoration.lineThrough,)),
             const SizedBox(width: EasyRSizes.spaceBtwItems),
-            const EasyRProductText(price: '175', isLarge: true,),
+            const EasyRProductPriceText(price: '175', isLarge: true,),
           ],
         ),
         const SizedBox(height: EasyRSizes.spaceBtwItems/ 1.5),

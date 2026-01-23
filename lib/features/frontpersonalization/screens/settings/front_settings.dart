@@ -1,0 +1,97 @@
+import 'package:easyriz/common/widgets/appbar/appbar.dart';
+import 'package:easyriz/common/widgets/containers/primary_header_container.dart';
+import 'package:easyriz/common/widgets/list_tiles/settings_menu_tile.dart';
+import 'package:easyriz/common/widgets/list_tiles/user_profile_tile.dart';
+import 'package:easyriz/common/widgets/texts/area_section_heading.dart';
+import 'package:easyriz/features/frontpersonalization/screens/addresses/front_addresses.dart';
+import 'package:easyriz/features/frontpersonalization/screens/profile/front_profile.dart';
+import 'package:easyriz/features/shop/presentation/screens/dashboard/dashboard.dart';
+import 'package:easyriz/utils/constants/colors.dart';
+import 'package:easyriz/utils/constants/sizes.dart';
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:iconsax/iconsax.dart';
+
+class FrontSettingsScreen extends StatelessWidget {
+  const FrontSettingsScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: SingleChildScrollView(
+        child: Column(
+          children: [
+            EasyRPrimaryHeaderContainer(
+              child: Column(
+                children: [
+                  EasyRAppBar(title: Text('Account', style: Theme.of(context).textTheme.headlineMedium!.apply(color: EasyRColors.white))),
+                  const SizedBox(height: EasyRSizes.spaceBtwItems),
+                  EasyRUserProfileTile(onPressed: () => Get.to(() => const FrontProfileScreen())),
+                  const SizedBox(height: EasyRSizes.spaceBtwSections),
+                ],
+              )
+            ),
+            
+            Padding(
+              padding: const EdgeInsets.all(EasyRSizes.defaultSpace),
+              child: Column(
+                children: [
+                  const EasyRAreaSectionHeading(title: 'Account Settings', showActionButton: false,),
+                  const SizedBox(height: EasyRSizes.spaceBtwItems),
+
+                  EasyRSettingsMenuTile(icon: Iconsax.safe_home, title: 'My Addresses', subTitle: 'Setting delivery address', onTap: () => Get.to(() => const FrontUserAddressesScreen()),),
+                  EasyRSettingsMenuTile(icon: Iconsax.shopping_cart, title: 'My Cart', subTitle: 'Manage items in cart', onTap: () {},),
+                  EasyRSettingsMenuTile(icon: Iconsax.bag_tick, title: 'My orders', subTitle: 'Track your order status and history', onTap: () {},),
+                  EasyRSettingsMenuTile(icon: Iconsax.bank, title: 'Bank account', subTitle: 'Balance to registered account', onTap: () {},),
+                  EasyRSettingsMenuTile(icon: Iconsax.discount_shape, title: 'My Coupons', subTitle: 'Check available coupons', onTap: () {},),
+                  EasyRSettingsMenuTile(icon: Iconsax.notification, title: 'Notifications', subTitle: 'Set notifications', onTap: () {},),
+                  EasyRSettingsMenuTile(icon: Iconsax.security_card, title: 'Account Privacy', subTitle: 'Manage account privacy', onTap: () {},),
+
+                  // App Settings
+                  const SizedBox(height: EasyRSizes.spaceBtwSections),
+                  const EasyRAreaSectionHeading(title: 'App Settings', showActionButton: false,),
+
+                  const SizedBox(height: EasyRSizes.spaceBtwItems),
+                  EasyRSettingsMenuTile(
+                    icon: Iconsax.location, 
+                    title: 'Geolocation', subTitle: 'Set recommendation based on location', 
+                    trailing: Switch(value: true, onChanged: (value) {},),
+                  ),
+                  EasyRSettingsMenuTile(
+                    icon: Iconsax.security_user, 
+                    title: 'Safe Mode', subTitle: 'Search result is save for all ages', 
+                    trailing: Switch(value: false, onChanged: (value) {},),
+                  ),
+                  EasyRSettingsMenuTile(
+                    icon: Iconsax.image, 
+                    title: 'Image Quality', subTitle: 'Set image quality to seen', 
+                    trailing: Switch(value: false, onChanged: (value) {},),
+                  ),             
+
+
+                  // -- Mode Switch Button
+                  const SizedBox(height: EasyRSizes.spaceBtwSections),
+                  SizedBox(
+                    width: double.infinity,
+                    //child: ElevatedButton(onPressed: () => Get.off(() => const DashboardScreen()), style: Theme.of(context).iconButtonTheme.style, child: const Text('Go to my shop'),),
+                    child: ElevatedButton(onPressed: () => Get.to(() => const DashboardScreen()), style: Theme.of(context).iconButtonTheme.style, child: const Text('Switch to my shop'),),
+                  ),
+                  const SizedBox(height: EasyRSizes.spaceBtwSections),
+
+                  // -- Logout Button
+                  const SizedBox(height: EasyRSizes.spaceBtwSections),
+                  SizedBox(
+                    width: double.infinity,
+                    child: ElevatedButton(onPressed: (){}, style: Theme.of(context).iconButtonTheme.style, child: const Text('Logout'),),
+                  ),
+                  const SizedBox(height: EasyRSizes.spaceBtwSections * 3),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+

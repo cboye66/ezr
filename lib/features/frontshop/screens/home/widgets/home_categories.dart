@@ -10,13 +10,13 @@ class HomeCategories extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SizedBox(
-      height: 95,
+      height: 125,
       child: ListView.builder(
         shrinkWrap: true,
         itemBuilder: (context, index) {
           return EasyRVerticalImageText(image: EasyRImages.defaultImage, title: 'C Image', onTap: () {});
         },
-        itemCount: 6,
+        itemCount: 8,
         scrollDirection: Axis.horizontal,
       ),
     );

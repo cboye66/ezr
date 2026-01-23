@@ -15,7 +15,7 @@ class EasyRPrimaryHeaderContainer extends StatelessWidget {
   Widget build(BuildContext context) {
     return EasyRCurvedEdgesWidget(
       child: Container(
-        color: EasyRColors.dashboardAppbarBackground,
+        color: EasyRColors.primary,
         padding: const EdgeInsets.only(bottom: 0),
 
         /// -- If [size.isFinite': is not true.in Stack] error occurred -> Read README.md file at [DESIGN ERRORS] # 1
