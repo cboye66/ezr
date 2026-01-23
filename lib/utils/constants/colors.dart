@@ -7,6 +7,8 @@ class EasyRColors {
   static const Color secondary = Color.fromRGBO(200, 115, 18, 1);
   static const Color accent = Color(0xFFb0c7ff);
 
+  static const Color dashboardAppbarBackground = Color(0xFF4b68ff);
+
   // Icon colors
   static const Color iconPrimary = Color(0xFF8D8D8D);
 
