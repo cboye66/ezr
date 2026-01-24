@@ -5,11 +5,13 @@ import 'package:easyriz/common/widgets/containers/search_container.dart';
 import 'package:easyriz/common/widgets/layouts/grid_layout.dart';
 import 'package:easyriz/common/widgets/products/cart/cart_menu_icon.dart';
 import 'package:easyriz/common/widgets/texts/area_section_heading.dart';
+import 'package:easyriz/features/frontshop/screens/brands_shops/brands_shops.dart';
 import 'package:easyriz/features/frontshop/screens/store/widgets/category_tab.dart';
 import 'package:easyriz/utils/constants/colors.dart';
 import 'package:easyriz/utils/constants/sizes.dart';
 import 'package:easyriz/utils/helpers/helper_functions.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 
 class StoreScreen extends StatelessWidget {
   const StoreScreen({super.key});
@@ -44,7 +46,7 @@ class StoreScreen extends StatelessWidget {
                       const EasyRSearchContainer(text: '', showBackground: false, padding: EdgeInsets.zero),
                       const SizedBox(height: EasyRSizes.spaceBtwSections),
       
-                      EasyRAreaSectionHeading(title: 'Featured Brands', onPressed: (){}),
+                      EasyRAreaSectionHeading(title: 'Featured Brands', onPressed: () => Get.to(() => const AllBrandsShopsScreen(showBackArrow: true), transition: Transition.zoom, duration: const Duration(milliseconds: 300))),
                       const SizedBox(height: EasyRSizes.spaceBtwItems / 1.5),
       
       

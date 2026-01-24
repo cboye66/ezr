@@ -21,7 +21,7 @@ class FrontUserAddressesScreen extends StatelessWidget {
       ),
       appBar: EasyRAppBar(
         showBackArrow: true,
-        title: Text('Addresses', style: Theme.of(context).textTheme.headlineSmall),
+        title: Text('Addresses', style: Theme.of(context).textTheme.headlineMedium),
       ),
       body: const SingleChildScrollView(
         child: Padding(
