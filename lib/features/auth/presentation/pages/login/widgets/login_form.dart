@@ -49,7 +49,7 @@ class _EasyRLoginFormState extends State<EasyRLoginForm> {
               EasyRLoaders.errorSnackBar(title: AppLocalizations.of(context)!.error, message: AppLocalizations.of(gt.Get.context!)!.createItemError);
             }
           } else if(state is AuthSuccess) {
-            gt.Get.toNamed(BaseRoutes.dashboard);
+            gt.Get.toNamed(BaseRoutes.appHome);
             //gt.Get.off(() => const SearchResultsPage(), transition: gt.Transition.fade, duration: const Duration(seconds: 1));
             //gt.Get.off(() => const CaratasLand(), transition: gt.Transition.fade, duration: const Duration(seconds: 1));
           }

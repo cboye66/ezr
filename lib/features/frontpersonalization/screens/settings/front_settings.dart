@@ -73,8 +73,8 @@ class FrontSettingsScreen extends StatelessWidget {
                   const SizedBox(height: EasyRSizes.spaceBtwSections),
                   SizedBox(
                     width: double.infinity,
-                    //child: ElevatedButton(onPressed: () => Get.off(() => const DashboardScreen()), style: Theme.of(context).iconButtonTheme.style, child: const Text('Go to my shop'),),
-                    child: ElevatedButton(onPressed: () => Get.to(() => const DashboardScreen()), style: Theme.of(context).iconButtonTheme.style, child: const Text('Switch to my shop'),),
+                    child: ElevatedButton(onPressed: () => Get.offAll(() => const DashboardScreen()), style: Theme.of(context).iconButtonTheme.style, child: const Text('Go to my shop'),),
+                    //child: ElevatedButton(onPressed: () => Get.to(() => const DashboardScreen()), style: Theme.of(context).iconButtonTheme.style, child: const Text('Switch to my shop'),),
                   ),
                   const SizedBox(height: EasyRSizes.spaceBtwSections),
 

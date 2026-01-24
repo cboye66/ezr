@@ -1,4 +1,5 @@
 import 'package:easyriz/features/auth/domain/usecases/user_otp_verify.dart';
+import 'package:easyriz/features/authentication/controllers/onboarding_controller.dart';
 import 'package:easyriz/features/personalization/controllers/profiles/profile_controller.dart';
 import 'package:easyriz/features/personalization/controllers/settings/setting_controller.dart';
 import 'package:easyriz/routes/auth_middleware.dart';
@@ -14,6 +15,7 @@ import 'package:easyriz/features/auth/domain/usecases/user_sign_in.dart';
 import 'package:easyriz/features/auth/domain/usecases/user_sign_out.dart';
 import 'package:easyriz/features/auth/domain/usecases/user_sign_up.dart';
 import 'package:easyriz/features/auth/presentation/bloc/auth_bloc.dart';
+import 'package:get_storage/get_storage.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 final sl = GetIt.instance; // sl = service locator
@@ -26,8 +28,11 @@ Future<void> initDependencies () async {
     anonKey: AppSecrets.supabaseAnon
   );
 
+  await GetStorage.init();
+
   sl
   ..registerLazySingleton(() => supabase.client)
+  ..registerLazySingleton(() => GetStorage())
   ..registerLazySingleton(() => AppUserCubit());
 }
 
@@ -49,5 +54,6 @@ void _initUtils() async {
   sl
   ..registerLazySingleton(() => NetworkManager())
   .. registerLazySingleton(() => ProfilesController())
+  .. registerLazySingleton(() => OnboardingController())
   ..registerLazySingleton(() => SettingsController());
 }

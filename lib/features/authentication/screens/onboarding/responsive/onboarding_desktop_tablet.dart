@@ -37,9 +37,9 @@ class OnboardingDesktopTablet extends StatelessWidget {
               child: Text("Skip", style: Theme.of(context).textTheme.bodyLarge?.copyWith(color: EasyRColors.primary)),
             ),
           ),
-          OnboardingDotNavigation(),
+          const OnboardingDotNavigation(),
 
-          OnboardingNextButton()
+          const OnboardingNextButton()
         ]
       )
     );
