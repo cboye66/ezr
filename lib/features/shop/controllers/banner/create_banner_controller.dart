@@ -53,6 +53,7 @@ class CreateBannerController extends GetxController {
         active: isActive.value,
         imageUrl: imageURL.value,
         targetScreen: targetScreen.value,
+        createdAt: DateTime.now()
       );
 
       newRecord.id = await BannerRepository.instance.createBanner(newRecord);

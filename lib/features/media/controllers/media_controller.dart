@@ -24,8 +24,8 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 class MediaController extends GetxController {
   static MediaController get instance => Get.find<MediaController>();
 
-  final initialLoadCount = 10;
-  final loadMoreCount = 15;
+  final initialLoadCount = 20;
+  final loadMoreCount = 10;
 
   RxBool loading = false.obs;
   late DropzoneViewController dropzoneController;
@@ -94,7 +94,7 @@ class MediaController extends GetxController {
           selectedPath.value,
           initialLoadCount,
           targetList.last.createdAt ?? DateTime.now());
-      targetList.assignAll(images);
+      targetList.addAll(images);
 
       loading.value = false;
     } catch (error) {

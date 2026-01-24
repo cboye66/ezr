@@ -8,6 +8,7 @@ import 'package:easyriz/features/frontpersonalization/screens/profile/front_prof
 import 'package:easyriz/features/shop/presentation/screens/dashboard/dashboard.dart';
 import 'package:easyriz/utils/constants/colors.dart';
 import 'package:easyriz/utils/constants/sizes.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:iconsax/iconsax.dart';
@@ -35,6 +36,7 @@ class FrontSettingsScreen extends StatelessWidget {
             Padding(
               padding: const EdgeInsets.all(EasyRSizes.defaultSpace),
               child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   const EasyRAreaSectionHeading(title: 'Account Settings', showActionButton: false,),
                   const SizedBox(height: EasyRSizes.spaceBtwItems),
@@ -72,7 +74,7 @@ class FrontSettingsScreen extends StatelessWidget {
                   // -- Mode Switch Button
                   const SizedBox(height: EasyRSizes.spaceBtwSections),
                   SizedBox(
-                    width: double.infinity,
+                    width: kIsWeb ? EasyRSizes.buttonWidth * 2 : double.infinity,
                     child: ElevatedButton(onPressed: () => Get.offAll(() => const DashboardScreen()), style: Theme.of(context).iconButtonTheme.style, child: const Text('Go to my shop'),),
                     //child: ElevatedButton(onPressed: () => Get.to(() => const DashboardScreen()), style: Theme.of(context).iconButtonTheme.style, child: const Text('Switch to my shop'),),
                   ),
@@ -81,7 +83,7 @@ class FrontSettingsScreen extends StatelessWidget {
                   // -- Logout Button
                   const SizedBox(height: EasyRSizes.spaceBtwSections),
                   SizedBox(
-                    width: double.infinity,
+                    width: kIsWeb ? EasyRSizes.buttonWidth * 2 : double.infinity,
                     child: ElevatedButton(onPressed: (){}, style: Theme.of(context).iconButtonTheme.style, child: const Text('Logout'),),
                   ),
                   const SizedBox(height: EasyRSizes.spaceBtwSections * 3),

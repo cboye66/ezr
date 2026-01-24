@@ -23,7 +23,7 @@ class MediaRepository extends GetxController {
         await supabaseClient.storage.from('easyriz-bkt').uploadBinary(
           fullPath,
           file8,
-          fileOptions: FileOptions(
+          fileOptions: const FileOptions(
             upsert: true
           )
         );
@@ -31,7 +31,7 @@ class MediaRepository extends GetxController {
         await supabaseClient.storage.from('easyriz-bkt').upload(
           fullPath, 
           file!,
-          fileOptions: FileOptions(
+          fileOptions: const FileOptions(
             upsert: true
           )          
         );
@@ -101,7 +101,7 @@ class MediaRepository extends GetxController {
       // categoryImages.map((image) => categoryImageModels.add(ImageModel.fromSnapshot(image)));
 
       final categoryImages = await supabaseClient.from('images_metadata').select('*')
-      .eq('mediaCategory', category.name).gt('createdAt', lastFetchDate).limit(loadCount).order('createdAt', ascending: false).asStream();
+      .eq('mediaCategory', category.name).lte('createdAt', lastFetchDate).limit(loadCount).order('createdAt', ascending: false).asStream();
       await for (final images in categoryImages) {
         images.forEach((image) => categoryImageModels.add(ImageModel.fromSnapshot(image)));
         // images.map((image) => categoryImageModels.add(ImageModel.fromSnapshot(image)));
