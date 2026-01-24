@@ -4,7 +4,6 @@ import 'package:easyriz/features/frontshop/screens/product_details/widgets/produ
 import 'package:easyriz/features/frontshop/screens/product_details/widgets/rating_share_widget.dart';
 import 'package:easyriz/features/frontshop/screens/product_details/widgets/product_attributes.dart';
 import 'package:easyriz/features/frontshop/screens/product_details/widgets/product_description.dart';
-import 'package:easyriz/features/frontshop/screens/product_review/widgets/product_reviews.dart';
 
 import 'package:easyriz/utils/constants/sizes.dart';
 import 'package:easyriz/utils/helpers/helper_functions.dart';

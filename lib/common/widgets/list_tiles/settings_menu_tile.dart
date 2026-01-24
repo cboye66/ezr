@@ -1,6 +1,5 @@
 import 'package:easyriz/utils/constants/colors.dart';
 import 'package:flutter/material.dart';
-import 'package:get/get_navigation/src/snackbar/snackbar.dart';
 
 class EasyRSettingsMenuTile extends StatelessWidget {
   const EasyRSettingsMenuTile({super.key, required this.icon, required this.title, required this.subTitle, this.trailing, this.onTap});

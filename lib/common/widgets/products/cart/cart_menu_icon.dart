@@ -1,4 +1,3 @@
-import 'package:easyriz/utils/constants/colors.dart';
 import 'package:flutter/material.dart';
 import 'package:iconsax/iconsax.dart';
 
