@@ -1,4 +1,5 @@
 import 'package:easyriz/features/frontpersonalization/screens/settings/front_settings.dart';
+import 'package:easyriz/features/frontshop/screens/brands_shops/brands_shops.dart';
 import 'package:easyriz/features/frontshop/screens/home/home.dart';
 import 'package:easyriz/features/frontshop/screens/store/store.dart';
 import 'package:easyriz/utils/constants/colors.dart';
@@ -30,7 +31,7 @@ class BottomNavigationMenu extends StatelessWidget {
             NavigationDestination(icon: Icon(Iconsax.home), label: 'Home'),
             NavigationDestination(icon: Icon(Iconsax.shop), label: 'Store'),
             NavigationDestination(icon: Icon(Iconsax.gallery_favorite), label: 'Favorite'),
-            NavigationDestination(icon: Icon(Iconsax.people), label: 'Sellers'),
+            NavigationDestination(icon: Icon(Iconsax.buildings), label: 'Shops'),
             NavigationDestination(icon: Icon(Iconsax.user_octagon), label: 'You'),
           ]
         ),
@@ -47,7 +48,7 @@ class NavigationController extends GetxController {
     const HomeScreen(), 
     const StoreScreen(),
     const FavouriteScreen(),
-    Container(color: Colors.yellow),
+    const AllBrandsShopsScreen(),
     const FrontSettingsScreen(),
   ];
 }

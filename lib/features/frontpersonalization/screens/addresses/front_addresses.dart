@@ -1,5 +1,4 @@
 import 'package:easyriz/common/widgets/appbar/appbar.dart';
-import 'package:easyriz/common/widgets/containers/rounded_container.dart';
 import 'package:easyriz/features/frontpersonalization/screens/addresses/add_new_address.dart';
 import 'package:easyriz/features/frontpersonalization/screens/addresses/widgets/single_address.dart';
 import 'package:easyriz/utils/constants/colors.dart';
@@ -21,7 +20,7 @@ class FrontUserAddressesScreen extends StatelessWidget {
       ),
       appBar: EasyRAppBar(
         showBackArrow: true,
-        title: Text('Addresses', style: Theme.of(context).textTheme.headlineSmall),
+        title: Text('Addresses', style: Theme.of(context).textTheme.headlineMedium),
       ),
       body: const SingleChildScrollView(
         child: Padding(

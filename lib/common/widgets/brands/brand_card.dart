@@ -10,15 +10,16 @@ import 'package:flutter/material.dart';
 
 class EasyRBrandCard extends StatelessWidget {
   const EasyRBrandCard({
-    super.key, this.showBorder = true,
+    super.key, this.showBorder = true, this.onTap
   });
 
   final bool showBorder;
+  final void Function()? onTap;
 
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
-      onTap: () {},
+      onTap: onTap,
       child: EasyRoundedContainer(
         padding: const EdgeInsets.all(EasyRSizes.sm),
         showBorder: showBorder,

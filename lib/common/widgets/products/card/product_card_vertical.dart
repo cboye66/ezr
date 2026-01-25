@@ -21,7 +21,8 @@ class EasyRProductCardVertical extends StatelessWidget {
     final dark = EasyRHelperFunctions.isDarkMode(context);
 
     return GestureDetector(
-      onTap: () => Get.to(const ProductDetailScreen()),
+      //onTap: () => Get.to(const ProductDetailScreen()),
+      onTap: () => Get.to(const ProductDetailScreen(), transition: Transition.zoom, duration: const Duration(milliseconds: 300)),
       child: Container(
         width: 180,
         padding: const EdgeInsets.all(1),
@@ -118,7 +119,8 @@ class EasyRProductCardVertical extends StatelessWidget {
                           color: EasyRColors.primary, size: EasyRSizes.iconXs),
                     ],
                   ),
-
+                  //Spacer(),
+                  const SizedBox(height: EasyRSizes.xs * 0.6),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [

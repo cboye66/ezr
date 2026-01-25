@@ -2,12 +2,14 @@ import 'package:easyriz/common/widgets/containers/primary_header_container.dart'
 import 'package:easyriz/common/widgets/containers/search_container.dart';
 import 'package:easyriz/common/widgets/products/card/product_card_vertical.dart';
 import 'package:easyriz/common/widgets/texts/area_section_heading.dart';
+import 'package:easyriz/features/frontshop/screens/all_products/all_products.dart';
 import 'package:easyriz/features/frontshop/screens/home/widgets/home_appbar.dart';
 import 'package:easyriz/features/frontshop/screens/home/widgets/home_categories.dart';
 import 'package:easyriz/utils/constants/colors.dart';
 import 'package:easyriz/utils/constants/image_strings.dart';
 import 'package:easyriz/utils/constants/sizes.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 
 import '../../../../common/widgets/layouts/grid_layout.dart';
 import 'widgets/promo_slider.dart';
@@ -58,7 +60,7 @@ class HomeScreen extends StatelessWidget {
                 ],
               ),
               const SizedBox(height: EasyRSizes.spaceBtwSections),
-              EasyRAreaSectionHeading(title: 'Popular Products', onPressed: () {},),
+              EasyRAreaSectionHeading(title: 'Popular Products', onPressed: () => Get.to(() => const AllProductsScreen()),),
 
               const SizedBox(height: EasyRSizes.spaceBtwItems),
               EasyRGridLayout(itemCount: 4, itemBuilder: (_, index) => const EasyRProductCardVertical())

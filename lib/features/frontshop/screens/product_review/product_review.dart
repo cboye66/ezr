@@ -1,15 +1,9 @@
 import 'package:easyriz/common/widgets/appbar/appbar.dart';
 import 'package:easyriz/features/frontshop/screens/product_review/widgets/product_reviews.dart';
-import 'package:easyriz/features/frontshop/screens/product_review/widgets/progress_indicator_and_rating.dart';
 import 'package:easyriz/features/frontshop/screens/product_review/widgets/rating_progress_indicator.dart';
 import 'package:easyriz/utils/constants/sizes.dart';
-import 'package:easyriz/utils/device/device_utility.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_rating_bar/flutter_rating_bar.dart';
-import 'package:iconsax/iconsax.dart';
-
 import '../../../../common/widgets/products/rating/rating_indicator.dart';
-import '../../../../utils/constants/colors.dart';
 
 class EasyRProductReviewScreen extends StatelessWidget {
   const EasyRProductReviewScreen({super.key});

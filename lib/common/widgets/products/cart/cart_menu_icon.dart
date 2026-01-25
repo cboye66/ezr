@@ -1,4 +1,3 @@
-import 'package:easyriz/utils/constants/colors.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:iconsax/iconsax.dart';
@@ -30,7 +29,7 @@ class EasyRCartCounterIcon extends StatelessWidget {
               borderRadius: BorderRadius.circular(100),
             ),
             child: Center(
-              child: Text('13', style: Theme.of(context).textTheme.titleMedium!.apply(color: EasyRColors.white, fontSizeFactor: 1.0),),
+              child: Text('13', style: Theme.of(context).textTheme.titleMedium!.apply(color: iconColor, fontSizeFactor: 1.0),),
             ),
           ),
         )
