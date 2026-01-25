@@ -21,7 +21,7 @@ class OnboardingPageWidget extends StatelessWidget {
             image: AssetImage(image),
           ),
           Text(title, style: Theme.of(context).textTheme.headlineMedium, textAlign: TextAlign.center),
-          SizedBox(height: EasyRSizes.spaceBtwItems),
+          const SizedBox(height: EasyRSizes.spaceBtwItems),
           Text(subtitle, style: Theme.of(context).textTheme.headlineMedium, textAlign: TextAlign.center),
         ],
       ),

@@ -40,14 +40,6 @@ class EditBannerController extends GetxController {
 
   Future<void> updateBanner(BannerModel banner) async {
     try {
-      // print('=== UPDATE BANNER STARTED ===');
-      // print('Banner ID: ${banner.id}');
-      // print('Current imageURL: ${banner.imageUrl}');
-      // print('New imageURL: ${imageURL.value}');
-      // print('Current targetScreen: ${banner.targetScreen}');
-      // print('New targetScreen: ${targetScreen.value}');
-      // print('Current active: ${banner.active}');
-      // print('New active: ${isActive.value}');
 
       EasyRFullScreenLoader.popUpCircular();
 
@@ -56,29 +48,17 @@ class EditBannerController extends GetxController {
         EasyRFullScreenLoader.stopLoading();
         return;
       }
-      print('Network connected');
-
-      // Skip form validation since there are no input fields to validate
-      // if (!formKey.currentState!.validate()) {
-      //   print('Form validation failed');
-      //   EasyRFullScreenLoader.stopLoading();
-      //   return;
-      // }
-      print('Form validated (skipped)');
 
       if (banner.imageUrl != imageURL.value ||
           banner.targetScreen != targetScreen.value ||
           banner.active != isActive.value) {
-        print('Changes detected, updating...');
 
         banner.imageUrl = imageURL.value;
         banner.targetScreen = targetScreen.value;
         banner.active = isActive.value;
+        banner.updatedAt = DateTime.now();
 
         await repository.updateBanner(banner);
-
-      } else {
-        print('No changes detected');
       }
 
       BannerController.instance.updateItemFromLists(banner);

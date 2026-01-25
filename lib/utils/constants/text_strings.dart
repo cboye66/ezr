@@ -18,7 +18,7 @@ class EasyRTexts {
   static const String skip = "Skip";
   static const String done = "Done";
   static const String submit = "Submit";
-  static const String appName = "EasyR";
+  static const String appName = "EasyRiz";
   static const String tContinue = "Continue";
 
 
