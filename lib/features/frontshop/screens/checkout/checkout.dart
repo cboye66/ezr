@@ -1,0 +1,74 @@
+import 'package:easyriz/common/widgets/containers/rounded_container.dart';
+import 'package:easyriz/features/frontshop/screens/checkout/widgets/billing_address_section.dart';
+import 'package:easyriz/features/frontshop/screens/checkout/widgets/billing_amount_section.dart';
+import 'package:easyriz/features/frontshop/screens/home/home.dart';
+import 'package:easyriz/utils/constants/colors.dart';
+import 'package:easyriz/utils/constants/sizes.dart';
+import 'package:easyriz/utils/helpers/helper_functions.dart';
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+
+import '../../../../common/widgets/appbar/appbar.dart';
+import '../../../../common/widgets/products/card/coupon_widget.dart';
+import '../../../../common/widgets/success_screen/success_screen.dart';
+import '../cart/widgets/cart_items.dart';
+import 'widgets/billing_payment_section.dart';
+
+class CheckoutScreen extends StatelessWidget {
+  const CheckoutScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final dark = EasyRHelperFunctions.isDarkMode(context);
+
+    return Scaffold(
+      appBar: EasyRAppBar(
+        title: Text('Order Review',
+            style: Theme.of(context).textTheme.headlineSmall),
+        showBackArrow: true,
+      ),
+      body: SingleChildScrollView(
+        child: Padding(
+          padding: const EdgeInsets.all(EasyRSizes.defaultSpace),
+          child: Column(
+            children: [
+              const EasyRCartItems(showAddRemoveButton: false),
+              const SizedBox(height: EasyRSizes.spaceBtwSections),
+
+              /// Coupon Code Widget
+              const EasyRCouponCode(),
+              const SizedBox(height: EasyRSizes.spaceBtwSections),
+
+              /// Billing section
+              EasyRoundedContainer(
+                showBorder: true,
+                backgroundColor: dark ? EasyRColors.dark : EasyRColors.light,
+                child: const Column(
+                  children: [
+                    /// pricig
+                    EasyRBillingAmountSection(),
+                    SizedBox(height: EasyRSizes.spaceBtwItems),
+
+                    /// divider
+                    Divider(),
+                    SizedBox(height: EasyRSizes.spaceBtwItems),
+
+                    /// address
+                    EasyRBillingPaymentSection(),
+
+                    EasyRBillingAddressSection(),
+                  ],
+                ),
+              )
+            ],
+          ),
+        ),
+      ),
+      bottomNavigationBar: Padding(
+        padding: const EdgeInsets.all(EasyRSizes.defaultSpace),
+        child: ElevatedButton(onPressed: () => Get.to(SuccessScreen(title: 'Success! Your order has been placed.', onPressed: () => Get.to(const HomeScreen()),)), child: const Text('Place Order'),), 
+      ),    
+    );
+  }
+}
+
