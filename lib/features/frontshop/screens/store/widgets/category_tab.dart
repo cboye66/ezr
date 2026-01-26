@@ -2,14 +2,17 @@ import 'package:easyriz/common/widgets/brands/brand_showcase.dart';
 import 'package:easyriz/common/widgets/layouts/grid_layout.dart';
 import 'package:easyriz/common/widgets/products/card/product_card_vertical.dart';
 import 'package:easyriz/common/widgets/texts/area_section_heading.dart';
+import 'package:easyriz/features/shop/models/categories/category_model.dart';
 import 'package:easyriz/utils/constants/image_strings.dart';
 import 'package:easyriz/utils/constants/sizes.dart';
 import 'package:flutter/material.dart';
 
 class EasyRCategoryTab extends StatelessWidget {
   const EasyRCategoryTab({
-    super.key,
+    super.key, required this.category,
   });
+
+  final CategoryModel category;
 
   @override
   Widget build(BuildContext context) {

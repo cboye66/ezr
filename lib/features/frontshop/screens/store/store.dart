@@ -5,6 +5,7 @@ import 'package:easyriz/common/widgets/containers/search_container.dart';
 import 'package:easyriz/common/widgets/layouts/grid_layout.dart';
 import 'package:easyriz/common/widgets/products/cart/cart_menu_icon.dart';
 import 'package:easyriz/common/widgets/texts/area_section_heading.dart';
+import 'package:easyriz/features/frontshop/controllers/category_controller.dart';
 import 'package:easyriz/features/frontshop/screens/brands_shops/brands_shops.dart';
 import 'package:easyriz/features/frontshop/screens/store/widgets/category_tab.dart';
 import 'package:easyriz/utils/constants/colors.dart';
@@ -18,8 +19,9 @@ class StoreScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final categories = CategoryController.instance.featuredCategories;
     return DefaultTabController(
-      length: 5,
+      length: categories.length,
       child: Scaffold(
         appBar: EasyRAppBar(
           title: Text('Store', style: Theme.of(context).textTheme.headlineMedium),
@@ -61,27 +63,29 @@ class StoreScreen extends StatelessWidget {
                   )
                 ),
       
-                bottom: const EasyRTabBar(
-                  tabs :[
-                    Tab(child: Text('Sports')),
-                    Tab(child: Text('Furniture')),
-                    Tab(child: Text('Electronics')),
-                    Tab(child: Text('Clothes')),
-                    Tab(child: Text('Cosmetics')),                 
-                  ]
+                bottom: EasyRTabBar(
+                  tabs: categories.map((element) => Tab(child: Text(element.name))).toList()
+                  // tabs :[
+                  //   Tab(child: Text('Sports')),
+                  //   Tab(child: Text('Furniture')),
+                  //   Tab(child: Text('Electronics')),
+                  //   Tab(child: Text('Clothes')),
+                  //   Tab(child: Text('Cosmetics')),                 
+                  // ]
                 ),
                   
               ),
             ];  
           }, 
-          body: const TabBarView(
-            children: [
-              EasyRCategoryTab(),
-              EasyRCategoryTab(),
-              EasyRCategoryTab(),
-              EasyRCategoryTab(),
-              EasyRCategoryTab(),
-            ]
+          body: TabBarView(
+            children: categories.map((category) => EasyRCategoryTab(category: category)).toList()
+            // [
+            //   EasyRCategoryTab(),
+            //   EasyRCategoryTab(),
+            //   EasyRCategoryTab(),
+            //   EasyRCategoryTab(),
+            //   EasyRCategoryTab(),
+            // ]
           )
         )
       ),
