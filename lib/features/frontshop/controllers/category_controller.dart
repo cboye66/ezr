@@ -1,0 +1,43 @@
+import 'package:easyriz/data/repositories/category/category_repository.dart';
+import 'package:easyriz/features/shop/models/categories/category_model.dart';
+import 'package:easyriz/l10n/app_localizations.dart';
+import 'package:easyriz/utils/popups/loaders.dart';
+import 'package:get/get.dart';
+
+class CategoryController extends GetxController{
+
+  static CategoryController get instance => Get.find();
+
+
+  RxBool isLoading = false.obs;
+  RxList<CategoryModel> allCategories = <CategoryModel>[].obs;
+  RxList<CategoryModel> featuredCategories = <CategoryModel>[].obs;
+
+  final _categoryRepository = Get.put(CategoryRepository());
+
+  @override
+  void onInit() {
+    fetchCategories();
+
+    super.onInit();
+  }
+
+
+  void fetchCategories() async {
+    try {
+      isLoading.value = true;
+
+      if (allCategories.isEmpty) {
+        allCategories.assignAll(await _categoryRepository.getAllFrontCategories());
+      }
+
+      featuredCategories.assignAll(allCategories.where((cat)=> cat.isFeatured));
+      //featuredCategories.assignAll(allCategories.where((cat)=> cat.isFeatured && cat.parentId != null ).take(8).toList());
+
+    } catch (e) {
+      EasyRLoaders.errorSnackBar(title: AppLocalizations.of(Get.context!)!.error, message: AppLocalizations.of(Get.context!)!.fetchDataError);
+    } finally {
+      isLoading.value = false;
+    }
+  }
+}

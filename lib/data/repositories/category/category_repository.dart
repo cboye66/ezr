@@ -9,6 +9,21 @@ class CategoryRepository extends GetxController{
 
   final SupabaseClient supabaseClient = sl();
 
+  Future<List<CategoryModel>> getAllFrontCategories() async {
+    try {
+      List<CategoryModel> allCategories = [];
+      final response = supabaseClient.from('categories').select('*').order('id', ascending: true).asStream();
+
+      await for (final categories in response) {
+        categories.forEach((category) => allCategories.add(CategoryModel.fromSnapshot(category)));
+      }
+
+      return allCategories;      
+    } catch (e) {
+      throw Exception('Error fetching front categories: $e');
+    }
+  }
+
   Future<List<CategoryModel>> getAllCategories() async {
     try {
       List<CategoryModel> allCategories = [];
