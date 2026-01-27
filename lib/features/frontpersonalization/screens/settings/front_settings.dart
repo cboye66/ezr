@@ -13,6 +13,8 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:iconsax/iconsax.dart';
 
+import '../../../frontshop/screens/order/order.dart';
+
 class FrontSettingsScreen extends StatelessWidget {
   const FrontSettingsScreen({super.key});
 
@@ -43,7 +45,7 @@ class FrontSettingsScreen extends StatelessWidget {
 
                   EasyRSettingsMenuTile(icon: Iconsax.safe_home, title: 'My Addresses', subTitle: 'Setting delivery address', onTap: () => Get.to(() => const FrontUserAddressesScreen()),),
                   EasyRSettingsMenuTile(icon: Iconsax.shopping_cart, title: 'My Cart', subTitle: 'Manage items in cart', onTap: () {},),
-                  EasyRSettingsMenuTile(icon: Iconsax.bag_tick, title: 'My orders', subTitle: 'Track your order status and history', onTap: () {},),
+                  EasyRSettingsMenuTile(icon: Iconsax.bag_tick, title: 'My orders', subTitle: 'Track your order status and history', onTap: () => Get.to(const OrderScreen()),),
                   EasyRSettingsMenuTile(icon: Iconsax.bank, title: 'Bank account', subTitle: 'Balance to registered account', onTap: () {},),
                   EasyRSettingsMenuTile(icon: Iconsax.discount_shape, title: 'My Coupons', subTitle: 'Check available coupons', onTap: () {},),
                   EasyRSettingsMenuTile(icon: Iconsax.notification, title: 'Notifications', subTitle: 'Set notifications', onTap: () {},),
