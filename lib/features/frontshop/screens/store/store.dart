@@ -19,7 +19,7 @@ class StoreScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final categories = CategoryController.instance.featuredCategories;
+    final categories = FrontCategoryController.instance.featuredCategories;
     return DefaultTabController(
       length: categories.length,
       child: Scaffold(

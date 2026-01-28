@@ -1,5 +1,6 @@
 import 'package:easyriz/common/widgets/layouts/grid_layout.dart';
 import 'package:easyriz/common/widgets/products/card/product_card_vertical.dart';
+import 'package:easyriz/features/shop/models/products/product_model.dart';
 import 'package:easyriz/utils/constants/colors.dart';
 import 'package:easyriz/utils/constants/sizes.dart';
 import 'package:easyriz/utils/helpers/helper_functions.dart';
@@ -27,7 +28,7 @@ class EasyRSortableProducts extends StatelessWidget {
     
         EasyRGridLayout(
           itemCount: 8, 
-          itemBuilder: (_, index) => const EasyRProductCardVertical()
+          itemBuilder: (_, index) => EasyRProductCardVertical(product: ProductModel.empty(),)
         )
       ],
     );

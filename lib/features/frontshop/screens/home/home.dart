@@ -1,12 +1,14 @@
 import 'package:easyriz/common/widgets/containers/primary_header_container.dart';
 import 'package:easyriz/common/widgets/containers/search_container.dart';
 import 'package:easyriz/common/widgets/products/card/product_card_vertical.dart';
+import 'package:easyriz/common/widgets/shimmers/shimmer.dart';
+import 'package:easyriz/common/widgets/shimmers/vertical_product_shimmer.dart';
 import 'package:easyriz/common/widgets/texts/area_section_heading.dart';
+import 'package:easyriz/features/frontshop/controllers/product_controller.dart';
 import 'package:easyriz/features/frontshop/screens/all_products/all_products.dart';
 import 'package:easyriz/features/frontshop/screens/home/widgets/home_appbar.dart';
 import 'package:easyriz/features/frontshop/screens/home/widgets/home_categories.dart';
 import 'package:easyriz/utils/constants/colors.dart';
-import 'package:easyriz/utils/constants/image_strings.dart';
 import 'package:easyriz/utils/constants/sizes.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -19,6 +21,7 @@ class HomeScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final controller = Get.put(FrontProductController());
     return Scaffold(
       body: SingleChildScrollView(
           child: Column(
@@ -53,17 +56,25 @@ class HomeScreen extends StatelessWidget {
             padding: const EdgeInsets.all(EasyRSizes.defaultSpace),
             child: Column(children: [
               const EasyRPromoSlider(
-                banners: [
-                  EasyRImages.promoBanner1,
-                  EasyRImages.promoBanner2,
-                  EasyRImages.promoBanner3
-                ],
+                // banners: [
+                //   EasyRImages.promoBanner1,
+                //   EasyRImages.promoBanner2,
+                //   EasyRImages.promoBanner3
+                // ],
               ),
               const SizedBox(height: EasyRSizes.spaceBtwSections),
               EasyRAreaSectionHeading(title: 'Popular Products', onPressed: () => Get.to(() => const AllProductsScreen()),),
 
               const SizedBox(height: EasyRSizes.spaceBtwItems),
-              EasyRGridLayout(itemCount: 4, itemBuilder: (_, index) => const EasyRProductCardVertical())
+              Obx(
+                () {
+                  if(controller.isLoading.value) return const EasyRVerticalProductShimmer();
+
+                  if(controller.featuredProducts.isEmpty) return Center(child: Text('No Data found', style: Theme.of(context).textTheme.bodyMedium));
+
+                  return EasyRGridLayout(itemCount: controller.featuredProducts.length, itemBuilder: (_, index) => EasyRProductCardVertical(product: controller.featuredProducts[index]));
+                }
+              )
             ]),
           )
         ],

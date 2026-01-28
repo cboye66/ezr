@@ -4,9 +4,9 @@ import 'package:easyriz/l10n/app_localizations.dart';
 import 'package:easyriz/utils/popups/loaders.dart';
 import 'package:get/get.dart';
 
-class CategoryController extends GetxController{
+class FrontCategoryController extends GetxController{
 
-  static CategoryController get instance => Get.find();
+  static FrontCategoryController get instance => Get.find();
 
 
   RxBool isLoading = false.obs;

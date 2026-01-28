@@ -4,6 +4,7 @@ import 'package:easyriz/common/widgets/images/t_rounded_image.dart';
 import 'package:easyriz/common/widgets/texts/brand_title_text_verified_icon.dart';
 import 'package:easyriz/common/widgets/texts/product_price_text.dart';
 import 'package:easyriz/common/widgets/texts/product_title_text.dart';
+import 'package:easyriz/features/shop/models/products/product_model.dart';
 import 'package:easyriz/utils/constants/colors.dart';
 import 'package:easyriz/utils/constants/enums.dart';
 import 'package:easyriz/utils/constants/image_strings.dart';
@@ -23,7 +24,7 @@ class EasyRProductCardHorizontal extends StatelessWidget {
     final dark = EasyRHelperFunctions.isDarkMode(context);
 
     return GestureDetector(
-      onTap: () => Get.to(const ProductDetailScreen()),
+      onTap: () => Get.to(ProductDetailScreen(product: ProductModel.empty(),)),
       child: Container(
         width: 300,
         //padding: const EdgeInsets.all(1),

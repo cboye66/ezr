@@ -1,0 +1,81 @@
+import 'package:easyriz/data/repositories/product/product_repository.dart';
+import 'package:easyriz/features/shop/models/products/product_model.dart';
+import 'package:easyriz/l10n/app_localizations.dart';
+import 'package:easyriz/utils/constants/enums.dart';
+import 'package:easyriz/utils/popups/loaders.dart';
+import 'package:get/get.dart';
+
+class FrontProductController extends GetxController {
+
+  static FrontProductController get instance => Get.find();
+
+  RxBool isLoading = false.obs;
+  RxList<ProductModel> allProducts = <ProductModel>[].obs;
+  RxList<ProductModel> featuredProducts = <ProductModel>[].obs;
+
+  final _productRepository = Get.put(ProductRepository());
+
+  @override
+  void onInit() {
+
+    fetchFeaturedProducts();
+    super.onInit();
+  }
+
+  void fetchFeaturedProducts() async {
+    try {
+      isLoading.value = true;
+
+      if (allProducts.isEmpty) {
+        allProducts.assignAll(await _productRepository.getAllFrontProducts());
+      }
+
+      featuredProducts.assignAll(allProducts.where((pdt) => pdt.isFeatured ?? true));
+      //featuredCategories.assignAll(allCategories.where((cat)=> cat.isFeatured && cat.parentId != null ).take(8).toList());
+
+    } catch (e) {
+      EasyRLoaders.errorSnackBar(title: AppLocalizations.of(Get.context!)!.error, message: AppLocalizations.of(Get.context!)!.fetchDataError);
+    } finally {
+      isLoading.value = false;
+    }
+  }
+
+  String getProductPrice(ProductModel product) {
+    double smallestPrice = double.infinity;
+    double largestPrice = 0.0;
+
+    if(product.productType == ProductType.single.toString()) {
+      return (product.salePrice > 0.0 ? product.salePrice : product.price).toString();
+    } else {
+      for (var variation in product.productVariations!) {
+        double priceToConsider = variation.salePrice > 0.0 ? variation.salePrice : variation.price;
+
+        if(priceToConsider < smallestPrice) {
+          smallestPrice = priceToConsider;
+        }
+
+        if(priceToConsider > largestPrice) {
+          largestPrice = priceToConsider;
+        }
+      }
+
+      if(smallestPrice.isEqual(largestPrice)) {
+        return largestPrice.toString();
+      } else {
+        return '$smallestPrice - \$$largestPrice';
+      }
+    }
+  }
+
+  String? calculateSalePercentage(double originalPrice, double? salePrice) {
+    if(salePrice == null || salePrice <= 0.0 || (originalPrice - salePrice) < 0.0) return null;
+    if(originalPrice <= 0) return null;
+
+    double percentage = ((originalPrice - salePrice) / originalPrice) * 100;
+    return percentage.toStringAsFixed(0); 
+  }
+
+  String getProductStockStatus (int stock) {
+    return stock > 0 ? 'In Stock' : 'Out of Stock';
+  }
+}

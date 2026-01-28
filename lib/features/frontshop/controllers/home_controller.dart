@@ -4,9 +4,4 @@ class HomeController extends GetxController {
   // Controller code here
   static HomeController get instance => Get.find();
 
-  final carouselCurrentIndex = 0.obs;
-
-  void updatePageIndicator(int index) {
-    carouselCurrentIndex.value = index;
-  }
 }

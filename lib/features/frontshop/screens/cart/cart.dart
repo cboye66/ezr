@@ -1,11 +1,8 @@
 import 'package:easyriz/common/widgets/appbar/appbar.dart';
-import 'package:easyriz/common/widgets/texts/product_price_text.dart';
 import 'package:easyriz/features/frontshop/screens/cart/widgets/cart_items.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
-import '../../../../common/widgets/products/cart/add_remove_button.dart';
-import '../../../../common/widgets/products/cart/cart_item.dart';
 import '../../../../utils/constants/sizes.dart';
 import '../checkout/checkout.dart';
 
