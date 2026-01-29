@@ -48,6 +48,7 @@ abstract class EasyRBaseController<T> extends GetxController {
         isLoading.value = false;
       }
     } catch (e) {
+      print(e.toString());
       EasyRLoaders.errorSnackBar(title: AppLocalizations.of(Get.context!)!.error, message: AppLocalizations.of(Get.context!)!.fetchDataError);
     } 
   }

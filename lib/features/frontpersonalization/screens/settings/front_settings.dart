@@ -5,6 +5,7 @@ import 'package:easyriz/common/widgets/list_tiles/user_profile_tile.dart';
 import 'package:easyriz/common/widgets/texts/area_section_heading.dart';
 import 'package:easyriz/features/frontpersonalization/screens/addresses/front_addresses.dart';
 import 'package:easyriz/features/frontpersonalization/screens/profile/front_profile.dart';
+import 'package:easyriz/features/frontshop/screens/cart/cart.dart';
 import 'package:easyriz/features/shop/presentation/screens/dashboard/dashboard.dart';
 import 'package:easyriz/utils/constants/colors.dart';
 import 'package:easyriz/utils/constants/sizes.dart';
@@ -44,7 +45,7 @@ class FrontSettingsScreen extends StatelessWidget {
                   const SizedBox(height: EasyRSizes.spaceBtwItems),
 
                   EasyRSettingsMenuTile(icon: Iconsax.safe_home, title: 'My Addresses', subTitle: 'Setting delivery address', onTap: () => Get.to(() => const FrontUserAddressesScreen()),),
-                  EasyRSettingsMenuTile(icon: Iconsax.shopping_cart, title: 'My Cart', subTitle: 'Manage items in cart', onTap: () {},),
+                  EasyRSettingsMenuTile(icon: Iconsax.shopping_cart, title: 'My Cart', subTitle: 'Manage items in cart', onTap: () => Get.to(() => const CartScreen()),),
                   EasyRSettingsMenuTile(icon: Iconsax.bag_tick, title: 'My orders', subTitle: 'Track your order status and history', onTap: () => Get.to(const OrderScreen()),),
                   EasyRSettingsMenuTile(icon: Iconsax.bank, title: 'Bank account', subTitle: 'Balance to registered account', onTap: () {},),
                   EasyRSettingsMenuTile(icon: Iconsax.discount_shape, title: 'My Coupons', subTitle: 'Check available coupons', onTap: () {},),

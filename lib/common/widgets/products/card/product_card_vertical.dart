@@ -2,6 +2,8 @@ import 'package:easyriz/common/widgets/containers/rounded_container.dart';
 import 'package:easyriz/common/widgets/icons/t_circular_icon.dart';
 import 'package:easyriz/common/widgets/images/t_rounded_image.dart';
 import 'package:easyriz/common/widgets/texts/product_price_text.dart';
+import 'package:easyriz/features/frontshop/controllers/product_controller.dart';
+import 'package:easyriz/features/shop/models/products/product_model.dart';
 import 'package:easyriz/utils/constants/colors.dart';
 import 'package:easyriz/utils/constants/enums.dart';
 import 'package:easyriz/utils/constants/image_strings.dart';
@@ -14,15 +16,19 @@ import '../../../../utils/constants/sizes.dart';
 import '../../../styles/shadows.dart';
 
 class EasyRProductCardVertical extends StatelessWidget {
-  const EasyRProductCardVertical({super.key});
+  const EasyRProductCardVertical({super.key, required this.product});
+
+  final ProductModel product;
 
   @override
   Widget build(BuildContext context) {
+    final controller = FrontProductController.instance;
+    final salePercentage = controller.calculateSalePercentage(product.price, product.salePrice);
     final dark = EasyRHelperFunctions.isDarkMode(context);
 
     return GestureDetector(
       //onTap: () => Get.to(const ProductDetailScreen()),
-      onTap: () => Get.to(const ProductDetailScreen(), transition: Transition.zoom, duration: const Duration(milliseconds: 300)),
+      onTap: () => Get.to(ProductDetailScreen(product: product), transition: Transition.zoom, duration: const Duration(milliseconds: 300)),
       child: Container(
         width: 180,
         padding: const EdgeInsets.all(1),
@@ -44,10 +50,10 @@ class EasyRProductCardVertical extends StatelessWidget {
               child: Stack(
                 children: [
                   /// Thumbnail Image
-                  const SizedBox.expand(
+                  SizedBox.expand(
                     child: EasyRoundedImage(
-                      image: EasyRImages.productImage1,
-                      imageType: ImageType.asset,
+                      image: product.thumbnail,
+                      imageType: ImageType.network,
                       applyImageRadius: true,
                       fit: BoxFit.cover,
                       width: double.infinity,
@@ -56,20 +62,21 @@ class EasyRProductCardVertical extends StatelessWidget {
                   ),
 
                   /// Sale Tag
-                  Positioned(
-                    top: 12,
-                    child: EasyRoundedContainer(
-                      radius: EasyRSizes.sm,
-                      backgroundColor: const Color.fromARGB(255, 176, 200, 18).withAlpha(120),
-                      padding: const EdgeInsets.symmetric(
-                          horizontal: EasyRSizes.sm, vertical: EasyRSizes.xs),
-                      child: Text('25%',
-                          style: Theme.of(context)
-                              .textTheme
-                              .labelLarge
-                              ?.apply(color: EasyRColors.black)),
+                  if(product.productType == ProductType.single.toString() && salePercentage != null && double.parse(salePercentage) > 0.99)
+                    Positioned(
+                      top: 12,
+                      child: EasyRoundedContainer(
+                        radius: EasyRSizes.sm,
+                        backgroundColor: const Color.fromARGB(255, 176, 200, 18).withAlpha(120),
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: EasyRSizes.sm, vertical: EasyRSizes.xs),
+                        child: Text('$salePercentage%',
+                            style: Theme.of(context)
+                                .textTheme
+                                .labelLarge
+                                ?.apply(color: EasyRColors.black)),
+                      ),
                     ),
-                  ),
 
                   /// Favourite Icon Button
                   const Positioned(
@@ -94,7 +101,7 @@ class EasyRProductCardVertical extends StatelessWidget {
                 children: [
                   /// Product Title
                   Text(
-                    'Green Nike Air Shoes',
+                    product.title,
                     style: Theme.of(context).textTheme.labelLarge,
                     overflow: TextOverflow.ellipsis,
                     maxLines: 2,
@@ -108,7 +115,7 @@ class EasyRProductCardVertical extends StatelessWidget {
                       const SizedBox(width: EasyRSizes.xs),
                       Flexible(
                         child: Text(
-                          'Nike',
+                          product.brand!.name,
                           style: Theme.of(context).textTheme.labelMedium,
                           overflow: TextOverflow.ellipsis,
                           maxLines: 1,
@@ -124,7 +131,27 @@ class EasyRProductCardVertical extends StatelessWidget {
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      const EasyRProductPriceText(price: '35.15'),
+
+                      Flexible(
+                        child: Column(
+                          children: [
+                            if(product.productType == ProductType.single.toString() && product.salePrice > 0)
+                              Padding(
+                                padding: const EdgeInsets.only(left: EasyRSizes.sm),
+                                child: Text(
+                                  product.price.toString(),
+                                  style: Theme.of(context).textTheme.labelMedium!.apply(decoration: TextDecoration.lineThrough),
+                                )
+                                //child: EasyRProductPriceText(price: controller.getProductPrice(product)),
+                              ),
+                            
+                            Padding(
+                              padding: const EdgeInsets.only(left: EasyRSizes.sm),
+                              child: EasyRProductPriceText(price: controller.getProductPrice(product)),
+                            ),
+                          ],
+                        ),
+                      ),
 
                       /// Add to Cart Button
                       Container(

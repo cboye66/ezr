@@ -4,6 +4,8 @@ import 'package:easyriz/features/frontshop/screens/product_details/widgets/produ
 import 'package:easyriz/features/frontshop/screens/product_details/widgets/rating_share_widget.dart';
 import 'package:easyriz/features/frontshop/screens/product_details/widgets/product_attributes.dart';
 import 'package:easyriz/features/frontshop/screens/product_details/widgets/product_description.dart';
+import 'package:easyriz/features/shop/models/products/product_model.dart';
+import 'package:easyriz/utils/constants/enums.dart';
 
 import 'package:easyriz/utils/constants/sizes.dart';
 import 'package:easyriz/utils/helpers/helper_functions.dart';
@@ -14,7 +16,9 @@ import '../../../../common/widgets/texts/section_heading.dart';
 import '../product_review/product_review.dart';
 
 class ProductDetailScreen extends StatelessWidget {
-  const ProductDetailScreen({super.key});
+  const ProductDetailScreen({super.key, required this.product});
+
+  final ProductModel product;
 
   @override
   Widget build(BuildContext context) {
@@ -25,7 +29,7 @@ class ProductDetailScreen extends StatelessWidget {
         child: Column(
           /// product image slider
           children: [
-            const EasyRProductImageSlider(),
+            EasyRProductImageSlider(product: product),
 
             /// product details
             Padding(
@@ -37,16 +41,17 @@ class ProductDetailScreen extends StatelessWidget {
                 children: [
                   const EasyRatingAndShare(),
 
-                  const EasyRProductMetaData(),
+                  EasyRProductMetaData(product: product),
 
                   /// Attributes
-                  const EasyRProductAttributes(),
-                  const SizedBox(height: EasyRSizes.spaceBtwSections),
+                  
+                  if(product.productType == ProductType.variable.toString()) EasyRProductAttributes(product: product),
+                  if(product.productType == ProductType.variable.toString()) const SizedBox(height: EasyRSizes.spaceBtwSections),
 
                   SizedBox(width: double.infinity, child: ElevatedButton(onPressed: () {}, child: const Text('Checkout')),),
 
                   /// Description
-                  const EasyRProductDescription(),
+                  EasyRProductDescription(description:  product.description ?? ''),
                   const SizedBox(height: EasyRSizes.spaceBtwSections),
 
                   /// Reviews

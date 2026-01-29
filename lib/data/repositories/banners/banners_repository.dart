@@ -8,6 +8,26 @@ class BannerRepository extends GetxController {
 
   final SupabaseClient supabaseClient = sl();
 
+  Future<List<BannerModel>> getAllFrontBanners() async {
+    try {
+      List<BannerModel> allBanners = [];
+      final response = supabaseClient
+          .from('banners')
+          .select('*')
+          .order('id', ascending: true)
+          .asStream();
+
+      await for (final banners in response) {
+        banners.forEach(
+            (banner) => allBanners.add(BannerModel.fromSnapshot(banner)));
+      }
+
+      return allBanners;
+    } catch (e) {
+      throw Exception('Error fetching banners: $e');
+    }
+  }
+
   Future<List<BannerModel>> getAllBanners() async {
     try {
       List<BannerModel> allBanners = [];
@@ -43,17 +63,12 @@ class BannerRepository extends GetxController {
 
   Future<void> updateBanner(BannerModel banner) async {
     try {
-      print('Updating banner with id: ${banner.id}');
-      print('Update data: ${banner.toMapForUpdate()}');
-
       final result = await supabaseClient
           .from('banners')
           .update(banner.toMapForUpdate())
           .eq('id', int.parse(banner.id ?? '0'));
 
-      print('Update result: $result');
     } catch (e) {
-      print('Error details: $e');
       throw Exception('Error updating banner: $e');
     }
   }

@@ -10,9 +10,22 @@ class ProductRepository extends GetxController{
 
   final SupabaseClient supabaseClient = sl();
 
+  Future<List<ProductModel>> getAllFrontProducts() async {
+    try {
+      List<ProductModel> allProducts = [];
+      final response = supabaseClient.from('products').select('*').eq('isFeatured', true).order('id', ascending: true).asStream();
+
+      await for (final products in response) {
+        products.forEach((product) => allProducts.add(ProductModel.fromSnapshot(product)));
+      }
+      return allProducts;      
+    } catch (e) {
+      throw Exception('Error fetching products: $e');
+    }
+  }
+
   Future<List<ProductModel>> getAllProducts() async {
     try {
-      
       List<ProductModel> allProducts = [];
       final response = supabaseClient.from('products').select('*').eq('userId', supabaseClient.auth.currentUser!.id).order('id', ascending: true).asStream();
 
