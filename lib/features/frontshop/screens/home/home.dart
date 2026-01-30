@@ -63,7 +63,11 @@ class HomeScreen extends StatelessWidget {
                 // ],
               ),
               const SizedBox(height: EasyRSizes.spaceBtwSections),
-              EasyRAreaSectionHeading(title: 'Popular Products', onPressed: () => Get.to(() => const AllProductsScreen()),),
+              EasyRAreaSectionHeading(title: 'Popular Products', onPressed: () => Get.to(() => AllProductsScreen(
+                title: 'Popular Products', 
+                query: 'popular',
+                futureMethod: controller.fetchAllFeaturedProducts(),
+                )),),
 
               const SizedBox(height: EasyRSizes.spaceBtwItems),
               Obx(

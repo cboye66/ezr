@@ -27,10 +27,10 @@ class FrontProductController extends GetxController {
       isLoading.value = true;
 
       if (allProducts.isEmpty) {
-        allProducts.assignAll(await _productRepository.getAllFrontProducts());
+        allProducts.assignAll(await _productRepository.getFeaturedProducts());
       }
 
-      featuredProducts.assignAll(allProducts.where((pdt) => pdt.isFeatured ?? true));
+      featuredProducts.assignAll(allProducts.where((pdt) => pdt.isFeatured ?? true).take(4).toList());
       //featuredCategories.assignAll(allCategories.where((cat)=> cat.isFeatured && cat.parentId != null ).take(8).toList());
 
     } catch (e) {
@@ -40,6 +40,20 @@ class FrontProductController extends GetxController {
     }
   }
 
+  Future<List<ProductModel>> fetchAllFeaturedProducts() async {
+    try {
+      final products = await _productRepository.getAllFeaturedProducts();
+        //.then((products) => products.where((pdt) => pdt.isFeatured ?? true).toList());
+
+      return products; 
+
+    } catch (e) {
+      EasyRLoaders.errorSnackBar(title: AppLocalizations.of(Get.context!)!.error, message: AppLocalizations.of(Get.context!)!.fetchDataError);
+      return [];
+    }
+
+  }  
+
   String getProductPrice(ProductModel product) {
     double smallestPrice = double.infinity;
     double largestPrice = 0.0;
@@ -47,6 +61,9 @@ class FrontProductController extends GetxController {
     if(product.productType == ProductType.single.toString()) {
       return (product.salePrice > 0.0 ? product.salePrice : product.price).toString();
     } else {
+      // if(product.productVariations == null || product.productVariations!.isEmpty) {
+      //   return '0.0';
+      // }
       for (var variation in product.productVariations!) {
         double priceToConsider = variation.salePrice > 0.0 ? variation.salePrice : variation.price;
 

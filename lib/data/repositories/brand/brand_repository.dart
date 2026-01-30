@@ -10,6 +10,21 @@ class BrandRepository extends GetxController{
 
   final SupabaseClient supabaseClient = sl();
 
+  Future<List<BrandModel>> getAllFrontBrands() async {
+    try {
+      List<BrandModel> allBrands = [];
+      final response = supabaseClient.from('brands').select('*').order('id', ascending: true).asStream();
+
+      await for (final brands in response) {
+        brands.forEach((brand) => allBrands.add(BrandModel.fromSnapshot(brand)));
+      }
+
+      return allBrands;      
+    } catch (e) {
+      throw Exception('Error fetching brands: $e');
+    }
+  }
+
   Future<List<BrandModel>> getAllBrands() async {
     try {
       List<BrandModel> allBrands = [];

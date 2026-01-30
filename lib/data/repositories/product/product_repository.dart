@@ -10,10 +10,10 @@ class ProductRepository extends GetxController{
 
   final SupabaseClient supabaseClient = sl();
 
-  Future<List<ProductModel>> getAllFrontProducts() async {
+  Future<List<ProductModel>> getFeaturedProducts() async {
     try {
       List<ProductModel> allProducts = [];
-      final response = supabaseClient.from('products').select('*').eq('isFeatured', true).order('id', ascending: true).asStream();
+      final response = supabaseClient.from('products').select('*').eq('isFeatured', true).limit(4).order('id', ascending: true).asStream();
 
       await for (final products in response) {
         products.forEach((product) => allProducts.add(ProductModel.fromSnapshot(product)));
@@ -23,6 +23,20 @@ class ProductRepository extends GetxController{
       throw Exception('Error fetching products: $e');
     }
   }
+
+  Future<List<ProductModel>> getAllFeaturedProducts() async {
+    try {
+      List<ProductModel> allProducts = [];
+      final response = supabaseClient.from('products').select('*').eq('isFeatured', true).order('id', ascending: true).asStream();
+
+      await for (final products in response) {
+        products.forEach((product) => allProducts.add(ProductModel.fromSnapshot(product)));
+      }
+      return allProducts;      
+    } catch (e) {
+      throw Exception('Error all fetching products: $e');
+    }
+  }  
 
   Future<List<ProductModel>> getAllProducts() async {
     try {
@@ -153,5 +167,19 @@ class ProductRepository extends GetxController{
     } catch(error) {
       throw error.toString();
     }    
+  }
+
+  Future<List<ProductModel>> getProductsForBrand({required String brandName, int limit = -1}) async {
+    try {
+      List<ProductModel> allProducts = [];
+      final response = limit == -1 ? supabaseClient.from('products').select('*').eq('brand->>name', brandName).order('id', ascending: true).asStream()
+                                        : supabaseClient.from('products').select('*').eq('brand->>name', brandName).order('id', ascending: true).limit(limit).asStream();
+      await for (final products in response) {
+        products.forEach((product) => allProducts.add(ProductModel.fromSnapshot(product)));
+      }
+      return allProducts;    
+    } catch(error) {
+      throw error.toString();
+    }  
   }
 }
