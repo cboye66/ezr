@@ -1,18 +1,17 @@
 import 'package:easyriz/common/widgets/containers/rounded_container.dart';
 import 'package:easyriz/common/widgets/images/t_circular_image.dart';
 import 'package:easyriz/common/widgets/texts/brand_title_text_verified_icon.dart';
-import 'package:easyriz/utils/constants/colors.dart';
+import 'package:easyriz/features/shop/models/brands/brand_model.dart';
 import 'package:easyriz/utils/constants/enums.dart';
-import 'package:easyriz/utils/constants/image_strings.dart';
 import 'package:easyriz/utils/constants/sizes.dart';
-import 'package:easyriz/utils/helpers/helper_functions.dart';
 import 'package:flutter/material.dart';
 
 class EasyRBrandCard extends StatelessWidget {
   const EasyRBrandCard({
-    super.key, this.showBorder = true, this.onTap
+    super.key, this.showBorder = true, this.onTap, required this.brand
   });
 
+  final BrandModel brand;
   final bool showBorder;
   final void Function()? onTap;
 
@@ -28,9 +27,10 @@ class EasyRBrandCard extends StatelessWidget {
           children: [
             Flexible(
               child: EasyRCircularImage(
-                image: EasyRImages.productImage1,
+                image: brand.image,
+                imageType: ImageType.network,
                 backgroundColor: Colors.transparent,
-                overlayColor: EasyRHelperFunctions.isDarkMode(context) ? EasyRColors.white : EasyRColors.black,
+                overlayColor: null, //EasyRHelperFunctions.isDarkMode(context) ? EasyRColors.white : EasyRColors.black,
               ),
             ),
             const SizedBox(width: EasyRSizes.spaceBtwItems / 2),
@@ -39,10 +39,9 @@ class EasyRBrandCard extends StatelessWidget {
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  //Text('Nike', style: Theme.of(context).textTheme.titleLarge,), 
-                  const EasyRBrandTitleWithVerifiedIcon(title: 'Nike', brandTextSize: TextSizes.large),
+                  EasyRBrandTitleWithVerifiedIcon(title: brand.name, brandTextSize: TextSizes.large),
                   Text(
-                    '256 products',
+                    '${brand.productsCount} products',
                     overflow: TextOverflow.ellipsis,
                     style: Theme.of(context).textTheme.labelMedium,
                   )                              

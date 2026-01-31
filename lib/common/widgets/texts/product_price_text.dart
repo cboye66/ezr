@@ -2,9 +2,9 @@ import 'package:easyriz/utils/constants/sizes.dart';
 import 'package:flutter/material.dart';
 
 class EasyRProductPriceText extends StatelessWidget {
-  const EasyRProductPriceText({super.key, this.currencySing = '\$', required this.price, this.maxLines = 1, this.isLarge = false, this.lineThrough = false});
+  const EasyRProductPriceText({super.key, this.currencySign = '\$', required this.price, this.maxLines = 1, this.isLarge = false, this.lineThrough = false});
 
-  final String currencySing;
+  final String currencySign;
   final String price;
   final int maxLines;
   final bool isLarge;
@@ -15,7 +15,7 @@ class EasyRProductPriceText extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.only(left: EasyRSizes.sm),
       child: Text(
-        currencySing + price,
+        currencySign + price,
         maxLines: maxLines,
         overflow: TextOverflow.ellipsis,
         style: isLarge

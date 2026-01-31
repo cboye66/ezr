@@ -31,7 +31,7 @@ class FrontCategoryController extends GetxController{
         allCategories.assignAll(await _categoryRepository.getAllFrontCategories());
       }
 
-      featuredCategories.assignAll(allCategories.where((cat)=> cat.isFeatured));
+      featuredCategories.assignAll(allCategories.where((cat)=> cat.isFeatured).take(8).toList());
       //featuredCategories.assignAll(allCategories.where((cat)=> cat.isFeatured && cat.parentId != null ).take(8).toList());
 
     } catch (e) {

@@ -115,7 +115,7 @@ class EasyRProductCardVertical extends StatelessWidget {
                       const SizedBox(width: EasyRSizes.xs),
                       Flexible(
                         child: Text(
-                          product.brand!.name,
+                          product.brand == null ? '' : product.brand!.name,
                           style: Theme.of(context).textTheme.labelMedium,
                           overflow: TextOverflow.ellipsis,
                           maxLines: 1,
@@ -127,7 +127,7 @@ class EasyRProductCardVertical extends StatelessWidget {
                     ],
                   ),
                   //Spacer(),
-                  const SizedBox(height: EasyRSizes.xs * 0.6),
+                  const SizedBox(height: EasyRSizes.xs * 0.3),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
@@ -147,7 +147,7 @@ class EasyRProductCardVertical extends StatelessWidget {
                             
                             Padding(
                               padding: const EdgeInsets.only(left: EasyRSizes.sm),
-                              child: EasyRProductPriceText(price: controller.getProductPrice(product)),
+                              child: Text('584'),// EasyRProductPriceText(price: controller.getProductPrice(product)),
                             ),
                           ],
                         ),

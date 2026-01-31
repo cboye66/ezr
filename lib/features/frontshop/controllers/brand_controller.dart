@@ -1,0 +1,54 @@
+import 'package:easyriz/data/repositories/brand/brand_repository.dart';
+import 'package:easyriz/data/repositories/product/product_repository.dart';
+import 'package:easyriz/features/shop/models/brands/brand_model.dart';
+import 'package:easyriz/features/shop/models/products/product_model.dart';
+import 'package:easyriz/l10n/app_localizations.dart';
+import 'package:easyriz/utils/popups/loaders.dart';
+import 'package:get/get.dart';
+
+class FrontBrandController extends GetxController {
+  static FrontBrandController get instance => Get.find();
+
+  RxBool isLoading = true.obs;
+
+  final RxList<BrandModel> allBrands = <BrandModel>[].obs;
+  final RxList<BrandModel> featuredBrands = <BrandModel>[].obs;
+
+  final _brandRepository = Get.put(BrandRepository());
+
+  @override
+  void onInit() {
+    getFeaturedBrands();
+    super.onInit();
+  }
+
+  void getFeaturedBrands() async {
+    try {
+      isLoading.value = true;
+
+      final brands = await _brandRepository.getAllFrontBrands();
+      allBrands.assignAll(brands);
+
+      featuredBrands.assignAll(allBrands.where((brand) => brand.isFeatured).take(4).toList());
+
+    } catch (e) {
+      EasyRLoaders.errorSnackBar(title: AppLocalizations.of(Get.context!)!.error, message: AppLocalizations.of(Get.context!)!.fetchDataError);
+    } finally {
+      isLoading.value = false;
+    }
+  }
+
+  Future<List<ProductModel>> getBrandProducts(String brandName) async {
+    try {
+      //isLoading.value = true;
+      final products = await ProductRepository.instance.getProductsForBrand(brandName: brandName);
+      return products;
+    } catch (e) {
+      EasyRLoaders.errorSnackBar(title: AppLocalizations.of(Get.context!)!.error, message: AppLocalizations.of(Get.context!)!.fetchDataError);
+      return [];
+    }
+    // } finally {
+    //   isLoading.value = false;
+    // }
+  }
+}
