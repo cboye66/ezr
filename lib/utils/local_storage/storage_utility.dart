@@ -1,16 +1,16 @@
 import 'package:get_storage/get_storage.dart';
 
-class TLocalStorage {
+class EasyRLocalStorage {
   late final GetStorage _storage;
 
   // Singleton instance
-  static TLocalStorage? _instance;
+  static EasyRLocalStorage? _instance;
 
-  TLocalStorage._internal();
+  EasyRLocalStorage._internal();
 
   /// Create a named constructor to obtain an instance with a specific bucket name
-  factory TLocalStorage.instance() {
-    _instance ??= TLocalStorage._internal();
+  factory EasyRLocalStorage.instance() {
+    _instance ??= EasyRLocalStorage._internal();
     return _instance!;
   }
 
@@ -19,7 +19,7 @@ class TLocalStorage {
   static Future<void> init(String bucketName) async {
     // Very Important when you want to use Bucket's
     await GetStorage.init(bucketName);
-    _instance = TLocalStorage._internal();
+    _instance = EasyRLocalStorage._internal();
     _instance!._storage = GetStorage(bucketName);
   }
 

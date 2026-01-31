@@ -25,7 +25,7 @@ class BrandsShopsProducts extends StatelessWidget {
               EasyRBrandCard(showBorder: true, brand: brand),
               const SizedBox(height: EasyRSizes.spaceBtwSections),
               FutureBuilder(
-                future: controller.getBrandProducts(brand.name),
+                future: controller.getBrandProducts(brandName: brand.name),
                 builder: (context, snapshot) {
                   const loader = EasyRVerticalProductShimmer();
                   final widget = EasyRCloudHelperFunctions.checkMultiRecordState(snapshot: snapshot, loader: loader);

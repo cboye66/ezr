@@ -52,8 +52,8 @@ class StoreScreen extends StatelessWidget {
                       const EasyRSearchContainer(text: '', showBackground: false, padding: EdgeInsets.zero),
                       const SizedBox(height: EasyRSizes.spaceBtwSections),
       
-                      EasyRAreaSectionHeading(title: 'Featured Brands', onPressed: () => Get.to(() => const AllBrandsShopsScreen(showBackArrow: true))),
-                      //EasyRAreaSectionHeading(title: 'Featured Brands', onPressed: () => Get.to(() => const AllBrandsShopsScreen(showBackArrow: true), transition: Transition.zoom, duration: const Duration(milliseconds: 300))),
+                      // EasyRAreaSectionHeading(title: 'Featured Brands', onPressed: () => Get.to(() => const AllBrandsShopsScreen(showBackArrow: true))),
+                      EasyRAreaSectionHeading(title: 'Featured Brands', onPressed: () => Get.to(() => const AllBrandsShopsScreen(showBackArrow: true), transition: Transition.zoom, duration: const Duration(milliseconds: 300))),
                       const SizedBox(height: EasyRSizes.spaceBtwItems / 1.5),
       
       
@@ -70,8 +70,8 @@ class StoreScreen extends StatelessWidget {
                             mainAxisExtent: 80,
                             itemBuilder: (_, index){
                               final brand = brandController.featuredBrands[index];
-                              return EasyRBrandCard(showBorder: true, brand: brand, onTap: () => Get.to(() => BrandsShopsProducts(brand: brand)));
-                              //return EasyRBrandCard(showBorder: true, brand: brand, onTap: () => Get.to(() => BrandsShopsProducts(brand: brand), transition: Transition.zoom, duration: const Duration(milliseconds: 300))  ,);
+                              // return EasyRBrandCard(showBorder: true, brand: brand, onTap: () => Get.to(() => BrandsShopsProducts(brand: brand)));
+                              return EasyRBrandCard(showBorder: true, brand: brand, onTap: () => Get.to(() => BrandsShopsProducts(brand: brand), transition: Transition.zoom, duration: const Duration(milliseconds: 300))  ,);
                             }
                           );
                         }
