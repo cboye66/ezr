@@ -1,5 +1,6 @@
 import 'package:easyriz/common/widgets/appbar/appbar.dart';
 import 'package:easyriz/features/frontshop/screens/cart/widgets/cart_items.dart';
+import 'package:easyriz/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -12,17 +13,21 @@ class CartScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-        appBar: EasyRAppBar(
-          title: Text('Cart', style: Theme.of(context).textTheme.headlineSmall),
-          showBackArrow: true,
-        ),
-        body: const Padding(
-          padding: EdgeInsets.all(EasyRSizes.defaultSpace),
-          child: EasyRCartItems(),
-        ),
+      appBar: EasyRAppBar(
+        title: Text(AppLocalizations.of(context)!.nFrontshop('cart'),
+            style: Theme.of(context).textTheme.headlineSmall),
+        showBackArrow: true,
+      ),
+      body: const Padding(
+        padding: EdgeInsets.all(EasyRSizes.defaultSpace),
+        child: EasyRCartItems(),
+      ),
       bottomNavigationBar: Padding(
         padding: const EdgeInsets.all(EasyRSizes.defaultSpace),
-        child: ElevatedButton(onPressed: () => Get.to(const CheckoutScreen()), child: const Text('CheckOut \$256')),
+        child: ElevatedButton(
+            onPressed: () => Get.to(const CheckoutScreen()),
+            child: Text(
+                AppLocalizations.of(context)!.nFrontshop('checkoutAmount'))),
       ),
     );
   }

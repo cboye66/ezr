@@ -6,6 +6,7 @@ import 'package:easyriz/utils/constants/colors.dart';
 import 'package:easyriz/utils/constants/sizes.dart';
 import 'package:easyriz/utils/helpers/helper_functions.dart';
 import 'package:flutter/material.dart';
+import 'package:easyriz/l10n/app_localizations.dart';
 import 'package:get/get.dart';
 
 import '../../../../common/widgets/appbar/appbar.dart';
@@ -23,7 +24,7 @@ class CheckoutScreen extends StatelessWidget {
 
     return Scaffold(
       appBar: EasyRAppBar(
-        title: Text('Order Review',
+        title: Text(AppLocalizations.of(context)!.nFrontshop('orderReview'),
             style: Theme.of(context).textTheme.headlineSmall),
         showBackArrow: true,
       ),
@@ -66,9 +67,14 @@ class CheckoutScreen extends StatelessWidget {
       ),
       bottomNavigationBar: Padding(
         padding: const EdgeInsets.all(EasyRSizes.defaultSpace),
-        child: ElevatedButton(onPressed: () => Get.to(SuccessScreen(title: 'Success! Your order has been placed.', onPressed: () => Get.to(const HomeScreen()),)), child: const Text('Place Order'),), 
-      ),    
+        child: ElevatedButton(
+          onPressed: () => Get.to(SuccessScreen(
+            title: AppLocalizations.of(context)!.nFrontshop('orderSuccess'),
+            onPressed: () => Get.to(const HomeScreen()),
+          )),
+          child: Text(AppLocalizations.of(context)!.nFrontshop('placeOrder')),
+        ),
+      ),
     );
   }
 }
-

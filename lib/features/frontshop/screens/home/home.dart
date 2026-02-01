@@ -1,13 +1,13 @@
 import 'package:easyriz/common/widgets/containers/primary_header_container.dart';
 import 'package:easyriz/common/widgets/containers/search_container.dart';
 import 'package:easyriz/common/widgets/products/card/product_card_vertical.dart';
-import 'package:easyriz/common/widgets/shimmers/shimmer.dart';
 import 'package:easyriz/common/widgets/shimmers/vertical_product_shimmer.dart';
 import 'package:easyriz/common/widgets/texts/area_section_heading.dart';
 import 'package:easyriz/features/frontshop/controllers/product_controller.dart';
 import 'package:easyriz/features/frontshop/screens/all_products/all_products.dart';
 import 'package:easyriz/features/frontshop/screens/home/widgets/home_appbar.dart';
 import 'package:easyriz/features/frontshop/screens/home/widgets/home_categories.dart';
+import 'package:easyriz/l10n/app_localizations.dart';
 import 'package:easyriz/utils/constants/colors.dart';
 import 'package:easyriz/utils/constants/sizes.dart';
 import 'package:flutter/material.dart';
@@ -26,27 +26,28 @@ class HomeScreen extends StatelessWidget {
       body: SingleChildScrollView(
           child: Column(
         children: [
-          const EasyRPrimaryHeaderContainer(
+          EasyRPrimaryHeaderContainer(
               //child: Container(),
               child: Column(
             children: [
-              EasyRHomeAppBar(),
-              SizedBox(height: EasyRSizes.spaceBtwSections / 2),
-              EasyRSearchContainer(
+              const EasyRHomeAppBar(),
+              const SizedBox(height: EasyRSizes.spaceBtwSections / 2),
+              const EasyRSearchContainer(
                 text: 'Search here ...',
               ),
-              SizedBox(height: EasyRSizes.spaceBtwSections),
+              const SizedBox(height: EasyRSizes.spaceBtwSections),
               Padding(
-                padding: EdgeInsetsGeometry.only(
+                padding: const EdgeInsetsGeometry.only(
                     left: EasyRSizes.defaultSpace * 0.7),
                 child: Column(
                   children: [
                     EasyRAreaSectionHeading(
-                        title: 'Popular Categories',
+                        title: AppLocalizations.of(context)!
+                            .nFrontshop('popularCategories'),
                         textColor: EasyRColors.white,
                         showActionButton: false),
-                    SizedBox(height: EasyRSizes.spaceBtwItems),
-                    HomeCategories()
+                    const SizedBox(height: EasyRSizes.spaceBtwItems),
+                    const HomeCategories()
                   ],
                 ),
               ),
@@ -56,29 +57,40 @@ class HomeScreen extends StatelessWidget {
             padding: const EdgeInsets.all(EasyRSizes.defaultSpace),
             child: Column(children: [
               const EasyRPromoSlider(
-                // banners: [
-                //   EasyRImages.promoBanner1,
-                //   EasyRImages.promoBanner2,
-                //   EasyRImages.promoBanner3
-                // ],
-              ),
+                  // banners: [
+                  //   EasyRImages.promoBanner1,
+                  //   EasyRImages.promoBanner2,
+                  //   EasyRImages.promoBanner3
+                  // ],
+                  ),
               const SizedBox(height: EasyRSizes.spaceBtwSections),
-              EasyRAreaSectionHeading(title: 'Popular Products', onPressed: () => Get.to(() => AllProductsScreen(
-                title: 'Popular Products', 
-                query: 'popular',
-                futureMethod: controller.fetchAllFeaturedProducts(),
-                )),),
-
+              EasyRAreaSectionHeading(
+                title:
+                    AppLocalizations.of(context)!.nFrontshop('popularProducts'),
+                onPressed: () => Get.to(() => AllProductsScreen(
+                      title: AppLocalizations.of(context)!
+                          .nFrontshop('popularProducts'),
+                      query: 'popular',
+                      futureMethod: controller.fetchAllFeaturedProducts(),
+                    )),
+              ),
               const SizedBox(height: EasyRSizes.spaceBtwItems),
-              Obx(
-                () {
-                  if(controller.isLoading.value) return const EasyRVerticalProductShimmer();
+              Obx(() {
+                if (controller.isLoading.value)
+                  return const EasyRVerticalProductShimmer();
 
-                  if(controller.featuredProducts.isEmpty) return Center(child: Text('No Data found', style: Theme.of(context).textTheme.bodyMedium));
+                if (controller.featuredProducts.isEmpty)
+                  return Center(
+                      child: Text(
+                          AppLocalizations.of(context)!
+                              .nFrontshop('noDataFound'),
+                          style: Theme.of(context).textTheme.bodyMedium));
 
-                  return EasyRGridLayout(itemCount: controller.featuredProducts.length, itemBuilder: (_, index) => EasyRProductCardVertical(product: controller.featuredProducts[index]));
-                }
-              )
+                return EasyRGridLayout(
+                    itemCount: controller.featuredProducts.length,
+                    itemBuilder: (_, index) => EasyRProductCardVertical(
+                        product: controller.featuredProducts[index]));
+              })
             ]),
           )
         ],

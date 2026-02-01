@@ -3,6 +3,7 @@ import 'package:easyriz/common/widgets/texts/product_price_text.dart';
 import 'package:easyriz/common/widgets/texts/product_title_text.dart';
 import 'package:easyriz/common/widgets/texts/section_heading.dart';
 import 'package:easyriz/features/frontshop/controllers/variation_controller.dart';
+import 'package:easyriz/l10n/app_localizations.dart';
 import 'package:easyriz/features/shop/models/products/product_model.dart';
 import 'package:easyriz/utils/constants/colors.dart';
 import 'package:easyriz/utils/constants/sizes.dart';
@@ -22,7 +23,7 @@ class EasyRProductAttributes extends StatelessWidget {
       () => Column(
         children: [
           /// -- Selected Attribute Pricing & Description
-          if(controller.selectedVariation.value.id.isNotEmpty)
+          if (controller.selectedVariation.value.id.isNotEmpty)
             EasyRoundedContainer(
               padding: const EdgeInsets.all(EasyRSizes.md),
               backgroundColor: dark ? EasyRColors.darkerGrey : EasyRColors.grey,
@@ -31,47 +32,59 @@ class EasyRProductAttributes extends StatelessWidget {
                   /// Title, Price and Stock Status
                   Row(
                     children: [
-                      const EasyRSectionHeading(
-                          title: 'Variation'),
+                      EasyRSectionHeading(
+                          title: AppLocalizations.of(context)!
+                              .nFrontshop('variations')),
                       const SizedBox(width: EasyRSizes.spaceBtwItems),
                       Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Row(
                             children: [
-                              const EasyRProductTitleText(title: 'Price : ', smallSize: true),
+                              EasyRProductTitleText(
+                                  title:
+                                      '${AppLocalizations.of(context)!.nFrontshop('price')} : ',
+                                  smallSize: true),
                               const SizedBox(width: EasyRSizes.spaceBtwItems),
+
                               /// Actual Price
-                              /// 
-                              if(controller.selectedVariation.value.salePrice > 0)
+                              ///
+                              if (controller.selectedVariation.value.salePrice >
+                                  0)
                                 Text(
                                   '\$${controller.selectedVariation.value.price}',
                                   style: Theme.of(context)
                                       .textTheme
                                       .titleSmall!
-                                      .apply(decoration: TextDecoration.lineThrough),
+                                      .apply(
+                                          decoration:
+                                              TextDecoration.lineThrough),
                                 ),
                               const SizedBox(width: EasyRSizes.spaceBtwItems),
-      
+
                               /// Sale Price
-                              EasyRProductPriceText(price: controller.getVariationPrice()),
+                              EasyRProductPriceText(
+                                  price: controller.getVariationPrice()),
                             ],
                           ),
-      
+
                           /// Stock
                           Row(
                             children: [
-                              const EasyRProductTitleText(
-                                  title: 'Stock : ', smallSize: true),
+                              EasyRProductTitleText(
+                                  title:
+                                      '${AppLocalizations.of(context)!.nFrontshop('stock')} : ',
+                                  smallSize: true),
                               Text(controller.variationStockStatus.value,
-                                  style: Theme.of(context).textTheme.titleMedium),
+                                  style:
+                                      Theme.of(context).textTheme.titleMedium),
                             ],
                           ),
                         ],
                       ),
                     ],
                   ),
-      
+
                   /// Variation Description
                   EasyRProductTitleText(
                     title: controller.selectedVariation.value.description ?? '',
@@ -82,47 +95,61 @@ class EasyRProductAttributes extends StatelessWidget {
               ),
             ),
           const SizedBox(height: EasyRSizes.spaceBtwItems),
-      
+
           /// -- Attributes
           Column(
             crossAxisAlignment: CrossAxisAlignment.start,
-            children: product.productAttributes!.map(
-              (attribute) => Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  EasyRSectionHeading(title: attribute.name ?? ''),
-                  const SizedBox(height: EasyRSizes.spaceBtwItems / 2),
-                  Obx(
-                    () => Wrap(
-                      spacing: 8,
-                      children: attribute.values!.map(
-                        (attributeValue) {
-                          final isSelected = controller.selectedAttributes[attribute.name] == attributeValue;
-                    
-                          final available = controller.getAttributesAvailabilityInVariation(product.productVariations!, attribute.name!).contains(attributeValue);
-                    
-                          return EasyRChoiceChip(text: attributeValue, selected: isSelected, onSelected: available ? (selected) {
-                            if(selected && available) {
-                              controller.onAttributeSelected(product, attribute.name ?? '', attributeValue);
-                            }
-                          } : null);
-                        }
-                      ).toList()
-                      // [
-                      //   EasyRChoiceChip(
-                      //       text: 'Green', selected: true, onSelected: (value) {}),
-                      //   EasyRChoiceChip(
-                      //       text: 'Blue', selected: false, onSelected: (value) {}),
-                      //   EasyRChoiceChip(
-                      //       text: 'Yellow', selected: false, onSelected: (value) {}),
-                      // ],
-                    ),
+            children: product.productAttributes!
+                .map(
+                  (attribute) => Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      EasyRSectionHeading(title: attribute.name ?? ''),
+                      const SizedBox(height: EasyRSizes.spaceBtwItems / 2),
+                      Obx(
+                        () => Wrap(
+                            spacing: 8,
+                            children: attribute.values!.map((attributeValue) {
+                              final isSelected = controller
+                                      .selectedAttributes[attribute.name] ==
+                                  attributeValue;
+
+                              final available = controller
+                                  .getAttributesAvailabilityInVariation(
+                                      product.productVariations!,
+                                      attribute.name!)
+                                  .contains(attributeValue);
+
+                              return EasyRChoiceChip(
+                                  text: attributeValue,
+                                  selected: isSelected,
+                                  onSelected: available
+                                      ? (selected) {
+                                          if (selected && available) {
+                                            controller.onAttributeSelected(
+                                                product,
+                                                attribute.name ?? '',
+                                                attributeValue);
+                                          }
+                                        }
+                                      : null);
+                            }).toList()
+                            // [
+                            //   EasyRChoiceChip(
+                            //       text: 'Green', selected: true, onSelected: (value) {}),
+                            //   EasyRChoiceChip(
+                            //       text: 'Blue', selected: false, onSelected: (value) {}),
+                            //   EasyRChoiceChip(
+                            //       text: 'Yellow', selected: false, onSelected: (value) {}),
+                            // ],
+                            ),
+                      ),
+                    ],
                   ),
-                ],
-              ),          
-            ).toList(),
+                )
+                .toList(),
           ),
-      
+
           // Column(
           //   crossAxisAlignment: CrossAxisAlignment.start,
           //   children: [

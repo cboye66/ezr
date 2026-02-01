@@ -15,6 +15,7 @@ import 'package:easyriz/utils/constants/colors.dart';
 import 'package:easyriz/utils/constants/sizes.dart';
 import 'package:easyriz/utils/helpers/helper_functions.dart';
 import 'package:flutter/material.dart';
+import 'package:easyriz/l10n/app_localizations.dart';
 import 'package:get/get.dart';
 
 class StoreScreen extends StatelessWidget {
@@ -28,7 +29,7 @@ class StoreScreen extends StatelessWidget {
       length: categories.length,
       child: Scaffold(
         appBar: EasyRAppBar(
-          title: Text('Store', style: Theme.of(context).textTheme.headlineMedium),
+          title: Text( Text(AppLocalizations.of(context)!.nFrontshop('store'), style: Theme.of(context).textTheme.headlineMedium),
           actions: [
             EasyRCartCounterIcon(iconColor: EasyRColors.black, onPressed: (){})
           ],
@@ -52,8 +53,8 @@ class StoreScreen extends StatelessWidget {
                       const EasyRSearchContainer(text: '', showBackground: false, padding: EdgeInsets.zero),
                       const SizedBox(height: EasyRSizes.spaceBtwSections),
       
-                      // EasyRAreaSectionHeading(title: 'Featured Brands', onPressed: () => Get.to(() => const AllBrandsShopsScreen(showBackArrow: true))),
-                      EasyRAreaSectionHeading(title: 'Featured Brands', onPressed: () => Get.to(() => const AllBrandsShopsScreen(showBackArrow: true), transition: Transition.zoom, duration: const Duration(milliseconds: 300))),
+                      // EasyRAreaSectionHeading(title: AppLocalizations.of(context)!.nFrontshop('featuredBrands'), onPressed: () => Get.to(() => const AllBrandsShopsScreen(showBackArrow: true))),
+                      EasyRAreaSectionHeading(title: AppLocalizations.of(context)!.nFrontshop('featuredBrands'), onPressed: () => Get.to(() => const AllBrandsShopsScreen(showBackArrow: true), transition: Transition.zoom, duration: const Duration(milliseconds: 300))),
                       const SizedBox(height: EasyRSizes.spaceBtwItems / 1.5),
       
       
@@ -62,7 +63,7 @@ class StoreScreen extends StatelessWidget {
                           if(brandController.isLoading.value) return const EasyRBrandsShimmer();
 
                           if(brandController.featuredBrands.isEmpty) {
-                            return Center(child: Text('No data found!', style: Theme.of(context).textTheme.bodyMedium!.apply(color: EasyRColors.white)));
+                            return Center(child: Text(AppLocalizations.of(context)!.nFrontshop('noDataFound'), style: Theme.of(context).textTheme.bodyMedium!.apply(color: EasyRColors.white)));
                           }
                           
                           return EasyRGridLayout(
@@ -89,25 +90,7 @@ class StoreScreen extends StatelessWidget {
                   //   Tab(child: Text('Clothes')),
                   //   Tab(child: Text('Cosmetics')),                 
                   // ]
-                ),
-                  
-              ),
-            ];  
-          }, 
-          body: TabBarView(
-            children: categories.map((category) => EasyRCategoryTab(category: category)).toList()
-            // [
-            //   EasyRCategoryTab(),
-            //   EasyRCategoryTab(),
-            //   EasyRCategoryTab(),
-            //   EasyRCategoryTab(),
-            //   EasyRCategoryTab(),
-            // ]
-          )
-        )
-      ),
+                  ))),
     );
   }
 }
-
-

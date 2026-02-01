@@ -1,6 +1,7 @@
 import 'package:easyriz/common/widgets/containers/rounded_container.dart';
 import 'package:easyriz/common/widgets/texts/area_section_heading.dart';
 import 'package:flutter/material.dart';
+import 'package:easyriz/l10n/app_localizations.dart';
 
 import '../../../../../utils/constants/colors.dart';
 import '../../../../../utils/constants/sizes.dart';
@@ -17,8 +18,8 @@ class EasyRBillingAddressSection extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         EasyRAreaSectionHeading(
-          title: 'Billing Address',
-          buttonTitle: 'Change',
+          title: AppLocalizations.of(context)!.nFrontshop('billingAddress'),
+          buttonTitle: AppLocalizations.of(context)!.nFrontshop('change'),
           onPressed: () {
             // Hook up your address selection flow here.
           },

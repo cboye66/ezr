@@ -6,6 +6,7 @@ import 'package:easyriz/common/widgets/shimmers/brand_shimmer.dart';
 import 'package:easyriz/common/widgets/texts/area_section_heading.dart';
 import 'package:easyriz/features/frontshop/controllers/brand_controller.dart';
 import 'package:easyriz/features/frontshop/screens/brands_shops/brands_shops_products.dart';
+import 'package:easyriz/l10n/app_localizations.dart';
 import 'package:easyriz/utils/constants/colors.dart';
 import 'package:easyriz/utils/constants/sizes.dart';
 import 'package:flutter/material.dart';
@@ -20,107 +21,120 @@ class AllBrandsShopsScreen extends StatelessWidget {
     final brandController = Get.put(FrontBrandController());
     return Scaffold(
       appBar: EasyRAppBar(
-        title: Text('Brands and Shops', style: Theme.of(context).textTheme.headlineMedium,), 
+        title: Text(
+          AppLocalizations.of(context)!.nFrontshop('brandsAndShops'),
+          style: Theme.of(context).textTheme.headlineMedium,
+        ),
         showBackArrow: showBackArrow,
-        actions: showBackArrow ? [] : [
-          EasyRCartCounterIcon(iconColor: EasyRColors.black, onPressed: (){})
-        ],
+        actions: showBackArrow
+            ? []
+            : [
+                EasyRCartCounterIcon(
+                    iconColor: EasyRColors.black, onPressed: () {})
+              ],
       ),
-
       body: SingleChildScrollView(
         child: Padding(
           padding: const EdgeInsets.all(EasyRSizes.defaultSpace),
           child: Column(
             children: [
-              const EasyRAreaSectionHeading(title: 'Brands', showActionButton: false),
+              EasyRAreaSectionHeading(
+                  title: AppLocalizations.of(context)!.nFrontshop('brands'),
+                  showActionButton: false),
               const SizedBox(height: EasyRSizes.spaceBtwItems),
 
-              Obx(
-                (){
-                  if(brandController.isLoading.value) return const EasyRBrandsShimmer();
+              Obx(() {
+                if (brandController.isLoading.value)
+                  return const EasyRBrandsShimmer();
 
-                  if(brandController.allBrands.isEmpty) {
-                    return Center(child: Text('No brands found!', style: Theme.of(context).textTheme.bodyMedium!.apply(color: EasyRColors.white)));
-                  }
-                  
-                  return EasyRGridLayout(
+                if (brandController.allBrands.isEmpty) {
+                  return Center(
+                      child: Text(
+                          AppLocalizations.of(context)!
+                              .nFrontshop('noDataFound'),
+                          style: Theme.of(context)
+                              .textTheme
+                              .bodyMedium!
+                              .apply(color: EasyRColors.white)));
+                }
+
+                return EasyRGridLayout(
                     itemCount: brandController.allBrands.length,
                     mainAxisExtent: 90,
-                    itemBuilder: (_, index){
+                    itemBuilder: (_, index) {
                       final brand = brandController.allBrands[index];
                       return EasyRBrandCard(
-                        showBorder: true, 
-                        brand: brand,
-                        onTap: () => Get.to(
-                          () => BrandsShopsProducts(brand: brand), 
-                          transition: Transition.zoom, 
-                          duration: const Duration(milliseconds: 300)
-                        )                      
-                      );
-                    }
-                  );
-                }
-              ),
+                          showBorder: true,
+                          brand: brand,
+                          onTap: () => Get.to(
+                              () => BrandsShopsProducts(brand: brand),
+                              transition: Transition.zoom,
+                              duration: const Duration(milliseconds: 300)));
+                    });
+              }),
               // EasyRGridLayout(
               //   itemCount: 6,
-              //   mainAxisExtent: 80, 
+              //   mainAxisExtent: 80,
               //   itemBuilder: (context, index) => EasyRBrandCard(
-              //     showBorder: true, onTap:() => 
+              //     showBorder: true, onTap:() =>
               //     Get.to(
-              //       () => const BrandsShopsProducts(), 
-              //       transition: Transition.zoom, 
+              //       () => const BrandsShopsProducts(),
+              //       transition: Transition.zoom,
               //       duration: const Duration(milliseconds: 300)
               //     )
               //   )
               // ),
               const SizedBox(height: EasyRSizes.spaceBtwSections * 1.2),
 
-
-              const EasyRAreaSectionHeading(title: 'Shops', showActionButton: false),
+              EasyRAreaSectionHeading(
+                  title: AppLocalizations.of(context)!.nFrontshop('shops'),
+                  showActionButton: false),
               const SizedBox(height: EasyRSizes.spaceBtwItems),
 
-              Obx(
-                (){
-                  if(brandController.isLoading.value) return const EasyRBrandsShimmer();
+              Obx(() {
+                if (brandController.isLoading.value)
+                  return const EasyRBrandsShimmer();
 
-                  if(brandController.allBrands.isEmpty) {
-                    return Center(child: Text('No data found!', style: Theme.of(context).textTheme.bodyMedium!.apply(color: EasyRColors.white)));
-                  }
-                  
-                  return EasyRGridLayout(
+                if (brandController.allBrands.isEmpty) {
+                  return Center(
+                      child: Text(
+                          AppLocalizations.of(context)!
+                              .nFrontshop('noDataFound'),
+                          style: Theme.of(context)
+                              .textTheme
+                              .bodyMedium!
+                              .apply(color: EasyRColors.white)));
+                }
+
+                return EasyRGridLayout(
                     itemCount: brandController.allBrands.length,
                     mainAxisExtent: 80,
-                    itemBuilder: (_, index){
+                    itemBuilder: (_, index) {
                       final brand = brandController.allBrands[index];
                       return EasyRBrandCard(
-                        showBorder: true, 
-                        brand: brand,
-                        onTap: () => Get.to(
-                          () => BrandsShopsProducts(brand: brand), 
-                          transition: Transition.zoom, 
-                          duration: const Duration(milliseconds: 300)
-                        )                      
-                      );
-                    }
-                  );
-                }
-              ),
+                          showBorder: true,
+                          brand: brand,
+                          onTap: () => Get.to(
+                              () => BrandsShopsProducts(brand: brand),
+                              transition: Transition.zoom,
+                              duration: const Duration(milliseconds: 300)));
+                    });
+              }),
 
               // EasyRGridLayout(
               //   itemCount: 8,
-              //   mainAxisExtent: 80, 
+              //   mainAxisExtent: 80,
               //   itemBuilder: (context, index) => EasyRBrandCard(
-              //     showBorder: true, onTap:() => 
+              //     showBorder: true, onTap:() =>
               //     Get.to(
-              //       () => const BrandsShopsProducts(), 
-              //       transition: Transition.zoom, 
+              //       () => const BrandsShopsProducts(),
+              //       transition: Transition.zoom,
               //       duration: const Duration(milliseconds: 300)
               //     )
               //   )
               // )
-
             ],
-          ), 
+          ),
         ),
       ),
     );

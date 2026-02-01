@@ -2,6 +2,7 @@ import 'package:easyriz/common/widgets/containers/rounded_container.dart';
 import 'package:easyriz/common/widgets/images/t_circular_image.dart';
 import 'package:easyriz/common/widgets/texts/brand_title_text_verified_icon.dart';
 import 'package:easyriz/features/shop/controllers/product/product_controller.dart';
+import 'package:easyriz/l10n/app_localizations.dart';
 import 'package:easyriz/features/shop/models/products/product_model.dart';
 import 'package:easyriz/utils/constants/enums.dart';
 import 'package:easyriz/utils/helpers/helper_functions.dart';
@@ -20,15 +21,17 @@ class EasyRProductMetaData extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final controller = Get.put(ProductController()); // ProductController.instance;
-    final salePercentage = controller.calculateSalePercentage(product.price, product.salePrice);
+    final controller =
+        Get.put(ProductController()); // ProductController.instance;
+    final salePercentage =
+        controller.calculateSalePercentage(product.price, product.salePrice);
     final dark = EasyRHelperFunctions.isDarkMode(context);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Row(
           children: [
-            if(salePercentage != null && int.parse(salePercentage) > 0)
+            if (salePercentage != null && int.parse(salePercentage) > 0)
               EasyRoundedContainer(
                 radius: EasyRSizes.sm,
                 backgroundColor: EasyRColors.secondary.withAlpha(80),
@@ -41,31 +44,38 @@ class EasyRProductMetaData extends StatelessWidget {
                       ),
                 ),
               ),
-
-            if(salePercentage != null && int.parse(salePercentage) > 0)
+            if (salePercentage != null && int.parse(salePercentage) > 0)
               const SizedBox(width: EasyRSizes.spaceBtwItems),
-
-            if(product.productType == ProductType.single.toString() && product.salePrice > 0) Text('\$${product.price}', style: Theme.of(context).textTheme.titleSmall!.apply(decoration: TextDecoration.lineThrough,)),
-            
-            if(product.productType == ProductType.single.toString() && product.salePrice > 0) const SizedBox(width: EasyRSizes.spaceBtwItems),
-
-            EasyRProductPriceText(price: controller.getProductPrice(product), isLarge: true,),
+            if (product.productType == ProductType.single.toString() &&
+                product.salePrice > 0)
+              Text('\$${product.price}',
+                  style: Theme.of(context).textTheme.titleSmall!.apply(
+                        decoration: TextDecoration.lineThrough,
+                      )),
+            if (product.productType == ProductType.single.toString() &&
+                product.salePrice > 0)
+              const SizedBox(width: EasyRSizes.spaceBtwItems),
+            EasyRProductPriceText(
+              price: controller.getProductPrice(product),
+              isLarge: true,
+            ),
           ],
         ),
-        const SizedBox(height: EasyRSizes.spaceBtwItems/ 1.5),
-
-        EasyRProductTitleText(title: product.title,),
         const SizedBox(height: EasyRSizes.spaceBtwItems / 1.5),
-
+        EasyRProductTitleText(
+          title: product.title,
+        ),
+        const SizedBox(height: EasyRSizes.spaceBtwItems / 1.5),
         Row(
           children: [
-            const EasyRProductTitleText(title: 'Status'),
+            EasyRProductTitleText(
+                title: AppLocalizations.of(context)!.nFrontshop('status')),
             const SizedBox(width: EasyRSizes.spaceBtwItems / 1.5),
-            Text(controller.getProductStockStatus(product), style: Theme.of(context).textTheme.titleMedium),
+            Text(controller.getProductStockStatus(product),
+                style: Theme.of(context).textTheme.titleMedium),
           ],
         ),
         const SizedBox(height: EasyRSizes.spaceBtwItems / 1.5),
-
         Row(
           children: [
             EasyRCircularImage(
@@ -73,9 +83,13 @@ class EasyRProductMetaData extends StatelessWidget {
               width: 32,
               height: 32,
               imageType: ImageType.network,
-              overlayColor: null, //(dark ? EasyRColors.white : EasyRColors.black).withAlpha(10),
+              overlayColor:
+                  null, //(dark ? EasyRColors.white : EasyRColors.black).withAlpha(10),
             ),
-            EasyRBrandTitleWithVerifiedIcon(title: product.brand != null ? product.brand!.name : '', brandTextSize: TextSizes.medium,),
+            EasyRBrandTitleWithVerifiedIcon(
+              title: product.brand != null ? product.brand!.name : '',
+              brandTextSize: TextSizes.medium,
+            ),
           ],
         )
       ],
