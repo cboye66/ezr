@@ -1,5 +1,6 @@
 import 'package:easyriz/data/repositories/category/category_repository.dart';
 import 'package:easyriz/features/shop/models/categories/category_model.dart';
+import 'package:easyriz/features/shop/models/products/product_model.dart';
 import 'package:easyriz/l10n/app_localizations.dart';
 import 'package:easyriz/utils/popups/loaders.dart';
 import 'package:get/get.dart';
@@ -31,8 +32,8 @@ class FrontCategoryController extends GetxController{
         allCategories.assignAll(await _categoryRepository.getAllFrontCategories());
       }
 
-      featuredCategories.assignAll(allCategories.where((cat)=> cat.isFeatured).take(8).toList());
-      //featuredCategories.assignAll(allCategories.where((cat)=> cat.isFeatured && cat.parentId != null ).take(8).toList());
+      //featuredCategories.assignAll(allCategories.where((cat)=> cat.isFeatured).take(8).toList());
+      featuredCategories.assignAll(allCategories.where((cat)=> cat.isFeatured && cat.parentId == null ).take(8).toList());
 
     } catch (e) {
       EasyRLoaders.errorSnackBar(title: AppLocalizations.of(Get.context!)!.error, message: AppLocalizations.of(Get.context!)!.fetchDataError);
@@ -40,4 +41,15 @@ class FrontCategoryController extends GetxController{
       isLoading.value = false;
     }
   }
+
+  Future<List<ProductModel>> getCategoryProducts({required String categoryId, int limit = 4}) async {
+    try {
+      final products = await _categoryRepository.getProductsForCategory(categoryId, limit: limit);
+      return products;
+
+    } catch (e) {
+      EasyRLoaders.errorSnackBar(title: AppLocalizations.of(Get.context!)!.error, message: AppLocalizations.of(Get.context!)!.fetchDataError);
+      return [];
+    }
+  } 
 }

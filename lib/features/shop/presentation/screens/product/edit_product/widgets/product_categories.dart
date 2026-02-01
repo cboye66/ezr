@@ -31,13 +31,13 @@ class ProductCategories extends StatelessWidget {
               builder: (context, asyncSnapshot) {
                 final widget = EasyRCloudHelperFunctions.checkMultiRecordState(
                     snapshot: asyncSnapshot);
-                if (widget != null) return widget;
+                //if (widget != null) return widget;
                 return MultiSelectDialogField(
                   buttonText: Text(AppLocalizations.of(context)!
                       .nProducts('selectCategories')),
                   title: Text(
                       AppLocalizations.of(context)!.nProducts('categories')),
-                  initialValue: List<CategoryModel>.from(
+                  initialValue: widget != null ? []: List<CategoryModel>.from(
                       editProductController.selectedCategories),
                   items: CategoryController.instance.allItems
                       .map((category) =>
@@ -45,7 +45,7 @@ class ProductCategories extends StatelessWidget {
                       .toList(),
                   onConfirm: (values) {
                     EditProductController.instance.selectedCategories
-                        .assignAll(values);
+                        .assignAll(values as List<CategoryModel>);
                   },
                   listType: MultiSelectListType.CHIP,
                 );

@@ -1,4 +1,5 @@
 import 'package:cached_network_image/cached_network_image.dart';
+import 'package:easyriz/common/widgets/products/favourite_icon/favourite_icon.dart';
 import 'package:easyriz/features/frontshop/controllers/images_controller.dart';
 import 'package:easyriz/features/shop/models/products/product_model.dart';
 import 'package:flutter/material.dart';
@@ -90,10 +91,10 @@ class EasyRProductImageSlider extends StatelessWidget {
               ),
             ),
     
-            const EasyRAppBar(
+            EasyRAppBar(
               showBackArrow: true,
               actions: [
-                EasyRCircularIcon(icon: Iconsax.heart5, color: Colors.red)
+                EasyRFavouriteIcon(productId: product.id!), //EasyRCircularIcon(icon: Iconsax.heart5, color: Colors.red)
               ],
             )
           ],

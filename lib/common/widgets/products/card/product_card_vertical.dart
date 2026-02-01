@@ -1,6 +1,7 @@
 import 'package:easyriz/common/widgets/containers/rounded_container.dart';
 import 'package:easyriz/common/widgets/icons/t_circular_icon.dart';
 import 'package:easyriz/common/widgets/images/t_rounded_image.dart';
+import 'package:easyriz/common/widgets/products/favourite_icon/favourite_icon.dart';
 import 'package:easyriz/common/widgets/texts/product_price_text.dart';
 import 'package:easyriz/features/frontshop/controllers/product_controller.dart';
 import 'package:easyriz/features/shop/models/products/product_model.dart';
@@ -79,13 +80,10 @@ class EasyRProductCardVertical extends StatelessWidget {
                     ),
 
                   /// Favourite Icon Button
-                  const Positioned(
+                  Positioned(
                     top: 0,
                     right: 0,
-                    child: EasyRCircularIcon(
-                      icon: Icons.favorite_border,
-                      color: Colors.red,
-                    ),
+                    child: EasyRFavouriteIcon(productId: product.id!),
                   ),
                 ],
               ),
@@ -147,7 +145,7 @@ class EasyRProductCardVertical extends StatelessWidget {
                             
                             Padding(
                               padding: const EdgeInsets.only(left: EasyRSizes.sm),
-                              child: Text('584'),// EasyRProductPriceText(price: controller.getProductPrice(product)),
+                              child: EasyRProductPriceText(price: controller.getProductPrice(product)),
                             ),
                           ],
                         ),
@@ -180,3 +178,4 @@ class EasyRProductCardVertical extends StatelessWidget {
     );
   }
 }
+

@@ -1,9 +1,12 @@
 import 'package:easyriz/features/auth/domain/usecases/user_otp_verify.dart';
 import 'package:easyriz/features/authentication/controllers/onboarding_controller.dart';
+import 'package:easyriz/features/frontshop/controllers/brand_controller.dart';
 import 'package:easyriz/features/personalization/controllers/profiles/profile_controller.dart';
 import 'package:easyriz/features/personalization/controllers/settings/setting_controller.dart';
 import 'package:easyriz/routes/auth_middleware.dart';
 import 'package:easyriz/utils/helpers/network_manager.dart';
+import 'package:easyriz/utils/local_storage/storage_utility.dart';
+import 'package:get/get.dart';
 import 'package:get_it/get_it.dart';
 import 'package:easyriz/common/core/cubits/app_user/app_user_cubit.dart';
 import 'package:easyriz/utils/constants/api_constants.dart';
@@ -29,10 +32,12 @@ Future<void> initDependencies () async {
   );
 
   await GetStorage.init();
+  EasyRLocalStorage.init('easyriz_storage');
 
   sl
   ..registerLazySingleton(() => supabase.client)
   ..registerLazySingleton(() => GetStorage())
+  ..registerLazySingleton(() => EasyRLocalStorage.instance())
   ..registerLazySingleton(() => AppUserCubit());
 }
 
@@ -53,7 +58,7 @@ void _initAuth() async {
 void _initUtils() async {
   sl
   ..registerLazySingleton(() => NetworkManager())
-  .. registerLazySingleton(() => ProfilesController())
-  .. registerLazySingleton(() => OnboardingController())
+  ..registerLazySingleton(() => ProfilesController())
+  ..registerLazySingleton(() => OnboardingController())
   ..registerLazySingleton(() => SettingsController());
 }

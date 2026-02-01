@@ -1,8 +1,14 @@
 import 'package:easyriz/common/widgets/appbar/appbar.dart';
 import 'package:easyriz/common/widgets/icons/t_circular_icon.dart';
+import 'package:easyriz/common/widgets/layouts/botton_navigation_menu.dart';
 import 'package:easyriz/common/widgets/layouts/grid_layout.dart';
+import 'package:easyriz/common/widgets/loaders/animation_loader.dart';
+import 'package:easyriz/common/widgets/shimmers/vertical_product_shimmer.dart';
+import 'package:easyriz/features/frontshop/controllers/favourite_controller.dart';
 import 'package:easyriz/features/shop/models/products/product_model.dart';
+import 'package:easyriz/utils/constants/image_strings.dart';
 import 'package:easyriz/utils/constants/sizes.dart';
+import 'package:easyriz/utils/helpers/cloud_helper_functions.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:iconsax/iconsax.dart';
@@ -15,6 +21,7 @@ class FavouriteScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final controller = FavouritesController.instance;
     return Scaffold(
       appBar: EasyRAppBar(
         title: Text('Wishlist', style: Theme.of(context).textTheme.headlineMedium),
@@ -26,7 +33,32 @@ class FavouriteScreen extends StatelessWidget {
         padding: const EdgeInsets.all(EasyRSizes.defaultSpace),
         child: Column(
           children: [
-            EasyRGridLayout(itemCount: 7, itemBuilder: (_, index) => EasyRProductCardVertical(product: ProductModel.empty(),))
+            Obx(
+              () => FutureBuilder(
+                future: controller.favouriteProducts(),
+                builder: (context, asyncSnapshot) {
+              
+                  final emptyWidget = EasyRAnimationLoaderWidget(
+                    text: 'Wishlist is empty ...', 
+                    animation: EasyRImages.packageAnimation,
+                    showAction: true,
+                    actionText: 'Create some wishes',
+                    onActionPressed: () => Get.off(() => const BottomNavigationMenu()),
+                  );
+              
+                  const loader = EasyRVerticalProductShimmer(itemCount: 6);
+                  final widget = EasyRCloudHelperFunctions.checkMultiRecordState(snapshot: asyncSnapshot, loader: loader, nothingFound: emptyWidget);
+                  if (widget != null) {
+                    return widget;
+                  }
+                  if (asyncSnapshot.hasError) {
+                    return Center(child: Text('Error: ${asyncSnapshot.error}'));
+                  }
+                  final products = asyncSnapshot.data as List<ProductModel>;
+                  return EasyRGridLayout(itemCount: products.length, itemBuilder: (_, index) => EasyRProductCardVertical(product: products[index],));
+                }
+              ),
+            )
           ],
         ),
       ),
