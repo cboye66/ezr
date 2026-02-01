@@ -1,4 +1,5 @@
 import 'package:easyriz/common/widgets/icons/t_circular_icon.dart';
+import 'package:easyriz/l10n/app_localizations.dart';
 import 'package:easyriz/utils/constants/colors.dart';
 import 'package:flutter/material.dart';
 import 'package:iconsax/iconsax.dart';
@@ -54,7 +55,7 @@ class EasyRBottomAddToCart extends StatelessWidget {
               backgroundColor: EasyRColors.black,
               side: const BorderSide(),
             ),
-            child: const Text('Add to Cart'),
+            child: Text(AppLocalizations.of(context)!.nFrontshop('addToCart')),
           ),
         ],
       ),
