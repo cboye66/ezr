@@ -1,6 +1,7 @@
 import 'package:easyriz/features/shop/models/products/product_category_model.dart';
 import 'package:easyriz/features/shop/models/products/product_model.dart';
 import 'package:easyriz/init_dependencies.dart';
+import 'package:easyriz/utils/logging/logger.dart';
 import 'package:get/get.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
@@ -20,6 +21,7 @@ class ProductRepository extends GetxController{
       }
       return allProducts;      
     } catch (e) {
+      EasyRLoggerHelper.error(e.toString());
       throw Exception('Error fetching products: $e');
     }
   }
@@ -34,6 +36,7 @@ class ProductRepository extends GetxController{
       }
       return allProducts;      
     } catch (e) {
+      EasyRLoggerHelper.error(e.toString());
       throw Exception('Error all fetching products: $e');
     }
   }  
@@ -48,6 +51,7 @@ class ProductRepository extends GetxController{
       }
       return allProducts;      
     } catch (e) {
+      EasyRLoggerHelper.error(e.toString());
       throw Exception('Error fetching products: $e');
     }
   }
@@ -63,6 +67,7 @@ class ProductRepository extends GetxController{
 
       return allProductCategories;      
     } catch (e) {
+      EasyRLoggerHelper.error(e.toString());
       throw Exception('Error fetching product categories: $e');
     }
   } 
@@ -78,6 +83,7 @@ class ProductRepository extends GetxController{
 
       return allProductCategories;      
     } catch (e) {
+      EasyRLoggerHelper.error(e.toString());
       throw Exception('Error fetching product categories: $e');
     }
   }  
@@ -94,6 +100,7 @@ class ProductRepository extends GetxController{
 
       return allProductCategories;      
     } catch (e) {
+      EasyRLoggerHelper.error(e.toString());
       throw Exception('Error fetching categories of product: $e');
     }    
   }
@@ -103,6 +110,7 @@ class ProductRepository extends GetxController{
       await deleteProductCategories(productId);
       await supabaseClient.from('products').delete().eq('id', productId ?? '');    
     } catch (e) {
+      EasyRLoggerHelper.error(e.toString());
       throw Exception('Error deleting products: $e');
     }
   }
@@ -111,6 +119,7 @@ class ProductRepository extends GetxController{
     try {
       await supabaseClient.from('products_categories').delete().eq('id', id ?? '');    
     } catch (e) {
+      EasyRLoggerHelper.error(e.toString());
       throw Exception('Error deleting product category: $e');
     }
   }
@@ -119,6 +128,7 @@ class ProductRepository extends GetxController{
     try {
       await supabaseClient.from('products_categories').delete().eq('productId', productId).eq('categoryId', categoryId);    
     } catch (e) {
+      EasyRLoggerHelper.error(e.toString());
       throw Exception('Error deleting product category: $e');
     }
   }  
@@ -127,6 +137,7 @@ class ProductRepository extends GetxController{
     try {
       await supabaseClient.from('products_categories').delete().eq('productId', productId ?? '');    
     } catch (e) {
+      EasyRLoggerHelper.error(e.toString());
       throw Exception('Error deleting product categories: $e');
     }
   }  
@@ -138,6 +149,7 @@ class ProductRepository extends GetxController{
       //get insert id and return
       return (insertedRow.first['id']).toString();
     } catch(error) {
+      EasyRLoggerHelper.error(error.toString());
       throw error.toString();
     }
   }
@@ -149,6 +161,7 @@ class ProductRepository extends GetxController{
       //get insert id and return
       return (insertedRow.first['id']).toString();
     } catch(error) {
+      EasyRLoggerHelper.error(error.toString());
       throw error.toString();
     }
   }
@@ -165,6 +178,7 @@ class ProductRepository extends GetxController{
     try {
       await supabaseClient.from('products').update(data).eq('id', id );
     } catch(error) {
+      EasyRLoggerHelper.error(error.toString());
       throw error.toString();
     }    
   }
@@ -178,8 +192,24 @@ class ProductRepository extends GetxController{
         products.forEach((product) => allProducts.add(ProductModel.fromSnapshot(product)));
       }
       return allProducts;    
-    } catch(error) {
-      throw error.toString();
+    } catch(e) {
+      EasyRLoggerHelper.error(e.toString());
+      throw e.toString();
     }  
+  }
+
+  Future<List<ProductModel>> getFavouritesProducts(List<String> productIds) async {
+    try {
+      List<ProductModel> allProducts = [];
+      final response = supabaseClient.from('products').select('*').filter('id', 'in', productIds).order('id', ascending: true).asStream();
+
+      await for (final products in response) {
+        products.forEach((product) => allProducts.add(ProductModel.fromSnapshot(product)));
+      }
+      return allProducts;      
+    } catch (e) {
+      EasyRLoggerHelper.error(e.toString());
+      throw Exception('Error fetching products: $e');
+    }
   }
 }

@@ -1,4 +1,5 @@
 import 'package:easyriz/features/shop/models/categories/category_model.dart';
+import 'package:easyriz/features/shop/models/products/product_model.dart';
 import 'package:easyriz/init_dependencies.dart';
 import 'package:get/get.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -21,6 +22,28 @@ class CategoryRepository extends GetxController{
       return allCategories;      
     } catch (e) {
       throw Exception('Error fetching front categories: $e');
+    }
+  }
+
+
+  Future<List<ProductModel>> getProductsForCategory(String categoryId, {int limit = 10}) async {
+    try {
+      List<String> productIds = [];
+      final response = supabaseClient.from('products_categories').select('productId').eq('categoryId', categoryId).order('id', ascending: true);
+
+      final bay = await response.asStream().first;
+      bay.forEach((Id) => productIds.add(Id['productId'].toString()));
+        
+      List<ProductModel> products =[];
+      final result = supabaseClient.from('products').select('*').filter('id', 'in', productIds).order('id', ascending: true).limit(limit).asStream();
+
+      await for (final productList in result) {
+        productList.forEach((product) => products.add(ProductModel.fromSnapshot(product)));
+      }
+
+      return products;      
+    } catch (e) {
+      throw Exception('Error fetching products for category: $e');
     }
   }
 

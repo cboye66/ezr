@@ -18,7 +18,7 @@ class AllBrandsShopsScreen extends StatelessWidget {
   final bool showBackArrow;
   @override
   Widget build(BuildContext context) {
-    final brandController = FrontBrandController.instance;
+    final brandController = Get.put(FrontBrandController());
     return Scaffold(
       appBar: EasyRAppBar(
         title: Text(

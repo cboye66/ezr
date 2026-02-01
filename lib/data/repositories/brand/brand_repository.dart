@@ -40,6 +40,31 @@ class BrandRepository extends GetxController{
     }
   }
 
+  Future<List<BrandModel>> getBrandsForCategory(String categoryId) async {
+    try {
+      List<String> brandIds = [];
+      final response = supabaseClient.from('brands_categories').select('brandId').eq('categoryId', categoryId).order('id', ascending: true);//.asStream();
+
+      final bay = await response.asStream().first;
+      // await for (final Ids in response) {
+      //   Ids.forEach((Id) => brandIds.add(Id.toString()));
+      // }
+      bay.forEach((Id) => brandIds.add(Id['brandId'].toString()));  
+      List<BrandModel> brands =[];
+
+      final result = supabaseClient.from('brands').select('*').filter('id', 'in', brandIds).order('id', ascending: true).asStream();
+
+      await for (final brandList in result) {
+        brandList.forEach((brand) => brands.add(BrandModel.fromSnapshot(brand)));
+      }
+
+      return brands;      
+    } catch (e) {
+      print(e.toString());
+      throw Exception('Error fetching brand categories: $e');
+    }
+  }
+
   Future<List<BrandCategoryModel>> getAllBrandCategories() async {
     try {
       List<BrandCategoryModel> allBrandCategories = [];

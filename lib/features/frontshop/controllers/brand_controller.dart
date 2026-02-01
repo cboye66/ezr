@@ -38,17 +38,25 @@ class FrontBrandController extends GetxController {
     }
   }
 
-  Future<List<ProductModel>> getBrandProducts(String brandName) async {
+    Future<List<BrandModel>> getBrandsForCategory(String categoryId) async {
     try {
-      //isLoading.value = true;
-      final products = await ProductRepository.instance.getProductsForBrand(brandName: brandName);
+      
+      final brands = await _brandRepository.getBrandsForCategory(categoryId);
+      return brands;
+    } catch (e) {
+      EasyRLoaders.errorSnackBar(title: AppLocalizations.of(Get.context!)!.error, message: AppLocalizations.of(Get.context!)!.fetchDataError);
+      return [];
+    }
+  }
+
+  Future<List<ProductModel>> getBrandProducts({required String brandName, int limit = -1}) async {
+    try {
+      
+      final products = await ProductRepository.instance.getProductsForBrand(brandName: brandName, limit: limit);
       return products;
     } catch (e) {
       EasyRLoaders.errorSnackBar(title: AppLocalizations.of(Get.context!)!.error, message: AppLocalizations.of(Get.context!)!.fetchDataError);
       return [];
     }
-    // } finally {
-    //   isLoading.value = false;
-    // }
   }
 }

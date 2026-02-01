@@ -1,6 +1,7 @@
 import 'package:easyriz/common/widgets/containers/rounded_container.dart';
 import 'package:easyriz/common/widgets/icons/t_circular_icon.dart';
 import 'package:easyriz/common/widgets/images/t_rounded_image.dart';
+import 'package:easyriz/common/widgets/products/favourite_icon/favourite_icon.dart';
 import 'package:easyriz/common/widgets/texts/brand_title_text_verified_icon.dart';
 import 'package:easyriz/common/widgets/texts/product_price_text.dart';
 import 'package:easyriz/common/widgets/texts/product_title_text.dart';
@@ -77,10 +78,7 @@ class EasyRProductCardHorizontal extends StatelessWidget {
                   const Positioned(
                     top: 0,
                     right: 0,
-                    child: EasyRCircularIcon(
-                      icon: Icons.favorite_border,
-                      color: Colors.red,
-                    ),
+                    child: EasyRFavouriteIcon(productId: 'productId'),
                   ),
                 ],
               ),
