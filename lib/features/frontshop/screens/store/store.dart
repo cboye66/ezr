@@ -29,7 +29,7 @@ class StoreScreen extends StatelessWidget {
       length: categories.length,
       child: Scaffold(
         appBar: EasyRAppBar(
-          title: Text( Text(AppLocalizations.of(context)!.nFrontshop('store'), style: Theme.of(context).textTheme.headlineMedium),
+          title: Text(AppLocalizations.of(context)!.nFrontshop('store'), style: Theme.of(context).textTheme.headlineMedium ),
           actions: [
             EasyRCartCounterIcon(iconColor: EasyRColors.black, onPressed: (){})
           ],
@@ -83,14 +83,15 @@ class StoreScreen extends StatelessWidget {
       
                 bottom: EasyRTabBar(
                   tabs: categories.map((element) => Tab(child: Text(element.name))).toList()
-                  // tabs :[
-                  //   Tab(child: Text('Sports')),
-                  //   Tab(child: Text('Furniture')),
-                  //   Tab(child: Text('Electronics')),
-                  //   Tab(child: Text('Clothes')),
-                  //   Tab(child: Text('Cosmetics')),                 
-                  // ]
-                  ))),
+                )
+              )
+            ];
+          },    
+          body: TabBarView(
+            children: categories.map((category) => EasyRCategoryTab(category: category)).toList()
+          )
+        )
+      ),
     );
   }
 }
