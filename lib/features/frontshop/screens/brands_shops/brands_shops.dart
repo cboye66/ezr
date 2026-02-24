@@ -30,7 +30,7 @@ class AllBrandsShopsScreen extends StatelessWidget {
             ? []
             : [
                 EasyRCartCounterIcon(
-                    iconColor: EasyRColors.black, onPressed: () {})
+                    iconColor: EasyRColors.black)
               ],
       ),
       body: SingleChildScrollView(

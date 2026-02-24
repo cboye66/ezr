@@ -7,8 +7,11 @@ import '../../icons/t_circular_icon.dart';
 
 class EasyRProductQuantityWithRemoveButton extends StatelessWidget {
   const EasyRProductQuantityWithRemoveButton({
-    super.key,
+    super.key, required this.quantity, this.add, this.remove,
   });
+
+  final int quantity;
+  final VoidCallback? add, remove;
 
   @override
   Widget build(BuildContext context) {
@@ -28,20 +31,22 @@ class EasyRProductQuantityWithRemoveButton extends StatelessWidget {
               EasyRHelperFunctions.isDarkMode(context)
                   ? EasyRColors.grey
                   : EasyRColors.darkGrey,
+          onPressed: remove,
         ),
         const SizedBox(width: EasyRSizes.spaceBtwItems),
-        Text('3',
+        Text(quantity.toString(),
             style: Theme.of(context)
                 .textTheme
                 .titleMedium),
         const SizedBox(width: EasyRSizes.spaceBtwItems),
-        const EasyRCircularIcon(
+        EasyRCircularIcon(
           icon: Icons.add,
           width: 32,
           height: 32,
           size: EasyRSizes.md,
           color: EasyRColors.white,
           backgroundColor: EasyRColors.primary,
+          onPressed: add,
         ),
       ],
     );

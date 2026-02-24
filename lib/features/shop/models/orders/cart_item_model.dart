@@ -1,7 +1,7 @@
 class CartItemModel {
   final String productId;
   final String title;
-  final int quantity;
+  int quantity;
   final double price;
   final String? image;
   final String variationId;
@@ -32,6 +32,7 @@ class CartItemModel {
       'price': price,
       'variationId': variationId,
       'brandName': brandName,
+      'selectedVariation': selectedVariation,
     };
   }
 
@@ -43,6 +44,7 @@ class CartItemModel {
       quantity: data['quantity'] ?? 0,
       price: double.parse((data['price'] ?? 0.0).toString()),
       variationId: data['variationId'],
+      selectedVariation: data['selectedVariation'] != null ? Map<String, String>.from(data['selectedVariation']) : null,
       brandName: data['brandName'],
     );
   }

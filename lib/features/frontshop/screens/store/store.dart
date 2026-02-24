@@ -31,7 +31,7 @@ class StoreScreen extends StatelessWidget {
         appBar: EasyRAppBar(
           title: Text(AppLocalizations.of(context)!.nFrontshop('store'), style: Theme.of(context).textTheme.headlineMedium ),
           actions: [
-            EasyRCartCounterIcon(iconColor: EasyRColors.black, onPressed: (){})
+            EasyRCartCounterIcon(iconColor: EasyRColors.black)
           ],
         ),
         body: NestedScrollView(
@@ -72,7 +72,11 @@ class StoreScreen extends StatelessWidget {
                             itemBuilder: (_, index){
                               final brand = brandController.featuredBrands[index];
                               // return EasyRBrandCard(showBorder: true, brand: brand, onTap: () => Get.to(() => BrandsShopsProducts(brand: brand)));
-                              return EasyRBrandCard(showBorder: true, brand: brand, onTap: () => Get.to(() => BrandsShopsProducts(brand: brand), transition: Transition.zoom, duration: const Duration(milliseconds: 300))  ,);
+                              return EasyRBrandCard(
+                                showBorder: true, 
+                                brand: brand,
+                                 
+                                onTap: () => Get.to(() => BrandsShopsProducts(brand: brand), transition: Transition.zoom, duration: const Duration(milliseconds: 300))  ,);
                             }
                           );
                         }

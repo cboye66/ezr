@@ -42,6 +42,16 @@ class FrontCategoryController extends GetxController{
     }
   }
 
+  Future<List<CategoryModel>> getSubCategories(String parentId) async {
+    try {
+      final subCategories = await _categoryRepository.getSubCategories(parentId);
+      return subCategories;
+    } catch (e) {
+      EasyRLoaders.errorSnackBar(title: AppLocalizations.of(Get.context!)!.error, message: AppLocalizations.of(Get.context!)!.fetchDataError);
+      return [];
+    }
+  }
+
   Future<List<ProductModel>> getCategoryProducts({required String categoryId, int limit = 4}) async {
     try {
       final products = await _categoryRepository.getProductsForCategory(categoryId, limit: limit);

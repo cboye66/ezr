@@ -1,11 +1,13 @@
+import 'package:easyriz/features/frontshop/controllers/cart_controller.dart';
 import 'package:easyriz/features/frontshop/controllers/images_controller.dart';
 import 'package:easyriz/features/shop/models/products/product_model.dart';
 import 'package:easyriz/features/shop/models/products/product_variation_model.dart';
+import 'package:easyriz/init_dependencies.dart';
 import 'package:get/get.dart';
 
 class VariationController extends GetxController {
 
-  static VariationController get instance => Get.find();
+  static VariationController get instance => sl(); //Get.find();
 
   RxMap selectedAttributes = {}.obs;
   RxString variationStockStatus = ''.obs;
@@ -13,6 +15,7 @@ class VariationController extends GetxController {
   Rx<ProductVariationModel> selectedVariation = ProductVariationModel.empty().obs;
 
   void onAttributeSelected(ProductModel product, attributeName, attributeValue) {
+    
     final selectedAttributes = Map<String, dynamic>.from(this.selectedAttributes);
     selectedAttributes[attributeName] = attributeValue;
     this.selectedAttributes[attributeName] = attributeValue;
@@ -23,6 +26,11 @@ class VariationController extends GetxController {
 
     if(selectedVariation.image.isNotEmpty) {
       ImagesController.instance.selectedProductImage.value = selectedVariation.image.value;
+    }
+
+    if(selectedVariation.id.isNotEmpty) {
+      final cartController = CartController.instance;
+      cartController.productQuantityInCart.value = cartController.getVariationQuantityInCart(product.id!, selectedVariation.id);
     }
 
     this.selectedVariation.value = selectedVariation;

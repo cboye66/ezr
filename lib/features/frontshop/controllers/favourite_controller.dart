@@ -6,7 +6,6 @@ import 'package:easyriz/init_dependencies.dart';
 import 'package:easyriz/utils/local_storage/storage_utility.dart';
 import 'package:easyriz/utils/popups/loaders.dart';
 import 'package:get/get.dart';
-import 'package:get_storage/get_storage.dart';
 
 class FavouritesController extends GetxController {
   

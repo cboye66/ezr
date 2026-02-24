@@ -1,14 +1,14 @@
 import 'package:easyriz/common/widgets/containers/rounded_container.dart';
-import 'package:easyriz/common/widgets/icons/t_circular_icon.dart';
 import 'package:easyriz/common/widgets/images/t_rounded_image.dart';
+import 'package:easyriz/common/widgets/products/card/product_card_vertical.dart';
 import 'package:easyriz/common/widgets/products/favourite_icon/favourite_icon.dart';
 import 'package:easyriz/common/widgets/texts/brand_title_text_verified_icon.dart';
 import 'package:easyriz/common/widgets/texts/product_price_text.dart';
 import 'package:easyriz/common/widgets/texts/product_title_text.dart';
+import 'package:easyriz/features/frontshop/controllers/product_controller.dart';
 import 'package:easyriz/features/shop/models/products/product_model.dart';
 import 'package:easyriz/utils/constants/colors.dart';
 import 'package:easyriz/utils/constants/enums.dart';
-import 'package:easyriz/utils/constants/image_strings.dart';
 import 'package:easyriz/utils/helpers/helper_functions.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -18,14 +18,18 @@ import '../../../../utils/constants/sizes.dart';
 import '../../../styles/shadows.dart';
 
 class EasyRProductCardHorizontal extends StatelessWidget {
-  const EasyRProductCardHorizontal({super.key});
+  const EasyRProductCardHorizontal({super.key, required this.product});
+
+  final ProductModel product;
 
   @override
   Widget build(BuildContext context) {
+    final controller = FrontProductController.instance;
+    final salePercentage = controller.calculateSalePercentage(product.price, product.salePrice);
     final dark = EasyRHelperFunctions.isDarkMode(context);
 
     return GestureDetector(
-      onTap: () => Get.to(ProductDetailScreen(product: ProductModel.empty(),)),
+      onTap: () => Get.to(ProductDetailScreen(product: product,)),
       child: Container(
         width: 300,
         //padding: const EdgeInsets.all(1),
@@ -48,37 +52,39 @@ class EasyRProductCardHorizontal extends StatelessWidget {
               child: Stack(
                 children: [
                   /// Thumbnail Image
-                  const SizedBox(
+                  SizedBox(
                     height: 120,
                     width: 120,
                     child: EasyRoundedImage(
-                      image: EasyRImages.productImage1,
-                      imageType: ImageType.asset,
+                      image: product.thumbnail,
+                      imageType: ImageType.network,
                       applyImageRadius: true,
                     ),
                   ),
 
                   /// Sale Tag
-                  Positioned(
-                    top: 10,
-                    child: EasyRoundedContainer(
-                      radius: EasyRSizes.sm,
-                      backgroundColor: const Color.fromARGB(255, 176, 200, 18).withAlpha(120),
-                      padding: const EdgeInsets.symmetric(
-                          horizontal: EasyRSizes.sm, vertical: EasyRSizes.xs),
-                      child: Text('25%',
-                          style: Theme.of(context)
-                              .textTheme
-                              .labelLarge
-                              ?.apply(color: EasyRColors.black)),
+                  if(salePercentage != null && double.parse(salePercentage) > 0.99)
+                    Positioned(
+                      top: 10,
+                      child: EasyRoundedContainer(
+                        radius: EasyRSizes.sm,
+                        backgroundColor: const Color.fromARGB(255, 176, 200, 18).withAlpha(120),
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: EasyRSizes.sm, vertical: EasyRSizes.xs),
+                        child: Text('$salePercentage% ',
+                            style: Theme.of(context)
+                                .textTheme
+                                .labelLarge
+                                ?.apply(color: EasyRColors.black)),
+                      ),
                     ),
-                  ),
+
 
                   /// Favourite Icon Button
-                  const Positioned(
+                  Positioned(
                     top: 0,
                     right: 0,
-                    child: EasyRFavouriteIcon(productId: 'productId'),
+                    child: EasyRFavouriteIcon(productId: product.id!),
                   ),
                 ],
               ),
@@ -92,17 +98,18 @@ class EasyRProductCardHorizontal extends StatelessWidget {
               child: Padding(
                 padding: const EdgeInsets.only(top: EasyRSizes.sm, left: EasyRSizes.sm),
                 child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const Column(
+                    Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         /// Product Title
-                        EasyRProductTitleText(title: 'Green Nike Air Shoes', smallSize: true,),
+                        EasyRProductTitleText(title: product.title, smallSize: true,),
 
-                        SizedBox(height: EasyRSizes.spaceBtwItems / 2),
+                        const SizedBox(height: EasyRSizes.spaceBtwItems / 2),
                                       
                         /// Brand Name with Icon
-                        EasyRBrandTitleWithVerifiedIcon(title: 'Nike'),
+                        EasyRBrandTitleWithVerifiedIcon(title: product.brand!.name),
 
                       ],
                     ),
@@ -110,26 +117,32 @@ class EasyRProductCardHorizontal extends StatelessWidget {
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        const Flexible(child: EasyRProductPriceText(price: '35.15', isLarge: true,)),
-                        //const Spacer(),          
-                        /// Add to Cart Button
-                        Container(
-                          decoration: const BoxDecoration(
-                            color: EasyRColors.dark,
-                            borderRadius: BorderRadius.only(
-                              topLeft: Radius.circular(EasyRSizes.cardRadiusMd),
-                              bottomRight:
-                                  Radius.circular(EasyRSizes.productImageRadius),
-                            ),
-                          ),
-                          child: const SizedBox(
-                            width: EasyRSizes.iconLg * 1.2,
-                            height: EasyRSizes.iconLg * 1.2,
-                            child: Center(child: Icon(Icons.add, color: EasyRColors.white)),
+
+                        Flexible(
+                          child: Column(
+                            children: [
+                              if(product.productType == ProductType.single.toString() && product.salePrice > 0)
+                                Padding(
+                                  padding: const EdgeInsets.only(left: EasyRSizes.sm),
+                                  child: Text(
+                                    product.price.toString(),
+                                    style: Theme.of(context).textTheme.labelMedium!.apply(decoration: TextDecoration.lineThrough),
+                                  )
+                                  //child: EasyRProductPriceText(price: controller.getProductPrice(product)),
+                                ),
+                              
+                              Padding(
+                                padding: const EdgeInsets.only(left: EasyRSizes.sm),
+                                child: EasyRProductPriceText(price: controller.getProductPrice(product)),
+                              ),
+                            ],
                           ),
                         ),
+
+                        /// Add to Cart Button
+                        ProductCardAddToCartButton(product: product),
                       ],
-                    ),                    
+                    ),              
                   ],
                 ),
               ),

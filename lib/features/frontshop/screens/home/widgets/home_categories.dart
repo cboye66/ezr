@@ -38,7 +38,7 @@ class HomeCategories extends StatelessWidget {
                 backgroundColor: Colors.white,
                 image: category.image,
                 title: category.name,
-                onTap: () => Get.to(() => const SubCategoriesScreen()));
+                onTap: () => Get.to(() => SubCategoriesScreen(category: category), transition: Transition.zoom, duration: const Duration(milliseconds: 300)));
           },
           itemCount: categoryController.featuredCategories.length,
           scrollDirection: Axis.horizontal,
