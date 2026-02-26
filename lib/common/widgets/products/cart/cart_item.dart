@@ -1,3 +1,4 @@
+import 'package:easyriz/features/shop/models/orders/cart_item_model.dart';
 import 'package:easyriz/utils/constants/enums.dart';
 import 'package:flutter/material.dart';
 
@@ -11,16 +12,18 @@ import '../../texts/product_title_text.dart';
 
 class EasyRCartItem extends StatelessWidget {
   const EasyRCartItem({
-    super.key,
+    super.key, required this.cartItem,
   });
+
+  final CartItemModel cartItem;
 
   @override
   Widget build(BuildContext context) {
     return Row(
       children: [
         EasyRoundedImage(
-          imageType: ImageType.asset,
-          image: EasyRImages.productImage1,
+          imageType: cartItem.image != null ? ImageType.network : ImageType.asset,
+          image: cartItem.image ?? '',
           width: 60,
           height: 60,
           padding: EasyRSizes.sm,
@@ -35,29 +38,27 @@ class EasyRCartItem extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const EasyRBrandTitleWithVerifiedIcon(title: 'Nike',),
-              const EasyRProductTitleText(title: 'Green Sports Shoes', maxLines: 1,),
+              EasyRBrandTitleWithVerifiedIcon(title: cartItem.brandName ?? ''),
+              EasyRProductTitleText(title: cartItem.title, maxLines: 1,),
           
-              Text.rich(TextSpan(
-                children: [
-                  TextSpan(
-                    text: 'Color',
-                    style: Theme.of(context).textTheme.bodySmall
-                  ),
-                  TextSpan(
-                    text: 'Green',
-                    style: Theme.of(context).textTheme.bodyLarge
-                  ),
-                  TextSpan(
-                    text: 'Size',
-                    style: Theme.of(context).textTheme.bodySmall
-                  ),
-                  TextSpan(
-                    text: 'UK 08',
-                    style: Theme.of(context).textTheme.bodyLarge
-                  ),
-                ]
-              ))
+              Text.rich(
+                TextSpan(
+                  children: (cartItem.selectedVariation ?? {}).entries.map(
+                    (entry) => TextSpan(
+                      children: [
+                        TextSpan(
+                          text: '${entry.key}: ',
+                          style: Theme.of(context).textTheme.bodySmall,
+                        ),
+                        TextSpan(
+                          text: '${entry.value}  ',
+                          style: Theme.of(context).textTheme.bodyLarge,
+                        ),
+                      ]
+                    ),
+                  ).toList()
+                )
+              )
             ],
           ),
         )

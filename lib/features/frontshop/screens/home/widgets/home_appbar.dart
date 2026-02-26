@@ -19,10 +19,8 @@ class EasyRHomeAppBar extends StatelessWidget {
           Text(EasyRTexts.homeAppbarSubTitle, style: Theme.of(context).textTheme.headlineSmall!.apply(color: EasyRColors.white))
         ],
       ),
-      actions: [
-        EasyRCartCounterIcon(iconColor: EasyRColors.white, onPressed: () {
-          
-        },)
+      actions: const [
+        EasyRCartCounterIcon(iconColor: EasyRColors.white, counterBgColor: EasyRColors.white, counterTextColor: EasyRColors.black)
       ],
     );
   }

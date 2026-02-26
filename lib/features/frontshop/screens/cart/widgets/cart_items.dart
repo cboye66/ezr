@@ -1,4 +1,6 @@
+import 'package:easyriz/features/frontshop/controllers/cart_controller.dart';
 import 'package:flutter/material.dart';
+import 'package:get/state_manager.dart';
 
 import '../../../../../common/widgets/products/cart/add_remove_button.dart';
 import '../../../../../common/widgets/products/cart/cart_item.dart';
@@ -12,30 +14,40 @@ class EasyRCartItems extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ListView.separated(
-      shrinkWrap: true,
-      separatorBuilder: (_, __) =>
-          const SizedBox(height: EasyRSizes.spaceBtwSections),
-      itemCount: 2,
-      itemBuilder: (_, index) => Column(
-        children: [
-          const EasyRCartItem(),
-          if (showAddRemoveButton == true)
-            const SizedBox(height: EasyRSizes.spaceBtwItems),
-          if (showAddRemoveButton == true)
-            const Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+    final cartController = CartController.instance;
+    
+    return Obx(
+      () => ListView.separated(
+        shrinkWrap: true,
+        separatorBuilder: (_, __) =>
+            const SizedBox(height: EasyRSizes.spaceBtwSections),
+        itemCount: cartController.cartItems.length,
+        itemBuilder: (_, index) => Obx(
+          () { 
+            final item = cartController.cartItems[index];
+            return Column(
               children: [
-                Row(
-                  children: [
-                    SizedBox(width: 70),
-                    EasyRProductQuantityWithRemoveButton(),
-                  ],
-                ),
-                EasyRProductPriceText(price: '256')
+                EasyRCartItem(cartItem: item),
+                if (showAddRemoveButton == true)
+                  const SizedBox(height: EasyRSizes.spaceBtwItems),
+                if (showAddRemoveButton == true)
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Row(
+                        children: [
+                          const SizedBox(width: 70),
+                          EasyRProductQuantityWithRemoveButton(quantity: item.quantity, add: () => cartController.addOneToCart(item), remove: () => cartController.removeOneFromCart(item)),
+                        ],
+                      ),
+                      EasyRProductPriceText(price: (item.price * item.quantity).toStringAsFixed(2)),
+                    ],
+                  )
+                  
               ],
-            )
-        ],
+            );
+          }
+        ),
       ),
     );
   }

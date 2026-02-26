@@ -24,7 +24,7 @@ class ProductDetailScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final dark = EasyRHelperFunctions.isDarkMode(context);
     return Scaffold(
-      bottomNavigationBar: const EasyRBottomAddToCart(),
+      bottomNavigationBar: EasyRBottomAddToCart(product: product),
       body: SingleChildScrollView(
         child: Column(
           /// product image slider

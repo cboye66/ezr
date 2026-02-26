@@ -1,13 +1,12 @@
 import 'package:easyriz/common/widgets/containers/rounded_container.dart';
-import 'package:easyriz/common/widgets/icons/t_circular_icon.dart';
 import 'package:easyriz/common/widgets/images/t_rounded_image.dart';
 import 'package:easyriz/common/widgets/products/favourite_icon/favourite_icon.dart';
 import 'package:easyriz/common/widgets/texts/product_price_text.dart';
+import 'package:easyriz/features/frontshop/controllers/cart_controller.dart';
 import 'package:easyriz/features/frontshop/controllers/product_controller.dart';
 import 'package:easyriz/features/shop/models/products/product_model.dart';
 import 'package:easyriz/utils/constants/colors.dart';
 import 'package:easyriz/utils/constants/enums.dart';
-import 'package:easyriz/utils/constants/image_strings.dart';
 import 'package:easyriz/utils/helpers/helper_functions.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -152,21 +151,7 @@ class EasyRProductCardVertical extends StatelessWidget {
                       ),
 
                       /// Add to Cart Button
-                      Container(
-                        decoration: const BoxDecoration(
-                          color: EasyRColors.dark,
-                          borderRadius: BorderRadius.only(
-                            topLeft: Radius.circular(EasyRSizes.cardRadiusMd),
-                            bottomRight:
-                                Radius.circular(EasyRSizes.productImageRadius),
-                          ),
-                        ),
-                        child: const SizedBox(
-                          width: EasyRSizes.iconLg * 1.2,
-                          height: EasyRSizes.iconLg * 1.2,
-                          child: Icon(Icons.add, color: EasyRColors.white),
-                        ),
-                      ),
+                      ProductCardAddToCartButton(product: product),
                     ],
                   ),
                 ],
@@ -174,6 +159,55 @@ class EasyRProductCardVertical extends StatelessWidget {
             ),
           ],
         ),
+      ),
+    );
+  }
+}
+
+class ProductCardAddToCartButton extends StatelessWidget {
+  const ProductCardAddToCartButton({
+    super.key, required this.product
+  });
+
+  final ProductModel product;
+
+  @override
+  Widget build(BuildContext context) {
+    final cartController = CartController.instance;
+    return InkWell(
+      onTap: () {
+        // Handle add to cart action
+        if(product.productType == ProductType.single.toString()) {
+          final cartItem = cartController.convertToCartItem(product, 1);
+          cartController.addOneToCart(cartItem);
+        } else {
+          Get.to(() => ProductDetailScreen(product: product), transition: Transition.zoom, duration: const Duration(milliseconds: 300));
+        }
+      },
+      child: Obx(
+        () {
+          final productQuantityInCart = cartController.getProductQuantityInCart(product.id!);
+          
+          return Container(
+            decoration: BoxDecoration(
+              color: productQuantityInCart > 0 ? EasyRColors.primary : EasyRColors.dark,
+              borderRadius: const BorderRadius.only(
+                topLeft: Radius.circular(EasyRSizes.cardRadiusMd),
+                bottomRight:
+                    Radius.circular(EasyRSizes.productImageRadius),
+              ),
+            ),
+            child: SizedBox(
+              width: EasyRSizes.iconLg * 1.2,
+              height: EasyRSizes.iconLg * 1.2,
+              child: Center(
+                child: productQuantityInCart > 0 
+                  ? Text(productQuantityInCart.toString(), style: Theme.of(context).textTheme.bodyLarge!.apply(color: EasyRColors.white))
+                  : const Icon(Icons.add, color: EasyRColors.white)
+              ),
+            ),
+          );
+        }
       ),
     );
   }
