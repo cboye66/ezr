@@ -40,7 +40,7 @@ class EasyRCartItems extends StatelessWidget {
                           EasyRProductQuantityWithRemoveButton(quantity: item.quantity, add: () => cartController.addOneToCart(item), remove: () => cartController.removeOneFromCart(item)),
                         ],
                       ),
-                      EasyRProductPriceText(price: (item.price * item.quantity).toStringAsFixed(2)),
+                      EasyRProductPriceText(price: (item.price * item.quantity).toStringAsFixed(0)),
                     ],
                   )
                   

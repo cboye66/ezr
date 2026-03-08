@@ -68,7 +68,7 @@ class ProductsRows extends DataTableSource {
             ],
           )
         ),
-        DataCell(Text('\$${controller.getProductPrice(product)}')),
+        DataCell(Text('FCFA ${controller.getProductPrice(product)}')),
         DataCell(Text(DateFormat(r'''MMM dd, yyyy 'at' HH:mm:ss z''').format(product.createdAt!))), 
         DataCell(
           EasyRTableActionButtons(

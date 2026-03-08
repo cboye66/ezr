@@ -97,7 +97,7 @@ class _OrderStatusPieChartState extends State<OrderStatusPieChart> {
                     ],
                   )),
                   DataCell(Text(count.toString())),
-                  DataCell(Text('\$${totalAmount.toStringAsFixed(2)}')),
+                  DataCell(Text('FCFA ${totalAmount.toStringAsFixed(0)}')),
                 ]);
               }).toList()
             ),

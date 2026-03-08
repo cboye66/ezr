@@ -39,7 +39,7 @@ class DashboardWeeklySalesGraph extends StatelessWidget {
                   barRods: [
                     BarChartRodData(
                       width: 30,
-                      toY: double.parse(entry.value.toStringAsFixed(2)),
+                      toY: double.parse(entry.value.toStringAsFixed(0)),
                       color: EasyRColors.primary,
                       borderRadius: BorderRadius.circular(EasyRSizes.sm),
                       gradient:  LinearGradient(

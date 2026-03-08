@@ -18,9 +18,9 @@ class CardsMobileScreen extends StatelessWidget {
           ),
           const SizedBox(height: EasyRSizes.spaceBtwSections),
           // Add more dashboard widgets here
-          EasyRCard(title: 'Sales Total', subTitle: '\$366.3', stats: '12.5',),
+          EasyRCard(title: 'Sales Total', subTitle: 'FCFA 366.3', stats: '12.5',),
           SizedBox(height: EasyRSizes.spaceBtwItems),
-          EasyRCard(title: 'Average Sales', subTitle: '\$366.3', stats: '12.5',),
+          EasyRCard(title: 'Average Sales', subTitle: 'FCFA 366.3', stats: '12.5',),
           SizedBox(height: EasyRSizes.spaceBtwItems),
           EasyRCard(title: 'Total orders', subTitle: '45', stats: '32',),
           SizedBox(height: EasyRSizes.spaceBtwItems),

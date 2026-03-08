@@ -48,7 +48,7 @@ class EasyRProductMetaData extends StatelessWidget {
               const SizedBox(width: EasyRSizes.spaceBtwItems),
             if (product.productType == ProductType.single.toString() &&
                 product.salePrice > 0)
-              Text('\$${product.price}',
+              Text('FCFA ${product.price}',
                   style: Theme.of(context).textTheme.titleSmall!.apply(
                         decoration: TextDecoration.lineThrough,
                       )),

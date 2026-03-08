@@ -119,7 +119,7 @@ class CustomerInfo extends StatelessWidget {
                   children: [
                     Text('Average Order Value',
                         style: Theme.of(context).textTheme.titleLarge),
-                    const Text('\$248.23'),
+                    const Text('FCFA 248.23'),
                   ],
                 ),
               ),

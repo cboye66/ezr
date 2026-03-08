@@ -27,7 +27,7 @@ class EasyRBillingAmountSection extends StatelessWidget {
               style: Theme.of(context).textTheme.bodyMedium,
             ),
             Text(
-              '\$$subtotal',
+              'FCFA $subtotal',
               style: Theme.of(context).textTheme.bodyMedium,
             ),
           ],
@@ -45,7 +45,7 @@ class EasyRBillingAmountSection extends StatelessWidget {
               style: Theme.of(context).textTheme.bodyMedium,
             ),
             Text(
-              '\$${deliveryCost.toStringAsFixed(2)}',
+              'FCFA ${deliveryCost.toStringAsFixed(0)}',
               style: Theme.of(context).textTheme.labelLarge,
             ),
           ],
@@ -63,7 +63,7 @@ class EasyRBillingAmountSection extends StatelessWidget {
               style: Theme.of(context).textTheme.bodyMedium,
             ),
             Text(
-              '\$${taxOnItems.toStringAsFixed(2)}',
+              'FCFA ${taxOnItems.toStringAsFixed(0)}',
               style: Theme.of(context).textTheme.labelLarge,
             ),
           ],
@@ -81,7 +81,7 @@ class EasyRBillingAmountSection extends StatelessWidget {
               style: Theme.of(context).textTheme.bodyMedium,
             ),
             Text(
-              '\$$totalCost',
+              'FCFA $totalCost',
               style: Theme.of(context).textTheme.titleMedium,
             ),
           ],

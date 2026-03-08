@@ -45,7 +45,7 @@ class CartScreen extends StatelessWidget {
           onPressed: () => Get.to(const CheckoutScreen()),
           child: Obx(
             () => Text(
-              '${AppLocalizations.of(context)!.nFrontshop('checkoutAmount')} (${cartController.totalCartPrice.toStringAsFixed(2)}) FCFA'
+              '${AppLocalizations.of(context)!.nFrontshop('checkoutAmount')} (${cartController.totalCartPrice.toStringAsFixed(0)}) FCFA'
             ),
           )
         ),

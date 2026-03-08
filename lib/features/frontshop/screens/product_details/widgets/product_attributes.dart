@@ -52,7 +52,7 @@ class EasyRProductAttributes extends StatelessWidget {
                               if (controller.selectedVariation.value.salePrice >
                                   0)
                                 Text(
-                                  '\$${controller.selectedVariation.value.price}',
+                                  'FCFA ${controller.selectedVariation.value.price}',
                                   style: Theme.of(context)
                                       .textTheme
                                       .titleSmall!

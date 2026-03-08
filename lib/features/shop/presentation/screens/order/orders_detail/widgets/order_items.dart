@@ -82,7 +82,7 @@ class OrderItems extends StatelessWidget {
                         ? EasyRSizes.xl * 1.2
                         : EasyRSizes.xl * 2,
                     child: Text(
-                      'x ${item.price.toStringAsFixed(2)}',
+                      'x ${item.price.toStringAsFixed(0)}',
                       style: Theme.of(context).textTheme.bodyLarge,
                       textAlign: TextAlign.center,
                     ),
@@ -111,7 +111,7 @@ class OrderItems extends StatelessWidget {
                         ? EasyRSizes.xl * 1.2
                         : EasyRSizes.xl * 2,
                     child: Text(
-                      (item.price * item.quantity).toStringAsFixed(2),
+                      (item.price * item.quantity).toStringAsFixed(0),
                       style: Theme.of(context)
                           .textTheme
                           .bodyLarge
@@ -123,7 +123,7 @@ class OrderItems extends StatelessWidget {
                 // contentPadding: EdgeInsets.zero,
                 // title: Text(item.name, style: Theme.of(context).textTheme.bodyLarge),
                 // subtitle: Text('Quantity: ${item.quantity}'),
-                // trailing: Text('\$${(item.price * item.quantity).toStringAsFixed(2)}', style: Theme.of(context).textTheme.bodyLarge?.copyWith(fontWeight: FontWeight.bold)),
+                // trailing: Text('FCFA ${(item.price * item.quantity).toStringAsFixed(0)}', style: Theme.of(context).textTheme.bodyLarge?.copyWith(fontWeight: FontWeight.bold)),
               );
             },
           ),
@@ -139,7 +139,7 @@ class OrderItems extends StatelessWidget {
                   children: [
                     Text('Subtotal',
                         style: Theme.of(context).textTheme.titleLarge),
-                    Text('\$${subTotal.toStringAsFixed(2)}',
+                    Text('FCFA ${subTotal.toStringAsFixed(0)}',
                         style: Theme.of(context).textTheme.titleLarge),
                   ],
                 ),
@@ -151,7 +151,7 @@ class OrderItems extends StatelessWidget {
                   children: [
                     Text('Discount',
                         style: Theme.of(context).textTheme.titleLarge),
-                    Text('\$${discount.toStringAsFixed(2)}',
+                    Text('FCFA ${discount.toStringAsFixed(0)}',
                         style: Theme.of(context).textTheme.titleLarge),
                   ],
                 ),
@@ -163,9 +163,9 @@ class OrderItems extends StatelessWidget {
                   children: [
                     Text('Shipping',
                         style: Theme.of(context).textTheme.titleLarge),
-                    Text('\$${order.shippingCost.toStringAsFixed(2)}',
+                    Text('FCFA ${order.shippingCost.toStringAsFixed(0)}',
                         style: Theme.of(context).textTheme.titleLarge),
-                    // Text('\$${EasyRPricingCalculator.calculateShippingCost(subTotal, '')}', style: Theme.of(context).textTheme.titleLarge),
+                    // Text('FCFA ${EasyRPricingCalculator.calculateShippingCost(subTotal, '')}', style: Theme.of(context).textTheme.titleLarge),
                   ],
                 ),
                 const SizedBox(
@@ -177,7 +177,7 @@ class OrderItems extends StatelessWidget {
                     Text('Total',
                         style: Theme.of(context).textTheme.headlineSmall),
                     Text(
-                        '\$${EasyRPricingCalculator.calculateTotalPrice(subTotal - discount, '').toStringAsFixed(2)}',
+                        'FCFA ${EasyRPricingCalculator.calculateTotalPrice(subTotal - discount, '').toStringAsFixed(0)}',
                         style: Theme.of(context).textTheme.headlineSmall),
                   ],
                 ),

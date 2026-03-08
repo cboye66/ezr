@@ -19,7 +19,7 @@ class CartItemModel {
     this.variationId = '',
   });
 
-  String get totalAmount => (price * quantity).toStringAsFixed(2);
+  String get totalAmount => (price * quantity).toStringAsFixed(0);
   
   static CartItemModel empty() => CartItemModel(productId: '', title: '', quantity: 0);
 
