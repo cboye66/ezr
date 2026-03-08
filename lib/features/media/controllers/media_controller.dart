@@ -11,6 +11,7 @@ import 'package:easyriz/utils/constants/enums.dart';
 import 'package:easyriz/utils/constants/image_strings.dart';
 import 'package:easyriz/utils/constants/sizes.dart';
 import 'package:easyriz/utils/constants/text_strings.dart';
+import 'package:easyriz/utils/logging/logger.dart';
 import 'package:easyriz/utils/popups/dialogs.dart';
 import 'package:easyriz/utils/popups/full_screen_loader.dart';
 import 'package:easyriz/utils/popups/loaders.dart';
@@ -67,6 +68,7 @@ class MediaController extends GetxController {
 
       loading.value = false;
     } catch (error) {
+      EasyRLoggerHelper.error(error.toString());
       loading.value = false;
       EasyRLoaders.errorSnackBar(
           title: AppLocalizations.of(Get.context!)!.error,
@@ -98,6 +100,7 @@ class MediaController extends GetxController {
 
       loading.value = false;
     } catch (error) {
+      EasyRLoggerHelper.error(error.toString());
       loading.value = false;
       EasyRLoaders.errorSnackBar(
           title: AppLocalizations.of(Get.context!)!.error,
@@ -224,7 +227,7 @@ class MediaController extends GetxController {
 
       EasyRFullScreenLoader.stopLoading();
     } catch (error) {
-      print('${error.toString()} is 1');
+      EasyRLoggerHelper.error(error.toString());
       EasyRFullScreenLoader.stopLoading();
 
       EasyRLoaders.warningSnackBar(
@@ -341,6 +344,7 @@ class MediaController extends GetxController {
           title: AppLocalizations.of(Get.context!)!.success,
           message: AppLocalizations.of(Get.context!)!.nMedia('deleteSuccess'));
     } catch (e) {
+      EasyRLoggerHelper.error(e.toString());
       EasyRFullScreenLoader.stopLoading();
       EasyRLoaders.errorSnackBar(
           title: AppLocalizations.of(Get.context!)!.error,

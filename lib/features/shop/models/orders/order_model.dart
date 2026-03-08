@@ -16,7 +16,7 @@ class OrderModel {
   AddressModel? billingAddress;
   final double totalAmount;
   final String? paymentMethod;
-  final DateTime orderDate;
+  final DateTime? orderDate;
   final List<CartItemModel> items;
   final DateTime? deliveryDate;
   final bool billingAddressSameAsShipping;
@@ -49,9 +49,9 @@ class OrderModel {
       'totalAmount': totalAmount,
       'taxCost': taxCost,
       'shippingCost': shippingCost,
-      'orderDate': orderDate.toIso8601String(),
+      'orderDate': orderDate?.toIso8601String(),
       'deliveryDate': deliveryDate?.toIso8601String(),
-      'status': status,
+      'status': status.toString(),
       'billingAddressSameAsShipping': billingAddressSameAsShipping
     };
   }
@@ -59,7 +59,8 @@ class OrderModel {
   static OrderModel empty() => OrderModel(userId: '', totalAmount: 0, taxCost: 0, shippingCost: 0, orderDate: DateTime.now(), status: OrderStatus.pending);
 
   String get orderStatusText => status == OrderStatus.delivered ? 'Delivered' 
-    : status == OrderStatus.shipped ? 'Shipment on the way' : 'Processing';
+    : status == OrderStatus.shipped ? 'Shipment on the way' 
+    : status == OrderStatus.processing ? 'Processing' : 'Pending';
   
 
   String get formattedOrderDate => EasyRFormatter.formatDate(orderDate);
@@ -68,21 +69,31 @@ class OrderModel {
   factory OrderModel.fromSnapshot(Map<String, dynamic> data) {
     List<CartItemModel> orderItems = [];
     data['items'].forEach((item) => orderItems.add(CartItemModel.fromSnapshot(json.decode(item))));
+
+    OrderStatus status = data['status'] == "Delivered" ? OrderStatus.delivered 
+    : data['status'] == "Shipment on the way" ? OrderStatus.shipped 
+    : data['status'] == "Processing" ? OrderStatus.processing : OrderStatus.pending;
+
+    print(data['status'] + (data['deliveryDate'] !=null).toString() + status.toString());
+
     return OrderModel(
       id: data['id'].toString(),
       userId: data['userId'],
       docId: data['docId'],
-      deliveryAddress: AddressModel.fromSnapshot(data['deliveryAddress']),
-      billingAddress: AddressModel.fromSnapshot(data['billingAddress']),
+      deliveryAddress: data['deliveryAddress'] == null ? null : AddressModel.fromSnapshot(data['deliveryAddress']),
+      billingAddress: data['billingAddress'] == null ? null : AddressModel.fromSnapshot(data['billingAddress']),
       paymentMethod: data['paymentMethod'],
-      //items: data['items'].map((item) => item.toJson()).toList(),
+      //items: (data['items'] as List<dynamic>).map((itemData) => CartItemModel.fromSnapshot(json.decode(itemData))).toList()
       totalAmount: double.parse((data['totalAmount'] ?? 0.0).toString()),
       taxCost: double.parse((data['taxCost'] ?? 0.0).toString()),
       shippingCost: double.parse((data['shippingCost'] ?? 0.0).toString()),
-      orderDate: data['orderDate'].toIso8601String(),
-      deliveryDate: data['deliveryDate']?.toIso8601String(),
-      status: data['status'],
-      billingAddressSameAsShipping: data['billingAddressSameAsShipping'],
+      // orderDate: data['orderDate']?.toIso8601String(),
+      // deliveryDate: data['deliveryDate']?.toIso8601String(),
+      orderDate: data['orderDate'] != null ? DateTime.parse(data['orderDate']) : null,
+      deliveryDate: data['deliveryDate'] != null ? DateTime.parse(data['deliveryDate']) : null,
+      //deliveryDate: data['deliveryDate'] != null ? DateTime.parse(data['deliveryDate']) : null,
+      status: status,
+      billingAddressSameAsShipping: data['billingAddressSameAsShipping'] ?? false,
       items: orderItems,
     );
   } 

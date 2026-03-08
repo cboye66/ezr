@@ -14,6 +14,7 @@ import 'package:easyriz/utils/constants/enums.dart';
 import 'package:easyriz/utils/constants/image_strings.dart';
 import 'package:easyriz/utils/constants/sizes.dart';
 import 'package:easyriz/utils/helpers/network_manager.dart';
+import 'package:easyriz/utils/logging/logger.dart';
 import 'package:easyriz/utils/popups/full_screen_loader.dart';
 import 'package:easyriz/utils/popups/loaders.dart';
 import 'package:flutter/cupertino.dart';
@@ -251,6 +252,7 @@ class EditProductController extends GetxController {
       //EasyRLoaders.successSnackBar(title: 'Success', message: 'New product successfully added');
       showCompletionDialog();
     } catch (e) {
+      EasyRLoggerHelper.error(e.toString());
       EasyRFullScreenLoader.stopLoading();
       EasyRLoaders.errorSnackBar(
           title: AppLocalizations.of(Get.context!)!.error,

@@ -1,18 +1,19 @@
 import 'package:easyriz/common/widgets/containers/rounded_container.dart';
 import 'package:easyriz/features/frontshop/controllers/cart_controller.dart';
+import 'package:easyriz/features/frontshop/controllers/order_controller.dart';
 import 'package:easyriz/features/frontshop/screens/checkout/widgets/billing_address_section.dart';
 import 'package:easyriz/features/frontshop/screens/checkout/widgets/billing_amount_section.dart';
-import 'package:easyriz/features/frontshop/screens/home/home.dart';
 import 'package:easyriz/utils/constants/colors.dart';
 import 'package:easyriz/utils/constants/sizes.dart';
 import 'package:easyriz/utils/helpers/helper_functions.dart';
+import 'package:easyriz/utils/helpers/pricing_calculator.dart';
+import 'package:easyriz/utils/popups/loaders.dart';
 import 'package:flutter/material.dart';
 import 'package:easyriz/l10n/app_localizations.dart';
 import 'package:get/get.dart';
 
 import '../../../../common/widgets/appbar/appbar.dart';
 import '../../../../common/widgets/products/card/coupon_widget.dart';
-import '../../../../common/widgets/success_screen/success_screen.dart';
 import '../cart/widgets/cart_items.dart';
 import 'widgets/billing_payment_section.dart';
 
@@ -21,6 +22,10 @@ class CheckoutScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final cartController = CartController.instance;
+    final subTotal = cartController.totalCartPrice.value;
+    final orderController = Get.put(FrontOrderController());
+    final totalAmount = EasyRPricingCalculator.calculateTotalPrice(subTotal, 'US');
     
     final dark = EasyRHelperFunctions.isDarkMode(context);
 
@@ -70,11 +75,14 @@ class CheckoutScreen extends StatelessWidget {
       bottomNavigationBar: Padding(
         padding: const EdgeInsets.all(EasyRSizes.defaultSpace),
         child: ElevatedButton(
-          onPressed: () => Get.to(SuccessScreen(
-            title: AppLocalizations.of(context)!.nFrontshop('orderSuccess'),
-            onPressed: () => Get.to(const HomeScreen()),
-          )),
-          child: Text(AppLocalizations.of(context)!.nFrontshop('placeOrder')),
+          // onPressed: () => Get.to(SuccessScreen(
+          //   title: AppLocalizations.of(context)!.nFrontshop('orderSuccess'),
+          //   onPressed: () => Get.to(const HomeScreen()),
+          // )),
+          onPressed: subTotal > 0 ? 
+            () => orderController.processOrder(totalAmount) 
+            : () => EasyRLoaders.warningSnackBar(title: 'Empty Cart', message: 'Add items in the cart before proceeding'),
+          child: Text('${AppLocalizations.of(context)!.nFrontshop('placeOrder')} $totalAmount' ),
         ),
       ),
     );

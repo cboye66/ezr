@@ -20,7 +20,7 @@ class OrderItems extends StatelessWidget {
   Widget build(BuildContext context) {
     final subTotal = order.items.fold<double>(0.00,
         (previousValue, item) => previousValue + (item.price * item.quantity));
-    final discount = 0.05 * subTotal;
+    const discount = 0;
     return EasyRoundedContainer(
         padding: const EdgeInsets.all(EasyRSizes.defaultSpace),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [

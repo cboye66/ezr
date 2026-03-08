@@ -1,6 +1,8 @@
 import 'package:easyriz/features/auth/domain/usecases/user_otp_verify.dart';
 import 'package:easyriz/features/authentication/controllers/onboarding_controller.dart';
+import 'package:easyriz/features/frontpersonalization/controllers/address_controller.dart';
 import 'package:easyriz/features/frontshop/controllers/brand_controller.dart';
+import 'package:easyriz/features/frontshop/controllers/checkout_controller.dart';
 import 'package:easyriz/features/frontshop/controllers/variation_controller.dart';
 import 'package:easyriz/features/personalization/controllers/profiles/profile_controller.dart';
 import 'package:easyriz/features/personalization/controllers/settings/setting_controller.dart';
@@ -61,6 +63,8 @@ void _initUtils() async {
   ..registerLazySingleton(() => NetworkManager())
   ..registerLazySingleton(() => ProfilesController())
   ..registerLazySingleton(() => OnboardingController())
+  ..registerLazySingleton(() => AddressController())
+  ..registerLazySingleton(() => CheckoutController())
   ..registerLazySingleton(() => VariationController())
   ..registerLazySingleton(() => SettingsController());
 }

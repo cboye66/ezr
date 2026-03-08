@@ -50,7 +50,7 @@ class OrderRows extends DataTableSource {
             view: true,
             edit: false,
             onViewPressed: () => Get.toNamed(BaseRoutes.orderDetails, arguments: order),
-            onDeletePressed: () => controller.confirmDeleteItem(order),
+            //onDeletePressed: () => controller.confirmDeleteItem(order),
           )
         ),
       ]

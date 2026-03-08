@@ -37,6 +37,7 @@ class OrderInfo extends StatelessWidget {
             Row(
               children: [
                 Expanded(
+                    flex: 2,
                     child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -69,8 +70,7 @@ class OrderInfo extends StatelessWidget {
                         //const Text('Status'),
                         Obx(() {
                           if (controller.statusLoader.value)
-                            return const EasyRShimmerEffect(
-                                width: double.infinity, height: 55);
+                            return const EasyRShimmerEffect(width: double.infinity, height: 55);
 
                           return EasyRoundedContainer(
                             padding: const EdgeInsets.symmetric(
@@ -104,17 +104,23 @@ class OrderInfo extends StatelessWidget {
                         })
                       ],
                     )),
-                Expanded(
-                    child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(AppLocalizations.of(context)!.nOrders('orderTotal')),
-                    Text('\$${order.totalAmount.toStringAsFixed(2)}',
-                        style: Theme.of(context).textTheme.bodyLarge),
-                  ],
-                ))
+                // Expanded(
+                //   child: Column(
+                //     crossAxisAlignment: CrossAxisAlignment.start,
+                //     children: [
+                //       Text(AppLocalizations.of(context)!.nOrders('orderTotal')),
+                //       Text('\$${order.totalAmount.toStringAsFixed(2)}',
+                //         style: Theme.of(context).textTheme.bodyLarge),
+                //     ],
+                //   )
+                // )
               ],
-            )
+            ),
+            const SizedBox(
+              height: EasyRSizes.spaceBtwItems,
+            ),
+            Text('${AppLocalizations.of(context)!.nOrders('orderTotal')} \n \$${order.totalAmount.toStringAsFixed(2)}',
+                        style: Theme.of(context).textTheme.bodyLarge),
           ],
         ));
   }

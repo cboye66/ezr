@@ -3,6 +3,7 @@ import 'package:easyriz/data/repositories/product/product_repository.dart';
 import 'package:easyriz/features/shop/models/brands/brand_model.dart';
 import 'package:easyriz/features/shop/models/products/product_model.dart';
 import 'package:easyriz/l10n/app_localizations.dart';
+import 'package:easyriz/utils/logging/logger.dart';
 import 'package:easyriz/utils/popups/loaders.dart';
 import 'package:get/get.dart';
 
@@ -32,6 +33,7 @@ class FrontBrandController extends GetxController {
       featuredBrands.assignAll(allBrands.where((brand) => brand.isFeatured).take(4).toList());
 
     } catch (e) {
+      EasyRLoggerHelper.error(e.toString());
       EasyRLoaders.errorSnackBar(title: AppLocalizations.of(Get.context!)!.error, message: AppLocalizations.of(Get.context!)!.fetchDataError);
     } finally {
       isLoading.value = false;
@@ -44,6 +46,7 @@ class FrontBrandController extends GetxController {
       final brands = await _brandRepository.getBrandsForCategory(categoryId);
       return brands;
     } catch (e) {
+      EasyRLoggerHelper.error(e.toString());
       EasyRLoaders.errorSnackBar(title: AppLocalizations.of(Get.context!)!.error, message: AppLocalizations.of(Get.context!)!.fetchDataError);
       return [];
     }
@@ -55,6 +58,7 @@ class FrontBrandController extends GetxController {
       final products = await ProductRepository.instance.getProductsForBrand(brandName: brandName, limit: limit);
       return products;
     } catch (e) {
+      EasyRLoggerHelper.error(e.toString());
       EasyRLoaders.errorSnackBar(title: AppLocalizations.of(Get.context!)!.error, message: AppLocalizations.of(Get.context!)!.fetchDataError);
       return [];
     }
