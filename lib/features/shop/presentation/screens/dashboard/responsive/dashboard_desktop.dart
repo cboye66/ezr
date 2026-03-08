@@ -27,9 +27,9 @@ class DashboardDesktopScreen extends StatelessWidget {
               // const Row(
               //   //crossAxisAlignment: CrossAxisAlignment.start,
               //   children: [
-              //     Expanded(child: EasyRCard(title: 'Sales Total', subTitle: '\$366.3', stats: '12.5',)),
+              //     Expanded(child: EasyRCard(title: 'Sales Total', subTitle: 'FCFA 366.3', stats: '12.5',)),
               //     SizedBox(width: EasyRSizes.spaceBtwItems),
-              //     Expanded(child: EasyRCard(title: 'Average Sales', subTitle: '\$366.3', stats: '12.5',)),
+              //     Expanded(child: EasyRCard(title: 'Average Sales', subTitle: 'FCFA 366.3', stats: '12.5',)),
               //     SizedBox(width: EasyRSizes.spaceBtwItems),
               //     Expanded(child: EasyRCard(title: 'Total orders', subTitle: '452', stats: '32',)),
               //     SizedBox(width: EasyRSizes.spaceBtwItems),
@@ -51,9 +51,9 @@ class DashboardDesktopScreen extends StatelessWidget {
                         const Row(
                           //crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Expanded(child: EasyRCard(title: 'Sales Total', subTitle: '\$366.3', stats: '12.5',)),
+                            Expanded(child: EasyRCard(title: 'Sales Total', subTitle: 'FCFA 366.3', stats: '12.5',)),
                             SizedBox(width: EasyRSizes.spaceBtwItems),
-                            Expanded(child: EasyRCard(title: 'Average Sales', subTitle: '\$366.3', stats: '12.5',)),
+                            Expanded(child: EasyRCard(title: 'Average Sales', subTitle: 'FCFA 366.3', stats: '12.5',)),
 
                           ],
                         ),

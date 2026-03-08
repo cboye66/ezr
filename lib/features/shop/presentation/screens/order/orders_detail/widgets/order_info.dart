@@ -109,7 +109,7 @@ class OrderInfo extends StatelessWidget {
                 //     crossAxisAlignment: CrossAxisAlignment.start,
                 //     children: [
                 //       Text(AppLocalizations.of(context)!.nOrders('orderTotal')),
-                //       Text('\$${order.totalAmount.toStringAsFixed(2)}',
+                //       Text('FCFA ${order.totalAmount.toStringAsFixed(0)}',
                 //         style: Theme.of(context).textTheme.bodyLarge),
                 //     ],
                 //   )
@@ -119,7 +119,7 @@ class OrderInfo extends StatelessWidget {
             const SizedBox(
               height: EasyRSizes.spaceBtwItems,
             ),
-            Text('${AppLocalizations.of(context)!.nOrders('orderTotal')} \n \$${order.totalAmount.toStringAsFixed(2)}',
+            Text('${AppLocalizations.of(context)!.nOrders('orderTotal')} \n FCFA ${order.totalAmount.toStringAsFixed(0)}',
                         style: Theme.of(context).textTheme.bodyLarge),
           ],
         ));

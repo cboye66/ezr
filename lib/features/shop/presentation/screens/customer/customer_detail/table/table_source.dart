@@ -37,7 +37,7 @@ class CustomerOrderRows extends DataTableSource {
             )
           )
         ),
-        DataCell(Text('\$$totalAmount')),
+        DataCell(Text('FCFA $totalAmount')),
       ],
     );
   }

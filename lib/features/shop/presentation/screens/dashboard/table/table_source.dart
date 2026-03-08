@@ -33,7 +33,7 @@ class OrderRows extends DataTableSource {
             )
           )
         ),
-        DataCell(Text('\$${order.totalAmount.toStringAsFixed(2)}'))
+        DataCell(Text('FCFA ${order.totalAmount.toStringAsFixed(0)}'))
       ]
     );
   }

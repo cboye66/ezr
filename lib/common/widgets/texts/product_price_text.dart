@@ -2,7 +2,7 @@ import 'package:easyriz/utils/constants/sizes.dart';
 import 'package:flutter/material.dart';
 
 class EasyRProductPriceText extends StatelessWidget {
-  const EasyRProductPriceText({super.key, this.currencySign = '\$', required this.price, this.maxLines = 1, this.isLarge = false, this.lineThrough = false});
+  const EasyRProductPriceText({super.key, this.currencySign = 'FCFA ', required this.price, this.maxLines = 1, this.isLarge = false, this.lineThrough = false});
 
   final String currencySign;
   final String price;
