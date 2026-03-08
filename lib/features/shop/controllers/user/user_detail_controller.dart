@@ -2,6 +2,7 @@ import 'package:easyriz/data/repositories/user/address_repository.dart';
 import 'package:easyriz/data/repositories/user/user_repository.dart';
 import 'package:easyriz/features/shop/models/orders/order_model.dart';
 import 'package:easyriz/features/shop/models/users/user_model.dart';
+import 'package:easyriz/utils/logging/logger.dart';
 import 'package:easyriz/utils/popups/loaders.dart';
 import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
@@ -41,6 +42,7 @@ class CustomerDetailController extends GetxController {
       selectedRows.assignAll(List.generate(customer.value.orders != null ? customer.value.orders!.length : 0, (index) => false));
 
     } catch (e) {
+      EasyRLoggerHelper.error(e.toString());
       EasyRLoaders.errorSnackBar(title: 'Ooops', message: 'Fetching customer orders failed');
     } finally {
       ordersLoading.value = false;
@@ -52,10 +54,11 @@ class CustomerDetailController extends GetxController {
       addressesLoading.value = true;
 
       if(customer.value.id != null && customer.value.id!.isNotEmpty) {
-        customer.value.addresses = await addressRepository.fetchUserAddresses(customer.value.id!);
+        customer.value.addresses = await addressRepository.fetchCustomerAddresses(customer.value.id!);
       }
 
     } catch(e) {
+      EasyRLoggerHelper.error(e.toString());
       EasyRLoaders.errorSnackBar(title: 'Oooops', message: e.toString());
     } finally {
       addressesLoading.value = false;

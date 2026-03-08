@@ -203,7 +203,7 @@ class EasyRHelperFunctions {
       final item = AddressModel(
         city: city[rng.nextInt(city.length)],
         name: 'PRN Order',
-        userId: rng.nextInt(100),
+        userId: rng.nextInt(100).toString(),
         phoneNumber: '+237 ${rng.nextInt(10000005) + 7234567891}', 
         street: 'Ste Idmwn', 
         state: '', 

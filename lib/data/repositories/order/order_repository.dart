@@ -1,6 +1,5 @@
 import 'package:easyriz/features/shop/models/orders/order_model.dart';
-  import 'package:easyriz/init_dependencies.dart';
-import 'package:easyriz/utils/helpers/helper_functions.dart';
+import 'package:easyriz/init_dependencies.dart';
 import 'package:get/get.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
@@ -9,6 +8,23 @@ class OrderRepository extends GetxController{
   static OrderRepository get instance => Get.find();
 
   final SupabaseClient supabaseClient = sl();
+
+  Future<List<OrderModel>> fetchUserOrders() async {
+    try {
+      
+      List<OrderModel> allOrders = [];
+      final User? user = supabaseClient.auth.currentUser;
+      final response = supabaseClient.from('orders').select('*').eq('userId', user!.id).order('id', ascending: true).asStream();
+
+      await for (final orders in response) {
+        orders.forEach((order) => allOrders.add(OrderModel.fromSnapshot(order)));
+      }
+      return allOrders;
+      //return EasyRHelperFunctions.generateOrders(36);   
+    } catch (e) {
+      throw Exception('Error fetching orders: $e');
+    }
+  }
 
   Future<List<OrderModel>> getAllOrders() async {
     try {
@@ -19,8 +35,8 @@ class OrderRepository extends GetxController{
       await for (final orders in response) {
         orders.forEach((order) => allOrders.add(OrderModel.fromSnapshot(order)));
       }
-      //return allOrders;
-      return EasyRHelperFunctions.generateOrders(36);   
+      return allOrders;
+      //return EasyRHelperFunctions.generateOrders(36);   
     } catch (e) {
       throw Exception('Error fetching orders: $e');
     }

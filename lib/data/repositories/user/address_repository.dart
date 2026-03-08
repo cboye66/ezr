@@ -1,6 +1,5 @@
 import 'package:easyriz/features/shop/models/orders/address_model.dart';
 import 'package:easyriz/init_dependencies.dart';
-import 'package:easyriz/utils/helpers/helper_functions.dart';
 import 'package:get/get.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
@@ -9,27 +8,43 @@ class AddressRepository extends GetxController {
   
   final SupabaseClient supabaseClient = sl();
 
-  Future<List<AddressModel>> fetchUserAddresses(String userId) async {
+  Future<List<AddressModel>> fetchUserAddresses() async {
     try {
-      return EasyRHelperFunctions.generateAddresses(2); 
-      // List<AddressModel> allAddresses = [];
-      // final response = supabaseClient.from('addresses').select('*').eq('userId', userId).order('id', ascending: true).asStream();
+      //return EasyRHelperFunctions.generateAddresses(2);
+      final User? user = supabaseClient.auth.currentUser; 
+      List<AddressModel> allAddresses = [];
+      final response = supabaseClient.from('addresses').select('*').eq('userId', user!.id).order('id', ascending: true).asStream();
 
-      // await for (final addresses in response) {
-      //   addresses.forEach((address) => allAddresses.add(AddressModel.fromSnapshot(address)));
-      // }
+      await for (final addresses in response) {
+        addresses.forEach((address) => allAddresses.add(AddressModel.fromSnapshot(address)));
+      }
 
-      // return allAddresses;            
+      return allAddresses;            
     } catch (e) {
       throw 'Repository Error: Fetching User addresses failed ${e.toString()}';
     }
   }
 
+
+  Future<List<AddressModel>> fetchCustomerAddresses(String id) async {
+    try {
+      List<AddressModel> allAddresses = [];
+      final response = supabaseClient.from('addresses').select('*').eq('userId', id).order('id', ascending: true).asStream();
+
+      await for (final addresses in response) {
+        addresses.forEach((address) => allAddresses.add(AddressModel.fromSnapshot(address)));
+      }
+      return allAddresses;            
+    } catch (e) {
+      throw 'Repository Error: Fetching User addresses failed ${e.toString()}';
+    }
+  }  
+
   Future<void> updateSelectedField(String addressId, bool selected ) async {
     try {
+    final User? user = supabaseClient.auth.currentUser;
+    supabaseClient.from('addresses').update({'selectedAddress': selected}).eq('userId', user!.id).eq('id', addressId);
 
-    supabaseClient.from('addresses').update({'selectedAddress': selected}).eq('id', addressId);
-           
     } catch (e) {
       throw 'Repository Error: Updating selected address failed ${e.toString()}';
     }    

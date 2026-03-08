@@ -1,3 +1,6 @@
+import 'package:easyriz/features/frontshop/controllers/cart_controller.dart';
+import 'package:easyriz/utils/helpers/helper_functions.dart';
+import 'package:easyriz/utils/helpers/pricing_calculator.dart';
 import 'package:flutter/material.dart';
 import 'package:easyriz/l10n/app_localizations.dart';
 
@@ -8,6 +11,11 @@ class EasyRBillingAmountSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final cartController = CartController.instance;
+    final subtotal = cartController.totalCartPrice.value;
+    final taxOnItems = double.parse(EasyRPricingCalculator.calculateTax(subtotal, 'Any'));
+    final deliveryCost = double.parse(EasyRPricingCalculator.calculateShippingCost(subtotal, 'Any'));
+    final totalCost = EasyRPricingCalculator.calculateTotalPrice(subtotal, 'Any');
     return Column(
       children: [
         // Total price
@@ -19,7 +27,7 @@ class EasyRBillingAmountSection extends StatelessWidget {
               style: Theme.of(context).textTheme.bodyMedium,
             ),
             Text(
-              '\$256',
+              '\$$subtotal',
               style: Theme.of(context).textTheme.bodyMedium,
             ),
           ],
@@ -37,7 +45,7 @@ class EasyRBillingAmountSection extends StatelessWidget {
               style: Theme.of(context).textTheme.bodyMedium,
             ),
             Text(
-              '\$6.0',
+              '\$${deliveryCost.toStringAsFixed(2)}',
               style: Theme.of(context).textTheme.labelLarge,
             ),
           ],
@@ -55,7 +63,7 @@ class EasyRBillingAmountSection extends StatelessWidget {
               style: Theme.of(context).textTheme.bodyMedium,
             ),
             Text(
-              '\$6.0',
+              '\$${taxOnItems.toStringAsFixed(2)}',
               style: Theme.of(context).textTheme.labelLarge,
             ),
           ],
@@ -73,7 +81,7 @@ class EasyRBillingAmountSection extends StatelessWidget {
               style: Theme.of(context).textTheme.bodyMedium,
             ),
             Text(
-              '\$6.0',
+              '\$$totalCost',
               style: Theme.of(context).textTheme.titleMedium,
             ),
           ],

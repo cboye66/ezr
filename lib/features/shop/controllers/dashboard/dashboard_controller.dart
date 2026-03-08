@@ -289,7 +289,7 @@ class DashboardController extends GetxController {
       final DateTime orderWeekStart = DateTime(DateTime.now().year, DateTime.now().month, DateTime.now().day - 6, 0, 0, 0, 0, 0);
       
       if(orderWeekStart.isBefore(DateTime.now()) && orderWeekStart.isAfter(DateTime.now().subtract(const Duration(days: 7)))) {
-        int dayIndex = (order.orderDate.weekday - 1) % 7; // Monday = 0, Sunday = 6
+        int dayIndex = (order.orderDate!.weekday - 1) % 7; // Monday = 0, Sunday = 6
         
         dayIndex = dayIndex < 0 ? 0 : dayIndex;
 

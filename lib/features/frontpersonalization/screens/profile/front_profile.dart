@@ -1,12 +1,10 @@
 import 'package:easyriz/common/widgets/appbar/appbar.dart';
 import 'package:easyriz/common/widgets/images/t_circular_image.dart';
 import 'package:easyriz/common/widgets/texts/area_section_heading.dart';
-import 'package:easyriz/common/widgets/texts/section_heading.dart';
 import 'package:easyriz/features/frontpersonalization/screens/profile/widgets/profile_menu.dart';
 import 'package:easyriz/utils/constants/image_strings.dart';
 import 'package:easyriz/utils/constants/sizes.dart';
 import 'package:flutter/material.dart';
-import 'package:iconsax/iconsax.dart';
 
 class FrontProfileScreen extends StatelessWidget {
   const FrontProfileScreen({super.key});

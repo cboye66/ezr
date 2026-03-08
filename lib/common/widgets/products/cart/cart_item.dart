@@ -3,7 +3,7 @@ import 'package:easyriz/utils/constants/enums.dart';
 import 'package:flutter/material.dart';
 
 import '../../../../utils/constants/colors.dart';
-import '../../../../utils/constants/image_strings.dart';
+
 import '../../../../utils/constants/sizes.dart';
 import '../../../../utils/helpers/helper_functions.dart' show EasyRHelperFunctions;
 import '../../images/t_rounded_image.dart';

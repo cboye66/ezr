@@ -1,8 +1,8 @@
 import 'package:easyriz/utils/formatters/formatter.dart';
 
 class AddressModel {
-  final String? id;
-  final userId;
+  String? id;
+  final String userId;
   final String? name;
   final String phoneNumber;
   final String street;
@@ -34,10 +34,10 @@ class AddressModel {
       'name': name,
       'userId': userId,
       'phoneNumber': phoneNumber,
-      'street': street,
+      'street': street ?? 'N/A',
       'city': city,
       'state': state,
-      'zipCode': postalCode,
+      'postalCode': postalCode ?? 'N/A',
       'country': country,
       'createdAt': createdAt?.toIso8601String(),
     };
@@ -51,10 +51,10 @@ class AddressModel {
       'name': name,
       'userId': userId,
       'phoneNumber': phoneNumber,
-      'street': street,
+      'street': street ?? 'N/A',
       'city': city,
       'state': state,
-      'zipCode': postalCode,
+      'postalCode': postalCode ?? 'N/A',
       'country': country,
       'createdAt': createdAt?.toIso8601String(),
     };
@@ -66,12 +66,12 @@ class AddressModel {
       name: data['name'], 
       userId: data['userId'].toString(), 
       phoneNumber: data['phoneNumber'], 
-      street: data['street'], 
+      street: data['street'] ?? '', 
       city: data['city'], 
       state: data['state'], 
-      postalCode: data['postalCode'], 
+      postalCode: data['postalCode'] ?? '', 
       country: data['country'],
-      selectedAddress: data['selectedAddress'],
+      selectedAddress: data['selectedAddress'] ?? false,
       createdAt: data['createdAt'] != null ? DateTime.parse(data['createdAt']) : null,
     );
   }

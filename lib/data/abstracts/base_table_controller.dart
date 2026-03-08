@@ -1,6 +1,7 @@
 import 'package:easyriz/l10n/app_localizations.dart';
 import 'package:easyriz/utils/constants/colors.dart';
 import 'package:easyriz/utils/constants/sizes.dart';
+import 'package:easyriz/utils/logging/logger.dart';
 import 'package:easyriz/utils/popups/full_screen_loader.dart';
 import 'package:easyriz/utils/popups/loaders.dart';
 import 'package:flutter/material.dart';
@@ -48,7 +49,7 @@ abstract class EasyRBaseController<T> extends GetxController {
         isLoading.value = false;
       }
     } catch (e) {
-      print(e.toString());
+      EasyRLoggerHelper.error(e.toString());
       EasyRLoaders.errorSnackBar(title: AppLocalizations.of(Get.context!)!.error, message: AppLocalizations.of(Get.context!)!.fetchDataError);
     } 
   }
@@ -136,6 +137,7 @@ abstract class EasyRBaseController<T> extends GetxController {
       EasyRFullScreenLoader.stopLoading();
       EasyRLoaders.successSnackBar(title: AppLocalizations.of(Get.context!)!.itemDeleted, message: AppLocalizations.of(Get.context!)!.deleteSuccess);
     } catch (e) {
+      EasyRLoggerHelper.error(e.toString());
       EasyRFullScreenLoader.stopLoading();
       EasyRLoaders.errorSnackBar(title: AppLocalizations.of(Get.context!)!.error, message: AppLocalizations.of(Get.context!)!.deleteItemError);
     } 

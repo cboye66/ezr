@@ -24,6 +24,7 @@ class CustomerInfo extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
+        /*
         EasyRoundedContainer(
           width: double.infinity,
           child: Column(
@@ -37,29 +38,29 @@ class CustomerInfo extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   const EasyRoundedImage(
-                      imageType: ImageType.asset, //see 31:16
-                      image: EasyRImages.user //see 31:15
+                      imageType: ImageType.asset,
+                      image: EasyRImages.user
                       ),
                   const SizedBox(width: EasyRSizes.xs),
                   Expanded(
                     child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text('Customer Noma',
+                          Text(order.deliveryAddress!.name ?? '',
                               style: Theme.of(context).textTheme.titleLarge,
                               overflow: TextOverflow.ellipsis,
                               maxLines: 1),
-                          //const Text('customer.noma@easyriz.com', overflow: TextOverflow.ellipsis, maxLines: 1),
                         ]),
                   )
                 ],
               ),
-              const Text('customer.noma@easyriz.com',
+              Text(order.deliveryAddress!.phoneNumber,
                   overflow: TextOverflow.ellipsis, maxLines: 1),
             ],
           ),
         ),
-        const SizedBox(height: EasyRSizes.spaceBtwSections * 0.7),
+        const SizedBox(height: EasyRSizes.spaceBtwSections * 0.7), 
+        */
         SizedBox(
           width: double.infinity,
           child: EasyRoundedContainer(
@@ -70,10 +71,15 @@ class CustomerInfo extends StatelessWidget {
                 Text('Contact Details',
                     style: Theme.of(context).textTheme.headlineMedium),
                 const SizedBox(height: EasyRSizes.spaceBtwSections),
-                Text('customer.noma@easyriz.com',
+                Text(order.deliveryAddress!.name ?? '',
+                              style: Theme.of(context).textTheme.titleLarge,
+                              overflow: TextOverflow.ellipsis,
+                              maxLines: 1),                
+                const SizedBox(height: EasyRSizes.spaceBtwSections),
+                Text('Email: <>',
                     style: Theme.of(context).textTheme.titleSmall),
                 const SizedBox(height: EasyRSizes.spaceBtwItems),
-                Text('(+237) * **** ****',
+                Text(order.deliveryAddress!.phoneNumber,
                     style: Theme.of(context).textTheme.titleSmall),
               ],
             ),
@@ -90,10 +96,10 @@ class CustomerInfo extends StatelessWidget {
                 Text('Shipping Address',
                     style: Theme.of(context).textTheme.headlineMedium),
                 const SizedBox(height: EasyRSizes.spaceBtwSections),
-                Text('EasyRiz Street 28',
+                Text(order.deliveryAddress != null ? order.deliveryAddress!.street : '',
                     style: Theme.of(context).textTheme.titleSmall),
                 const SizedBox(height: EasyRSizes.spaceBtwItems),
-                Text('02413 Molyko, Buea',
+                Text(order.deliveryAddress != null ? "${order.deliveryAddress!.postalCode} ${order.deliveryAddress!.city} ${order.deliveryAddress!.state} ${order.deliveryAddress!.country}" : '',
                     style: Theme.of(context).textTheme.titleSmall),
               ],
             ),
@@ -106,16 +112,27 @@ class CustomerInfo extends StatelessWidget {
             padding: const EdgeInsets.all(EasyRSizes.defaultSpace),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text('Billing Address',
-                    style: Theme.of(context).textTheme.headlineMedium),
-                const SizedBox(height: EasyRSizes.spaceBtwSections),
-                Text('EasyRiz Street 28',
-                    style: Theme.of(context).textTheme.titleSmall),
-                const SizedBox(height: EasyRSizes.spaceBtwItems),
-                Text('02413 Molyko, Buea',
-                    style: Theme.of(context).textTheme.titleSmall),
-              ],
+              children: 
+                [
+                  Text('Billing Address',
+                      style: Theme.of(context).textTheme.headlineMedium),
+                  const SizedBox(height: EasyRSizes.spaceBtwSections),
+                  if (order.billingAddressSameAsShipping)
+                    Text(order.deliveryAddress != null ? order.deliveryAddress!.street : '',
+                      style: Theme.of(context).textTheme.titleSmall),
+                  const SizedBox(height: EasyRSizes.spaceBtwItems),
+                  if (order.billingAddressSameAsShipping)
+                    Text( order.deliveryAddress != null ? "${order.deliveryAddress!.postalCode} ${order.deliveryAddress!.city} ${order.deliveryAddress!.state} ${order.deliveryAddress!.country}" : '',
+                      style: Theme.of(context).textTheme.titleSmall),
+
+                  if (!order.billingAddressSameAsShipping)
+                    Text(order.billingAddress != null ? order.billingAddress!.street : '',
+                      style: Theme.of(context).textTheme.titleSmall),
+                  const SizedBox(height: EasyRSizes.spaceBtwItems),
+                  if (!order.billingAddressSameAsShipping)
+                    Text( order.billingAddress != null ? "${order.billingAddress!.postalCode} ${order.billingAddress!.city} ${order.billingAddress!.state} ${order.billingAddress!.country}" : '',
+                      style: Theme.of(context).textTheme.titleSmall),
+                ],
             ),
           ),
         )

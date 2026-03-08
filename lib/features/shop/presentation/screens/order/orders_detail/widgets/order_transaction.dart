@@ -33,7 +33,7 @@ class OrderTransaction extends StatelessWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text('Payment via ${order.paymentMethod!.capitalize}', style: Theme.of(context).textTheme.titleLarge),
-                          Text('${order.paymentMethod?.capitalize} fee \$2.00', style: Theme.of(context).textTheme.labelMedium),
+                          Text('${order.paymentMethod?.capitalize} fee \$0.00', style: Theme.of(context).textTheme.labelMedium),
                         ]
                       ),
                     )
@@ -55,7 +55,7 @@ class OrderTransaction extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.end,
                   children: [
                     Text('Amount', style: Theme.of(context).textTheme.labelMedium),
-                    Text('\$${order.totalAmount.toStringAsFixed(2)}', style: Theme.of(context).textTheme.bodyLarge),
+                    Text('\$${order.totalAmount.toStringAsFixed(0)}', style: Theme.of(context).textTheme.bodyLarge),
                   ],
                 ),
               ),
