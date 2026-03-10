@@ -20,3 +20,5 @@ samples, guidance on mobile development, and a full API reference.
 
 ## Run on Web
  - flutter run -d chrome
+
+## https://www.privacypolicygenerator.info

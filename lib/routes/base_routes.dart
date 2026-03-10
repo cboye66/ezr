@@ -3,6 +3,7 @@ class BaseRoutes {
   static const home   = '/';  
   // Boundary pages
   static const login  = '/login';
+  static const policy  = '/policy';
   static const logout = '/logout';
   static const signUp = '/sign-up';
   static const signIn = '/sign-in';

@@ -5,6 +5,8 @@ import 'package:easyriz/features/auth/presentation/pages/login/responsive/login_
 import 'package:easyriz/features/auth/presentation/pages/login/responsive/login_mobile.dart';
 import 'package:easyriz/features/auth/presentation/pages/login/responsive/signup_desktop_tablet.dart';
 import 'package:easyriz/features/auth/presentation/pages/login/responsive/signup_mobile.dart';
+import 'package:easyriz/features/auth/presentation/pages/login/responsive/user_policy_desktop_tablet.dart';
+import 'package:easyriz/features/auth/presentation/pages/login/responsive/user_policy_mobile.dart';
 
 import 'package:flutter/material.dart';
 
@@ -38,6 +40,17 @@ class EmailVerifyScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return const EResponsiveTemplate(
       useLayout: false, desktop: EmailVerifyDesktopTablet(), mobile: EmailVerifyMobile(),
+    );
+  }  
+}
+
+class UserPolicyScreen extends StatelessWidget {
+  const UserPolicyScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return const EResponsiveTemplate2(
+      useLayout: false, desktop: UserPolicyDesktopTablet(), mobile: UserPolicyMobile(),
     );
   }  
 }

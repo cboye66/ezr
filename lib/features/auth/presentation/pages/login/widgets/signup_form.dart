@@ -28,12 +28,14 @@ class _EasyRSignUpFormState extends State<EasyRSignUpForm> {
   final usernameController = TextEditingController();
   final emailController = TextEditingController();
   final passwordController = TextEditingController();
+  final policyController = TextEditingController();
 
   @override
   void dispose() {
     emailController.dispose();
     passwordController.dispose();
     usernameController.dispose();
+    policyController.dispose();
     super.dispose();
   }
 
@@ -62,21 +64,46 @@ class _EasyRSignUpFormState extends State<EasyRSignUpForm> {
               child: Column(
                 children: [
                   const SizedBox(height: EasyRSizes.spaceBtwSections / 2),
-                  AuthField(prefixIcon: const Icon(Iconsax.user_octagon), labelText: EasyRTexts.username, controller: usernameController),
+                  AuthField(prefixIcon: const Icon(Iconsax.user_octagon), labelText: EasyRTexts.username, controller: usernameController, hintText: EasyRTexts.username),
                   const SizedBox(height: EasyRSizes.spaceBtwInputFields),
-                  AuthField(prefixIcon: const Icon(Iconsax.message_square), labelText: EasyRTexts.email, controller: emailController),
+                  AuthField(prefixIcon: const Icon(Iconsax.message_square), labelText: EasyRTexts.email, controller: emailController, hintText: EasyRTexts.email),
 
                   const SizedBox(height: EasyRSizes.spaceBtwInputFields),
-                  AuthField(prefixIcon: const Icon(Iconsax.security), labelText: EasyRTexts.password, controller: passwordController, isObscureText: true),
+                  AuthField(prefixIcon: const Icon(Iconsax.security), labelText: EasyRTexts.password, controller: passwordController, isObscureText: true, hintText: EasyRTexts.password),
 
+                  const SizedBox(height: EasyRSizes.spaceBtwInputFields),
+                  CheckboxField(
+                    title: GestureDetector(
+                      onTap: () {
+                        gt.Get.toNamed(BaseRoutes.policy);
+                      },                      
+                      child: RichText(
+                        text: TextSpan(
+                          text: "Confirm that you have read and accept our ",
+                          style: Theme.of(context).textTheme.titleMedium,
+                          children: [
+                            TextSpan(
+                              text: "Privacy policy.",
+                              style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                                color: EasyRColors.primary,
+                                fontWeight: FontWeight.bold,
+                              ),
+                            )
+                          ]
+                        ),
+                      ),
+                    ),
+                    validator: (value) => value == true ? null : "Please read and accept the privacy policy",
+                  ),
+ 
                   const SizedBox(height: EasyRSizes.spaceBtwSections),
 
                   AuthButton(
                     buttonText: EasyRTexts.signUp,
                     onPressed: () {
-                      debugPrint('SignIn button pressed');
+                      //debugPrint('SignIn button pressed');
                       if (formKey.currentState!.validate()) {
-                        debugPrint('Validate is true');
+                        //debugPrint('Validate is true');
                         context.read<AuthBloc>().add(
                           AuthSignUp(
                             email: emailController.text.trim().toLowerCase(),
