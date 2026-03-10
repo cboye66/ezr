@@ -101,9 +101,9 @@ class _EasyRLoginFormState extends State<EasyRLoginForm> {
                   AuthButton(
                     buttonText: EasyRTexts.signIn,
                     onPressed: () {
-                      debugPrint('SignIn button pressed');
+                      //debugPrint('SignIn button pressed');
                       if (formKey.currentState!.validate()) {
-                        debugPrint('Validate is true');
+                        //debugPrint('Validate is true');
                         context.read<AuthBloc>().add(
                               AuthSignIn(
                                 email:

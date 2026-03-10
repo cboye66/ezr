@@ -87,9 +87,9 @@ class EasyResponsiveTemplate extends StatelessWidget {
       listener: (context, state) {
         if (state is AuthSuccess) {
          // Handle authentication state changes if needed
-         debugPrint("authenticated");
+         //debugPrint("authenticated");
         } else {
-          debugPrint("not authenticated");
+          //debugPrint("not authenticated");
           Get.offAllNamed(BaseRoutes.login);
         }
       },

@@ -1,3 +1,4 @@
+import 'package:easyriz/features/auth/presentation/pages/login/widgets/policy_content.dart';
 import 'package:easyriz/utils/constants/image_strings.dart';
 import 'package:easyriz/utils/constants/sizes.dart';
 import 'package:easyriz/utils/device/device_utility.dart';
@@ -23,7 +24,6 @@ class EasyRLoginHeader extends StatelessWidget {
           Text(title, style: Theme.of(context).textTheme.headlineMedium),
           const SizedBox(height: EasyRSizes.sm),
           Text(subTitle, style: Theme.of(context).textTheme.bodyMedium),
-    
         ],
       ),
     );
