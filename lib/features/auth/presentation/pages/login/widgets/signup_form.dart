@@ -64,12 +64,12 @@ class _EasyRSignUpFormState extends State<EasyRSignUpForm> {
               child: Column(
                 children: [
                   const SizedBox(height: EasyRSizes.spaceBtwSections / 2),
-                  AuthField(prefixIcon: const Icon(Iconsax.user_octagon), labelText: EasyRTexts.username, controller: usernameController),
+                  AuthField(prefixIcon: const Icon(Iconsax.user_octagon), labelText: EasyRTexts.username, controller: usernameController, hintText: EasyRTexts.username),
                   const SizedBox(height: EasyRSizes.spaceBtwInputFields),
-                  AuthField(prefixIcon: const Icon(Iconsax.message_square), labelText: EasyRTexts.email, controller: emailController),
+                  AuthField(prefixIcon: const Icon(Iconsax.message_square), labelText: EasyRTexts.email, controller: emailController, hintText: EasyRTexts.email),
 
                   const SizedBox(height: EasyRSizes.spaceBtwInputFields),
-                  AuthField(prefixIcon: const Icon(Iconsax.security), labelText: EasyRTexts.password, controller: passwordController, isObscureText: true),
+                  AuthField(prefixIcon: const Icon(Iconsax.security), labelText: EasyRTexts.password, controller: passwordController, isObscureText: true, hintText: EasyRTexts.password),
 
                   const SizedBox(height: EasyRSizes.spaceBtwInputFields),
                   CheckboxField(

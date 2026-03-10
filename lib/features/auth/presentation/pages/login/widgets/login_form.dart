@@ -66,10 +66,10 @@ class _EasyRLoginFormState extends State<EasyRLoginForm> {
               child: Column(
                 children: [
                   //const SizedBox(height: EasyRSizes.spaceBtwSections),
-                  AuthField(prefixIcon: const Icon(Iconsax.message_square), labelText: EasyRTexts.email, controller: emailController),
+                  AuthField(prefixIcon: const Icon(Iconsax.message_square), labelText: EasyRTexts.email, controller: emailController, hintText: EasyRTexts.email),
 
                   const SizedBox(height: EasyRSizes.spaceBtwInputFields),
-                  AuthField(prefixIcon: const Icon(Iconsax.security), labelText: EasyRTexts.password, controller: passwordController, isObscureText: true),
+                  AuthField(prefixIcon: const Icon(Iconsax.security), labelText: EasyRTexts.password, controller: passwordController, isObscureText: true, hintText: EasyRTexts.password),
 
                   const SizedBox(height: EasyRSizes.spaceBtwInputFields / 2),
                   Row(
