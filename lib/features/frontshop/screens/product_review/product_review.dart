@@ -30,9 +30,9 @@ class EasyRProductReviewScreen extends StatelessWidget {
               const SizedBox(height: EasyRSizes.spaceBtwItems),
               const EasyROverallProductRating(),
 
-              const EasyRatingBarIndicator(rating: 3.5),
+              const EasyRatingBarIndicator(rating: 4.1),
               Text(
-                '12,661',
+                '199',
                 style: Theme.of(context).textTheme.bodySmall,
               ),
               const SizedBox(height: EasyRSizes.spaceBtwSections),

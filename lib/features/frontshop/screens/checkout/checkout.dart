@@ -1,5 +1,7 @@
 import 'package:easyriz/common/widgets/containers/rounded_container.dart';
+import 'package:easyriz/features/frontpersonalization/controllers/address_controller.dart';
 import 'package:easyriz/features/frontshop/controllers/cart_controller.dart';
+import 'package:easyriz/features/frontshop/controllers/checkout_controller.dart';
 import 'package:easyriz/features/frontshop/controllers/order_controller.dart';
 import 'package:easyriz/features/frontshop/screens/checkout/widgets/billing_address_section.dart';
 import 'package:easyriz/features/frontshop/screens/checkout/widgets/billing_amount_section.dart';
@@ -79,9 +81,22 @@ class CheckoutScreen extends StatelessWidget {
           //   title: AppLocalizations.of(context)!.nFrontshop('orderSuccess'),
           //   onPressed: () => Get.to(const HomeScreen()),
           // )),
-          onPressed: subTotal > 0 ? 
-            () => orderController.processOrder(totalAmount) 
-            : () => EasyRLoaders.warningSnackBar(title: 'Empty Cart', message: 'Add items in the cart before proceeding'),
+          onPressed: () {
+            if(subTotal > 0) {
+              if(CheckoutController.instance.selectedPaymentMethod.value.name.isNotEmpty && AddressController.instance.selectedAddress.value.name != '' ) {
+                orderController.processOrder(totalAmount);
+              } else {
+                EasyRLoaders.warningSnackBar(title: 'Incomplete Details', message: 'Update the delivery address and/or payment method.'); 
+              }
+            } else {
+               EasyRLoaders.warningSnackBar(title: 'Empty Cart', message: 'Add items in the cart before proceeding');
+            }
+          },
+
+          // onPressed: subTotal > 0 ? 
+          //     CheckoutController.instance.selectedPaymentMethod.value.name.isNotEmpty && AddressController.instance.selectedAddress.value.name != '' ? 
+          //     () => orderController.processOrder(totalAmount) : () => EasyRLoaders.warningSnackBar(title: 'Incomplete Details', message: 'Update the delivery address and/or payment method.')
+          //   : () => EasyRLoaders.warningSnackBar(title: 'Empty Cart', message: 'Add items in the cart before proceeding'),
           child: Text('${AppLocalizations.of(context)!.nFrontshop('placeOrder')} $totalAmount' ),
         ),
       ),

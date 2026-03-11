@@ -49,7 +49,7 @@ class AddressController extends GetxController {
     }
   }
 
-  void selectAddress(AddressModel address) async {
+  Future<int> selectAddress(AddressModel address) async {
     try {
 
       Get.defaultDialog(
@@ -71,53 +71,59 @@ class AddressController extends GetxController {
       addressRepository.updateSelectedField(selectedAddress.value.id!, true);
 
       Get.back();
-
+      return 0;
     } catch (e) {
       EasyRLoggerHelper.error(e.toString());
-      EasyRLoaders.errorSnackBar(title: AppLocalizations.of(Get.context!)!.error, message: AppLocalizations.of(Get.context!)!.fetchDataError);    
+      EasyRLoaders.errorSnackBar(title: AppLocalizations.of(Get.context!)!.error, message: AppLocalizations.of(Get.context!)!.fetchDataError); 
+      return 1;   
     }
   }
 
   Future<dynamic> selectNewAddressPopup(BuildContext context) {
+    refreshData.toggle();
     return showModalBottomSheet(
+      isScrollControlled: true,
+      useSafeArea: true,
+      showDragHandle: true,
       context: context, 
-      builder: (_) => Container(
-        padding: const EdgeInsets.all(EasyRSizes.lg),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            const EasyRSectionHeading(title: 'Select Address'),
-            FutureBuilder(
-              future: getAllUserAddresses(), 
-              builder: (_, snapshot) {
-                final response = EasyRCloudHelperFunctions.checkMultiRecordState(snapshot: snapshot);
-                if(response != null) return response;
-
-                return ListView.builder(
-                  shrinkWrap: true,
-                  itemCount: snapshot.data!.length,
-                  itemBuilder: (_, index) => EasyRSingleAddress(
-                    address: snapshot.data![index], 
-                    onTap: () async {
-                      selectAddress(snapshot.data![index]);
-                      Get.back();
-                    }
-                  ),
-                );
-              }
-            ),
-            const SizedBox(height: EasyRSizes.defaultSpace * 2),
-            SizedBox(
-              width: double.infinity,
-              child: ElevatedButton(onPressed: () => Get.to(() => const AddNewAddressScreen()), child: const Text('Add new Address'))
-            )
-          ],
+      builder: (_) => SingleChildScrollView(
+        child: Container(
+          padding: const EdgeInsets.all(EasyRSizes.lg),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const EasyRSectionHeading(title: 'Select Address'),
+              FutureBuilder(
+                future: getAllUserAddresses(), 
+                builder: (_, snapshot) {
+                  final response = EasyRCloudHelperFunctions.checkMultiRecordState(snapshot: snapshot);
+                  if(response != null) return response;
+        
+                  return ListView.builder(
+                    shrinkWrap: true,
+                    itemCount: snapshot.data!.length,
+                    itemBuilder: (_, index) => EasyRSingleAddress(
+                      address: snapshot.data![index], 
+                      onTap: () async {
+                        await selectAddress(snapshot.data![index]);
+                        Get.back();
+                      }
+                    ),
+                  );
+                }
+              ),
+              SizedBox(
+                width: double.infinity,
+                child: ElevatedButton(onPressed: () => Get.to(() => const AddNewAddressScreen(popTwice: true)), child: const Text('Add new Address'))
+              )
+            ],
+          ),
         ),
       )
     );
   }
 
-  Future<void> addNewAddresses() async {
+  Future<void> addNewAddresses({bool popTwice = false}) async {
     try {
       EasyRFullScreenLoader.popUpCircular();
 
@@ -146,7 +152,7 @@ class AddressController extends GetxController {
       );
 
       newRecord.id = await addressRepository.addAddress(newRecord);
-      selectAddress(newRecord);
+      await selectAddress(newRecord);
 
       EasyRFullScreenLoader.stopLoading();
 
@@ -158,6 +164,9 @@ class AddressController extends GetxController {
       selectedAddress.value = newRecord;
 
       Navigator.of(Get.context!).pop();
+      if(popTwice) {
+        Navigator.of(Get.context!).pop();
+      }
     
     } catch (e) {
       EasyRLoggerHelper.error(e.toString());

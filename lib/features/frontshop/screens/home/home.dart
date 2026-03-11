@@ -27,64 +27,50 @@ class HomeScreen extends StatelessWidget {
           child: Column(
         children: [
           EasyRPrimaryHeaderContainer(
-              //child: Container(),
-              child: Column(
-            children: [
-              const EasyRHomeAppBar(),
-              const SizedBox(height: EasyRSizes.spaceBtwSections / 2),
-              const EasyRSearchContainer(
-                text: 'Search here ...',
-              ),
-              const SizedBox(height: EasyRSizes.spaceBtwSections),
-              Padding(
-                padding: const EdgeInsetsGeometry.only(
-                    left: EasyRSizes.defaultSpace * 0.7),
-                child: Column(
-                  children: [
-                    EasyRAreaSectionHeading(
-                        title: AppLocalizations.of(context)!
-                            .nFrontshop('popularCategories'),
-                        textColor: EasyRColors.white,
-                        showActionButton: false),
-                    const SizedBox(height: EasyRSizes.spaceBtwItems),
-                    const HomeCategories()
-                  ],
+            child: Column(
+              children: [
+                const EasyRHomeAppBar(),
+                const SizedBox(height: EasyRSizes.spaceBtwSections / 2),
+                const EasyRSearchContainer(
+                  text: 'Search here ...',
                 ),
-              ),
-            ],
-          )),
+                const SizedBox(height: EasyRSizes.spaceBtwSections),
+                Padding(
+                  padding: const EdgeInsetsGeometry.only(
+                      left: EasyRSizes.defaultSpace * 0.7),
+                  child: Column(
+                    children: [
+                      EasyRAreaSectionHeading(
+                          title: AppLocalizations.of(context)!.nFrontshop('popularCategories'),
+                          textColor: EasyRColors.white,
+                          showActionButton: false),
+                      const SizedBox(height: EasyRSizes.spaceBtwItems),
+                      const HomeCategories()
+                    ],
+                  ),
+                ),
+              ],
+            )
+          ),
           Padding(
             padding: const EdgeInsets.all(EasyRSizes.defaultSpace),
             child: Column(children: [
-              const EasyRPromoSlider(
-                  // banners: [
-                  //   EasyRImages.promoBanner1,
-                  //   EasyRImages.promoBanner2,
-                  //   EasyRImages.promoBanner3
-                  // ],
-                  ),
+              const EasyRPromoSlider(),
               const SizedBox(height: EasyRSizes.spaceBtwSections),
               EasyRAreaSectionHeading(
-                title:
-                    AppLocalizations.of(context)!.nFrontshop('popularProducts'),
+                title:AppLocalizations.of(context)!.nFrontshop('popularProducts'),
                 onPressed: () => Get.to(() => AllProductsScreen(
-                      title: AppLocalizations.of(context)!
-                          .nFrontshop('popularProducts'),
-                      query: 'popular',
-                      futureMethod: controller.fetchAllFeaturedProducts(),
-                    )),
+                    title: AppLocalizations.of(context)!.nFrontshop('popularProducts'),
+                    query: 'popular',
+                    futureMethod: controller.fetchAllFeaturedProducts(),
+                  )
+                ),
               ),
               const SizedBox(height: EasyRSizes.spaceBtwItems),
               Obx(() {
-                if (controller.isLoading.value)
-                  return const EasyRVerticalProductShimmer();
+                if (controller.isLoading.value) return const EasyRVerticalProductShimmer();
 
-                if (controller.featuredProducts.isEmpty)
-                  return Center(
-                      child: Text(
-                          AppLocalizations.of(context)!
-                              .nFrontshop('noDataFound'),
-                          style: Theme.of(context).textTheme.bodyMedium));
+                if (controller.featuredProducts.isEmpty) return Center( child: Text( AppLocalizations.of(context)!.nFrontshop('noDataFound'), style: Theme.of(context).textTheme.bodyMedium));
 
                 return EasyRGridLayout(
                     itemCount: controller.featuredProducts.length,
