@@ -1,5 +1,6 @@
 import 'package:easyriz/features/auth/data/models/user_model.dart';
 import 'package:easyriz/utils/exceptions/server_exception.dart';
+import 'package:easyriz/utils/logging/logger.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 abstract interface class AuthRemoteDataSource {
@@ -55,12 +56,14 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
       }
       return UserModel.fromJson(response.user!.toJson());
     } on AuthException catch (e) {
-      
+      EasyRLoggerHelper.error('Repo signup failed: $e.toString()');
       if(e.statusCode == "422") {
         throw const ServerException("This user already exist. Please login.");
       }
+
       throw ServerException(e.message);
     } catch (e) {
+      EasyRLoggerHelper.error('Repo signup failed with : $e.toString()');
       throw ServerException(e.toString());
     }
   }
@@ -85,9 +88,11 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
       if(e.statusCode == "400") {
         rethrow;
       } else {
+        EasyRLoggerHelper.error('Repo signin failed with auth error: $e.toString()');
         throw ServerException(e.message);
       }      
     } catch(e) {
+      EasyRLoggerHelper.error('Repo sign in failed with : $e.toString()');
       throw ServerException(e.toString());
     }
   }
@@ -110,16 +115,19 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
       // );
      
       if(response.user == null) {
+        EasyRLoggerHelper.error('Repo otp verification failed with empty user');
         throw const ServerException("User is empty");
       }
       return UserModel.fromJson(response.user!.toJson());
     } on AuthException catch (e) {
+      EasyRLoggerHelper.error('Repo otp verification failed with auth error: $e.toString()');
       // Also alternative
       // if(e.statusCode == "400") {
       //   throw const ServerException("This user already exist. Please login.");
       // }
       throw ServerException(e.message);      
     } catch(e) {
+      EasyRLoggerHelper.error('Repo otp verification failed with generic error: $e.toString()');
       throw ServerException(e.toString());
     }
   }  
@@ -129,6 +137,7 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
     try {
       supabaseClient.auth.signOut();
     } catch(e) {
+      EasyRLoggerHelper.error('Repo signout failed: $e.toString()');
       throw ServerException(e.toString());
     }
   }
@@ -142,6 +151,7 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
       }
       return null;
     } catch (e) {
+      EasyRLoggerHelper.error('Repo get current user data failed: $e.toString()');
       throw ServerException(e.toString());
     }
   }

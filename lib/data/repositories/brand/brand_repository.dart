@@ -1,6 +1,7 @@
 import 'package:easyriz/features/shop/models/brands/brand_category_model.dart';
 import 'package:easyriz/features/shop/models/brands/brand_model.dart';
 import 'package:easyriz/init_dependencies.dart';
+import 'package:easyriz/utils/logging/logger.dart';
 import 'package:get/get.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
@@ -21,6 +22,7 @@ class BrandRepository extends GetxController{
 
       return allBrands;      
     } catch (e) {
+      EasyRLoggerHelper.error(e.toString());
       throw Exception('Error fetching brands: $e');
     }
   }
@@ -36,6 +38,7 @@ class BrandRepository extends GetxController{
 
       return allBrands;      
     } catch (e) {
+      EasyRLoggerHelper.error(e.toString());
       throw Exception('Error fetching brands: $e');
     }
   }
@@ -60,7 +63,7 @@ class BrandRepository extends GetxController{
 
       return brands;      
     } catch (e) {
-      print(e.toString());
+      EasyRLoggerHelper.error(e.toString());
       throw Exception('Error fetching brand categories: $e');
     }
   }
@@ -76,6 +79,7 @@ class BrandRepository extends GetxController{
 
       return allBrandCategories;      
     } catch (e) {
+      EasyRLoggerHelper.error(e.toString());
       throw Exception('Error fetching brand categories: $e');
     }
   }  
@@ -91,6 +95,7 @@ class BrandRepository extends GetxController{
 
       return allBrandCategories;      
     } catch (e) {
+      EasyRLoggerHelper.error(e.toString());
       throw Exception('Error fetching categories of brand: $e');
     }    
   }
@@ -100,6 +105,7 @@ class BrandRepository extends GetxController{
       await deleteBrandCategories(brandId);
       await supabaseClient.from('brands').delete().eq('id', brandId ?? '').eq('userId', supabaseClient.auth.currentUser!.id);    
     } catch (e) {
+      EasyRLoggerHelper.error(e.toString());
       throw Exception('Error deleting brands: $e');
     }
   }
@@ -108,6 +114,7 @@ class BrandRepository extends GetxController{
     try {
       await supabaseClient.from('brands_categories').delete().eq('id', id ?? '');    
     } catch (e) {
+      EasyRLoggerHelper.error(e.toString());
       throw Exception('Error deleting brand category: $e');
     }
   }
@@ -116,6 +123,7 @@ class BrandRepository extends GetxController{
     try {
       await supabaseClient.from('brands_categories').delete().eq('brandId', brandId ?? '');    
     } catch (e) {
+      EasyRLoggerHelper.error(e.toString());
       throw Exception('Error deleting brand categories: $e');
     }
   }  
@@ -127,7 +135,7 @@ class BrandRepository extends GetxController{
       //get insert id and return
       return (insertedRow.first['id']).toString();
     } catch(error) {
-      //print(error.toString());
+      EasyRLoggerHelper.error(error.toString());
       throw error.toString();
     }
   }
@@ -139,6 +147,7 @@ class BrandRepository extends GetxController{
       //get insert id and return
       return (insertedRow.first['id']).toString();
     } catch(error) {
+      EasyRLoggerHelper.error(error.toString());
       throw error.toString();
     }
   }
@@ -147,6 +156,7 @@ class BrandRepository extends GetxController{
     try {
       await supabaseClient.from('brands').update(brand.toMapWithId()).eq('id', brand.id ?? '');
     } catch(error) {
+      EasyRLoggerHelper.error(error.toString());
       throw error.toString();
     }
   }

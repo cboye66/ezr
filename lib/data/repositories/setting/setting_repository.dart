@@ -1,5 +1,6 @@
 import 'package:easyriz/features/personalization/models/settings/setting_model.dart';
 import 'package:easyriz/init_dependencies.dart';
+import 'package:easyriz/utils/logging/logger.dart';
 import 'package:get/get.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
@@ -28,6 +29,7 @@ class SettingsRepository extends GetxController {
         return SettingsModel(userId: '');
       }
     } catch (e) {
+      EasyRLoggerHelper.error('Repo get settings failed: $e.toString()');
       throw Exception('Error occurred while getting settings. {$e.toString()}');
     }
   }
@@ -36,7 +38,8 @@ class SettingsRepository extends GetxController {
     try {
       await supabaseClient.from('settings').update(setting.toMapWithId()).eq('userId', setting.userId);
     } catch(error) {
-      throw error.toString();
+      EasyRLoggerHelper.error('Repo updating settings failed: $error.toString()');
+      throw Exception(error.toString());
     }
   }
 
@@ -45,6 +48,7 @@ class SettingsRepository extends GetxController {
       final User? user = supabaseClient.auth.currentUser;
       await supabaseClient.from('settings').update(data).eq('userId', user!.id);
     } catch(error) {
+      EasyRLoggerHelper.error('Repo updating settings specific value failed: $error.toString()');
       throw error.toString();
     }    
   }

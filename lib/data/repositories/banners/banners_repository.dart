@@ -1,5 +1,6 @@
 import 'package:easyriz/features/shop/models/banners/banner_model.dart';
 import 'package:easyriz/init_dependencies.dart';
+import 'package:easyriz/utils/logging/logger.dart';
 import 'package:get/get.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
@@ -24,6 +25,7 @@ class BannerRepository extends GetxController {
 
       return allBanners;
     } catch (e) {
+      EasyRLoggerHelper.error(e.toString());
       throw Exception('Error fetching banners: $e');
     }
   }
@@ -45,6 +47,7 @@ class BannerRepository extends GetxController {
 
       return allBanners;
     } catch (e) {
+      EasyRLoggerHelper.error(e.toString());
       throw Exception('Error fetching banners: $e');
     }
   }
@@ -57,6 +60,7 @@ class BannerRepository extends GetxController {
           .select('id');
       return (insertedRow[0]['id']).toString();
     } catch (e) {
+      EasyRLoggerHelper.error(e.toString());
       throw Exception('Error creating banner: $e');
     }
   }
@@ -69,6 +73,7 @@ class BannerRepository extends GetxController {
           .eq('id', int.parse(banner.id ?? '0'));
 
     } catch (e) {
+      EasyRLoggerHelper.error(e.toString());
       throw Exception('Error updating banner: $e');
     }
   }
@@ -77,6 +82,7 @@ class BannerRepository extends GetxController {
     try {
       await supabaseClient.from('banners').delete().eq('id', id);
     } catch (e) {
+      EasyRLoggerHelper.error(e.toString());
       throw Exception('Error deleting banner: $e');
     }
   }

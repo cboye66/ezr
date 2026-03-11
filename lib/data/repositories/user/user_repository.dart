@@ -2,6 +2,7 @@ import 'package:easyriz/features/shop/models/orders/order_model.dart';
 import 'package:easyriz/features/shop/models/users/user_model.dart';
 import 'package:easyriz/init_dependencies.dart';
 import 'package:easyriz/utils/helpers/helper_functions.dart';
+import 'package:easyriz/utils/logging/logger.dart';
 import 'package:get/get.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
@@ -33,6 +34,7 @@ class UserRepository extends GetxController{
 
       // return allUsers;      
     } catch (e) {
+      EasyRLoggerHelper.error('Repo getting users failed: $e.toString()');
       throw Exception('Error fetching users: $e');
     }
   }

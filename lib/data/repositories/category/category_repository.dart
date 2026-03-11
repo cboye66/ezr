@@ -22,6 +22,7 @@ class CategoryRepository extends GetxController{
 
       return allCategories;      
     } catch (e) {
+      EasyRLoggerHelper.error(e.toString());
       throw Exception('Error fetching front categories: $e');
     }
   }
@@ -67,6 +68,7 @@ class CategoryRepository extends GetxController{
 
       return allCategories;      
     } catch (e) {
+      EasyRLoggerHelper.error(e.toString());
       throw Exception('Error fetching categories: $e');
     }
   }
@@ -77,6 +79,7 @@ class CategoryRepository extends GetxController{
       await deleteProductCategories(id);
       await supabaseClient.from('categories').delete().eq('id', id);    
     } catch (e) {
+      EasyRLoggerHelper.error(e.toString());
       throw Exception('Error deleting categories: $e');
     }
   }
@@ -85,6 +88,7 @@ class CategoryRepository extends GetxController{
     try {
       await supabaseClient.from('brands_categories').delete().eq('categoryId', categoryId);    
     } catch (e) {
+      EasyRLoggerHelper.error(e.toString());
       throw Exception('Error deleting brand categories: $e');
     }
   } 
@@ -93,6 +97,7 @@ class CategoryRepository extends GetxController{
     try {
       await supabaseClient.from('products_categories').delete().eq('categoryId', categoryId);    
     } catch (e) {
+      EasyRLoggerHelper.error(e.toString());
       throw Exception('Error deleting brand categories: $e');
     }
   }
@@ -112,6 +117,7 @@ class CategoryRepository extends GetxController{
       //get insert id and return
       return (insertedRow.first['id']).toString();
     } catch(error) {
+      EasyRLoggerHelper.error(error.toString());
       throw error.toString();
     }
   }
@@ -120,6 +126,7 @@ class CategoryRepository extends GetxController{
     try {
       await supabaseClient.from('categories').update(category.toMapWithId()).eq('id', category.id!);
     } catch(error) {
+      EasyRLoggerHelper.error(error.toString());
       throw error.toString();
     }
   }
@@ -135,6 +142,7 @@ class CategoryRepository extends GetxController{
 
       return allCategories;      
     } catch (e) {
+      EasyRLoggerHelper.error(e.toString());
       throw Exception('Error fetching categories: $e');
     }
   }

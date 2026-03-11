@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:easyriz/features/media/models/image_model.dart';
 import 'package:easyriz/init_dependencies.dart';
 import 'package:easyriz/utils/constants/enums.dart';
+import 'package:easyriz/utils/logging/logger.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
@@ -42,6 +43,7 @@ class MediaRepository extends GetxController {
 
       return ImageModel.fromMetadata(metadata, imageName, url, supabaseClient.auth.currentUser!.id, fullPath, folder);
     } catch(error) {
+      EasyRLoggerHelper.error(error.toString());
       throw error.toString();
     }
   }
@@ -62,6 +64,7 @@ class MediaRepository extends GetxController {
       //get insert id and return
       return insertedRow.first['id'];
     } catch(error) {
+      EasyRLoggerHelper.error(error.toString());
       throw error.toString();
     }
   }
@@ -86,7 +89,7 @@ class MediaRepository extends GetxController {
 
       return categoryImageModels;
     } catch(error) {
-      
+      EasyRLoggerHelper.error(error.toString());
       throw error.toString();
     }
   }
@@ -109,6 +112,7 @@ class MediaRepository extends GetxController {
 
       return categoryImageModels;
     } catch(error) {
+      EasyRLoggerHelper.error(error.toString());
       throw error.toString();
     }
   }
@@ -118,10 +122,13 @@ class MediaRepository extends GetxController {
       await supabaseClient.storage.from('easyriz-bkt').remove([image.fullPath!]);
       deleteFileFromDatabase(image);
     } on SocketException catch (e) {
+      EasyRLoggerHelper.error(e.toString());
       throw e.message;
     } on PlatformException catch (e) {
+      EasyRLoggerHelper.error(e.toString());
       throw e.message!;  
     } catch (error) {
+      EasyRLoggerHelper.error(error.toString());
       throw error.toString();
     }
   }
@@ -130,10 +137,13 @@ class MediaRepository extends GetxController {
     try {
       await supabaseClient.from('images_metadata').delete().eq('id', image.id);
     } on SocketException catch (e) {
+      EasyRLoggerHelper.error(e.toString());
       throw e.message;
     } on PlatformException catch (e) {
+      EasyRLoggerHelper.error(e.toString());
       throw e.message!;  
     } catch (error) {
+      EasyRLoggerHelper.error(error.toString());
       throw error.toString();
     }
   } 

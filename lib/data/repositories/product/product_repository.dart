@@ -170,6 +170,7 @@ class ProductRepository extends GetxController{
     try {
       await supabaseClient.from('products').update(product.toMap()).eq('id', product.id ?? '');
     } catch(error) {
+      EasyRLoggerHelper.error(error.toString());
       throw error.toString();
     }
   }
