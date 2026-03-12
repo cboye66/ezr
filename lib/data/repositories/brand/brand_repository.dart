@@ -103,7 +103,11 @@ class BrandRepository extends GetxController{
   Future<void> deleteBrand(String? brandId) async {
     try {
       await deleteBrandCategories(brandId);
-      await supabaseClient.from('brands').delete().eq('id', brandId ?? '').eq('userId', supabaseClient.auth.currentUser!.id);    
+      User? user = supabaseClient.auth.currentUser;
+      if(user == null ) {
+        return;
+      }
+      await supabaseClient.from('brands').delete().eq('id', brandId ?? '').eq('userId', user.id);    
     } catch (e) {
       EasyRLoggerHelper.error(e.toString());
       throw Exception('Error deleting brands: $e');

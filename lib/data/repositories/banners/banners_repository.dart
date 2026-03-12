@@ -33,10 +33,14 @@ class BannerRepository extends GetxController {
   Future<List<BannerModel>> getAllBanners() async {
     try {
       List<BannerModel> allBanners = [];
+      User? user = supabaseClient.auth.currentUser;
+      if(user == null ) {
+        return allBanners;
+      }
       final response = supabaseClient
           .from('banners')
           .select('*')
-          .eq('userId', supabaseClient.auth.currentUser!.id)
+          .eq('userId', user.id)
           .order('id', ascending: true)
           .asStream();
 

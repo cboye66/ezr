@@ -21,8 +21,7 @@ class EasyRUserProfileTile extends StatelessWidget {
       () => ListTile(
         leading: EasyRCircularImage(
           imageType: controller.profiles.value.profileImage != null ? ImageType.network : ImageType.asset, 
-          image: controller.profiles.value.profileImage ?? EasyRImages.user, 
-          //image: EasyRImages.user,
+          image: controller.profiles.value.profileImage ?? EasyRImages.blueAppLogo, 
           width: 70,
           height: 70,
           padding: 0,

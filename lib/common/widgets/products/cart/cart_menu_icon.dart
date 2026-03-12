@@ -1,11 +1,10 @@
 import 'package:easyriz/features/frontshop/controllers/cart_controller.dart';
+import 'package:easyriz/routes/base_routes.dart';
 import 'package:easyriz/utils/constants/colors.dart';
 import 'package:easyriz/utils/helpers/helper_functions.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:iconsax/iconsax.dart';
-
-import '../../../../features/frontshop/screens/cart/cart.dart';
 
 class EasyRCartCounterIcon extends StatelessWidget {
   const EasyRCartCounterIcon({
@@ -21,7 +20,7 @@ class EasyRCartCounterIcon extends StatelessWidget {
     return Stack(
       children: [
         IconButton(
-          onPressed: () => Get.to(const CartScreen()),
+          onPressed: () => Get.toNamed(BaseRoutes.cartItem),
           icon: Icon(Iconsax.shopping_bag, color: iconColor),
         ),
         Positioned(

@@ -44,8 +44,6 @@ class SettingsController extends GetxController {
       freeShippingThresholdController.text = settings.freeShippingThreshold == null ? ''
         : settings.freeShippingThreshold.toString();
 
-      final url = this.settings.value.businessLogo;
-
       loading.value = false;
       return settings;
     } catch (e) {

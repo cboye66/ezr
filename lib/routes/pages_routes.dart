@@ -1,4 +1,8 @@
 import 'package:easyriz/common/widgets/layouts/botton_navigation_menu.dart';
+import 'package:easyriz/features/frontpersonalization/screens/addresses/front_addresses.dart';
+import 'package:easyriz/features/frontshop/screens/cart/cart.dart';
+import 'package:easyriz/features/frontshop/screens/checkout/checkout.dart';
+import 'package:easyriz/features/frontshop/screens/order/order.dart';
 import 'package:easyriz/features/media/presentation/screens/media/media.dart';
 import 'package:easyriz/features/personalization/screens/profile/profile.dart';
 import 'package:easyriz/features/personalization/screens/settings/settings.dart';
@@ -37,7 +41,13 @@ class PagesRoutes {
     GetPage(name: BaseRoutes.resetPasswd, page: () => const ResetPasswdScreen()),
     GetPage(name: BaseRoutes.verifyEmail, page: () => const EmailVerifyScreen()),
 
-    GetPage(name: BaseRoutes.appHome, page: () => const BottomNavigationMenu(), middlewares: [AuthMiddleware()]),
+    GetPage(name: BaseRoutes.appHome, page: () => const BottomNavigationMenu()),
+    GetPage(name: BaseRoutes.cartItem, page: () => const CartScreen()),
+
+    GetPage(name: BaseRoutes.cartItems, page: () => const CartScreen(), middlewares: [AuthMiddleware()]),
+    GetPage(name: BaseRoutes.checkout, page: () => const CheckoutScreen(), middlewares: [AuthMiddleware()]),
+    GetPage(name: BaseRoutes.addresses, page: () => const FrontUserAddressesScreen(), middlewares: [AuthMiddleware()]),
+    GetPage(name: BaseRoutes.userOrders, page: () => const OrderScreen(), middlewares: [AuthMiddleware()]),
 
 
     // with middleware

@@ -3,10 +3,9 @@ import 'package:easyriz/common/widgets/containers/primary_header_container.dart'
 import 'package:easyriz/common/widgets/list_tiles/settings_menu_tile.dart';
 import 'package:easyriz/common/widgets/list_tiles/user_profile_tile.dart';
 import 'package:easyriz/common/widgets/texts/area_section_heading.dart';
-import 'package:easyriz/features/frontpersonalization/screens/addresses/front_addresses.dart';
 import 'package:easyriz/features/frontpersonalization/screens/profile/front_profile.dart';
-import 'package:easyriz/features/frontshop/screens/cart/cart.dart';
-import 'package:easyriz/features/shop/presentation/screens/dashboard/dashboard.dart';
+import 'package:easyriz/features/personalization/controllers/settings/setting_controller.dart';
+import 'package:easyriz/routes/base_routes.dart';
 import 'package:easyriz/utils/constants/colors.dart';
 import 'package:easyriz/utils/constants/sizes.dart';
 import 'package:flutter/foundation.dart';
@@ -14,13 +13,12 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:iconsax/iconsax.dart';
 
-import '../../../frontshop/screens/order/order.dart';
-
 class FrontSettingsScreen extends StatelessWidget {
   const FrontSettingsScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final controller = Get.put(SettingsController());
     return Scaffold(
       body: SingleChildScrollView(
         child: Column(
@@ -44,9 +42,9 @@ class FrontSettingsScreen extends StatelessWidget {
                   const EasyRAreaSectionHeading(title: 'Account Settings', showActionButton: false,),
                   const SizedBox(height: EasyRSizes.spaceBtwItems),
 
-                  EasyRSettingsMenuTile(icon: Iconsax.safe_home, title: 'My Addresses', subTitle: 'Setting delivery address', onTap: () => Get.to(() => const FrontUserAddressesScreen()),),
-                  EasyRSettingsMenuTile(icon: Iconsax.shopping_cart, title: 'My Cart', subTitle: 'Manage items in cart', onTap: () => Get.to(() => const CartScreen()),),
-                  EasyRSettingsMenuTile(icon: Iconsax.bag_tick, title: 'My orders', subTitle: 'Track your order status and history', onTap: () => Get.to(const OrderScreen()),),
+                  EasyRSettingsMenuTile(icon: Iconsax.safe_home, title: 'My Addresses', subTitle: 'Setting delivery address', onTap: () => Get.toNamed(BaseRoutes.addresses),),
+                  EasyRSettingsMenuTile(icon: Iconsax.shopping_cart, title: 'My Cart', subTitle: 'Manage items in cart', onTap: () => Get.toNamed(BaseRoutes.cartItems),),
+                  EasyRSettingsMenuTile(icon: Iconsax.bag_tick, title: 'My orders', subTitle: 'Track your order status and history', onTap: () => Get.toNamed(BaseRoutes.userOrders),),
                   EasyRSettingsMenuTile(icon: Iconsax.bank, title: 'Bank account', subTitle: 'Balance to registered account', onTap: () {},),
                   EasyRSettingsMenuTile(icon: Iconsax.discount_shape, title: 'My Coupons', subTitle: 'Check available coupons', onTap: () {},),
                   EasyRSettingsMenuTile(icon: Iconsax.notification, title: 'Notifications', subTitle: 'Set notifications', onTap: () {},),
@@ -76,18 +74,23 @@ class FrontSettingsScreen extends StatelessWidget {
 
                   // -- Mode Switch Button
                   const SizedBox(height: EasyRSizes.spaceBtwSections),
-                  SizedBox(
-                    width: kIsWeb ? EasyRSizes.buttonWidth * 2 : double.infinity,
-                    child: ElevatedButton(onPressed: () => Get.offAll(() => const DashboardScreen()), style: Theme.of(context).iconButtonTheme.style, child: const Text('Go to my shop'),),
-                    //child: ElevatedButton(onPressed: () => Get.to(() => const DashboardScreen()), style: Theme.of(context).iconButtonTheme.style, child: const Text('Switch to my shop'),),
-                  ),
+                  if(controller.settings.value.userRole!.isNotEmpty && controller.settings.value.userRole != 'viewer')
+                    SizedBox(
+                      width: kIsWeb ? EasyRSizes.buttonWidth * 2 : double.infinity,
+                      //child: ElevatedButton(onPressed: () => Get.offAll(() => const DashboardScreen()), style: Theme.of(context).iconButtonTheme.style, child: const Text('Go to my shop'),),
+                      child: ElevatedButton(onPressed:  () => controller.settings.value.userRole != 'viewer' ? 
+                      Get.offAndToNamed(BaseRoutes.dashboard) : null, style: controller.settings.value.userRole != 'viewer' ? 
+                      Theme.of(context).iconButtonTheme.style : null, child: const Text('Go to my shop'),),
+                      //child: ElevatedButton(onPressed: () => Get.to(() => const DashboardScreen()), style: Theme.of(context).iconButtonTheme.style, child: const Text('Switch to my shop'),),
+                    ),
                   const SizedBox(height: EasyRSizes.spaceBtwSections),
 
                   // -- Logout Button
                   const SizedBox(height: EasyRSizes.spaceBtwSections),
+                  
                   SizedBox(
                     width: kIsWeb ? EasyRSizes.buttonWidth * 2 : double.infinity,
-                    child: ElevatedButton(onPressed: (){}, style: Theme.of(context).iconButtonTheme.style, child: const Text('Logout'),),
+                    child: ElevatedButton(onPressed: () => Get.offAllNamed(BaseRoutes.logout), style: Theme.of(context).iconButtonTheme.style, child: const Text('Logout'),),
                   ),
                   const SizedBox(height: EasyRSizes.spaceBtwSections * 3),
                 ],

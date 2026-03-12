@@ -43,7 +43,7 @@ class ProfilesController extends GetxController {
       usernameController.text = profiles.username ?? '';
       statusMessageController.text = profiles.statusMessage ?? '';
 
-      profileEmail.value = supabaseClient.auth.currentUser!.email ?? '';
+      profileEmail.value = supabaseClient.auth.currentUser?.email ?? '';
 
       loading.value = false;
       return profiles;
