@@ -17,6 +17,22 @@ class SettingsRepository extends GetxController {
   //   }
   // }
 
+  Future<List<SettingsModel>> getAllFrontShops() async {
+    try {
+      List<SettingsModel> allShops = [];
+      final response = supabaseClient.from('settings').select('*').eq('userRole', 'editor').order('id', ascending: true).asStream();
+
+      await for (final settings in response) {
+        settings.forEach((setting) => allShops.add(SettingsModel.fromSnapshot(setting)));
+      }
+
+      return allShops;      
+    } catch (e) {
+      EasyRLoggerHelper.error(e.toString());
+      throw Exception('Error fetching settings: $e');
+    }
+  }  
+
   Future<SettingsModel> getSettings() async {
     try {
       final User? user = supabaseClient.auth.currentUser;

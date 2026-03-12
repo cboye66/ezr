@@ -1,4 +1,5 @@
 import 'package:easyriz/features/frontpersonalization/screens/settings/front_settings.dart';
+import 'package:easyriz/features/frontshop/screens/all_shops/front_shops.dart';
 import 'package:easyriz/features/frontshop/screens/brands_shops/brands_shops.dart';
 import 'package:easyriz/features/frontshop/screens/home/home.dart';
 import 'package:easyriz/features/frontshop/screens/store/store.dart';
@@ -48,7 +49,8 @@ class NavigationController extends GetxController {
     const HomeScreen(), 
     const StoreScreen(),
     const FavouriteScreen(),
-    const AllBrandsShopsScreen(),
+    //const AllBrandsShopsScreen(),
+    const AllFrontShopsScreen(),
     const FrontSettingsScreen(),
   ];
 }

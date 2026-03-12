@@ -83,14 +83,17 @@ class FrontSettingsScreen extends StatelessWidget {
                       Theme.of(context).iconButtonTheme.style : null, child: const Text('Go to my shop'),),
                       //child: ElevatedButton(onPressed: () => Get.to(() => const DashboardScreen()), style: Theme.of(context).iconButtonTheme.style, child: const Text('Switch to my shop'),),
                     ),
-                  const SizedBox(height: EasyRSizes.spaceBtwSections),
 
                   // -- Logout Button
                   const SizedBox(height: EasyRSizes.spaceBtwSections),
                   
-                  SizedBox(
-                    width: kIsWeb ? EasyRSizes.buttonWidth * 2 : double.infinity,
-                    child: ElevatedButton(onPressed: () => Get.offAllNamed(BaseRoutes.logout), style: Theme.of(context).iconButtonTheme.style, child: const Text('Logout'),),
+                  Obx(
+                    () => SizedBox(
+                      width: kIsWeb ? EasyRSizes.buttonWidth * 2 : double.infinity,
+                      child: controller.settings.value.userRole!.isNotEmpty ? ElevatedButton(onPressed: () => Get.offAllNamed(BaseRoutes.logout), style: Theme.of(context).iconButtonTheme.style, child: const Text('Logout'),)
+                        : ElevatedButton(onPressed: () => Get.offAllNamed(BaseRoutes.login), style: Theme.of(context).iconButtonTheme.style, child: const Text('Login'),     
+                      ),
+                    ),
                   ),
                   const SizedBox(height: EasyRSizes.spaceBtwSections * 3),
                 ],

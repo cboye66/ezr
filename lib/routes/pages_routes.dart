@@ -41,6 +41,7 @@ class PagesRoutes {
     GetPage(name: BaseRoutes.resetPasswd, page: () => const ResetPasswdScreen()),
     GetPage(name: BaseRoutes.verifyEmail, page: () => const EmailVerifyScreen()),
 
+    GetPage(name: BaseRoutes.home, page: () => const BottomNavigationMenu()),
     GetPage(name: BaseRoutes.appHome, page: () => const BottomNavigationMenu()),
     GetPage(name: BaseRoutes.cartItem, page: () => const CartScreen()),
 

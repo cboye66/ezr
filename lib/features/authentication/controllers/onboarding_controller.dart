@@ -30,7 +30,7 @@ class OnboardingController extends GetxController {
 
   void goToNextPage() {
     if (currentPageIndex.value < 2) {
-      print(currentPageIndex.value);
+      //print(currentPageIndex.value);
       currentPageIndex.value += 1;
       pageTransition(currentPageIndex.value);
     } else {
