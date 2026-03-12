@@ -13,7 +13,7 @@ import 'package:get/get.dart';
 
 class SettingsController extends GetxController {
 
-  static SettingsController get instance => Get.find();
+  static SettingsController get instance => sl<SettingsController>();
 
   RxBool loading = false.obs;
   Rx<SettingsModel> settings = SettingsModel(userId: '').obs;
@@ -43,6 +43,8 @@ class SettingsController extends GetxController {
       shippingController.text = settings.shippingCost.toString();
       freeShippingThresholdController.text = settings.freeShippingThreshold == null ? ''
         : settings.freeShippingThreshold.toString();
+
+      final url = this.settings.value.businessLogo;
 
       loading.value = false;
       return settings;

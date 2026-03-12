@@ -1,7 +1,6 @@
 import 'package:easyriz/common/widgets/containers/rounded_container.dart';
 import 'package:easyriz/common/widgets/images/image_uploader.dart';
 import 'package:easyriz/features/personalization/controllers/settings/setting_controller.dart';
-import 'package:easyriz/init_dependencies.dart';
 import 'package:easyriz/utils/constants/enums.dart';
 import 'package:easyriz/utils/constants/image_strings.dart';
 import 'package:easyriz/utils/constants/sizes.dart';
@@ -13,9 +12,11 @@ class SettingsImageAndMeta extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final controller = sl<SettingsController>();
-    //final controller = Get.put(SettingsController());
+    //final controller = sl<SettingsController>();
+    final controller = Get.put(SettingsController());
     //final controller = SettingsController.instance;
+    //controller.businessNameController.text = controller.settings.value.businessLogo!;
+    //print('url2-${controller.settings.value.businessLogo} - ${controller.businessNameController.text}');
     return EasyRoundedContainer(
       padding: const EdgeInsets.symmetric(vertical: EasyRSizes.lg, horizontal: EasyRSizes.md),
       child: Row(

@@ -1,6 +1,5 @@
 import 'package:easyriz/common/widgets/containers/rounded_container.dart';
 import 'package:easyriz/features/personalization/controllers/profiles/profile_controller.dart';
-import 'package:easyriz/init_dependencies.dart';
 import 'package:easyriz/l10n/app_localizations.dart';
 import 'package:easyriz/utils/constants/sizes.dart';
 import 'package:easyriz/utils/validators/validation.dart';
@@ -13,8 +12,12 @@ class ProfileForm extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // final controller = ProfilesController.instance;
-    final controller = sl<ProfilesController>();
+
+    //final controller = ProfilesController.instance;
+    final controller = Get.put(ProfilesController());
+    controller.usernameController.text = controller.profiles.value.username ?? '';
+    controller.statusMessageController.text = controller.profiles.value.statusMessage ?? '';
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -40,6 +43,7 @@ class ProfileForm extends StatelessWidget {
                               hintText: AppLocalizations.of(context)!.nProfiles('uname'),
                               label: Text(AppLocalizations.of(context)!.nProfiles('uname')),
                               prefixIcon: const Icon(Iconsax.user),
+                              enabled: false,
                             ),
                             validator: (value) => EasyRValidator.validateEmptyText('Username', value),
                           ),
@@ -76,7 +80,7 @@ class ProfileForm extends StatelessWidget {
                               prefixIcon: const Icon(Iconsax.status),
                               //enabled: false,
                             ),
-                            validator: (value) => EasyRValidator.validateEmail(value),
+                            validator: (value) => EasyRValidator.validateEmptyText('Status', value),
                           ),
                         ),
                         // const SizedBox(width: EasyRSizes.spaceBtwInputFields),

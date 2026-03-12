@@ -10,17 +10,21 @@ import 'package:easyriz/utils/popups/full_screen_loader.dart';
 import 'package:easyriz/utils/popups/loaders.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 
 class ProfilesController extends GetxController {
 
-  static ProfilesController get instance => Get.find();
+  static ProfilesController get instance => sl<ProfilesController>();
 
   RxBool loading = false.obs;
+  RxString profileEmail = ''.obs;
   Rx<ProfilesModel> profiles = ProfilesModel(userId: '').obs;
 
   final formKey = GlobalKey<FormState>();
   final usernameController = TextEditingController();
   final statusMessageController = TextEditingController();
+
+  SupabaseClient supabaseClient = sl();
 
   final profilesRepository = Get.put(ProfilesRepository());
 
@@ -39,6 +43,7 @@ class ProfilesController extends GetxController {
       usernameController.text = profiles.username ?? '';
       statusMessageController.text = profiles.statusMessage ?? '';
 
+      profileEmail.value = supabaseClient.auth.currentUser!.email ?? '';
 
       loading.value = false;
       return profiles;

@@ -1,7 +1,6 @@
 import 'package:easyriz/common/widgets/containers/rounded_container.dart';
 import 'package:easyriz/common/widgets/images/image_uploader.dart';
 import 'package:easyriz/features/personalization/controllers/profiles/profile_controller.dart';
-import 'package:easyriz/init_dependencies.dart';
 import 'package:easyriz/utils/constants/enums.dart';
 import 'package:easyriz/utils/constants/image_strings.dart';
 import 'package:easyriz/utils/constants/sizes.dart';
@@ -13,9 +12,9 @@ class ProfileImageAndMeta extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // final controller = Get.put(ProfilesController());
-    //final controller = ProfilesController.instance;
-    final controller = sl<ProfilesController>();
+    final controller = Get.put(ProfilesController());
+    // final controller = ProfilesController.instance;
+    //final controller = sl<ProfilesController>();
     return EasyRoundedContainer(
       padding: const EdgeInsets.symmetric(vertical: EasyRSizes.lg, horizontal: EasyRSizes.md),
       child: Row(

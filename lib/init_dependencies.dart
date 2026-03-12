@@ -1,7 +1,6 @@
 import 'package:easyriz/features/auth/domain/usecases/user_otp_verify.dart';
 import 'package:easyriz/features/authentication/controllers/onboarding_controller.dart';
 import 'package:easyriz/features/frontpersonalization/controllers/address_controller.dart';
-import 'package:easyriz/features/frontshop/controllers/brand_controller.dart';
 import 'package:easyriz/features/frontshop/controllers/checkout_controller.dart';
 import 'package:easyriz/features/frontshop/controllers/variation_controller.dart';
 import 'package:easyriz/features/personalization/controllers/profiles/profile_controller.dart';
@@ -9,8 +8,6 @@ import 'package:easyriz/features/personalization/controllers/settings/setting_co
 import 'package:easyriz/routes/auth_middleware.dart';
 import 'package:easyriz/utils/helpers/network_manager.dart';
 import 'package:easyriz/utils/local_storage/storage_utility.dart';
-import 'package:get/get.dart';
-import 'package:get_it/get_it.dart';
 import 'package:easyriz/common/core/cubits/app_user/app_user_cubit.dart';
 import 'package:easyriz/utils/constants/api_constants.dart';
 import 'package:easyriz/features/auth/data/datasources/auth_remote_data_source.dart';
@@ -21,6 +18,7 @@ import 'package:easyriz/features/auth/domain/usecases/user_sign_in.dart';
 import 'package:easyriz/features/auth/domain/usecases/user_sign_out.dart';
 import 'package:easyriz/features/auth/domain/usecases/user_sign_up.dart';
 import 'package:easyriz/features/auth/presentation/bloc/auth_bloc.dart';
+import 'package:get_it/get_it.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
