@@ -54,7 +54,6 @@ class FrontShopController extends GetxController {
 
   Future<List<ProductModel>> getShopProducts({required String shopOwner, int limit = -1}) async {
     try {
-      print('Cant ${shopOwner} - ${limit}');
       final products = await ProductRepository.instance.getProductsForShop(shopOwner: shopOwner, limit: limit);
       return products;
     } catch (e) {
