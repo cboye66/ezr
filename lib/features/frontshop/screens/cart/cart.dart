@@ -4,12 +4,12 @@ import 'package:easyriz/common/widgets/loaders/animation_loader.dart';
 import 'package:easyriz/features/frontshop/controllers/cart_controller.dart';
 import 'package:easyriz/features/frontshop/screens/cart/widgets/cart_items.dart';
 import 'package:easyriz/l10n/app_localizations.dart';
+import 'package:easyriz/routes/base_routes.dart';
 import 'package:easyriz/utils/constants/image_strings.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import '../../../../utils/constants/sizes.dart';
-import '../checkout/checkout.dart';
 
 class CartScreen extends StatelessWidget {
   const CartScreen({super.key});
@@ -42,7 +42,8 @@ class CartScreen extends StatelessWidget {
       bottomNavigationBar: cartController.cartItems.isEmpty ? const SizedBox() : Padding(
         padding: const EdgeInsets.all(EasyRSizes.defaultSpace),
         child: ElevatedButton(
-          onPressed: () => Get.to(const CheckoutScreen()),
+          //onPressed: () => Get.to(const CheckoutScreen()),
+          onPressed: () => Get.toNamed(BaseRoutes.checkout),
           child: Obx(
             () => Text(
               '${AppLocalizations.of(context)!.nFrontshop('checkoutAmount')} (${cartController.totalCartPrice.toStringAsFixed(0)}) FCFA'

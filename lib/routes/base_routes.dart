@@ -14,6 +14,11 @@ class BaseRoutes {
 
   // bottom navigation
   static const appHome = '/app-home';
+  static const checkout = '/checkout';
+  static const addresses = '/addresses';
+  static const cartItem = '/cart-items';
+  static const cartItems = '/cart-items';
+  static const userOrders = '/user-orders';
 
   // Internal pages
   static const dashboard    = '/dashboard';

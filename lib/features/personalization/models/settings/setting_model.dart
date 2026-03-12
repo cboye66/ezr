@@ -2,6 +2,7 @@
 class SettingsModel {
   final String? id;
   final String userId;
+  String? userRole;
   double taxRate;
   double shippingCost;
   double? freeShippingThreshold;
@@ -16,12 +17,14 @@ class SettingsModel {
     this.shippingCost = 0.0,
     this.freeShippingThreshold,
     this.businessName = '',
+    this.userRole = '',
     this.businessLogo = '',
   });
 
   Map<String, dynamic> toMap(){
     return {
       'userId': userId,
+      'userRole': userRole,
       'taxRate': taxRate, 
       'shippingCost': shippingCost,
       'freeShippingThreshold': freeShippingThreshold,
@@ -34,6 +37,7 @@ class SettingsModel {
     return {
       'id': id ?? '',
       'userId': userId,
+      'userRole': userRole,
       'taxRate': taxRate, 
       'shippingCost': shippingCost,
       'freeShippingThreshold': freeShippingThreshold,
@@ -46,6 +50,7 @@ class SettingsModel {
     return SettingsModel(
       id: data['id'].toString(),
       userId: data['userId'],
+      userRole: data['userRole'],
       taxRate: double.parse((data['taxRate'] ?? 0.0).toString()),
       shippingCost: double.parse((data['shippingCost'] ?? 0.0).toString()),
       freeShippingThreshold: double.parse((data['freeShippingThreshold'] ?? 0.0).toString()),

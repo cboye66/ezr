@@ -20,7 +20,10 @@ class SettingsRepository extends GetxController {
   Future<SettingsModel> getSettings() async {
     try {
       final User? user = supabaseClient.auth.currentUser;
-      final response = await supabaseClient.from('settings').select('*').eq('userId', user!.id).asStream().first;
+      if(user == null) {
+        return SettingsModel(userId: '');
+      }
+      final response = await supabaseClient.from('settings').select('*').eq('userId', user.id).asStream().first;
       
       //final l = (await response.first).length;
       if(response.isNotEmpty) {

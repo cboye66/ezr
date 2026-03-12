@@ -6,13 +6,10 @@ import 'package:easyriz/common/widgets/texts/area_section_heading.dart';
 import 'package:easyriz/features/frontshop/controllers/category_controller.dart';
 import 'package:easyriz/features/shop/models/categories/category_model.dart';
 import 'package:easyriz/features/shop/models/products/product_model.dart';
-import 'package:easyriz/l10n/app_localizations.dart';
 import 'package:easyriz/utils/constants/enums.dart';
 import 'package:easyriz/utils/constants/image_strings.dart';
 import 'package:easyriz/utils/constants/sizes.dart';
 import 'package:easyriz/utils/helpers/cloud_helper_functions.dart';
-import 'package:easyriz/utils/helpers/helper_functions.dart';
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -35,12 +32,13 @@ class SubCategoriesScreen extends StatelessWidget {
           padding: const EdgeInsets.all(EasyRSizes.defaultSpace),
           child: Column(
             children: [
-              const EasyRoundedImage(
-                  width: double.infinity,
-                  height: 250,
-                  applyImageRadius: true,
-                  imageType: ImageType.asset,
-                  image: EasyRImages.promoBanner2),
+              EasyRoundedImage(
+                width: double.infinity,
+                height: 250,
+                applyImageRadius: true,
+                imageType: ImageType.network, // ImageType.asset,
+                image: category.image, //EasyRImages.promoBanner2
+              ),
               //const EasyRoundedImage(image: EasyRImages.promoBanner1, height: 270, imageType: ImageType.asset, width: double.infinity,),
               const SizedBox(
                 height: EasyRSizes.spaceBtwSections,

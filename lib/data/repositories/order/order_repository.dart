@@ -14,8 +14,11 @@ class OrderRepository extends GetxController{
     try {
       
       List<OrderModel> allOrders = [];
-      final User? user = supabaseClient.auth.currentUser;
-      final response = supabaseClient.from('orders').select('*').eq('userId', user!.id).order('id', ascending: true).asStream();
+      User? user = supabaseClient.auth.currentUser;
+      if(user == null ) {
+        return allOrders;
+      }
+      final response = supabaseClient.from('orders').select('*').eq('userId', user.id).order('id', ascending: true).asStream();
 
       await for (final orders in response) {
         orders.forEach((order) => allOrders.add(OrderModel.fromSnapshot(order)));
