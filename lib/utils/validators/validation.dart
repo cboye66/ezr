@@ -90,10 +90,10 @@ class EasyRValidator {
     }
 
     // Regular expression for phone number validation (assuming a 10-digit US phone number format)
-    final phoneRegExp = RegExp(r'^\d{10, 13}$');
+    final phoneRegExp = RegExp(r'^\d{10,13}$');
 
     if (!phoneRegExp.hasMatch(value)) {
-      return 'Invalid phone number (8-13 digits required). Include country code';
+      return 'Invalid phone number (10-13 digits required). Include country code';
     }
 
     return null;

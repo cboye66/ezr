@@ -1,3 +1,4 @@
+import 'package:easyriz/features/frontshop/screens/cart/cart.dart';
 import 'package:easyriz/features/frontshop/screens/product_details/widgets/bottom_add_to_cart_widget.dart';
 import 'package:easyriz/features/frontshop/screens/product_details/widgets/product_detail_image_slider.dart';
 import 'package:easyriz/features/frontshop/screens/product_details/widgets/product_meta_data.dart';
@@ -48,7 +49,7 @@ class ProductDetailScreen extends StatelessWidget {
                   if(product.productType == ProductType.variable.toString()) EasyRProductAttributes(product: product),
                   if(product.productType == ProductType.variable.toString()) const SizedBox(height: EasyRSizes.spaceBtwSections),
 
-                  SizedBox(width: double.infinity, child: ElevatedButton(onPressed: () {}, child: const Text('Checkout')),),
+                  SizedBox(width: double.infinity, child: ElevatedButton(onPressed: () => Get.to(const CartScreen()), child: const Text('Checkout')),),
 
                   /// Description
                   EasyRProductDescription(description:  product.description ?? ''),

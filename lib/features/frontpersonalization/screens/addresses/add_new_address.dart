@@ -6,7 +6,9 @@ import 'package:flutter/material.dart';
 import 'package:iconsax/iconsax.dart';
 
 class AddNewAddressScreen extends StatelessWidget {
-  const AddNewAddressScreen({super.key});
+  const AddNewAddressScreen({super.key, this.popTwice = false});
+
+  final bool popTwice;
 
   @override
   Widget build(BuildContext context) {
@@ -65,7 +67,7 @@ class AddNewAddressScreen extends StatelessWidget {
                   decoration: const InputDecoration(prefixIcon: Icon(Iconsax.global), labelText: 'Country')),
 
                 const SizedBox(height: EasyRSizes.defaultSpace * 2,),
-                SizedBox(width: double.infinity, child:  ElevatedButton(onPressed: () => controller.addNewAddresses(), child: Text('Save')),)
+                SizedBox(width: double.infinity, child:  ElevatedButton(onPressed: () => controller.addNewAddresses(popTwice: popTwice), child: Text('Save')),)
               ],
             ) 
           ), 

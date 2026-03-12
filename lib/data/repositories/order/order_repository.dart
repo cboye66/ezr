@@ -1,5 +1,6 @@
 import 'package:easyriz/features/shop/models/orders/order_model.dart';
 import 'package:easyriz/init_dependencies.dart';
+import 'package:easyriz/utils/logging/logger.dart';
 import 'package:get/get.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
@@ -22,6 +23,7 @@ class OrderRepository extends GetxController{
       return allOrders;
       //return EasyRHelperFunctions.generateOrders(36);   
     } catch (e) {
+      EasyRLoggerHelper.error(e.toString());
       throw Exception('Error fetching orders: $e');
     }
   }
@@ -38,6 +40,7 @@ class OrderRepository extends GetxController{
       return allOrders;
       //return EasyRHelperFunctions.generateOrders(36);   
     } catch (e) {
+      EasyRLoggerHelper.error(e.toString());
       throw Exception('Error fetching orders: $e');
     }
   }
@@ -46,6 +49,7 @@ class OrderRepository extends GetxController{
     try {
       await supabaseClient.from('orders').delete().eq('id', orderId ?? '');    
     } catch (e) {
+      EasyRLoggerHelper.error(e.toString());
       throw Exception('Error deleting orders: $e');
     }
   }
@@ -57,6 +61,7 @@ class OrderRepository extends GetxController{
       //get insert id and return
       return (insertedRow.first['id']).toString();
     } catch(error) {
+      EasyRLoggerHelper.error(error.toString());
       throw error.toString();
     }
   }
@@ -65,6 +70,7 @@ class OrderRepository extends GetxController{
     try {
       await supabaseClient.from('orders').update(order.toMap()).eq('id', order.id ?? '');
     } catch(error) {
+      EasyRLoggerHelper.error(error.toString());
       throw error.toString();
     }
   }
@@ -73,6 +79,7 @@ class OrderRepository extends GetxController{
     try {
       await supabaseClient.from('orders').update(data).eq('id', orderId);
     } catch(error) {
+      EasyRLoggerHelper.error(error.toString());
       throw error.toString();
     }    
   }

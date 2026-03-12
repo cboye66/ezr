@@ -5,6 +5,7 @@ import 'package:easyriz/features/personalization/models/profiles/profile_model.d
 import 'package:easyriz/init_dependencies.dart';
 import 'package:easyriz/l10n/app_localizations.dart';
 import 'package:easyriz/utils/helpers/network_manager.dart';
+import 'package:easyriz/utils/logging/logger.dart';
 import 'package:easyriz/utils/popups/full_screen_loader.dart';
 import 'package:easyriz/utils/popups/loaders.dart';
 import 'package:flutter/material.dart';
@@ -42,6 +43,7 @@ class ProfilesController extends GetxController {
       loading.value = false;
       return profiles;
     } catch (e) {
+      EasyRLoggerHelper.error(e.toString());
       EasyRLoaders.errorSnackBar(title: AppLocalizations.of(Get.context!)!.error, message: AppLocalizations.of(Get.context!)!.fetchDataError);
       return ProfilesModel(userId: '');
     }
@@ -64,6 +66,7 @@ class ProfilesController extends GetxController {
       loading.value = false;
     } catch (e) {
       loading.value = false;
+      EasyRLoggerHelper.error(e.toString());
       EasyRLoaders.errorSnackBar(title: AppLocalizations.of(Get.context!)!.error, message: AppLocalizations.of(Get.context!)!.updateItemError);
     }
   }
@@ -98,6 +101,7 @@ class ProfilesController extends GetxController {
       EasyRLoaders.successSnackBar(title: AppLocalizations.of(Get.context!)!.success, message: AppLocalizations.of(Get.context!)!.updateSuccess);
 
     } catch (e) {
+      EasyRLoggerHelper.error(e.toString());
       loading.value = false;
       EasyRLoaders.errorSnackBar(title: AppLocalizations.of(Get.context!)!.error, message: AppLocalizations.of(Get.context!)!.updateItemError);
     }

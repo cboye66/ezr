@@ -1,5 +1,6 @@
 import 'package:easyriz/features/personalization/models/profiles/profile_model.dart';
 import 'package:easyriz/init_dependencies.dart';
+import 'package:easyriz/utils/logging/logger.dart';
 import 'package:get/get.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
@@ -30,7 +31,8 @@ class ProfilesRepository extends GetxController {
         return ProfilesModel(userId: '');
       }
     } catch (e) {
-      throw Exception('Error occurred while getting profiles. {$e.toString()}');
+      EasyRLoggerHelper.error('Repo get profiles failed $e.toString()');
+      throw Exception(e.toString());
     }
   }
 
@@ -38,7 +40,8 @@ class ProfilesRepository extends GetxController {
     try {
       await supabaseClient.from('profiles').update(profile.toMapWithId()).eq('userId', profile.userId);
     } catch(error) {
-      throw error.toString();
+      EasyRLoggerHelper.error('Repo updating profile $error.toString()');
+      throw Exception(error.toString());
     }
   }
 
@@ -47,7 +50,8 @@ class ProfilesRepository extends GetxController {
       final User? user = supabaseClient.auth.currentUser;
       await supabaseClient.from('profiles').update(data).eq('userId', user!.id);
     } catch(error) {
-      throw error.toString();
+      EasyRLoggerHelper.error('Repo updating profile specific value failed: $error.toString()');
+      throw Exception(error.toString());
     }    
   }
 

@@ -13,7 +13,7 @@ class EasyROverallProductRating extends StatelessWidget {
         Expanded(
             flex: 3,
             child: Text(
-              '4.8',
+              '4.1',
               style: Theme.of(context).textTheme.displayLarge,
             )),
         const Expanded(

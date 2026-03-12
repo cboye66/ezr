@@ -42,7 +42,7 @@ class FrontUserAddressesScreen extends StatelessWidget {
                 return ListView.builder(
                   shrinkWrap: true,
                   itemCount: addresses.length,
-                  itemBuilder: (_, index) => EasyRSingleAddress(address: addresses[index], onTap: () => controller.selectAddress(addresses[index]),),
+                  itemBuilder: (_, index) => EasyRSingleAddress(address: addresses[index], onTap: () async { await controller.selectAddress(addresses[index]);}),
                 );
               }
             ),
