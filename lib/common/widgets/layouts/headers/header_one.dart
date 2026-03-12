@@ -1,5 +1,7 @@
+import 'package:easyriz/features/personalization/controllers/profiles/profile_controller.dart';
 import 'package:easyriz/utils/device/device_utility.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'package:iconsax/iconsax.dart';
 import 'package:easyriz/common/theme/color_palette.dart';
 import 'package:easyriz/common/widgets/images/t_rounded_image.dart';
@@ -16,6 +18,7 @@ class HeaderOne extends StatelessWidget implements PreferredSizeWidget {
 
   @override
   Widget build(BuildContext context) {
+    final controller = Get.put(ProfilesController());
     return Container(
       decoration: const BoxDecoration(
         //gradient: LinearGradient(colors: [EasyRColors.primary, EasyRColors.accent, EasyRColors.hoverPrimary]),
@@ -36,18 +39,27 @@ class HeaderOne extends StatelessWidget implements PreferredSizeWidget {
           Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              const EasyRoundedImage(imageType: ImageType.asset, image: EasyRImages.user),
+              Obx(
+                () => EasyRoundedImage(
+                  imageType: controller.profiles.value.profileImage != null ? ImageType.network : ImageType.asset, 
+                  image: controller.profiles.value.profileImage ?? EasyRImages.user, 
+                  applyImageRadius: !controller.loading.value,
+                ),
+              ),
               const SizedBox(width: EasyRSizes.sm),
               
               if(!EasyRDeviceUtils.isMobileScreen(context))
-                Column(
-                  mainAxisSize: MainAxisSize.min,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text("Username", style: Theme.of(context).textTheme.titleLarge),
-                    Text("email@name.cm", style: Theme.of(context).textTheme.labelMedium)
-                  ],
+                Obx(
+                  () => Column(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(controller.profiles.value.username ?? '', style: Theme.of(context).textTheme.titleLarge),
+                      Text(controller.profiles.value.statusMessage ?? '', style: Theme.of(context).textTheme.labelMedium)
+                    ],
+                  ),
                 )
+                
             ],
           )
         ]

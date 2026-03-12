@@ -1,9 +1,10 @@
+import 'package:easyriz/init_dependencies.dart';
 import 'package:easyriz/routes/base_routes.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 class OnboardingController extends GetxController {
-  static OnboardingController get instance => Get.find();
+  static OnboardingController get instance => sl<OnboardingController>();
 
   final currentPageIndex = 0.obs;
   
