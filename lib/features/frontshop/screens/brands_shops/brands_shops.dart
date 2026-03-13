@@ -84,42 +84,42 @@ class AllBrandsShopsScreen extends StatelessWidget {
               //     )
               //   )
               // ),
-              const SizedBox(height: EasyRSizes.spaceBtwSections * 1.2),
+              
+              // const SizedBox(height: EasyRSizes.spaceBtwSections * 1.2),
 
-              EasyRAreaSectionHeading(
-                  title: AppLocalizations.of(context)!.nFrontshop('shops'),
-                  showActionButton: false),
-              const SizedBox(height: EasyRSizes.spaceBtwItems),
+              // EasyRAreaSectionHeading(
+              //     title: AppLocalizations.of(context)!.nFrontshop('shops'),
+              //     showActionButton: false),
+              // const SizedBox(height: EasyRSizes.spaceBtwItems),
 
-              Obx(() {
-                if (brandController.isLoading.value)
-                  return const EasyRBrandsShimmer();
+              // Obx(() {
+              //   if (brandController.isLoading.value) return const EasyRBrandsShimmer();
 
-                if (brandController.allBrands.isEmpty) {
-                  return Center(
-                      child: Text(
-                          AppLocalizations.of(context)!
-                              .nFrontshop('noDataFound'),
-                          style: Theme.of(context)
-                              .textTheme
-                              .bodyMedium!
-                              .apply(color: EasyRColors.white)));
-                }
+              //   if (brandController.allBrands.isEmpty) {
+              //     return Center(
+              //         child: Text(
+              //             AppLocalizations.of(context)!
+              //                 .nFrontshop('noDataFound'),
+              //             style: Theme.of(context)
+              //                 .textTheme
+              //                 .bodyMedium!
+              //                 .apply(color: EasyRColors.white)));
+              //   }
 
-                return EasyRGridLayout(
-                    itemCount: brandController.allBrands.length,
-                    mainAxisExtent: 80,
-                    itemBuilder: (_, index) {
-                      final brand = brandController.allBrands[index];
-                      return EasyRBrandCard(
-                          showBorder: true,
-                          brand: brand,
-                          onTap: () => Get.to(
-                              () => BrandsShopsProducts(brand: brand),
-                              transition: Transition.zoom,
-                              duration: const Duration(milliseconds: 300)));
-                    });
-              }),
+              //   return EasyRGridLayout(
+              //       itemCount: brandController.allBrands.length,
+              //       mainAxisExtent: 80,
+              //       itemBuilder: (_, index) {
+              //         final brand = brandController.allBrands[index];
+              //         return EasyRBrandCard(
+              //             showBorder: true,
+              //             brand: brand,
+              //             onTap: () => Get.to(
+              //                 () => BrandsShopsProducts(brand: brand),
+              //                 transition: Transition.zoom,
+              //                 duration: const Duration(milliseconds: 300)));
+              //       });
+              // }),
 
               // EasyRGridLayout(
               //   itemCount: 8,

@@ -40,7 +40,7 @@ class FrontBrandController extends GetxController {
     }
   }
 
-    Future<List<BrandModel>> getBrandsForCategory(String categoryId) async {
+  Future<List<BrandModel>> getBrandsForCategory(String categoryId) async {
     try {
       
       final brands = await _brandRepository.getBrandsForCategory(categoryId);
