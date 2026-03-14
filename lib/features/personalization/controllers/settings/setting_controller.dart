@@ -35,17 +35,19 @@ class SettingsController extends GetxController {
   Future<SettingsModel> fetchSettingDetails() async {
     try {
       loading.value = true;
-      final settings = await settingsRepository.getSettings();
-      this.settings.value = settings;
+      final primeSettings = await settingsRepository.getSettings();
 
-      businessNameController.text = settings.businessName;
-      taxController.text = settings.taxRate.toString();
-      shippingController.text = settings.shippingCost.toString();
-      freeShippingThresholdController.text = settings.freeShippingThreshold == null ? ''
-        : settings.freeShippingThreshold.toString();
+      settings.value = primeSettings;
+      settings.refresh();
+
+      businessNameController.text = primeSettings.businessName;
+      taxController.text = primeSettings.taxRate.toString();
+      shippingController.text = primeSettings.shippingCost.toString();
+      freeShippingThresholdController.text = primeSettings.freeShippingThreshold == null ? ''
+        : primeSettings.freeShippingThreshold.toString();
 
       loading.value = false;
-      return settings;
+      return primeSettings;
     } catch (e) {
       EasyRLoggerHelper.error(e.toString());
       EasyRLoaders.errorSnackBar(title: AppLocalizations.of(Get.context!)!.error, message: AppLocalizations.of(Get.context!)!.fetchDataError);

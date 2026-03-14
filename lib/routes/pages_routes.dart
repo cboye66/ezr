@@ -27,8 +27,6 @@ import 'package:get/get.dart';
 import 'package:easyriz/routes/base_routes.dart';
 import 'package:easyriz/routes/auth_middleware.dart';
 import 'package:easyriz/features/auth/presentation/pages/login/login.dart';
-import 'package:easyriz/features/authentication/screens/forgot_passwd/forgot_passwd.dart';
-import 'package:easyriz/features/authentication/screens/reset_passwd/reset_passwd.dart';
 
 class PagesRoutes {
   static List<GetPage> pages = [
@@ -37,6 +35,7 @@ class PagesRoutes {
     GetPage(name: BaseRoutes.policy, page: () => const UserPolicyScreen()),
     GetPage(name: BaseRoutes.logout, page: () => const LoginScreen()),
     GetPage(name: BaseRoutes.signUp, page: () => const SignUpScreen()),
+    GetPage(name: BaseRoutes.updatePasswd, page: () => const UpdatePasswdScreen(), middlewares: [AuthMiddleware()]),
     GetPage(name: BaseRoutes.forgotPasswd, page: () => const ForgotPasswdScreen()),
     GetPage(name: BaseRoutes.resetPasswd, page: () => const ResetPasswdScreen()),
     GetPage(name: BaseRoutes.verifyEmail, page: () => const EmailVerifyScreen()),
@@ -45,10 +44,10 @@ class PagesRoutes {
     GetPage(name: BaseRoutes.appHome, page: () => const BottomNavigationMenu()),
     GetPage(name: BaseRoutes.cartItem, page: () => const CartScreen()),
 
-    GetPage(name: BaseRoutes.cartItems, page: () => const CartScreen(), middlewares: [AuthViewerMiddleware()]),
-    GetPage(name: BaseRoutes.checkout, page: () => const CheckoutScreen(), middlewares: [AuthViewerMiddleware()]),
-    GetPage(name: BaseRoutes.addresses, page: () => const FrontUserAddressesScreen(), middlewares: [AuthViewerMiddleware()]),
-    GetPage(name: BaseRoutes.userOrders, page: () => const OrderScreen(), middlewares: [AuthViewerMiddleware()]),
+    GetPage(name: BaseRoutes.cartItems, page: () => const CartScreen(), middlewares: [AuthMiddleware()]),
+    GetPage(name: BaseRoutes.checkout, page: () => const CheckoutScreen(), middlewares: [AuthMiddleware()]),
+    GetPage(name: BaseRoutes.addresses, page: () => const FrontUserAddressesScreen(), middlewares: [AuthMiddleware()]),
+    GetPage(name: BaseRoutes.userOrders, page: () => const OrderScreen(), middlewares: [AuthMiddleware()]),
 
 
     // with middleware

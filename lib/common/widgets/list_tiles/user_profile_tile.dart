@@ -22,8 +22,8 @@ class EasyRUserProfileTile extends StatelessWidget {
         leading: EasyRCircularImage(
           imageType: controller.profiles.value.profileImage != null ? ImageType.network : ImageType.asset, 
           image: controller.profiles.value.profileImage ?? EasyRImages.blueAppLogo, 
-          width: 70,
-          height: 70,
+          width: controller.loading.value ? 50 : 55,
+          //height: 60,
           padding: 0,
         ),
         title: Text(controller.profiles.value.username ?? '', style: Theme.of(context).textTheme.bodyMedium!.apply(color: EasyRColors.white)),

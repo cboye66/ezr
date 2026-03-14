@@ -46,12 +46,11 @@ class _EasyRLoginFormState extends State<EasyRLoginForm> {
             if(state.message == "Email not confirmed") {
               gt.Get.toNamed(BaseRoutes.verifyEmail, arguments:  emailController.text.trim().toLowerCase());
             } else {
-              EasyRLoaders.errorSnackBar(title: AppLocalizations.of(context)!.error, message: AppLocalizations.of(gt.Get.context!)!.createItemError);
+              //print(state.message);
+              EasyRLoaders.errorSnackBar(title: AppLocalizations.of(context)!.error, message: AppLocalizations.of(gt.Get.context!)!.fetchDataError);
             }
           } else if(state is AuthSuccess) {
             gt.Get.toNamed(BaseRoutes.appHome);
-            //gt.Get.off(() => const SearchResultsPage(), transition: gt.Transition.fade, duration: const Duration(seconds: 1));
-            //gt.Get.off(() => const CaratasLand(), transition: gt.Transition.fade, duration: const Duration(seconds: 1));
           }
         },
         builder: (context, state) {
@@ -61,12 +60,11 @@ class _EasyRLoginFormState extends State<EasyRLoginForm> {
           return Form(
             key: formKey,
             child: Padding(
-              padding: const EdgeInsets.symmetric(
-                  vertical: EasyRSizes.spaceBtwSections),
+              padding: const EdgeInsets.symmetric(vertical: EasyRSizes.spaceBtwSections),
               child: Column(
                 children: [
                   //const SizedBox(height: EasyRSizes.spaceBtwSections),
-                  AuthField(prefixIcon: const Icon(Iconsax.message_square), labelText: EasyRTexts.email, controller: emailController, hintText: EasyRTexts.email),
+                  AuthField(prefixIcon: const Icon(Iconsax.message_square), labelText: EasyRTexts.email, controller: emailController, hintText: EasyRTexts.email, isEmailField: true),
 
                   const SizedBox(height: EasyRSizes.spaceBtwInputFields),
                   AuthField(prefixIcon: const Icon(Iconsax.security), labelText: EasyRTexts.password, controller: passwordController, isObscureText: true, hintText: EasyRTexts.password),

@@ -46,13 +46,15 @@ void _initAuth() async {
   sl
   ..registerFactory<AuthRemoteDataSource>(() => AuthRemoteDataSourceImpl(sl()))
   ..registerFactory<AuthRepo>(() => AuthRepoImpl(sl()))
+  ..registerFactory(() => UserUpdatePassword(sl()))
+  ..registerFactory(() => UserForgotPassword(sl()))
   ..registerFactory(() => UserOTPVerify(sl()))
   ..registerFactory(() => UserSignUp(sl()))
   ..registerFactory(() => UserSignIn(sl()))
   ..registerFactory(() => UserSignOut(sl()))
   ..registerFactory(() => CurrentUser(sl()))
   ..registerFactory(() => AuthMiddleware())
-  ..registerLazySingleton(() => AuthBloc(userOTPVerify: sl(), userSignUp: sl(), userSignIn: sl(), currentUser: sl(), appUserCubit: sl(), userSignOut: sl()));
+  ..registerLazySingleton(() => AuthBloc(userUpdatePassword: sl(), userForgotPassword: sl(), userOTPVerify: sl(), userSignUp: sl(), userSignIn: sl(), currentUser: sl(), appUserCubit: sl(), userSignOut: sl()));
   
 }
 

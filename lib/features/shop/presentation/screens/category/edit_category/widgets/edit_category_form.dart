@@ -10,6 +10,7 @@ import 'package:easyriz/utils/constants/image_strings.dart';
 import 'package:easyriz/utils/constants/sizes.dart';
 import 'package:easyriz/utils/validators/validation.dart';
 import 'package:flutter/material.dart';
+import 'package:fpdart/fpdart.dart';
 import 'package:get/get.dart';
 import 'package:iconsax/iconsax.dart';
 
@@ -66,7 +67,7 @@ class EditCategoryForm extends StatelessWidget {
                               : null,
                       onChanged: (newValue) =>
                           editController.selectedParent.value = newValue!,
-                      items: categoryController.allItems
+                      items: categoryController.allItems.concat([CategoryModel.empty()])
                           .map((item) => DropdownMenuItem(
                               value: item,
                               child: Row(

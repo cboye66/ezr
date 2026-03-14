@@ -22,6 +22,14 @@ abstract interface class AuthRemoteDataSource {
     required String otpCode,
   });
 
+  Future<void> forgotPassword({
+    required String email
+  });
+
+  Future<UserModel> updatePassword({
+    required String password
+  });
+
   Future<void> signingOut();
 
   Future<UserModel?> getCurrentUserData();
@@ -74,7 +82,7 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
     required String password,
   }) async {
     try {
-    
+
       final response = await supabaseClient.auth.signInWithPassword(
         password: password, 
         email: email,
@@ -86,6 +94,7 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
       return UserModel.fromJson(response.user!.toJson());
     } on AuthException catch (e) {
       if(e.statusCode == "400") {
+        EasyRLoggerHelper.error('Repo signin failed with auth 400 error: $e.toString()');
         rethrow;
       } else {
         EasyRLoggerHelper.error('Repo signin failed with auth error: $e.toString()');
@@ -130,7 +139,61 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
       EasyRLoggerHelper.error('Repo otp verification failed with generic error: $e.toString()');
       throw ServerException(e.toString());
     }
-  }  
+  } 
+
+  @override
+  Future<void> forgotPassword ({
+    required String email
+  }) async {
+    try {
+    
+      await supabaseClient.auth.resetPasswordForEmail(
+        email,
+        redirectTo: 'https://cboye66.github.io/ezr/update-password'
+      );
+
+    } on AuthException catch (e) {
+      EasyRLoggerHelper.error('Repo forgot password failed with auth error: $e.toString()');
+      // Also alternative
+      // if(e.statusCode == "400") {
+      //   throw const ServerException("This user already exist. Please login.");
+      // }
+      throw ServerException(e.message);      
+    } catch(e) {
+      EasyRLoggerHelper.error('Repo forgot password failed with generic error: $e.toString()');
+      throw ServerException(e.toString());
+    }
+  }   
+
+  @override
+  Future<UserModel> updatePassword ({
+    required String password
+  }) async {
+    try {
+      
+   
+      final response = await supabaseClient.auth.updateUser(
+        UserAttributes(password: password),
+      );
+
+      if(response.user == null) {
+        EasyRLoggerHelper.error('Repo password update failed with empty user');
+        throw const ServerException("User is empty");
+      }
+      return UserModel.fromJson(response.user!.toJson());
+
+    } on AuthException catch (e) {
+      EasyRLoggerHelper.error('Repo password update failed with auth error: $e.toString()');
+      // Also alternative
+      // if(e.statusCode == "400") {
+      //   throw const ServerException("This user already exist. Please login.");
+      // }
+      throw ServerException(e.message);      
+    } catch(e) {
+      EasyRLoggerHelper.error('Repo password failed with generic error: $e.toString()');
+      throw ServerException(e.toString());
+    }
+  }   
 
   @override
   Future<void> signingOut () async {

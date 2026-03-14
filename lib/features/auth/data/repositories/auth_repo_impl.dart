@@ -54,6 +54,27 @@ class AuthRepoImpl implements AuthRepo {
   }
 
   @override
+  Future<Either<Failure, void>> forgotPassword({required String email}) async {
+    try {
+      await authRemoteDataSource.forgotPassword(email: email);
+      return right(null);
+    } on sb.AuthException catch (e) {
+      return left(Failure(e.message));
+    } on ServerException catch (e) {
+      return left(Failure(e.message));
+    }      
+  }    
+
+  @override
+  Future<Either<Failure, UserEntity>> updatePassword({required String password}) async {
+    return _getUser(
+      () async => await authRemoteDataSource.updatePassword(
+        password: password, 
+      ),
+    );     
+  }  
+
+  @override
   Future<Either<Failure, UserEntity>> signingIn ({
     required String email, 
     required String password,

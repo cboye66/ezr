@@ -1,4 +1,6 @@
 import 'package:easyriz/features/personalization/controllers/settings/setting_controller.dart';
+import 'package:easyriz/l10n/app_localizations.dart';
+import 'package:easyriz/utils/popups/loaders.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:easyriz/routes/base_routes.dart';
@@ -23,11 +25,20 @@ class AuthMiddleware extends GetMiddleware {
   @override
   RouteSettings? redirect(String? route) {
     final authBloc = sl<AuthBloc>();
-    final controller = Get.put(SettingsController());
 
     if(authBloc.state is AuthSuccess) {
+ 
+      SettingsController controller = sl<SettingsController>();
+      controller.onInit();
+
+      controller = controller.settings.value.userRole != null ? controller : Get.put(SettingsController());
+
       if(controller.settings.value.userRole!.isNotEmpty && controller.settings.value.userRole != 'viewer') {
         return null; // User is authenticated, proceed to the requested route
+      }
+
+      if(['/addresses', '/cart-items', '/checkout', '/user-orders'].contains(route)) {
+        return null;
       }
       return const RouteSettings(name: BaseRoutes.appHome);
     } else {
