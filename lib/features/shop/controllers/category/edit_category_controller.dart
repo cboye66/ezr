@@ -59,10 +59,13 @@ class EditCategoryController extends GetxController {
         return;
       }
 
+      print('Make ${selectedParent.value.id}');
       category = CategoryModel(
         id: category.id,
         userId: supabaseClient.auth.currentUser!.id, 
-        image: imageURL.value, name: name.text.trim(), isFeatured: isFeatured.value, parentId: selectedParent.value.id, createdAt: category.createdAt, updatedAt: DateTime.now());
+        image: imageURL.value, name: name.text.trim(), isFeatured: isFeatured.value, 
+        parentId: selectedParent.value.id == '' ? null : selectedParent.value.id, 
+        createdAt: category.createdAt, updatedAt: DateTime.now());
 
       await CategoryRepository.instance.updateCategory(category);
 
