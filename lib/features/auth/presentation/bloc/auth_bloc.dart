@@ -16,13 +16,17 @@ part 'auth_event.dart';
 part 'auth_state.dart';
 
 class AuthBloc extends Bloc<AuthEvent, AuthState> {
+  final UserUpdatePassword _userUpdatePassword;
+  final UserForgotPassword _userForgotPassword;
   final UserOTPVerify _userOTPVerify;
   final UserSignUp _userSignUp;
   final UserSignIn _userSignIn;
   final UserSignOut _userSignOut;
   final CurrentUser _currentUser;
   final AppUserCubit _appUserCubit;
-  AuthBloc({required UserOTPVerify userOTPVerify, required UserSignUp userSignUp, required UserSignIn userSignIn, required CurrentUser currentUser, required AppUserCubit appUserCubit, required UserSignOut userSignOut})  : 
+  AuthBloc({required UserUpdatePassword userUpdatePassword, required UserForgotPassword userForgotPassword, required UserOTPVerify userOTPVerify, required UserSignUp userSignUp, required UserSignIn userSignIn, required CurrentUser currentUser, required AppUserCubit appUserCubit, required UserSignOut userSignOut})  : 
+    _userUpdatePassword = userUpdatePassword,
+    _userForgotPassword = userForgotPassword,
     _userOTPVerify = userOTPVerify,
     _userSignUp = userSignUp, 
     _userSignIn = userSignIn, 
@@ -31,6 +35,8 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
     _appUserCubit = appUserCubit, 
     super(AuthInitial()) {
     //on<AuthEvent>((_, emit) => emit(AuthLoading()));
+    on<AuthUpdatePassword>(_onAuthUpdatePassword);
+    on<AuthForgotPassword>(_onAuthForgotPassword);
     on<AuthOTPVerify>(_onAuthOTPVerify);
     on<AuthSignUp>(_onAuthSignUp);
     on<AuthSignIn>(_onAuthSignIn);
@@ -71,6 +77,34 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
     res.fold(
       (l) => emit(AuthFailure(l.message)), 
       (user) { _emitAuthSuccess(user, emit); // emit(AuthSuccess(user))
+        //  gt.Get.to(() => const SignInPage(), transition: gt.Transition.fade, duration: const Duration(seconds: 1));
+      }
+    );
+  }
+
+  void _onAuthUpdatePassword (AuthUpdatePassword event, Emitter<AuthState> emit) async {
+    //emit(AuthLoading());
+    final res = await _userUpdatePassword(
+      UserUpdatePasswordParams(password: event.password)
+    );
+    
+    res.fold(
+      (l) => emit(AuthFailure(l.message)), 
+      (user) { _emitAuthSuccess(user, emit);
+        //  gt.Get.to(() => const SignInPage(), transition: gt.Transition.fade, duration: const Duration(seconds: 1));
+      }
+    );
+  }
+
+  void _onAuthForgotPassword (AuthForgotPassword event, Emitter<AuthState> emit) async {
+    //emit(AuthLoading());
+    final res = await _userForgotPassword(
+      UserForgotPasswordParams(email: event.email)
+    );
+    
+    res.fold(
+      (l) => emit(AuthFailure(l.message)), 
+      (_) { emit(AuthInitial()); // emit(AuthSuccess(user))
         //  gt.Get.to(() => const SignInPage(), transition: gt.Transition.fade, duration: const Duration(seconds: 1));
       }
     );

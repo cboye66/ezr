@@ -1,4 +1,3 @@
-import 'package:easyriz/features/auth/presentation/pages/login/widgets/policy_content.dart';
 import 'package:easyriz/utils/constants/image_strings.dart';
 import 'package:easyriz/utils/constants/sizes.dart';
 import 'package:easyriz/utils/device/device_utility.dart';

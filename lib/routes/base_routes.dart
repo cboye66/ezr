@@ -8,7 +8,8 @@ class BaseRoutes {
   static const signUp = '/sign-up';
   static const signIn = '/sign-in';
   static const forgotPasswd = '/forgot-passwd/';
-  static const resetPasswd = '/reset-passwd';
+  static const updatePasswd = '/update-password';
+  static const resetPasswd = '/reset-passwd'; //'/reset-passwd/:email';
   static const verifyEmail = '/verify-email';
   static const fake   = '/fake';
 

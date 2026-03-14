@@ -16,6 +16,16 @@ final class AuthOTPVerify extends AuthEvent {
   AuthOTPVerify({required this.email, required this.otpCode});
 }
 
+final class AuthForgotPassword extends AuthEvent {
+  final String email;
+  AuthForgotPassword({required this.email});
+}
+
+final class AuthUpdatePassword extends AuthEvent {
+  final String password;
+  AuthUpdatePassword({required this.password});
+}
+
 final class AuthSignIn extends AuthEvent {
   final String email;
   final String password;

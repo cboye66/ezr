@@ -20,3 +20,33 @@ class UserOTPVerifyParams {
   final String otpCode;
   UserOTPVerifyParams({required this.email, required this.otpCode}); 
 }
+
+class UserForgotPassword  implements UseCase<void, UserForgotPasswordParams>  {
+  final AuthRepo authRepo;
+  const UserForgotPassword(this.authRepo);
+  
+  @override
+  Future<Either<Failure, void>> call(UserForgotPasswordParams params) async {
+    return await authRepo.forgotPassword(email: params.email);
+  }
+
+}
+class UserForgotPasswordParams {
+  final String email;
+  UserForgotPasswordParams({required this.email}); 
+}
+
+class UserUpdatePassword  implements UseCase<UserEntity, UserUpdatePasswordParams>  {
+  final AuthRepo authRepo;
+  const UserUpdatePassword(this.authRepo);
+  
+  @override
+  Future<Either<Failure, UserEntity>> call(UserUpdatePasswordParams params) async {
+    return await authRepo.updatePassword(password: params.password);
+  }
+
+}
+class UserUpdatePasswordParams {
+  final String password;
+  UserUpdatePasswordParams({required this.password}); 
+}
