@@ -1,12 +1,10 @@
 import 'package:easyriz/common/widgets/containers/rounded_container.dart';
 import 'package:easyriz/common/widgets/images/t_circular_image.dart';
 import 'package:easyriz/common/widgets/texts/brand_title_text_verified_icon.dart';
-import 'package:easyriz/features/frontshop/controllers/brand_controller.dart';
 import 'package:easyriz/features/shop/models/brands/brand_model.dart';
 import 'package:easyriz/utils/constants/enums.dart';
 import 'package:easyriz/utils/constants/sizes.dart';
 import 'package:flutter/material.dart';
-import 'package:get/get.dart';
 
 class EasyRBrandCard extends StatelessWidget {
   const EasyRBrandCard({

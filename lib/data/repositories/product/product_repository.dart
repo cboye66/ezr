@@ -203,6 +203,21 @@ class ProductRepository extends GetxController{
     }  
   }
 
+  Future<List<ProductModel>> getProductsForShop({required String shopOwner, int limit = -1}) async {
+    try {
+      List<ProductModel> allProducts = [];
+      final response = limit == -1 ? supabaseClient.from('products').select('*').eq('userId', shopOwner).order('id', ascending: true).asStream()
+                                        : supabaseClient.from('products').select('*').eq('userId', shopOwner).order('id', ascending: true).limit(limit).asStream();
+      await for (final products in response) {
+        products.forEach((product) => allProducts.add(ProductModel.fromSnapshot(product)));
+      }
+      return allProducts;    
+    } catch(e) {
+      EasyRLoggerHelper.error(e.toString());
+      throw e.toString();
+    }  
+  }
+
   Future<List<ProductModel>> getFavouritesProducts(List<String> productIds) async {
     try {
       List<ProductModel> allProducts = [];

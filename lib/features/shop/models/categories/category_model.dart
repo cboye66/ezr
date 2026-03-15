@@ -45,7 +45,7 @@ class CategoryModel {
       'name': name,
       'userId': userId,
       'image': image,
-      'parentId': parentId!.isNotEmpty ? parentId : null,
+      'parentId': parentId,
       'isFeatured': isFeatured,
       'createdAt': createdAt?.toIso8601String(),
       'updatedAt': updatedAt?.toIso8601String(),

@@ -19,6 +19,7 @@ class FrontSettingsScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final controller = Get.put(SettingsController());
+    controller.onInit();
     return Scaffold(
       body: SingleChildScrollView(
         child: Column(
@@ -74,23 +75,29 @@ class FrontSettingsScreen extends StatelessWidget {
 
                   // -- Mode Switch Button
                   const SizedBox(height: EasyRSizes.spaceBtwSections),
-                  if(controller.settings.value.userRole!.isNotEmpty && controller.settings.value.userRole != 'viewer')
-                    SizedBox(
-                      width: kIsWeb ? EasyRSizes.buttonWidth * 2 : double.infinity,
-                      //child: ElevatedButton(onPressed: () => Get.offAll(() => const DashboardScreen()), style: Theme.of(context).iconButtonTheme.style, child: const Text('Go to my shop'),),
-                      child: ElevatedButton(onPressed:  () => controller.settings.value.userRole != 'viewer' ? 
-                      Get.offAndToNamed(BaseRoutes.dashboard) : null, style: controller.settings.value.userRole != 'viewer' ? 
-                      Theme.of(context).iconButtonTheme.style : null, child: const Text('Go to my shop'),),
-                      //child: ElevatedButton(onPressed: () => Get.to(() => const DashboardScreen()), style: Theme.of(context).iconButtonTheme.style, child: const Text('Switch to my shop'),),
+                  Obx(
+                    () => controller.settings.value.userRole!.isNotEmpty && controller.settings.value.userRole != 'viewer' ?
+                    
+                      SizedBox(
+                        width: kIsWeb ? EasyRSizes.buttonWidth * 2 : double.infinity,
+                        //child: ElevatedButton(onPressed: () => Get.offAll(() => const DashboardScreen()), style: Theme.of(context).iconButtonTheme.style, child: const Text('Go to my shop'),),
+                        child: ElevatedButton(onPressed:  () => controller.settings.value.userRole != 'viewer' ? 
+                        Get.offAndToNamed(BaseRoutes.dashboard) : null, style: controller.settings.value.userRole != 'viewer' ? 
+                        Theme.of(context).iconButtonTheme.style : null, child: const Text('Go to my shop'),),
+                        //child: ElevatedButton(onPressed: () => Get.to(() => const DashboardScreen()), style: Theme.of(context).iconButtonTheme.style, child: const Text('Switch to my shop'),),
+                      ) : const SizedBox.shrink(), //Text('${controller.settings.value.userRole.toString()}'),
                     ),
-                  const SizedBox(height: EasyRSizes.spaceBtwSections),
 
                   // -- Logout Button
                   const SizedBox(height: EasyRSizes.spaceBtwSections),
                   
-                  SizedBox(
-                    width: kIsWeb ? EasyRSizes.buttonWidth * 2 : double.infinity,
-                    child: ElevatedButton(onPressed: () => Get.offAllNamed(BaseRoutes.logout), style: Theme.of(context).iconButtonTheme.style, child: const Text('Logout'),),
+                  Obx(
+                    () => SizedBox(
+                      width: kIsWeb ? EasyRSizes.buttonWidth * 2 : double.infinity,
+                      child: controller.settings.value.userRole!.isNotEmpty ? ElevatedButton(onPressed: () => Get.offAllNamed(BaseRoutes.logout), style: Theme.of(context).iconButtonTheme.style, child: const Text('Logout'),)
+                        : ElevatedButton(onPressed: () => Get.offAllNamed(BaseRoutes.login), style: Theme.of(context).iconButtonTheme.style, child: const Text('Login'),     
+                      ),
+                    ),
                   ),
                   const SizedBox(height: EasyRSizes.spaceBtwSections * 3),
                 ],

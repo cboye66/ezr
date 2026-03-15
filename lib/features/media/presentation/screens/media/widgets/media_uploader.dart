@@ -41,10 +41,10 @@ class MediaUploader extends StatelessWidget {
                         mime: const ['image/jpeg', 'image/png'],
                         cursor: CursorType.Default,
                         operation: DragOperation.copy,
-                        onLoaded: () => print('zone loaded'),
-                        onError: (value) => print("Error: $value"),
-                        onHover: () => print("Zone hovered"),
-                        onLeave: () => print("Zone left"),
+                        onLoaded: () =>  {},
+                        onError: (value)  {},
+                        onHover: ()  {},
+                        onLeave: () {},
                         onCreated: (ctrl) => controller.dropzoneController = ctrl,
                         onDropFile: (file) async {
                           
@@ -65,8 +65,8 @@ class MediaUploader extends StatelessWidget {
                           }
                           
                         },
-                        onDropInvalid: (value) => print('Drop invalid MIME $value'),
-                        onDropFiles: (value) => print('Drop multiple $value'),
+                        onDropInvalid: (value)  {},
+                        onDropFiles: (value)  {},
                       ) : const SizedBox(width: double.infinity),
                      
                       Column(

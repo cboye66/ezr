@@ -5,10 +5,24 @@ import 'package:easyriz/routes/base_routes.dart';
 import 'package:easyriz/utils/constants/sizes.dart';
 import 'package:easyriz/utils/constants/text_strings.dart';
 
-class HeaderAndForm extends StatelessWidget {
+class HeaderAndForm extends StatefulWidget {
   const HeaderAndForm({
     super.key,
   });
+
+  @override
+  State<HeaderAndForm> createState() => _HeaderAndFormState();
+}
+
+class _HeaderAndFormState extends State<HeaderAndForm> {
+  final formKey = GlobalKey<FormState>();
+  final emailController = TextEditingController();
+
+  @override
+  void dispose() {
+    emailController.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -24,7 +38,9 @@ class HeaderAndForm extends StatelessWidget {
         const SizedBox(height: EasyRSizes.spaceBtwSections * 2),
     
         Form(
+          key: formKey,
           child: TextFormField(
+            controller: emailController,
             decoration: const InputDecoration(
               labelText: EasyRTexts.email,
               prefixIcon: Icon(Iconsax.direct)
@@ -35,7 +51,7 @@ class HeaderAndForm extends StatelessWidget {
         SizedBox(
           width: double.infinity,
           // child: ElevatedButton(onPressed: () => Get.toNamed(BaseRoutes.resetPasswd, arguments: 'some@get.mail'), child: const Text(EasyRTexts.submit)),
-          child: ElevatedButton(onPressed: () => Get.toNamed(BaseRoutes.resetPasswd, parameters: {'email':'some@get.mail'}), child: const Text(EasyRTexts.submit)),
+          child: ElevatedButton(onPressed: () => Get.toNamed(BaseRoutes.resetPasswd, parameters: {'email': emailController.text.trim()}), child: const Text(EasyRTexts.submit)),
         ),
         const SizedBox(height: EasyRSizes.spaceBtwSections * 2)
       ]

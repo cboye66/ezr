@@ -111,10 +111,10 @@ class EasyRPaginatedDataTable2 extends StatelessWidget {
             DataColumn(label: const Text("Column 4"), onSort: (columnIndex, ascending) => controller.sortByIdC2(columnIndex, ascending)),
           ],
           onPageChanged: (value) {
-            print('Page changed to $value');
+            //print('Page changed to $value');
           },
           onRowsPerPageChanged: (value) {
-            print('Rows per page changed to $value');
+            //print('Rows per page changed to $value');
           },
           renderEmptyRowsInTheEnd: false,
           showFirstLastButtons: true,
@@ -145,7 +145,7 @@ class MyData extends DataTableSource {
   DataRow? getRow(int index) {
     final data = controller.filteredDataList[index];
       return DataRow2(
-        onTap: () => print('Row $index tapped'),
+        onTap: () {},
         selected: controller.selectedRows[index],
         onSelectChanged: (value) => controller.selectedRows[index] = value ?? false,
         cells: [

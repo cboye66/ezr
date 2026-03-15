@@ -20,9 +20,12 @@ class VerificationPin extends StatefulWidget {
 }
 
 class _VerificationPinState extends State<VerificationPin> {
-  final String email = gt.Get.arguments ?? '';
+  String email = gt.Get.arguments ?? '';
+  final String passChange = gt.Get.parameters['passChange'] ?? '';
+  
   @override
   Widget build(BuildContext context) {
+    email = passChange == 'true' ? gt.Get.parameters['email'] ?? '' : gt.Get.arguments ?? '';
     final defaultPinTheme = PinTheme(
       width: 40,
       height: 46,
@@ -43,9 +46,14 @@ class _VerificationPinState extends State<VerificationPin> {
         listener: (context, state) {
           if(state is AuthFailure) {
             // showSnackBar(context, state.message);
-            EasyRLoaders.errorSnackBar(title: AppLocalizations.of(gt.Get.context!)!.error, message: AppLocalizations.of(gt.Get.context!)!.createItemError);
+            EasyRLoaders.errorSnackBar(title: AppLocalizations.of(gt.Get.context!)!.error, message: AppLocalizations.of(gt.Get.context!)!.fetchDataError);
           } else if(state is AuthSuccess) {
-            gt.Get.toNamed(BaseRoutes.dashboard);
+            EasyRLoaders.successSnackBar(title: AppLocalizations.of(gt.Get.context!)!.success, message: AppLocalizations.of(gt.Get.context!)!.createSuccess);
+            if(passChange == 'true') {
+              gt.Get.toNamed(BaseRoutes.updatePasswd);
+            } else {
+              gt.Get.toNamed(BaseRoutes.dashboard);
+            }
           }
         },
         builder: (context, state) {
@@ -73,33 +81,35 @@ class _VerificationPinState extends State<VerificationPin> {
                     ),
                     onCompleted: (value) => context.read<AuthBloc>().add(
                       AuthOTPVerify(
-                        email: email!.trim().toLowerCase(),
+                        email: email.trim().toLowerCase(),
                         otpCode: value
                       ),
                     ),                
                   ),
                 ),
                 const SizedBox(height: EasyRSizes.spaceBtwSections * 2),
-                GestureDetector(
-                  onTap: () {
-                    gt.Get.toNamed(BaseRoutes.login);
-                  },
-                  child: RichText(
-                    text: TextSpan(
-                      text: "Did not receive the pin? ",
-                      style: Theme.of(context).textTheme.titleMedium,
-                      children: [
-                        TextSpan(
-                          text: "Resend",
-                          style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                            fontWeight: FontWeight.bold,
-                            color: EasyRColors.primary
-                          ),
-                        )
-                      ]
-                    ),
-                  ),
-                )
+                // GestureDetector(
+                //   onTap: () {
+                //     gt.Get.toNamed(BaseRoutes.login);
+                //     //gt.Get.offAllNamed(BaseRoutes.verifyEmail, arguments: email.trim().toLowerCase());
+                //     //EasyRLoaders.errorSnackBar(title: AppLocalizations.of(gt.Get.context!)!.success, message: AppLocalizations.of(gt.Get.context!)!.createSuccess);
+                //   },
+                //   child: RichText(
+                //     text: TextSpan(
+                //       text: "Did not receive the pin? ",
+                //       style: Theme.of(context).textTheme.titleMedium,
+                //       children: [
+                //         TextSpan(
+                //           text: "Resend",
+                //           style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                //             fontWeight: FontWeight.bold,
+                //             color: EasyRColors.primary
+                //           ),
+                //         )
+                //       ]
+                //     ),
+                //   ),
+                // )
               ],
             ),
           );
