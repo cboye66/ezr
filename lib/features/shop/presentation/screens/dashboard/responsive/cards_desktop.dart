@@ -20,16 +20,28 @@ class CardsDesktopScreen extends StatelessWidget {
               ),
               const SizedBox(height: EasyRSizes.spaceBtwSections),
               // Add more dashboard widgets here
-              const Row(
+              Row(
                 //crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Expanded(child: EasyRCard(title: 'Sales Total', subTitle: 'FCFA 366.3', stats: '12.5',)),
-                  SizedBox(width: EasyRSizes.spaceBtwItems),
-                  Expanded(child: EasyRCard(title: 'Average Sales', subTitle: 'FCFA 366.3', stats: '12.5',)),
-                  SizedBox(width: EasyRSizes.spaceBtwItems),
-                  Expanded(child: EasyRCard(title: 'Total orders', subTitle: '45', stats: '32',)),
-                  SizedBox(width: EasyRSizes.spaceBtwItems),
-                  Expanded(child: EasyRCard(title: 'Visitors', subTitle: '75,425', stats: '46',)),
+                  Expanded(
+                      child: EasyRCard(
+                          title: 'Sales Total',
+                          subTitle: 'FCFA 366.3',
+                          stats: 12.5)),
+                  const SizedBox(width: EasyRSizes.spaceBtwItems),
+                  Expanded(
+                      child: EasyRCard(
+                          title: 'Average Sales',
+                          subTitle: 'FCFA 366.3',
+                          stats: 12.5)),
+                  const SizedBox(width: EasyRSizes.spaceBtwItems),
+                  Expanded(
+                      child: EasyRCard(
+                          title: 'Total orders', subTitle: '45', stats: 32.0)),
+                  const SizedBox(width: EasyRSizes.spaceBtwItems),
+                  Expanded(
+                      child: EasyRCard(
+                          title: 'Visitors', subTitle: '75,425', stats: 46.0)),
                 ],
               ),
             ],
@@ -39,4 +51,3 @@ class CardsDesktopScreen extends StatelessWidget {
     );
   }
 }
-

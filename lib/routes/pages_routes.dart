@@ -1,4 +1,5 @@
 import 'package:easyriz/common/widgets/layouts/botton_navigation_menu.dart';
+import 'package:easyriz/features/auth/presentation/pages/splash/splash_screen.dart';
 import 'package:easyriz/features/frontpersonalization/screens/addresses/front_addresses.dart';
 import 'package:easyriz/features/frontshop/screens/cart/cart.dart';
 import 'package:easyriz/features/frontshop/screens/checkout/checkout.dart';
@@ -30,6 +31,7 @@ import 'package:easyriz/features/auth/presentation/pages/login/login.dart';
 
 class PagesRoutes {
   static List<GetPage> pages = [
+    GetPage(name: BaseRoutes.splash, page: () => const SplashScreen()),
     GetPage(name: BaseRoutes.login, page: () => const LoginScreen()),
     GetPage(name: BaseRoutes.signIn, page: () => const LoginScreen()),
     GetPage(name: BaseRoutes.policy, page: () => const UserPolicyScreen()),
@@ -51,39 +53,98 @@ class PagesRoutes {
 
 
     // with middleware
-    GetPage(name: BaseRoutes.dashboard, page: () => const DashboardScreen(), middlewares: [AuthMiddleware()]),
-    GetPage(name: BaseRoutes.media, page: () => const MediaScreen(), middlewares: [AuthMiddleware()]),
+    GetPage(
+        name: BaseRoutes.dashboard,
+        page: () => const DashboardScreen(),
+        middlewares: [AuthMiddleware()]),
+    GetPage(
+        name: BaseRoutes.media,
+        page: () => const MediaScreen(),
+        middlewares: [AuthMiddleware()]),
 
-    GetPage(name: BaseRoutes.products, page: () => const ProductsScreen(), middlewares: [AuthMiddleware()]),
-    GetPage(name: BaseRoutes.createProduct, page: () => const CreateProductScreen(), middlewares: [AuthMiddleware()]),
-    GetPage(name: BaseRoutes.editProduct, page: () => const EditProductScreen(), middlewares: [AuthMiddleware()]),
-    
+    GetPage(
+        name: BaseRoutes.products,
+        page: () => const ProductsScreen(),
+        middlewares: [AuthMiddleware()]),
+    GetPage(
+        name: BaseRoutes.createProduct,
+        page: () => const CreateProductScreen(),
+        middlewares: [AuthMiddleware()]),
+    GetPage(
+        name: BaseRoutes.editProduct,
+        page: () => const EditProductScreen(),
+        middlewares: [AuthMiddleware()]),
+
     // Category Routes
-    GetPage(name: BaseRoutes.categories, page: () => const CategoriesScreen(), middlewares: [AuthMiddleware()]),
-    GetPage(name: BaseRoutes.createCategory, page: () => const CreateCategoryScreen(), middlewares: [AuthMiddleware()]),
-    GetPage(name: BaseRoutes.editCategory, page: () => const EditCategoryScreen(), middlewares: [AuthMiddleware()]),
+    GetPage(
+        name: BaseRoutes.categories,
+        page: () => const CategoriesScreen(),
+        middlewares: [AuthMiddleware()]),
+    GetPage(
+        name: BaseRoutes.createCategory,
+        page: () => const CreateCategoryScreen(),
+        middlewares: [AuthMiddleware()]),
+    GetPage(
+        name: BaseRoutes.editCategory,
+        page: () => const EditCategoryScreen(),
+        middlewares: [AuthMiddleware()]),
 
     // Banner Routes
-    GetPage(name: BaseRoutes.banners, page: () => const BannerScreen(), middlewares: [AuthMiddleware()]),
-    GetPage(name: BaseRoutes.createBanner, page: () => const CreateBannerScreen(), middlewares: [AuthMiddleware()]),
-    GetPage(name: BaseRoutes.editBanner, page: () => const EditBannerScreen(), middlewares: [AuthMiddleware()]),
+    GetPage(
+        name: BaseRoutes.banners,
+        page: () => const BannerScreen(),
+        middlewares: [AuthMiddleware()]),
+    GetPage(
+        name: BaseRoutes.createBanner,
+        page: () => const CreateBannerScreen(),
+        middlewares: [AuthMiddleware()]),
+    GetPage(
+        name: BaseRoutes.editBanner,
+        page: () => const EditBannerScreen(),
+        middlewares: [AuthMiddleware()]),
 
     // Order Routes
-    GetPage(name: BaseRoutes.orders, page: () => const OrdersScreen(), middlewares: [AuthMiddleware()]),
-    GetPage(name: BaseRoutes.orderDetails, page: () => const OrderDetailsScreen(), middlewares: [AuthMiddleware()]),
+    GetPage(
+        name: BaseRoutes.orders,
+        page: () => const OrdersScreen(),
+        middlewares: [AuthMiddleware()]),
+    GetPage(
+        name: BaseRoutes.orderDetails,
+        page: () => const OrderDetailsScreen(),
+        middlewares: [AuthMiddleware()]),
 
     // Brands Routes
-    GetPage(name: BaseRoutes.brands, page: () => const BrandsScreen(), middlewares: [AuthMiddleware()]),
-    GetPage(name: BaseRoutes.createBrand, page: () => const CreateBrandScreen(), middlewares: [AuthMiddleware()]),
-    GetPage(name: BaseRoutes.editBrand, page: () => const EditBrandScreen(), middlewares: [AuthMiddleware()]),
+    GetPage(
+        name: BaseRoutes.brands,
+        page: () => const BrandsScreen(),
+        middlewares: [AuthMiddleware()]),
+    GetPage(
+        name: BaseRoutes.createBrand,
+        page: () => const CreateBrandScreen(),
+        middlewares: [AuthMiddleware()]),
+    GetPage(
+        name: BaseRoutes.editBrand,
+        page: () => const EditBrandScreen(),
+        middlewares: [AuthMiddleware()]),
 
     // Customer Routes
-    GetPage(name: BaseRoutes.customers, page: () => const CustomerScreen(), middlewares: [AuthMiddleware()]),
-    GetPage(name: BaseRoutes.customerDetails, page: () => const CustomerDetailsScreen(), middlewares: [AuthMiddleware()]),
+    GetPage(
+        name: BaseRoutes.customers,
+        page: () => const CustomerScreen(),
+        middlewares: [AuthMiddleware()]),
+    GetPage(
+        name: BaseRoutes.customerDetails,
+        page: () => const CustomerDetailsScreen(),
+        middlewares: [AuthMiddleware()]),
 
     // User Profile and Settings
-    GetPage(name: BaseRoutes.profile, page: () => const ProfileScreen(), middlewares: [AuthMiddleware()]),
-    GetPage(name: BaseRoutes.settings, page: () => const SettingsScreen(), middlewares: [AuthMiddleware()]),
-    
+    GetPage(
+        name: BaseRoutes.profile,
+        page: () => const ProfileScreen(),
+        middlewares: [AuthMiddleware()]),
+    GetPage(
+        name: BaseRoutes.settings,
+        page: () => const SettingsScreen(),
+        middlewares: [AuthMiddleware()]),
   ];
 }

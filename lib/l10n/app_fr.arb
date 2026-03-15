@@ -102,6 +102,16 @@
     }
   },
 
+  "nDashboard": "{value, select, title{Tableau de Bord} salesTotal{Total des Ventes} averageSales{Ventes Moyennes} totalOrders{Total des Commandes} visitors{Visiteurs} sinceLastMonth{Depuis le mois dernier} other{{value}}}",
+  "@nDashboard": {
+    "description": "Traduction pour le tableau de bord",
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+
   "create": "Créer",
   "save": "Enregistrer",
   "cancel": "Annuler",

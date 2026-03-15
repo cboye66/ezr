@@ -1,16 +1,20 @@
+import 'package:easyriz/features/shop/controllers/dashboard/dashboard_controller.dart';
 import 'package:easyriz/features/shop/presentation/screens/dashboard/widgets/dashboard_cards.dart';
 import 'package:easyriz/features/shop/presentation/screens/dashboard/widgets/order_status.dart';
 import 'package:easyriz/features/shop/presentation/screens/dashboard/widgets/recent_orders.dart';
 import 'package:easyriz/features/shop/presentation/screens/dashboard/widgets/weekly_sales.dart';
+import 'package:easyriz/l10n/app_localizations.dart';
 import 'package:easyriz/utils/constants/sizes.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 
 class DashboardDesktopScreen extends StatelessWidget {
   const DashboardDesktopScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
-    
+    final controller = Get.put(DashboardController());
+
     return Scaffold(
       body: SingleChildScrollView(
         child: Padding(
@@ -19,63 +23,120 @@ class DashboardDesktopScreen extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                'Dashboard',
+                AppLocalizations.of(context)!.nDashboard('title'),
                 style: Theme.of(context).textTheme.headlineLarge,
               ),
               const SizedBox(height: EasyRSizes.spaceBtwSections),
-              // Add more dashboard widgets here
-              // const Row(
-              //   //crossAxisAlignment: CrossAxisAlignment.start,
-              //   children: [
-              //     Expanded(child: EasyRCard(title: 'Sales Total', subTitle: 'FCFA 366.3', stats: '12.5',)),
-              //     SizedBox(width: EasyRSizes.spaceBtwItems),
-              //     Expanded(child: EasyRCard(title: 'Average Sales', subTitle: 'FCFA 366.3', stats: '12.5',)),
-              //     SizedBox(width: EasyRSizes.spaceBtwItems),
-              //     Expanded(child: EasyRCard(title: 'Total orders', subTitle: '452', stats: '32',)),
-              //     SizedBox(width: EasyRSizes.spaceBtwItems),
-              //     Expanded(child: EasyRCard(title: 'Visitors', subTitle: '75,425', stats: '46',)),
-              //   ],
-              // ),
-              // SizedBox(height: EasyRSizes.spaceBtwSections),
-
 
               // Graphs
               Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
-                children: const [
+                children: [
                   Expanded(
                     flex: 2,
                     child: Column(
                       children: [
-
-                        const Row(
-                          //crossAxisAlignment: CrossAxisAlignment.start,
+                        Row(
                           children: [
-                            Expanded(child: EasyRCard(title: 'Sales Total', subTitle: 'FCFA 366.3', stats: '12.5',)),
-                            SizedBox(width: EasyRSizes.spaceBtwItems),
-                            Expanded(child: EasyRCard(title: 'Average Sales', subTitle: 'FCFA 366.3', stats: '12.5',)),
+                            Expanded(
+                              child: Obx(() {
+                                if (controller.isLoading.value) {
+                                  return EasyRCard(
+                                    title: AppLocalizations.of(context)!
+                                        .nDashboard('salesTotal'),
+                                    subTitle: '\$0.00',
+                                  );
+                                }
 
+                                final totalSales =
+                                    controller.orderController.allItems.fold(
+                                        0.0,
+                                        (sum, order) =>
+                                            sum + order.totalAmount);
+
+                                return EasyRCard(
+                                  title: AppLocalizations.of(context)!
+                                      .nDashboard('salesTotal'),
+                                  subTitle:
+                                      '\$${totalSales.toStringAsFixed(2)}',
+                                  stats: 12.5,
+                                );
+                              }),
+                            ),
+                            const SizedBox(width: EasyRSizes.spaceBtwItems),
+                            Expanded(
+                              child: Obx(() {
+                                if (controller.isLoading.value) {
+                                  return EasyRCard(
+                                    title: AppLocalizations.of(context)!
+                                        .nDashboard('averageSales'),
+                                    subTitle: '\$0.00',
+                                  );
+                                }
+
+                                final avgSales = controller
+                                        .orderController.allItems.isEmpty
+                                    ? 0.0
+                                    : controller.orderController.allItems.fold(
+                                            0.0,
+                                            (sum, order) =>
+                                                sum + order.totalAmount) /
+                                        controller
+                                            .orderController.allItems.length;
+
+                                return EasyRCard(
+                                  title: AppLocalizations.of(context)!
+                                      .nDashboard('averageSales'),
+                                  subTitle: '\$${avgSales.toStringAsFixed(2)}',
+                                  stats: 12.5,
+                                );
+                              }),
+                            ),
                           ],
                         ),
-                        SizedBox(height: EasyRSizes.spaceBtwSections),
-                        const Row(
-                          //crossAxisAlignment: CrossAxisAlignment.start,
+                        const SizedBox(height: EasyRSizes.spaceBtwSections),
+                        Row(
                           children: [
+                            Expanded(
+                              child: Obx(() {
+                                return EasyRCard(
+                                  title: AppLocalizations.of(context)!
+                                      .nDashboard('totalOrders'),
+                                  subTitle: controller
+                                      .orderController.allItems.length
+                                      .toString(),
+                                  stats: 44.0,
+                                );
+                              }),
+                            ),
+                            const SizedBox(width: EasyRSizes.spaceBtwItems),
+                            Expanded(
+                              child: Obx(() {
+                                // Simulated visitors based on orders
+                                final visitors = (controller
+                                            .orderController.allItems.length *
+                                        3.5)
+                                    .round();
 
-                            Expanded(child: EasyRCard(title: 'Total orders', subTitle: '452', stats: '32',)),
-                            SizedBox(width: EasyRSizes.spaceBtwItems),
-                            Expanded(child: EasyRCard(title: 'Visitors', subTitle: '75,425', stats: '46',)),
+                                return EasyRCard(
+                                  title: AppLocalizations.of(context)!
+                                      .nDashboard('visitors'),
+                                  subTitle: visitors.toString(),
+                                  stats: 2.0,
+                                );
+                              }),
+                            ),
                           ],
                         ),
-                        SizedBox(height: EasyRSizes.spaceBtwSections),
-                        DashboardWeeklySalesGraph(),
-                        SizedBox(height: EasyRSizes.spaceBtwSections),
-                        DashboardRecentOrders(),
+                        const SizedBox(height: EasyRSizes.spaceBtwSections),
+                        const DashboardWeeklySalesGraph(),
+                        const SizedBox(height: EasyRSizes.spaceBtwSections),
+                        const DashboardRecentOrders(),
                       ],
                     ),
                   ),
-                  SizedBox(width: EasyRSizes.spaceBtwSections),
-                  Expanded(child: OrderStatusPieChart()),
+                  const SizedBox(width: EasyRSizes.spaceBtwSections),
+                  const Expanded(child: OrderStatusPieChart()),
                 ],
               )
             ],

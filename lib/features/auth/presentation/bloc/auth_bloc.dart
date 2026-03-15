@@ -1,4 +1,3 @@
-
 import 'package:easyriz/common/core/use_case/use_case.dart';
 import 'package:easyriz/features/auth/domain/usecases/user_otp_verify.dart';
 import 'package:flutter/material.dart';
@@ -44,42 +43,36 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
     on<AuthCurrentUser>(_onAuthCurrentUser);
   }
 
-  void _onAppStarted (AppStarted event, Emitter<AuthState> emit) async {
-    //emit(AuthLoading());
+  void _onAppStarted(AppStarted event, Emitter<AuthState> emit) async {
+    emit(AuthLoading());
     final res = await _currentUser(NoParams());
-    
+
     res.fold(
-      (l) => emit(AuthInitial()), 
-      (user) => _emitAuthSuccess(user, emit)
-    );
+        (l) => emit(AuthInitial()), (user) => _emitAuthSuccess(user, emit));
   }
 
-  void _onAuthSignUp (AuthSignUp event, Emitter<AuthState> emit) async {
+  void _onAuthSignUp(AuthSignUp event, Emitter<AuthState> emit) async {
     //emit(AuthLoading());
-    final res = await _userSignUp(
-      UserSignUpParams(email: event.email,  username: event.username, password: event.password)
-    );
-    
-    res.fold(
-      (l) => emit(AuthFailure(l.message)), 
-      (user) { _emitAuthSuccess(user, emit); // emit(AuthSuccess(user))
-        //  gt.Get.to(() => const SignInPage(), transition: gt.Transition.fade, duration: const Duration(seconds: 1));
-      }
-    );
+    final res = await _userSignUp(UserSignUpParams(
+        email: event.email,
+        username: event.username,
+        password: event.password));
+
+    res.fold((l) => emit(AuthFailure(l.message)), (user) {
+      _emitAuthSuccess(user, emit); // emit(AuthSuccess(user))
+      //  gt.Get.to(() => const SignInPage(), transition: gt.Transition.fade, duration: const Duration(seconds: 1));
+    });
   }
 
-  void _onAuthOTPVerify (AuthOTPVerify event, Emitter<AuthState> emit) async {
+  void _onAuthOTPVerify(AuthOTPVerify event, Emitter<AuthState> emit) async {
     //emit(AuthLoading());
     final res = await _userOTPVerify(
-      UserOTPVerifyParams(email: event.email,  otpCode: event.otpCode)
-    );
-    
-    res.fold(
-      (l) => emit(AuthFailure(l.message)), 
-      (user) { _emitAuthSuccess(user, emit); // emit(AuthSuccess(user))
-        //  gt.Get.to(() => const SignInPage(), transition: gt.Transition.fade, duration: const Duration(seconds: 1));
-      }
-    );
+        UserOTPVerifyParams(email: event.email, otpCode: event.otpCode));
+
+    res.fold((l) => emit(AuthFailure(l.message)), (user) {
+      _emitAuthSuccess(user, emit); // emit(AuthSuccess(user))
+      //  gt.Get.to(() => const SignInPage(), transition: gt.Transition.fade, duration: const Duration(seconds: 1));
+    });
   }
 
   void _onAuthUpdatePassword (AuthUpdatePassword event, Emitter<AuthState> emit) async {
@@ -113,44 +106,43 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
   void _onAuthSignIn (AuthSignIn event, Emitter<AuthState> emit) async {
     //emit(AuthLoading());
     final res = await _userSignIn(
-      UserSignInParams(email: event.email, password: event.password)
-    );
-    
-    res.fold(
-      (l) => emit(AuthFailure(l.message)), 
-      (user){ _emitAuthSuccess(user, emit); // emit(AuthSuccess(user))
-        // gt.Get.off(() => const CarSearchPage(), transition: gt.Transition.fade, duration: const Duration(seconds: 1));
-      } 
-    );
+        UserSignInParams(email: event.email, password: event.password));
+
+    res.fold((l) => emit(AuthFailure(l.message)), (user) {
+      _emitAuthSuccess(user, emit); // emit(AuthSuccess(user))
+      // gt.Get.off(() => const CarSearchPage(), transition: gt.Transition.fade, duration: const Duration(seconds: 1));
+    });
   }
 
-  void _onAuthSignOut (AuthSignOut event, Emitter<AuthState> emit) async {
+  void _onAuthSignOut(AuthSignOut event, Emitter<AuthState> emit) async {
     //emit(AuthLoading());
 
     final res = await _userSignOut(NoParams());
     _appUserCubit.updateUser(null);
     res.fold(
-      (l) => emit(AuthFailure(l.message)), 
-      (user) { emit(AuthInitial()); 
-        gt.Get.off(BaseRoutes.signIn, transition: gt.Transition.fade, duration: const Duration(seconds: 1));
+      (l) => emit(AuthFailure(l.message)),
+      (user) {
+        emit(AuthInitial());
+        gt.Get.off(BaseRoutes.signIn,
+            transition: gt.Transition.fade,
+            duration: const Duration(seconds: 1));
         //gt.Get.off(() => const SignInPage(), transition: gt.Transition.fade, duration: const Duration(seconds: 1));
-      }, 
+      },
     );
   }
 
-  void _onAuthCurrentUser (AuthCurrentUser event, Emitter<AuthState> emit) async {
+  void _onAuthCurrentUser(
+      AuthCurrentUser event, Emitter<AuthState> emit) async {
     //emit(AuthLoading());
     final res = await _currentUser(NoParams());
-    
-    res.fold(
-      (l) => emit(AuthFailure(l.message)), 
-      (user) => _emitAuthSuccess(user, emit) // emit(AuthSuccess(user))
-    );
+
+    res.fold((l) => emit(AuthFailure(l.message)),
+        (user) => _emitAuthSuccess(user, emit) // emit(AuthSuccess(user))
+        );
   }
 
-  void _emitAuthSuccess (UserEntity user, Emitter<AuthState> emit) async {
+  void _emitAuthSuccess(UserEntity user, Emitter<AuthState> emit) async {
     _appUserCubit.updateUser(user);
     emit(AuthSuccess(user));
   }
 }
-
