@@ -22,6 +22,7 @@ import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:image_size_getter/image_size_getter.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
+
 class MediaController extends GetxController {
   static MediaController get instance => Get.find<MediaController>();
 
@@ -108,34 +109,37 @@ class MediaController extends GetxController {
     }
   }
 
-  Future<void> selectLocalImages ({bool fromCamera = false}) async {
+  Future<void> selectLocalImages({bool fromCamera = false}) async {
     final User? user = supabaseClient.auth.currentUser;
-    if(kIsWeb){
-      final files = await dropzoneController.pickFiles(multiple: true, mime: ['image/jpeg', 'image/png']);
+    if (kIsWeb) {
+      final files = await dropzoneController
+          .pickFiles(multiple: true, mime: ['image/jpeg', 'image/png']);
       if (files.isNotEmpty) {
         for (var file in files) {
           //if (file is html.File) {
-            final bytes = await dropzoneController.getFileData(file);
-            final image = ImageModel(
-              url: '',
-              userId: user!.id,
-              fileDI: file,
-              folder: '',
-              filename: file.name,
-              localImageToDisplay: Uint8List.fromList(bytes),
-            );
-            selectedImagesToUpload.add(image);
-        //  }
+          final bytes = await dropzoneController.getFileData(file);
+          final image = ImageModel(
+            url: '',
+            userId: user!.id,
+            fileDI: file,
+            folder: '',
+            filename: file.name,
+            localImageToDisplay: Uint8List.fromList(bytes),
+          );
+          selectedImagesToUpload.add(image);
+          //  }
         }
       }
     } else {
       final XFile? xFile = await imagePicker.pickImage(
           source: fromCamera ? ImageSource.camera : ImageSource.gallery);
-      final result = await ImageSizeGetter.getSizeResult(
-          MemoryInput(await xFile!.readAsBytes()));
-      final size = result.size;
-      //print('Width: ${size.width}, Height: ${size.height}');
-      if(xFile != null) {
+
+      if (xFile != null) {
+        // Get image size information if needed
+        // final result = await ImageSizeGetter.getSizeResult(
+        //     MemoryInput(await xFile.readAsBytes()));
+        // Size available: result.size.width, result.size.height
+
         final image = ImageModel(
           url: '',
           userId: user!.id,

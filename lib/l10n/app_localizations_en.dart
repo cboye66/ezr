@@ -290,6 +290,23 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String nDashboard(String value) {
+    String _temp0 = intl.Intl.selectLogic(
+      value,
+      {
+        'title': 'Dashboard',
+        'salesTotal': 'Sales Total',
+        'averageSales': 'Average Sales',
+        'totalOrders': 'Total Orders',
+        'visitors': 'Visitors',
+        'sinceLastMonth': 'Since last month',
+        'other': '$value',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get create => 'Create';
 
   @override

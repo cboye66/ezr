@@ -290,6 +290,23 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String nDashboard(String value) {
+    String _temp0 = intl.Intl.selectLogic(
+      value,
+      {
+        'title': 'Tableau de Bord',
+        'salesTotal': 'Total des Ventes',
+        'averageSales': 'Ventes Moyennes',
+        'totalOrders': 'Total des Commandes',
+        'visitors': 'Visiteurs',
+        'sinceLastMonth': 'Depuis le mois dernier',
+        'other': '$value',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get create => 'Créer';
 
   @override

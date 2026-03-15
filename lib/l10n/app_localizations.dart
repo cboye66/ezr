@@ -179,6 +179,12 @@ abstract class AppLocalizations {
   /// **'{value, select, 0{No profile found} 1{Profile} uname{Username} status{Status} other{{value}}}'**
   String nProfiles(String value);
 
+  /// A translation for dashboard
+  ///
+  /// In en, this message translates to:
+  /// **'{value, select, title{Dashboard} salesTotal{Sales Total} averageSales{Average Sales} totalOrders{Total Orders} visitors{Visitors} sinceLastMonth{Since last month} other{{value}}}'**
+  String nDashboard(String value);
+
   /// No description provided for @create.
   ///
   /// In en, this message translates to:

@@ -104,7 +104,17 @@
         "type": "String"
       }
     }
-  },  
+  },
+
+  "nDashboard": "{value, select, title{Dashboard} salesTotal{Sales Total} averageSales{Average Sales} totalOrders{Total Orders} visitors{Visitors} sinceLastMonth{Since last month} other{{value}}}",
+  "@nDashboard": {
+    "description": "A translation for dashboard",
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
 
   "create": "Create",
   "cancel": "Cancel",
