@@ -26,7 +26,7 @@ class OrderItems extends StatelessWidget {
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Text(AppLocalizations.of(context)!.nOrders('items'),
               style: Theme.of(context).textTheme.headlineMedium),
-          const SizedBox(height: EasyRSizes.spaceBtwSections),
+          //const SizedBox(height: EasyRSizes.spaceBtwItems),
           ListView.separated(
             shrinkWrap: true,
             physics: const NeverScrollableScrollPhysics(),
