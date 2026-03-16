@@ -3,6 +3,8 @@ import 'dart:math';
 import 'package:data_table_2/data_table_2.dart';
 import 'package:easyriz/common/widgets/containers/rounded_container.dart';
 import 'package:easyriz/features/shop/controllers/dashboard/dashboard_controller.dart';
+import 'package:easyriz/features/shop/controllers/order/order_controller.dart';
+import 'package:easyriz/routes/base_routes.dart';
 import 'package:easyriz/utils/constants/colors.dart';
 import 'package:easyriz/utils/constants/sizes.dart';
 import 'package:easyriz/utils/helpers/helper_functions.dart';
@@ -10,10 +12,16 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 class OrderRows extends DataTableSource {
+  final controller = OrderController.instance;
   @override
   DataRow? getRow(int index) {
-    final order = DashboardController.instance.orderController.allItems[index];
+    final order = controller.filteredItems[index];
+    //final order = DashboardController.instance.orderController.allItems[index];
+    //final controller = DashboardController.instance.orderController;
     return DataRow2(
+      onTap: () => Get.toNamed(BaseRoutes.orderDetails, arguments: order),
+      selected: controller.selectedRows[index],
+      onSelectChanged: (value) => controller.selectedRows[index] = value ?? false,
       cells: [
         DataCell(
           Text(order.docId, style: Theme.of(Get.context!).textTheme.bodyLarge!.apply(color: EasyRColors.primary))
@@ -41,9 +49,12 @@ class OrderRows extends DataTableSource {
   bool get isRowCountApproximate => false;
 
   @override
-  int get rowCount => DashboardController.instance.orderController.allItems.length;
+  int get rowCount => controller.filteredItems.length;
+  //int get rowCount => DashboardController.instance.orderController.allItems.length;
+  
 
   @override
-  int get selectedRowCount => 0;
+  //int get selectedRowCount => DashboardController.instance.selectedRows.where((selected) => selected).length;
+  int get selectedRowCount => controller.selectedRows.where((selected) => selected).length;
   
 }

@@ -41,7 +41,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
     on<AuthSignIn>(_onAuthSignIn);
     on<AuthSignOut>(_onAuthSignOut);
     on<AuthCurrentUser>(_onAuthCurrentUser);
-    //on<AppStarted>(_onAppStarted);
+    on<AppStarted>(_onAppStarted);
   }
 
   void _onAppStarted(AppStarted event, Emitter<AuthState> emit) async {

@@ -1,6 +1,7 @@
 import 'package:easyriz/features/shop/presentation/screens/dashboard/widgets/dashboard_cards.dart';
 import 'package:easyriz/utils/constants/sizes.dart';
 import 'package:flutter/material.dart';
+import 'package:iconsax/iconsax.dart';
 
 class CardsTabletScreen extends StatelessWidget {
   const CardsTabletScreen({super.key});
@@ -22,13 +23,19 @@ class CardsTabletScreen extends StatelessWidget {
             //crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Expanded(
-                  child: EasyRCard(
+                  child: EasyRCard2(
+                      headingIcon: Iconsax.external_drive,
+                      headingIconColor: Colors.green,
+                      headingIconBgColor: Colors.green.withAlpha(10),                      
                       title: 'Sales Total',
                       subTitle: 'FCFA 366.3',
                       stats: 12.5)),
               const SizedBox(width: EasyRSizes.spaceBtwItems),
               Expanded(
-                  child: EasyRCard(
+                  child: EasyRCard2(
+                      headingIcon: Iconsax.external_drive,
+                      headingIconColor: Colors.green,
+                      headingIconBgColor: Colors.green.withAlpha(10),                      
                       title: 'Average Sales',
                       subTitle: 'FCFA 366.3',
                       stats: 12.5)),
@@ -39,11 +46,17 @@ class CardsTabletScreen extends StatelessWidget {
             //crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Expanded(
-                  child: EasyRCard(
+                  child: EasyRCard2(
+                      headingIcon: Iconsax.external_drive,
+                      headingIconColor: Colors.green,
+                      headingIconBgColor: Colors.green.withAlpha(10),                      
                       title: 'Total orders', subTitle: '45', stats: 32.0)),
               const SizedBox(width: EasyRSizes.spaceBtwItems),
               Expanded(
-                  child: EasyRCard(
+                  child: EasyRCard2(
+                      headingIcon: Iconsax.external_drive,
+                      headingIconColor: Colors.green,
+                      headingIconBgColor: Colors.green.withAlpha(10),                      
                       title: 'Visitors', subTitle: '75,425', stats: 46.0)),
             ],
           ),

@@ -7,6 +7,7 @@ import 'package:easyriz/l10n/app_localizations.dart';
 import 'package:easyriz/utils/constants/sizes.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:iconsax/iconsax.dart';
 
 class DashboardTabletScreen extends StatelessWidget {
   const DashboardTabletScreen({super.key});
@@ -33,20 +34,20 @@ class DashboardTabletScreen extends StatelessWidget {
                 Expanded(
                   child: Obx(() {
                     if (controller.isLoading.value) {
-                      return EasyRCard(
+                      return EasyRCard(                       
                         title: AppLocalizations.of(context)!
                             .nDashboard('salesTotal'),
-                        subTitle: '\$0.00',
+                        subTitle: 'FCFA 0.00',
                       );
                     }
 
                     final totalSales = controller.orderController.allItems
                         .fold(0.0, (sum, order) => sum + order.totalAmount);
 
-                    return EasyRCard(
+                    return EasyRCard(                     
                       title: AppLocalizations.of(context)!
                           .nDashboard('salesTotal'),
-                      subTitle: '\$${totalSales.toStringAsFixed(2)}',
+                      subTitle: 'FCFA ${totalSales.toStringAsFixed(2)}',
                       stats: 12.5,
                     );
                   }),
@@ -58,7 +59,7 @@ class DashboardTabletScreen extends StatelessWidget {
                       return EasyRCard(
                         title: AppLocalizations.of(context)!
                             .nDashboard('averageSales'),
-                        subTitle: '\$0.00',
+                        subTitle: 'FCFA 0.00',
                       );
                     }
 
@@ -71,7 +72,7 @@ class DashboardTabletScreen extends StatelessWidget {
                     return EasyRCard(
                       title: AppLocalizations.of(context)!
                           .nDashboard('averageSales'),
-                      subTitle: '\$${avgSales.toStringAsFixed(2)}',
+                      subTitle: 'FCFA ${avgSales.toStringAsFixed(2)}',
                       stats: 12.5,
                     );
                   }),
@@ -83,7 +84,7 @@ class DashboardTabletScreen extends StatelessWidget {
               children: [
                 Expanded(
                   child: Obx(() {
-                    return EasyRCard(
+                    return EasyRCard(                      
                       title: AppLocalizations.of(context)!
                           .nDashboard('totalOrders'),
                       subTitle:
@@ -99,7 +100,139 @@ class DashboardTabletScreen extends StatelessWidget {
                         (controller.orderController.allItems.length * 3.5)
                             .round();
 
-                    return EasyRCard(
+                    return EasyRCard(                     
+                      title:
+                          AppLocalizations.of(context)!.nDashboard('visitors'),
+                      subTitle: visitors.toString(),
+                      stats: 2.0,
+                    );
+                  }),
+                ),
+              ],
+            ),
+            const SizedBox(height: EasyRSizes.spaceBtwSections),
+            const DashboardWeeklySalesGraph(),
+            const SizedBox(height: EasyRSizes.spaceBtwSections),
+            const OrderStatusPieChart(),
+            const SizedBox(height: EasyRSizes.spaceBtwSections),
+            const DashboardRecentOrders(),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class DashboardTabletScreen2 extends StatelessWidget {
+  const DashboardTabletScreen2({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final controller = Get.put(DashboardController());
+
+    return SingleChildScrollView(
+      child: Padding(
+        padding: const EdgeInsets.all(EasyRSizes.defaultSpace),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              AppLocalizations.of(context)!.nDashboard('title'),
+              style: Theme.of(context).textTheme.headlineLarge,
+            ),
+            const SizedBox(height: EasyRSizes.spaceBtwSections),
+
+            // Dashboard Cards
+            Row(
+              children: [
+                Expanded(
+                  child: Obx(() {
+                    if (controller.isLoading.value) {
+                      return EasyRCard2(
+                      headingIcon: Iconsax.note,
+                      headingIconColor: Colors.blue,
+                      headingIconBgColor: Colors.blue.withAlpha(10),                        
+                        title: AppLocalizations.of(context)!
+                            .nDashboard('salesTotal'),
+                        subTitle: 'FCFA 0.00',
+                      );
+                    }
+
+                    final totalSales = controller.orderController.allItems
+                        .fold(0.0, (sum, order) => sum + order.totalAmount);
+
+                    return EasyRCard2(
+                      headingIcon: Iconsax.note,
+                      headingIconColor: Colors.blue,
+                      headingIconBgColor: Colors.blue.withAlpha(10),                      
+                      title: AppLocalizations.of(context)!
+                          .nDashboard('salesTotal'),
+                      subTitle: 'FCFA ${totalSales.toStringAsFixed(2)}',
+                      stats: 12.5,
+                    );
+                  }),
+                ),
+                const SizedBox(width: EasyRSizes.spaceBtwItems),
+                Expanded(
+                  child: Obx(() {
+                    if (controller.isLoading.value) {
+                      return EasyRCard2(
+                        headingIcon: Iconsax.external_drive,
+                        headingIconColor: Colors.green,
+                        headingIconBgColor: Colors.green.withAlpha(10), 
+                        title: AppLocalizations.of(context)!
+                            .nDashboard('averageSales'),
+                        subTitle: 'FCFA 0.00',
+                      );
+                    }
+
+                    final avgSales = controller.orderController.allItems.isEmpty
+                        ? 0.0
+                        : controller.orderController.allItems.fold(
+                                0.0, (sum, order) => sum + order.totalAmount) /
+                            controller.orderController.allItems.length;
+
+                    return EasyRCard2(
+                      headingIcon: Iconsax.external_drive,
+                      headingIconColor: Colors.green,
+                      headingIconBgColor: Colors.green.withAlpha(10), 
+                      title: AppLocalizations.of(context)!
+                          .nDashboard('averageSales'),
+                      subTitle: 'FCFA ${avgSales.toStringAsFixed(2)}',
+                      stats: 12.5,
+                    );
+                  }),
+                ),
+              ],
+            ),
+            const SizedBox(height: EasyRSizes.spaceBtwItems),
+            Row(
+              children: [
+                Expanded(
+                  child: Obx(() {
+                    return EasyRCard2(
+                      headingIcon: Iconsax.box,
+                      headingIconColor: Colors.deepPurple,
+                      headingIconBgColor: Colors.deepPurple.withAlpha(10),                      
+                      title: AppLocalizations.of(context)!
+                          .nDashboard('totalOrders'),
+                      subTitle:
+                          controller.orderController.allItems.length.toString(),
+                      stats: 44.0,
+                    );
+                  }),
+                ),
+                const SizedBox(width: EasyRSizes.spaceBtwItems),
+                Expanded(
+                  child: Obx(() {
+                    final visitors =
+                        (controller.orderController.allItems.length * 3.5)
+                            .round();
+
+                    return EasyRCard2(
+                      headingIcon: Iconsax.user,
+                      headingIconColor: Colors.deepOrange,
+                      headingIconBgColor: Colors.deepOrange.withAlpha(10),                       
                       title:
                           AppLocalizations.of(context)!.nDashboard('visitors'),
                       subTitle: visitors.toString(),

@@ -30,6 +30,10 @@ class OrderInfo extends StatelessWidget {
               AppLocalizations.of(context)!.nOrders('1'),
               style: Theme.of(context).textTheme.headlineMedium,
             ),
+            Text(
+              order.docId,
+              style: Theme.of(context).textTheme.bodyMedium,
+            ),            
             const SizedBox(
               height: EasyRSizes.spaceBtwSections,
             ),

@@ -14,7 +14,7 @@ class EasyRPageHeading extends StatelessWidget {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        Text(heading, style: Theme.of(context).textTheme.headlineLarge),
+        Text(heading, style: Theme.of(context).textTheme.headlineMedium),
         rightSideWidget ?? const SizedBox(),
       ],
     );

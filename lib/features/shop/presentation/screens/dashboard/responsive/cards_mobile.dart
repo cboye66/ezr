@@ -1,6 +1,7 @@
 import 'package:easyriz/features/shop/presentation/screens/dashboard/widgets/dashboard_cards.dart';
 import 'package:easyriz/utils/constants/sizes.dart';
 import 'package:flutter/material.dart';
+import 'package:iconsax/iconsax.dart';
 
 class CardsMobileScreen extends StatelessWidget {
   const CardsMobileScreen({super.key});
@@ -18,15 +19,29 @@ class CardsMobileScreen extends StatelessWidget {
           ),
           const SizedBox(height: EasyRSizes.spaceBtwSections),
           // Add more dashboard widgets here
-          const EasyRCard(
+          EasyRCard2(
+                headingIcon: Iconsax.external_drive,
+                headingIconColor: Colors.green,
+                headingIconBgColor: Colors.green.withAlpha(10),   
               title: 'Sales Total', subTitle: 'FCFA 366.3', stats: 12.5),
           const SizedBox(height: EasyRSizes.spaceBtwItems),
-          const EasyRCard(
+          EasyRCard2(
+              headingIcon: Iconsax.external_drive,
+              headingIconColor: Colors.green,
+              headingIconBgColor: Colors.green.withAlpha(10),  
               title: 'Average Sales', subTitle: 'FCFA 366.3', stats: 12.5),
           const SizedBox(height: EasyRSizes.spaceBtwItems),
-          const EasyRCard(title: 'Total orders', subTitle: '45', stats: 32.0),
+          EasyRCard2(
+                headingIcon: Iconsax.external_drive,
+                headingIconColor: Colors.green,
+                headingIconBgColor: Colors.green.withAlpha(10),              
+            title: 'Total orders', subTitle: '45', stats: 32.0),
           const SizedBox(height: EasyRSizes.spaceBtwItems),
-          const EasyRCard(title: 'Visitors', subTitle: '75,425', stats: 46.0),
+          EasyRCard2(
+            headingIcon: Iconsax.external_drive,
+            headingIconColor: Colors.green,
+            headingIconBgColor: Colors.green.withAlpha(10),              
+            title: 'Visitors', subTitle: '75,425', stats: 46.0),
         ],
       ),
     );

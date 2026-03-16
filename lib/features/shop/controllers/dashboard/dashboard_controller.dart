@@ -8,7 +8,8 @@ import 'package:get/get.dart';
 
 class DashboardController extends EasyRBaseController<OrderModel> {
   static DashboardController get instance => Get.find<DashboardController>();
-
+  
+  RxBool isLoadingD = false.obs;
   final orderController = Get.put(OrderController());
 
   final RxList<double> weeklySales = <double>[].obs;
@@ -22,7 +23,7 @@ class DashboardController extends EasyRBaseController<OrderModel> {
 
   @override
   Future<List<OrderModel>> fetchItems() async {
-
+    isLoadingD.value = true;
     if (orderController.allItems.isEmpty) {
       await orderController.fetchItems();
     }
@@ -30,7 +31,7 @@ class DashboardController extends EasyRBaseController<OrderModel> {
     _calculateWeeklySales();
 
     _calculateOrderStatusDistribution();
-
+    isLoadingD.value = true;
     return orderController.allItems;
   }
 
