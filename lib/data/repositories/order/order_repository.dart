@@ -36,7 +36,7 @@ class OrderRepository extends GetxController{
       
       List<OrderModel> allOrders = [];
       final response = supabaseClient.from('orders').select('*').order('id', ascending: true).asStream();
-
+      
       await for (final orders in response) {
         orders.forEach((order) => allOrders.add(OrderModel.fromSnapshot(order)));
       }

@@ -20,7 +20,7 @@ class FrontOrderDetails extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              OrderInfo(order: order),
+              OrderInfo(order: order, orderStatusChangeable: false),
               const SizedBox(height: EasyRSizes.spaceBtwSections  * 0.7),
               OrderItems(order: order),
               const SizedBox(height: EasyRSizes.spaceBtwSections  * 0.7),

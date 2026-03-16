@@ -68,7 +68,7 @@ class _EasyRSignUpFormState extends State<EasyRSignUpForm> {
                   const SizedBox(height: EasyRSizes.spaceBtwSections / 2),
                   AuthField(prefixIcon: const Icon(Iconsax.user_octagon), labelText: EasyRTexts.username, controller: usernameController, hintText: EasyRTexts.username),
                   const SizedBox(height: EasyRSizes.spaceBtwInputFields),
-                  AuthField(prefixIcon: const Icon(Iconsax.message_square), labelText: EasyRTexts.email, controller: emailController, hintText: EasyRTexts.email),
+                  AuthField(prefixIcon: const Icon(Iconsax.message_square), labelText: EasyRTexts.email, controller: emailController, hintText: EasyRTexts.email, isEmailField: true),
 
                   const SizedBox(height: EasyRSizes.spaceBtwInputFields),
                   AuthField(prefixIcon: const Icon(Iconsax.security), labelText: EasyRTexts.password, controller: passwordController, isObscureText: true, hintText: EasyRTexts.password),

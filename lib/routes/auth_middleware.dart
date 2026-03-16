@@ -38,9 +38,9 @@ class AuthMiddleware extends GetMiddleware {
     final authBloc = sl<AuthBloc>();
 
     // If still checking auth, redirect to splash
-    if (authBloc.state is AuthLoading) {
-      return const RouteSettings(name: BaseRoutes.splash);
-    }
+    // if (authBloc.state is AuthLoading) {
+    //   return const RouteSettings(name: BaseRoutes.splash);
+    // }
 
     if(authBloc.state is AuthSuccess) {
  

@@ -35,13 +35,13 @@ class DashboardMobileScreen extends StatelessWidget {
                     EasyRCard(
                       title: AppLocalizations.of(context)!
                           .nDashboard('salesTotal'),
-                      subTitle: '\$0.00',
+                      subTitle: 'FCFA 0.00',
                     ),
                     const SizedBox(height: EasyRSizes.spaceBtwItems),
                     EasyRCard(
                       title: AppLocalizations.of(context)!
                           .nDashboard('averageSales'),
-                      subTitle: '\$0.00',
+                      subTitle: 'FCFA 0.00',
                     ),
                     const SizedBox(height: EasyRSizes.spaceBtwItems),
                     EasyRCard(
@@ -74,14 +74,14 @@ class DashboardMobileScreen extends StatelessWidget {
                   EasyRCard(
                     title:
                         AppLocalizations.of(context)!.nDashboard('salesTotal'),
-                    subTitle: '\$${totalSales.toStringAsFixed(2)}',
+                    subTitle: 'FCFA ${totalSales.toStringAsFixed(2)}',
                     stats: 12.5,
                   ),
                   const SizedBox(height: EasyRSizes.spaceBtwItems),
                   EasyRCard(
                     title: AppLocalizations.of(context)!
                         .nDashboard('averageSales'),
-                    subTitle: '\$${avgSales.toStringAsFixed(2)}',
+                    subTitle: 'FCFA ${avgSales.toStringAsFixed(2)}',
                     stats: 12.5,
                   ),
                   const SizedBox(height: EasyRSizes.spaceBtwItems),
@@ -90,7 +90,7 @@ class DashboardMobileScreen extends StatelessWidget {
                         AppLocalizations.of(context)!.nDashboard('totalOrders'),
                     subTitle:
                         controller.orderController.allItems.length.toString(),
-                    stats: 44.0,
+                    stats: 24.0,
                   ),
                   const SizedBox(height: EasyRSizes.spaceBtwItems),
                   EasyRCard(

@@ -23,12 +23,20 @@ Future<void> main() async {
   runApp(MultiBlocProvider(
     providers: [
       BlocProvider(create: (_) => sl<AppUserCubit>()),
-      BlocProvider(create: (context) {
-        final authBloc = sl<AuthBloc>();
-        authBloc.add(AppStarted()); // Check for existing session on app start
-        return authBloc;
-      })
+      BlocProvider(create: (_) => sl<AuthBloc>()),
     ],
     child: const App(),
   ));
+
+  // runApp(MultiBlocProvider(
+  //   providers: [
+  //     BlocProvider(create: (_) => sl<AppUserCubit>()),
+  //     BlocProvider(create: (context) {
+  //       final authBloc = sl<AuthBloc>();
+  //       authBloc.add(AppStarted()); // Check for existing session on app start
+  //       return authBloc;
+  //     })
+  //   ],
+  //   child: const App(),
+  // ));  
 }

@@ -12,16 +12,15 @@ import 'package:get/get.dart';
 class OrderRows extends DataTableSource {
   @override
   DataRow? getRow(int index) {
-    final rnd = Random();
-    final order = DashboardController.orders[index];
+    final order = DashboardController.instance.orderController.allItems[index];
     return DataRow2(
       cells: [
         DataCell(
-          Text(order.id!, style: Theme.of(Get.context!).textTheme.bodyLarge!.apply(color: EasyRColors.primary))
+          Text(order.docId, style: Theme.of(Get.context!).textTheme.bodyLarge!.apply(color: EasyRColors.primary))
         ),
         DataCell(Text(order.formattedOrderDate)),
 
-        DataCell(Text('${rnd.nextInt(5) + 1}')),
+        DataCell(Text(order.items.length.toString())),
         DataCell(
           EasyRoundedContainer(
             radius: EasyRSizes.cardRadiusSm,
@@ -42,7 +41,7 @@ class OrderRows extends DataTableSource {
   bool get isRowCountApproximate => false;
 
   @override
-  int get rowCount => DashboardController.orders.length;
+  int get rowCount => DashboardController.instance.orderController.allItems.length;
 
   @override
   int get selectedRowCount => 0;

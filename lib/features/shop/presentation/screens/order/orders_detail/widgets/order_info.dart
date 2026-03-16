@@ -13,10 +13,10 @@ import 'package:get/get.dart';
 import '../../../../../../../l10n/app_localizations.dart';
 
 class OrderInfo extends StatelessWidget {
-  const OrderInfo({super.key, required this.order});
+  const OrderInfo({super.key, required this.order, this.orderStatusChangeable = true});
 
   final OrderModel order;
-
+  final bool orderStatusChangeable;
   @override
   Widget build(BuildContext context) {
     final controller = Get.put(OrderController());
@@ -71,51 +71,53 @@ class OrderInfo extends StatelessWidget {
                         Obx(() {
                           if (controller.statusLoader.value) return const EasyRShimmerEffect(width: double.infinity, height: 55);
 
+                          if(!orderStatusChangeable) {
+                            return EasyRoundedContainer(
+                              padding: const EdgeInsets.symmetric(
+                                  horizontal: EasyRSizes.sm, vertical: 0),
+                              backgroundColor: kIsWeb ? EasyRHelperFunctions.getOrderStatusColor(order.status).withValues(alpha: 0.1) : Colors.transparent,
+                              child: Text(
+                                order.status.name.capitalizeFirst!,
+                                style: Theme.of(context)
+                                    .textTheme
+                                    .bodyLarge
+                                    ?.copyWith(
+                                        color: EasyRHelperFunctions
+                                            .getOrderStatusColor(order.status),
+                                        fontWeight: FontWeight.bold),
+                              ),
+                            );
+                          }
+
                           return EasyRoundedContainer(
                             padding: const EdgeInsets.symmetric(
                                 horizontal: EasyRSizes.sm, vertical: 0),
-                            backgroundColor: kIsWeb ? EasyRHelperFunctions.getOrderStatusColor(order.status).withValues(alpha: 0.1) : Colors.transparent,
-                            child: Text(
-                              order.status.name.capitalizeFirst!,
-                              style: Theme.of(context)
-                                  .textTheme
-                                  .bodyLarge
-                                  ?.copyWith(
-                                      color: EasyRHelperFunctions
-                                          .getOrderStatusColor(order.status),
-                                      fontWeight: FontWeight.bold),
+                            //backgroundColor: kIsWeb ? EasyRHelperFunctions.getOrderStatusColor(order.status).withValues(alpha: 0.1) : Colors.transparent,
+                            child: DropdownButton<OrderStatus>(
+                              //dropdownColor: Colors.transparent,
+                              //hint: Text('Update order status', style: Theme.of(context).textTheme.bodySmall),
+                              items: OrderStatus.values.map((status) {
+                                return DropdownMenuItem(
+                                  value: status,
+                                  child: Text(
+                                    status.name.capitalizeFirst!,
+                                    style: Theme.of(context)
+                                        .textTheme
+                                        .bodyLarge
+                                        ?.copyWith(
+                                            color: EasyRHelperFunctions
+                                                .getOrderStatusColor(status),
+                                            fontWeight: FontWeight.bold),
+                                  ),
+                                );
+                              }).toList(),
+                              value: order.status,
+                              onChanged: (OrderStatus? newStatus) {
+                                // Handle status change
+                                OrderController.instance.updateOrderStatus(order, newStatus!);
+                              },
                             ),
                           );
-
-                          // return EasyRoundedContainer(
-                          //   padding: const EdgeInsets.symmetric(
-                          //       horizontal: EasyRSizes.sm, vertical: 0),
-                          //   //backgroundColor: kIsWeb ? EasyRHelperFunctions.getOrderStatusColor(order.status).withValues(alpha: 0.1) : Colors.transparent,
-                          //   child: DropdownButton<OrderStatus>(
-                          //     //dropdownColor: Colors.transparent,
-                          //     //hint: Text('Update order status', style: Theme.of(context).textTheme.bodySmall),
-                          //     items: OrderStatus.values.map((status) {
-                          //       return DropdownMenuItem(
-                          //         value: status,
-                          //         child: Text(
-                          //           status.name.capitalizeFirst!,
-                          //           style: Theme.of(context)
-                          //               .textTheme
-                          //               .bodyLarge
-                          //               ?.copyWith(
-                          //                   color: EasyRHelperFunctions
-                          //                       .getOrderStatusColor(status),
-                          //                   fontWeight: FontWeight.bold),
-                          //         ),
-                          //       );
-                          //     }).toList(),
-                          //     value: order.status,
-                          //     onChanged: (OrderStatus? newStatus) {
-                          //       // Handle status change
-                          //       OrderController.instance.updateOrderStatus(order, newStatus!);
-                          //     },
-                          //   ),
-                          // );
                         })
                       ],
                     )),

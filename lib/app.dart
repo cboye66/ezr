@@ -36,9 +36,25 @@ class App extends StatelessWidget {
       darkTheme: EasyRAppTheme.darkTheme,
       getPages: PagesRoutes.pages,
       debugShowCheckedModeBanner: false,
-      initialRoute: BaseRoutes.splash,
-      unknownRoute:
-          GetPage(name: '/code-404', page: () => const Route404Error()),
+      initialRoute: BaseRoutes.appHome,
+      unknownRoute: GetPage(name: '/code-404', page: () => const Route404Error()),
+
+      home: BlocSelector<AppUserCubit, AppUserState, bool>(
+        selector: (state) {
+          return state is AppUserLoggedIn;
+        }, 
+        builder: (context, isLoggedIn) {
+          if(isLoggedIn) {
+            return const BottomNavigationMenu();
+          }
+          deviceStorage.writeIfNull('ShouldShowOnboarding', true);
+          if(deviceStorage.read('ShouldShowOnboarding')) {
+            deviceStorage.write('ShouldShowOnboarding', false);
+            return const OnboardingScreen();
+          }
+          return const LoginScreen();
+        }
+      )
     );
   }
 }

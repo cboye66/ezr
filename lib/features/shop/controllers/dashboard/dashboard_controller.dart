@@ -22,6 +22,7 @@ class DashboardController extends EasyRBaseController<OrderModel> {
 
   @override
   Future<List<OrderModel>> fetchItems() async {
+
     if (orderController.allItems.isEmpty) {
       await orderController.fetchItems();
     }
@@ -67,11 +68,13 @@ class DashboardController extends EasyRBaseController<OrderModel> {
     for (var order in orderController.allItems) {
       // count orders
       final status = order.status;
+
       orderStatusData[status] = (orderStatusData[status] ?? 0) + 1;
 
       orderStatusTotals[status] =
           (orderStatusTotals[status] ?? 0) + order.totalAmount;
     }
+
   }
 
   @override

@@ -70,11 +70,9 @@ class OrderModel {
     List<CartItemModel> orderItems = [];
     data['items'].forEach((item) => orderItems.add(CartItemModel.fromSnapshot(json.decode(item))));
 
-    OrderStatus status = data['status'] == "Delivered" ? OrderStatus.delivered 
-    : data['status'] == "Shipment on the way" ? OrderStatus.shipped 
-    : data['status'] == "Processing" ? OrderStatus.processing : OrderStatus.pending;
-
-    print(data['status'] + (data['deliveryDate'] !=null).toString() + status.toString());
+    OrderStatus status = data['status'] == "OrderStatus.delivered " ? OrderStatus.delivered 
+    : data['status'] == "OrderStatus.shipped" ? OrderStatus.shipped 
+    : data['status'] == "OrderStatus.processing" ? OrderStatus.processing : OrderStatus.pending;
 
     return OrderModel(
       id: data['id'].toString(),
