@@ -26,6 +26,7 @@ class _VerificationPinState extends State<VerificationPin> {
   @override
   Widget build(BuildContext context) {
     email = passChange == 'true' ? gt.Get.parameters['email'] ?? '' : gt.Get.arguments ?? '';
+    print("Verifier $passChange");
     final defaultPinTheme = PinTheme(
       width: 40,
       height: 46,
@@ -50,9 +51,11 @@ class _VerificationPinState extends State<VerificationPin> {
           } else if(state is AuthSuccess) {
             EasyRLoaders.successSnackBar(title: AppLocalizations.of(gt.Get.context!)!.success, message: AppLocalizations.of(gt.Get.context!)!.createSuccess);
             if(passChange == 'true') {
+              print("Password Changed Successfully $passChange");
               gt.Get.toNamed(BaseRoutes.updatePasswd);
             } else {
-              gt.Get.toNamed(BaseRoutes.dashboard);
+              print("OTP Verified Successfully $passChange");
+              gt.Get.toNamed(BaseRoutes.appHome);
             }
           }
         },

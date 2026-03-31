@@ -42,7 +42,8 @@ class _ForgotPasswdFormState extends State<ForgotPasswdForm> {
             EasyRLoaders.errorSnackBar(title: AppLocalizations.of(context)!.error, message: AppLocalizations.of(gt.Get.context!)!.createItemError);
           } else if(state is AuthSuccess) {
             EasyRLoaders.successSnackBar(title: AppLocalizations.of(context)!.success, message: AppLocalizations.of(gt.Get.context!)!.createSuccess);
-            gt.Get.toNamed(BaseRoutes.appHome);
+            //gt.Get.toNamed(BaseRoutes.appHome);
+            gt.Get.offAllNamed(BaseRoutes.verifyEmail, parameters: {'passChange': 'true', 'email': emailController.text.trim()});
           } else if(state is AuthInitial) {
             EasyRLoaders.successSnackBar(title: AppLocalizations.of(context)!.success, message: AppLocalizations.of(gt.Get.context!)!.createSuccess);
             //gt.Get.toNamed(BaseRoutes.resetPasswd, parameters: {'email': emailController.text.trim()});

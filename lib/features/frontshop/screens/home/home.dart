@@ -7,6 +7,7 @@ import 'package:easyriz/features/frontshop/controllers/product_controller.dart';
 import 'package:easyriz/features/frontshop/screens/all_products/all_products.dart';
 import 'package:easyriz/features/frontshop/screens/home/widgets/home_appbar.dart';
 import 'package:easyriz/features/frontshop/screens/home/widgets/home_categories.dart';
+import 'package:easyriz/features/personalization/controllers/settings/setting_controller.dart';
 import 'package:easyriz/l10n/app_localizations.dart';
 import 'package:easyriz/utils/constants/colors.dart';
 import 'package:easyriz/utils/constants/sizes.dart';
@@ -22,6 +23,7 @@ class HomeScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final controller = Get.put(FrontProductController());
+    final controllers = Get.put(SettingsController());
     return Scaffold(
       body: SingleChildScrollView(
           child: Column(

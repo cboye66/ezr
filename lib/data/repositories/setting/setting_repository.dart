@@ -20,7 +20,7 @@ class SettingsRepository extends GetxController {
   Future<List<SettingsModel>> getAllFrontShops() async {
     try {
       List<SettingsModel> allShops = [];
-      final response = supabaseClient.from('settings').select('*').eq('userRole', 'editor').order('id', ascending: true).asStream();
+      final response = supabaseClient.from('settings').select('*').neq('businessName', Null).eq('userRole', 'editor').order('id', ascending: true).asStream();
 
       await for (final settings in response) {
         settings.forEach((setting) => allShops.add(SettingsModel.fromSnapshot(setting)));

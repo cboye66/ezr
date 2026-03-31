@@ -44,8 +44,9 @@ class AuthMiddleware extends GetMiddleware {
 
     if(authBloc.state is AuthSuccess) {
  
-      SettingsController controller = sl<SettingsController>();
-      controller.onInit();
+      //SettingsController controller =  sl<SettingsController>();
+      SettingsController controller = SettingsController.instance;
+      //controller.onInit();
 
       controller = controller.settings.value.userRole != null ? controller : Get.put(SettingsController());
 
@@ -53,13 +54,13 @@ class AuthMiddleware extends GetMiddleware {
         return null; // User is authenticated, proceed to the requested route
       }
 
-      if(['/addresses', '/cart-items', '/checkout', '/user-orders'].contains(route)) {
+      // If the user is a viewer, restrict access to certain routes even if authenticated
+      if(['/addresses', '/cart-items', '/checkout', '/user-orders', '/update-password'].contains(route)) {
         return null;
       }
       return const RouteSettings(name: BaseRoutes.appHome);
     } else {
-      return const RouteSettings(
-          name: BaseRoutes.login); // Redirect to login if not authenticated
+      return const RouteSettings(name: BaseRoutes.login); // Redirect to login if not authenticated
     }
   }
 }

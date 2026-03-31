@@ -18,7 +18,7 @@ class FrontSettingsScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final controller = Get.put(SettingsController());
+    final controller = SettingsController.instance; // Get.put(SettingsController());
     controller.onInit();
     return Scaffold(
       body: SingleChildScrollView(

@@ -202,7 +202,7 @@ class DashboardWeeklySalesGraph extends StatelessWidget {
                   )
                 ).toList(),
                 alignment: BarChartAlignment.spaceAround,
-                maxY: controller.weeklySales.isEmpty ? 1200 : controller.weeklySales.reduce((a, b) => a > b ? a : b).toDouble(),
+                maxY: (controller.weeklySales.isEmpty ? 1200 : controller.weeklySales.reduce((a, b) => a > b ? a : b) * 1.1).toDouble(),
                 groupsSpace: EasyRSizes.spaceBtwItems,
                 barTouchData: BarTouchData(
                   //enabled: true,
