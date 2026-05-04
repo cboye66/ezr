@@ -22,3 +22,8 @@ samples, guidance on mobile development, and a full API reference.
  - flutter run -d chrome
 
 ## https://www.privacypolicygenerator.info
+
+## Prepare of Playstore
+https://docs.flutter.dev/deployment/android
+
+https://www.youtube.com/watch?v=itY1VXp9pkc
