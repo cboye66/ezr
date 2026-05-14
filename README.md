@@ -26,4 +26,9 @@ samples, guidance on mobile development, and a full API reference.
 ## Prepare of Playstore
 https://docs.flutter.dev/deployment/android
 
-https://www.youtube.com/watch?v=itY1VXp9pkc
+https://www.youtube.com/watch?v=itY1VXp9pkc 
+
+# Build App bundle release for Playstore
+- In pubspec.yaml increase version and version code e.g 1.0.0+1 to 1.0.1+2
+- In root folder run : flutter build appbundle
+- Upload a

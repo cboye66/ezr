@@ -27,7 +27,7 @@ class OrderModel {
     this.docId = '',
     this.deliveryAddress,
     this.billingAddress,
-    this.paymentMethod = 'Cash on Delivery',
+    this.paymentMethod = 'Cash-on-Delivery',
     this.items = const [],
     required this.totalAmount,
     required this.taxCost,

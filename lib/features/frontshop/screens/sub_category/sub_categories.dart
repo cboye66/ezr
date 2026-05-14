@@ -7,7 +7,6 @@ import 'package:easyriz/features/frontshop/controllers/category_controller.dart'
 import 'package:easyriz/features/shop/models/categories/category_model.dart';
 import 'package:easyriz/features/shop/models/products/product_model.dart';
 import 'package:easyriz/utils/constants/enums.dart';
-import 'package:easyriz/utils/constants/image_strings.dart';
 import 'package:easyriz/utils/constants/sizes.dart';
 import 'package:easyriz/utils/helpers/cloud_helper_functions.dart';
 import 'package:flutter/material.dart';

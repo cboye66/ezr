@@ -11,11 +11,12 @@ import 'package:iconsax/iconsax.dart';
 
 class EasyRSingleAddress extends StatelessWidget {
   const EasyRSingleAddress({
-    super.key, required this.address, required this.onTap
+    super.key, required this.address, required this.onTap, this.showDeleteButton = false,
   });
 
   final AddressModel address;
   final VoidCallback onTap;
+  final showDeleteButton;
 
   @override
   Widget build(BuildContext context) {
@@ -39,8 +40,8 @@ class EasyRSingleAddress extends StatelessWidget {
                 right: 5,
                 top: 0,
                 child: IconButton(
-                  icon: Icon(selectedAddress ? Iconsax.tick_circle5 : Iconsax.trash),
-                  onPressed: selectedAddress ? (){} : () => controller.deleteAddress(address.id!),
+                  icon: Icon(selectedAddress ? Iconsax.tick_circle5 : (showDeleteButton ? Iconsax.trash : null)),
+                  onPressed: selectedAddress || !showDeleteButton ? (){} : () => controller.deleteAddress(address.id!),
                   color: selectedAddress ? dark ? EasyRColors.light : EasyRColors.dark: Colors.red,
                 ),
               ),

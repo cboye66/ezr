@@ -51,10 +51,8 @@ class _VerificationPinState extends State<VerificationPin> {
           } else if(state is AuthSuccess) {
             EasyRLoaders.successSnackBar(title: AppLocalizations.of(gt.Get.context!)!.success, message: AppLocalizations.of(gt.Get.context!)!.createSuccess);
             if(passChange == 'true') {
-              print("Password Changed Successfully $passChange");
               gt.Get.toNamed(BaseRoutes.updatePasswd);
             } else {
-              print("OTP Verified Successfully $passChange");
               gt.Get.toNamed(BaseRoutes.appHome);
             }
           }

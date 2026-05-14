@@ -5,6 +5,7 @@ import 'package:easyriz/features/shop/models/products/product_model.dart';
 import 'package:easyriz/l10n/app_localizations.dart';
 import 'package:easyriz/utils/logging/logger.dart';
 import 'package:easyriz/utils/popups/loaders.dart';
+import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 class FrontShopController extends GetxController {
@@ -14,8 +15,10 @@ class FrontShopController extends GetxController {
 
   final RxList<SettingsModel> allShops = <SettingsModel>[].obs;
   final RxList<SettingsModel> featuredShops = <SettingsModel>[].obs;
+  final RxString searchQuery = ''.obs;
 
   final _shopRepository = Get.put(SettingsRepository());
+  final searchTextController = TextEditingController();
 
   @override
   void onInit() {

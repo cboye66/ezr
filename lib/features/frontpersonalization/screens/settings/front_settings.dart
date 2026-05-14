@@ -8,6 +8,7 @@ import 'package:easyriz/features/personalization/controllers/settings/setting_co
 import 'package:easyriz/routes/base_routes.dart';
 import 'package:easyriz/utils/constants/colors.dart';
 import 'package:easyriz/utils/constants/sizes.dart';
+import 'package:easyriz/utils/device/device_utility.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -40,37 +41,37 @@ class FrontSettingsScreen extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const EasyRAreaSectionHeading(title: 'Account Settings', showActionButton: false,),
+                  const EasyRAreaSectionHeading(title: 'My Easyriz', showActionButton: false,),
                   const SizedBox(height: EasyRSizes.spaceBtwItems),
 
                   EasyRSettingsMenuTile(icon: Iconsax.safe_home, title: 'My Addresses', subTitle: 'Setting delivery address', onTap: () => Get.toNamed(BaseRoutes.addresses),),
                   EasyRSettingsMenuTile(icon: Iconsax.shopping_cart, title: 'My Cart', subTitle: 'Manage items in cart', onTap: () => Get.toNamed(BaseRoutes.cartItems),),
-                  EasyRSettingsMenuTile(icon: Iconsax.bag_tick, title: 'My orders', subTitle: 'Track your order status and history', onTap: () => Get.toNamed(BaseRoutes.userOrders),),
-                  EasyRSettingsMenuTile(icon: Iconsax.bank, title: 'Bank account', subTitle: 'Balance to registered account', onTap: () {},),
-                  EasyRSettingsMenuTile(icon: Iconsax.discount_shape, title: 'My Coupons', subTitle: 'Check available coupons', onTap: () {},),
-                  EasyRSettingsMenuTile(icon: Iconsax.notification, title: 'Notifications', subTitle: 'Set notifications', onTap: () {},),
-                  EasyRSettingsMenuTile(icon: Iconsax.security_card, title: 'Account Privacy', subTitle: 'Manage account privacy', onTap: () {},),
+                  EasyRSettingsMenuTile(icon: Iconsax.bag_tick, title: 'My Orders', subTitle: 'Track your order status and history', onTap: () => Get.toNamed(BaseRoutes.userOrders),),
+                  // EasyRSettingsMenuTile(icon: Iconsax.bank, title: 'Bank account', subTitle: 'Balance to registered account', onTap: () {},),
+                  // EasyRSettingsMenuTile(icon: Iconsax.discount_shape, title: 'My Coupons', subTitle: 'Check available coupons', onTap: () {},),
+                  // EasyRSettingsMenuTile(icon: Iconsax.notification, title: 'Notifications', subTitle: 'Set notifications', onTap: () {},),
+                  // EasyRSettingsMenuTile(icon: Iconsax.security_card, title: 'Account Privacy', subTitle: 'Manage account privacy', onTap: () {},),
 
                   // App Settings
-                  const SizedBox(height: EasyRSizes.spaceBtwSections),
-                  const EasyRAreaSectionHeading(title: 'App Settings', showActionButton: false,),
+                  // const SizedBox(height: EasyRSizes.spaceBtwSections),
+                  // const EasyRAreaSectionHeading(title: 'App Settings', showActionButton: false,),
 
-                  const SizedBox(height: EasyRSizes.spaceBtwItems),
-                  EasyRSettingsMenuTile(
-                    icon: Iconsax.location, 
-                    title: 'Geolocation', subTitle: 'Set recommendation based on location', 
-                    trailing: Switch(value: true, onChanged: (value) {},),
-                  ),
-                  EasyRSettingsMenuTile(
-                    icon: Iconsax.security_user, 
-                    title: 'Safe Mode', subTitle: 'Search result is save for all ages', 
-                    trailing: Switch(value: false, onChanged: (value) {},),
-                  ),
-                  EasyRSettingsMenuTile(
-                    icon: Iconsax.image, 
-                    title: 'Image Quality', subTitle: 'Set image quality to seen', 
-                    trailing: Switch(value: false, onChanged: (value) {},),
-                  ),             
+                  // const SizedBox(height: EasyRSizes.spaceBtwItems),
+                  // EasyRSettingsMenuTile(
+                  //   icon: Iconsax.location, 
+                  //   title: 'Geolocation', subTitle: 'Set recommendation based on location', 
+                  //   trailing: Switch(value: true, onChanged: (value) {},),
+                  // ),
+                  // EasyRSettingsMenuTile(
+                  //   icon: Iconsax.security_user, 
+                  //   title: 'Safe Mode', subTitle: 'Search result is save for all ages', 
+                  //   trailing: Switch(value: false, onChanged: (value) {},),
+                  // ),
+                  // EasyRSettingsMenuTile(
+                  //   icon: Iconsax.image, 
+                  //   title: 'Image Quality', subTitle: 'Set image quality to seen', 
+                  //   trailing: Switch(value: false, onChanged: (value) {},),
+                  // ),             
 
 
                   // -- Mode Switch Button
@@ -93,7 +94,7 @@ class FrontSettingsScreen extends StatelessWidget {
                   
                   Obx(
                     () => SizedBox(
-                      width: kIsWeb ? EasyRSizes.buttonWidth * 2 : double.infinity,
+                      width: kIsWeb ? EasyRSizes.buttonWidth * 2 : EasyRDeviceUtils.getScreenWidth(context) / 2,
                       child: controller.settings.value.userRole!.isNotEmpty ? ElevatedButton(onPressed: () => Get.offAllNamed(BaseRoutes.logout), style: Theme.of(context).iconButtonTheme.style, child: const Text('Logout'),)
                         : ElevatedButton(onPressed: () => Get.offAllNamed(BaseRoutes.login), style: Theme.of(context).iconButtonTheme.style, child: const Text('Login'),     
                       ),

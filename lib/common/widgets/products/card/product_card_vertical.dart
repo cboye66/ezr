@@ -184,6 +184,15 @@ class ProductCardAddToCartButton extends StatelessWidget {
           Get.to(() => ProductDetailScreen(product: product), transition: Transition.zoom, duration: const Duration(milliseconds: 300));
         }
       },
+      onDoubleTap: () {
+        // Handle remove from cart action
+        if(product.productType == ProductType.single.toString()) {
+          final cartItem = cartController.convertToCartItem(product, 1);
+          cartController.removeOneFromCart(cartItem);
+        } else {
+          Get.to(() => ProductDetailScreen(product: product), transition: Transition.zoom, duration: const Duration(milliseconds: 300));
+        }
+      },      
       child: Obx(
         () {
           final productQuantityInCart = cartController.getProductQuantityInCart(product.id!);

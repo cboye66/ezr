@@ -206,6 +206,7 @@ class EasyRImages {
   static const String paystack = "assets/icons/payment_methods/paystack.png";
   static const String paytm = "assets/icons/payment_methods/paytm.png";
   static const String mtnMomo = "assets/icons/payment_methods/mtn-momo.png";
+  static const String orangeMo = "assets/icons/payment_methods/orange-mobile.png";
   static const String cashXaf = "assets/icons/payment_methods/cash-xaf.png";
   static const String successfulPaymentIcon = "assets/icons/payment_methods/successful_payment_icon.png";
 }

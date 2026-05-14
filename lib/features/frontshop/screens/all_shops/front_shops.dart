@@ -1,4 +1,5 @@
 import 'package:easyriz/common/widgets/appbar/appbar.dart';
+import 'package:easyriz/common/widgets/containers/search_container.dart';
 import 'package:easyriz/common/widgets/layouts/grid_layout.dart';
 import 'package:easyriz/common/widgets/products/cart/cart_menu_icon.dart';
 import 'package:easyriz/common/widgets/shimmers/brand_shimmer.dart';
@@ -34,7 +35,14 @@ class AllFrontShopsScreen extends StatelessWidget {
           padding: const EdgeInsets.all(EasyRSizes.defaultSpace),
           child: Column(
             children: [
-
+              EasyRSearchContainer(
+                text: 'Search shops ...',
+                useFormField: true,
+                padding: EdgeInsets.zero,
+                searchTextController: shopController.searchTextController,
+                searchOnChanged: (value) => shopController.searchQuery.value = value,
+              ),
+              const SizedBox(height: EasyRSizes.spaceBtwItems),
               const EasyRAreaSectionHeading(
                   title: 'Check products by shop',
                   showActionButton: false),
@@ -53,12 +61,16 @@ class AllFrontShopsScreen extends StatelessWidget {
                               .bodyMedium!
                               .apply(color: EasyRColors.white)));
                 }
+                var shopSearch = shopController.allShops.toList();
+                if(shopController.searchQuery.value.length > 2) {
+                  shopSearch = shopController.allShops.where((item) => item.businessName.toLowerCase().contains(shopController.searchQuery.value.toLowerCase())).toList();
+                }
 
                 return EasyRGridLayout(
-                    itemCount: shopController.allShops.length,
+                    itemCount: shopSearch.length,
                     mainAxisExtent: 80,
                     itemBuilder: (_, index) {
-                      final shop = shopController.allShops[index];
+                      final shop = shopSearch[index];
                       return EasyRShopCard(
                           showBorder: true,
                           shop: shop,

@@ -4,6 +4,7 @@ import 'package:easyriz/l10n/app_localizations.dart';
 import 'package:easyriz/utils/constants/enums.dart';
 import 'package:easyriz/utils/logging/logger.dart';
 import 'package:easyriz/utils/popups/loaders.dart';
+import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 class FrontProductController extends GetxController {
@@ -13,8 +14,11 @@ class FrontProductController extends GetxController {
   RxBool isLoading = false.obs;
   RxList<ProductModel> allProducts = <ProductModel>[].obs;
   RxList<ProductModel> featuredProducts = <ProductModel>[].obs;
+  RxString searchQuery = ''.obs;
 
   final _productRepository = Get.put(ProductRepository());
+  final searchTextController = TextEditingController();
+
 
   @override
   void onInit() {

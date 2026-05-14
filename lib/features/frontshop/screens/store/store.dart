@@ -50,8 +50,8 @@ class StoreScreen extends StatelessWidget {
                     physics: const NeverScrollableScrollPhysics(),
                     children: [
                       const SizedBox(height: EasyRSizes.spaceBtwItems),
-                      const EasyRSearchContainer(text: '', showBackground: false, padding: EdgeInsets.zero),
-                      const SizedBox(height: EasyRSizes.spaceBtwSections),
+                      // const EasyRSearchContainer(text: '', showBackground: false, padding: EdgeInsets.zero),
+                      // const SizedBox(height: EasyRSizes.spaceBtwSections),
       
                       // EasyRAreaSectionHeading(title: AppLocalizations.of(context)!.nFrontshop('featuredBrands'), onPressed: () => Get.to(() => const AllBrandsShopsScreen(showBackArrow: true))),
                       EasyRAreaSectionHeading(title: AppLocalizations.of(context)!.nFrontshop('featuredBrands'), onPressed: () => Get.to(() => const AllBrandsShopsScreen(showBackArrow: true), transition: Transition.zoom, duration: const Duration(milliseconds: 300))),

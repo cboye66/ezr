@@ -44,13 +44,13 @@ class _EasyRLoginFormState extends State<EasyRLoginForm> {
           if(state is AuthFailure) {
             // showSnackBar(context, state.message);
             if(state.message == "Email not confirmed") {
-              gt.Get.toNamed(BaseRoutes.verifyEmail, arguments:  emailController.text.trim().toLowerCase());
+              gt.Get.offAllNamed(BaseRoutes.verifyEmail, arguments:  emailController.text.trim().toLowerCase());
             } else {
               //print(state.message);
               EasyRLoaders.errorSnackBar(title: AppLocalizations.of(context)!.error, message: AppLocalizations.of(gt.Get.context!)!.fetchDataError);
             }
           } else if(state is AuthSuccess) {
-            gt.Get.toNamed(BaseRoutes.appHome);
+            gt.Get.offAllNamed(BaseRoutes.appHome);
           }
         },
         builder: (context, state) {

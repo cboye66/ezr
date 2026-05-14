@@ -5,6 +5,7 @@ import 'package:easyriz/features/shop/models/products/product_model.dart';
 import 'package:easyriz/l10n/app_localizations.dart';
 import 'package:easyriz/utils/logging/logger.dart';
 import 'package:easyriz/utils/popups/loaders.dart';
+import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 class FrontBrandController extends GetxController {
@@ -14,8 +15,11 @@ class FrontBrandController extends GetxController {
 
   final RxList<BrandModel> allBrands = <BrandModel>[].obs;
   final RxList<BrandModel> featuredBrands = <BrandModel>[].obs;
+  final RxString searchQuery = ''.obs;
 
   final _brandRepository = Get.put(BrandRepository());
+
+  final searchTextController = TextEditingController();
 
   @override
   void onInit() {
@@ -30,7 +34,7 @@ class FrontBrandController extends GetxController {
       final brands = await _brandRepository.getAllFrontBrands();
       allBrands.assignAll(brands);
 
-      featuredBrands.assignAll(allBrands.where((brand) => brand.isFeatured).take(4).toList());
+      featuredBrands.assignAll(allBrands.where((brand) => brand.isFeatured).take(6).toList());
 
     } catch (e) {
       EasyRLoggerHelper.error(e.toString());
