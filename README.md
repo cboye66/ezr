@@ -31,4 +31,13 @@ https://www.youtube.com/watch?v=itY1VXp9pkc
 # Build App bundle release for Playstore
 - In pubspec.yaml increase version and version code e.g 1.0.0+1 to 1.0.1+2
 - In root folder run : flutter build appbundle
-- Upload a
+- Go to Alpha track in  Closed testing an upload the created bundle from build/app/outputs/bundle/release/
+- After clicking next and save in upload got to Publishing overview and click "Send changes for review"
+
+# Build for AppStore
+- Open xcode go to Runner window
+- Increase version and version code e.g 1.0.0 to 1.0.1 and 1 -> 2
+- In Product menu, click Archive. 
+- If build is successful, then in Go to Archive and distribute app
+- The following error is often seen after the distribute is completed "The archive did not include a dSYM for the objective_c.framework with the UUIDs [EB171C7D-AB1A-3FAD-B0E5-6276F0469D26]. Ensure that the archive's dSYM folder includes a DWARF file for objective_c.framework with the expected UUIDs."
+- Go to App Store Connect and check the build status. Also complete the export compliance form.
