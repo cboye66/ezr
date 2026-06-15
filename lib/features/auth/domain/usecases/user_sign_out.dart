@@ -13,3 +13,14 @@ class UserSignOut implements UseCase<void, NoParams> {
   }
 
 }
+
+class UserDeleteAccount implements UseCase<void, NoParams> {
+  final AuthRepo authRepo;
+  const UserDeleteAccount(this.authRepo);
+
+  @override
+  Future<Either<Failure, void>> call(NoParams params) async {
+    return await authRepo.deleteAccount();
+  }
+
+}

@@ -3,6 +3,7 @@ import 'package:easyriz/common/widgets/containers/primary_header_container.dart'
 import 'package:easyriz/common/widgets/list_tiles/settings_menu_tile.dart';
 import 'package:easyriz/common/widgets/list_tiles/user_profile_tile.dart';
 import 'package:easyriz/common/widgets/texts/area_section_heading.dart';
+import 'package:easyriz/features/auth/presentation/bloc/auth_bloc.dart';
 import 'package:easyriz/features/frontpersonalization/screens/profile/front_profile.dart';
 import 'package:easyriz/features/personalization/controllers/settings/setting_controller.dart';
 import 'package:easyriz/routes/base_routes.dart';
@@ -11,6 +12,7 @@ import 'package:easyriz/utils/constants/sizes.dart';
 import 'package:easyriz/utils/device/device_utility.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:get/get.dart';
 import 'package:iconsax/iconsax.dart';
 
@@ -95,7 +97,7 @@ class FrontSettingsScreen extends StatelessWidget {
                   Obx(
                     () => SizedBox(
                       width: kIsWeb ? EasyRSizes.buttonWidth * 2 : EasyRDeviceUtils.getScreenWidth(context) / 2,
-                      child: controller.settings.value.userRole!.isNotEmpty ? ElevatedButton(onPressed: () => Get.offAllNamed(BaseRoutes.logout), style: Theme.of(context).iconButtonTheme.style, child: const Text('Logout'),)
+                      child: controller.settings.value.userRole!.isNotEmpty ? const LogoutWidget()
                         : ElevatedButton(onPressed: () => Get.offAllNamed(BaseRoutes.login), style: Theme.of(context).iconButtonTheme.style, child: const Text('Login'),     
                       ),
                     ),
@@ -107,6 +109,25 @@ class FrontSettingsScreen extends StatelessWidget {
           ],
         ),
       ),
+    );
+  }
+}
+class LogoutWidget extends StatelessWidget {
+  const LogoutWidget({
+    super.key,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return BlocConsumer<AuthBloc, AuthState>(
+      builder: (context, state) {
+        return ElevatedButton(onPressed: () {
+          context.read<AuthBloc>().add(AuthSignOut());
+          Get.offAllNamed(BaseRoutes.appHome);
+        }, style: Theme.of(context).iconButtonTheme.style, child: const Text('Logout'),     
+                            );
+      },
+      listener: (context, state) {},
     );
   }
 }

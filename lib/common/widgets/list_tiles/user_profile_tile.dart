@@ -28,7 +28,7 @@ class EasyRUserProfileTile extends StatelessWidget {
         ),
         title: Text(controller.profiles.value.username ?? '', style: Theme.of(context).textTheme.bodyMedium!.apply(color: EasyRColors.white)),
         subtitle: Text(controller.profileEmail.value, style: Theme.of(context).textTheme.bodyMedium!.apply(color: EasyRColors.white)),
-        //trailing: IconButton(onPressed: onPressed, icon: const Icon(Iconsax.edit, color: EasyRColors.white)),
+        trailing: controller.profiles.value.username != null ? IconButton(onPressed: onPressed, icon: const Icon(Iconsax.edit, color: EasyRColors.white)) : null,
       ),
     );
   }

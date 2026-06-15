@@ -34,12 +34,12 @@ class AuthRepoImpl implements AuthRepo {
 
 
   @override
-  Future<Either<Failure, UserEntity>> otpVerify ({
+  Future<Either<Failure, UserEntity>> otpVerifySignup ({
     required String email, 
     required String otpCode,
   }) async {
     return _getUser(
-      () async => await authRemoteDataSource.otpVerify(
+      () async => await authRemoteDataSource.otpVerifySignup(
         email: email, 
         otpCode: otpCode
       ),
@@ -52,6 +52,26 @@ class AuthRepoImpl implements AuthRepo {
     //   return left(Failure(e.message));
     // }
   }
+
+  @override
+  Future<Either<Failure, UserEntity>> otpVerifyForgotPassword ({
+    required String email, 
+    required String otpCode,
+  }) async {
+    return _getUser(
+      () async => await authRemoteDataSource.otpVerifyForgotPassword(
+        email: email, 
+        otpCode: otpCode
+      ),
+    );
+    // Alternative   
+    // try {
+    //   final user = await authRemoteDataSource.signingIn(email: email, password: password);
+    //   return right(user);
+    // } on ServerException catch (e) {
+    //   return left(Failure(e.message));
+    // }
+  }  
 
   @override
   Future<Either<Failure, void>> forgotPassword({required String email}) async {
@@ -111,6 +131,18 @@ class AuthRepoImpl implements AuthRepo {
   Future<Either<Failure, void>> signingOut() async {
     try {
       await authRemoteDataSource.signingOut();
+      return right(null);
+    } on sb.AuthException catch (e) {
+      return left(Failure(e.message));
+    } on ServerException catch (e) {
+      return left(Failure(e.message));
+    }      
+  }
+
+  @override
+  Future<Either<Failure, void>> deleteAccount() async {
+    try {
+      await authRemoteDataSource.deleteAccount();
       return right(null);
     } on sb.AuthException catch (e) {
       return left(Failure(e.message));

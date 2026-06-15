@@ -26,10 +26,10 @@ final sl = GetIt.instance; // sl = service locator
 
 Future<void> initDependencies () async {
   _initAuth();
-  _initUtils();
+  _initUtils(); 
   final supabase = await Supabase.initialize(
     url: AppSecrets.supabaseUrl , 
-    anonKey: AppSecrets.supabaseAnon
+    publishableKey: AppSecrets.supabasePublishableKey,
   );
 
   await GetStorage.init();
@@ -47,14 +47,16 @@ void _initAuth() async {
   ..registerFactory<AuthRemoteDataSource>(() => AuthRemoteDataSourceImpl(sl()))
   ..registerFactory<AuthRepo>(() => AuthRepoImpl(sl()))
   ..registerFactory(() => UserUpdatePassword(sl()))
+  ..registerFactory(() => UserDeleteAccount(sl()))
   ..registerFactory(() => UserForgotPassword(sl()))
-  ..registerFactory(() => UserOTPVerify(sl()))
+  ..registerFactory(() => UserOTPVerifySignup(sl()))
+  ..registerFactory(() => UserOTPVerifyForgotPassword(sl()))
   ..registerFactory(() => UserSignUp(sl()))
   ..registerFactory(() => UserSignIn(sl()))
   ..registerFactory(() => UserSignOut(sl()))
   ..registerFactory(() => CurrentUser(sl()))
   ..registerFactory(() => AuthMiddleware())
-  ..registerLazySingleton(() => AuthBloc(userUpdatePassword: sl(), userForgotPassword: sl(), userOTPVerify: sl(), userSignUp: sl(), userSignIn: sl(), currentUser: sl(), appUserCubit: sl(), userSignOut: sl()));
+  ..registerLazySingleton(() => AuthBloc( userDeleteAccount: sl(), userUpdatePassword: sl(), userForgotPassword: sl(), userOTPVerifySignup: sl(), userOTPVerifyForgotPassword: sl(), userSignUp: sl(), userSignIn: sl(), currentUser: sl(), appUserCubit: sl(), userSignOut: sl()));
   
 }
 

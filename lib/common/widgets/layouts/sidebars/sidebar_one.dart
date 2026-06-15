@@ -1,3 +1,4 @@
+import 'package:easyriz/features/personalization/controllers/settings/setting_controller.dart';
 import 'package:easyriz/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:iconsax/iconsax.dart';
@@ -13,6 +14,8 @@ class SidebarOne extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final controller = SettingsController.instance;
+    // controller.onInit();
     return Drawer( 
       shape: const BeveledRectangleBorder(),
       child: Container(
@@ -35,12 +38,12 @@ class SidebarOne extends StatelessWidget {
                   children: [
                     const MenuItemOne(icon: Iconsax.home, route: BaseRoutes.dashboard, itemName: "Dashboard"),
                     MenuItemOne(icon: Iconsax.image, route: BaseRoutes.media, itemName: AppLocalizations.of(context)!.nSideBarItems('media')),
-                    MenuItemOne(icon: Iconsax.category_2, route: BaseRoutes.categories, itemName: AppLocalizations.of(context)!.nSideBarItems('categories')),
-                    MenuItemOne(icon: Iconsax.tag, route: BaseRoutes.banners, itemName: AppLocalizations.of(context)!.nSideBarItems('banners')),
+                    controller.settings.value.userRole == 'admin' ? MenuItemOne(icon: Iconsax.category_2, route: BaseRoutes.categories, itemName: AppLocalizations.of(context)!.nSideBarItems('categories')) : const SizedBox.shrink(),
+                    controller.settings.value.userRole == 'admin' ? MenuItemOne(icon: Iconsax.tag, route: BaseRoutes.banners, itemName: AppLocalizations.of(context)!.nSideBarItems('banners')) : const SizedBox.shrink(),
                     MenuItemOne(icon: Iconsax.forward_item, route: BaseRoutes.products, itemName: AppLocalizations.of(context)!.nSideBarItems('products')),
                     MenuItemOne(icon: Iconsax.shopping_cart, route: BaseRoutes.orders, itemName: AppLocalizations.of(context)!.nSideBarItems('orders')),
-                    MenuItemOne(icon: Iconsax.dcube, route: BaseRoutes.brands, itemName: AppLocalizations.of(context)!.nSideBarItems('brands')),
-                    MenuItemOne(icon: Iconsax.people, route: BaseRoutes.customers, itemName: AppLocalizations.of(context)!.nSideBarItems('customers')),
+                    controller.settings.value.userRole == 'admin' ? MenuItemOne(icon: Iconsax.dcube, route: BaseRoutes.brands, itemName: AppLocalizations.of(context)!.nSideBarItems('brands')) : const SizedBox.shrink(),
+                    controller.settings.value.userRole == 'admin' ? MenuItemOne(icon: Iconsax.people, route: BaseRoutes.customers, itemName: AppLocalizations.of(context)!.nSideBarItems('customers')) : const SizedBox.shrink(),
                     const SizedBox(height: EasyRSizes.spaceBtwSections * 1.5),
                     const Divider(color: EasyRColors.buttonPrimary),
                     MenuItemOne(icon: Iconsax.profile_circle, route: BaseRoutes.profile, itemName: AppLocalizations.of(context)!.nSideBarItems('profile')),

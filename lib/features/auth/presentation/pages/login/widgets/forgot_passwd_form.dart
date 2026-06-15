@@ -78,9 +78,7 @@ class _ForgotPasswdFormState extends State<ForgotPasswdForm> {
                       AuthButton(
                         buttonText: EasyRTexts.submit,
                         onPressed: () {
-                          //debugPrint('Forgot button pressed');
                           if (formKey.currentState!.validate()) {
-                            //debugPrint('Forgot Validate is true');
                             context.read<AuthBloc>().add(
                                   AuthForgotPassword(
                                     email:

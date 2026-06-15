@@ -26,7 +26,7 @@ class _VerificationPinState extends State<VerificationPin> {
   @override
   Widget build(BuildContext context) {
     email = passChange == 'true' ? gt.Get.parameters['email'] ?? '' : gt.Get.arguments ?? '';
-    print("Verifier $passChange");
+    // print("Verifier $passChange");
     final defaultPinTheme = PinTheme(
       width: 40,
       height: 46,
@@ -81,10 +81,15 @@ class _VerificationPinState extends State<VerificationPin> {
                       )
                     ),
                     onCompleted: (value) => context.read<AuthBloc>().add(
-                      AuthOTPVerify(
-                        email: email.trim().toLowerCase(),
-                        otpCode: value
-                      ),
+                      passChange == 'true'
+                          ? AuthOTPVerifyForgotPassword(
+                              email: email.trim().toLowerCase(),
+                              otpCode: value,
+                            )
+                          : AuthOTPVerifySignup(
+                              email: email.trim().toLowerCase(),
+                              otpCode: value,
+                            ),
                     ),                
                   ),
                 ),

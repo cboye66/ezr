@@ -17,7 +17,12 @@ abstract interface class AuthRemoteDataSource {
     required String password,
   });
 
-  Future<UserModel> otpVerify({
+  Future<UserModel> otpVerifySignup({
+    required String email,
+    required String otpCode,
+  });
+
+  Future<UserModel> otpVerifyForgotPassword({
     required String email,
     required String otpCode,
   });
@@ -31,6 +36,8 @@ abstract interface class AuthRemoteDataSource {
   });
 
   Future<void> signingOut();
+
+  Future<void> deleteAccount();
 
   Future<UserModel?> getCurrentUserData();
 }
@@ -101,13 +108,13 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
         throw ServerException(e.message);
       }      
     } catch(e) {
-      EasyRLoggerHelper.error('Repo sign in failed with : $e.toString()');
+      EasyRLoggerHelper.error('Repo sign in failed with generic error: $e.toString()');
       throw ServerException(e.toString());
     }
   }
 
   @override
-  Future<UserModel> otpVerify ({
+  Future<UserModel> otpVerifySignup ({
     required String email,
     required String otpCode,
   }) async {
@@ -116,7 +123,7 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
       final response = await supabaseClient.auth.verifyOTP(
         email: email,
         token: otpCode,
-        type: OtpType.email
+        type: OtpType.signup
       );
       // final response = await supabaseClient.auth.signInWithPassword(
       //   opt: otpCode, 
@@ -139,7 +146,43 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
       EasyRLoggerHelper.error('Repo otp verification failed with generic error: $e.toString()');
       throw ServerException(e.toString());
     }
-  } 
+  }
+
+
+  @override
+  Future<UserModel> otpVerifyForgotPassword ({
+    required String email,
+    required String otpCode,
+  }) async {
+    try {
+    
+      final response = await supabaseClient.auth.verifyOTP(
+        email: email,
+        token: otpCode,
+        type: OtpType.recovery
+      );
+      // final response = await supabaseClient.auth.signInWithPassword(
+      //   opt: otpCode, 
+      //   email: email,
+      // );
+     
+      if(response.user == null) {
+        EasyRLoggerHelper.error('Repo otp verification failed with empty user');
+        throw const ServerException("User is empty");
+      }
+      return UserModel.fromJson(response.user!.toJson());
+    } on AuthException catch (e) {
+      EasyRLoggerHelper.error('Repo otp verification failed with auth error: $e.toString()');
+      // Also alternative
+      // if(e.statusCode == "400") {
+      //   throw const ServerException("This user already exist. Please login.");
+      // }
+      throw ServerException(e.message);      
+    } catch(e) {
+      EasyRLoggerHelper.error('Repo otp verification failed with generic error: $e.toString()');
+      throw ServerException(e.toString());
+    }
+  }   
 
   @override
   Future<void> forgotPassword ({
@@ -201,6 +244,26 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
       supabaseClient.auth.signOut();
     } catch(e) {
       EasyRLoggerHelper.error('Repo signout failed: $e.toString()');
+      throw ServerException(e.toString());
+    }
+  }
+
+  @override
+  Future<void> deleteAccount () async {
+    try {
+      final response = await supabaseClient.functions.invoke(
+        'delete-user-account-edge-fxn',
+      );
+
+      if (response.status != 200) {
+        throw ServerException(response.data?.toString() ?? 'Delete account failed');
+      }
+
+      // Important: clear local persisted session/token on device
+      await supabaseClient.auth.signOut(scope: SignOutScope.global);
+
+    } catch(e) {
+      EasyRLoggerHelper.error('Repo delete account failed: $e.toString()');
       throw ServerException(e.toString());
     }
   }

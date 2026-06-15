@@ -87,21 +87,10 @@ class _EasyRLoginFormState extends State<EasyRLoginForm> {
                     ],
                   ),
                   const SizedBox(height: EasyRSizes.spaceBtwSections),
-                  // SizedBox(
-                  //   child: ElevatedButton(
-                  //     onPressed: () {},
-                  //     style: ElevatedButton.styleFrom(
-                  //       minimumSize: const Size.fromHeight(50),
-                  //     ),
-                  //     child: const Text(EasyRTexts.signIn),
-                  //   ),
-                  // ),
                   AuthButton(
                     buttonText: EasyRTexts.signIn,
                     onPressed: () {
-                      //debugPrint('SignIn button pressed');
                       if (formKey.currentState!.validate()) {
-                        //debugPrint('Validate is true');
                         context.read<AuthBloc>().add(
                               AuthSignIn(
                                 email:

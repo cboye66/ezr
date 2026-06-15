@@ -103,9 +103,7 @@ class _EasyRSignUpFormState extends State<EasyRSignUpForm> {
                   AuthButton(
                     buttonText: EasyRTexts.signUp,
                     onPressed: () {
-                      //debugPrint('SignIn button pressed');
                       if (formKey.currentState!.validate()) {
-                        //debugPrint('Validate is true');
                         context.read<AuthBloc>().add(
                           AuthSignUp(
                             email: emailController.text.trim().toLowerCase(),

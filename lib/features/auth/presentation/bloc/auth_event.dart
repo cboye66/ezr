@@ -10,10 +10,16 @@ final class AuthSignUp extends AuthEvent {
   AuthSignUp({required this.email, required this.username, required this.password});
 }
 
-final class AuthOTPVerify extends AuthEvent {
+final class AuthOTPVerifySignup extends AuthEvent {
   final String email;
   final String otpCode;
-  AuthOTPVerify({required this.email, required this.otpCode});
+  AuthOTPVerifySignup({required this.email, required this.otpCode});
+}
+
+final class AuthOTPVerifyForgotPassword extends AuthEvent {
+  final String email;
+  final String otpCode;
+  AuthOTPVerifyForgotPassword({required this.email, required this.otpCode});
 }
 
 final class AuthForgotPassword extends AuthEvent {
@@ -37,3 +43,5 @@ final class AppStarted extends AuthEvent {}
 final class AuthCurrentUser extends AuthEvent {}
 
 final class AuthSignOut extends AuthEvent {}
+
+final class AuthDeleteAccount extends AuthEvent {}

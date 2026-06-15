@@ -14,7 +14,7 @@ class ProductRepository extends GetxController{
   Future<List<ProductModel>> getFeaturedProducts() async {
     try {
       List<ProductModel> allProducts = [];
-      final response = supabaseClient.from('products').select('*').eq('isFeatured', true).limit(4).order('id', ascending: true).asStream();
+      final response = supabaseClient.from('products').select('*').eq('isFeatured', true).eq('userDeleted', false).limit(4).order('id', ascending: true).asStream();
 
       await for (final products in response) {
         products.forEach((product) => allProducts.add(ProductModel.fromSnapshot(product)));
@@ -29,7 +29,7 @@ class ProductRepository extends GetxController{
   Future<List<ProductModel>> getAllFeaturedProducts() async {
     try {
       List<ProductModel> allProducts = [];
-      final response = supabaseClient.from('products').select('*').eq('isFeatured', true).order('id', ascending: true).asStream();
+      final response = supabaseClient.from('products').select('*').eq('isFeatured', true).eq('userDeleted', false).order('id', ascending: true).asStream();
 
       await for (final products in response) {
         products.forEach((product) => allProducts.add(ProductModel.fromSnapshot(product)));
@@ -48,7 +48,7 @@ class ProductRepository extends GetxController{
       if(user == null ) {
         return allProducts;
       }
-      final response = supabaseClient.from('products').select('*').eq('userId', user.id).order('id', ascending: true).asStream();
+      final response = supabaseClient.from('products').select('*').eq('userId', user.id).eq('userDeleted', false).order('id', ascending: true).asStream();
 
       await for (final products in response) {
         products.forEach((product) => allProducts.add(ProductModel.fromSnapshot(product)));
@@ -63,7 +63,7 @@ class ProductRepository extends GetxController{
   Future<List<ProductCategoryModel>> getAllProductsCategories() async {
     try {
       List<ProductCategoryModel> allProductCategories = [];
-      final response = supabaseClient.from('products_categories').select('*').order('id', ascending: true).asStream();
+      final response = supabaseClient.from('products_categories').select('*').eq('userDeleted', false).order('id', ascending: true).asStream();
 
       await for (final productCategories in response) {
         productCategories.forEach((productCategory) => allProductCategories.add(ProductCategoryModel.fromSnapshot(productCategory)));
@@ -79,7 +79,7 @@ class ProductRepository extends GetxController{
   Future<List<ProductCategoryModel>> getAllProductCategories(String productId) async {
     try {
       List<ProductCategoryModel> allProductCategories = [];
-      final response = supabaseClient.from('products_categories').select('*').eq('productId', productId).order('id', ascending: true).asStream();
+      final response = supabaseClient.from('products_categories').select('*').eq('productId', productId).eq('userDeleted', false).order('id', ascending: true).asStream();
 
       await for (final productCategories in response) {
         productCategories.forEach((productCategory) => allProductCategories.add(ProductCategoryModel.fromSnapshot(productCategory)));
@@ -96,7 +96,7 @@ class ProductRepository extends GetxController{
   Future<List<ProductCategoryModel>> getCategoriesOfSpecificProduct(String productId) async {
     try {
       List<ProductCategoryModel> allProductCategories = [];
-      final response = supabaseClient.from('products_categories').select('*').eq('productId', productId).order('id', ascending: true).asStream();
+      final response = supabaseClient.from('products_categories').select('*').eq('productId', productId).eq('userDeleted', false).order('id', ascending: true).asStream();
 
       await for (final productCategories in response) {
         productCategories.forEach((productCategory) => allProductCategories.add(ProductCategoryModel.fromSnapshot(productCategory)));
@@ -130,7 +130,7 @@ class ProductRepository extends GetxController{
 
   Future<void> removeProductCategory(String productId, String categoryId) async {
     try {
-      await supabaseClient.from('products_categories').delete().eq('productId', productId).eq('categoryId', categoryId);    
+      await supabaseClient.from('products_categories').delete().eq('productId', productId).eq('categoryId', categoryId).eq('userDeleted', false);    
     } catch (e) {
       EasyRLoggerHelper.error(e.toString());
       throw Exception('Error deleting product category: $e');
@@ -191,8 +191,8 @@ class ProductRepository extends GetxController{
   Future<List<ProductModel>> getProductsForBrand({required String brandName, int limit = -1}) async {
     try {
       List<ProductModel> allProducts = [];
-      final response = limit == -1 ? supabaseClient.from('products').select('*').eq('brand->>name', brandName).order('id', ascending: true).asStream()
-                                        : supabaseClient.from('products').select('*').eq('brand->>name', brandName).order('id', ascending: true).limit(limit).asStream();
+      final response = limit == -1 ? supabaseClient.from('products').select('*').eq('userDeleted', false).eq('brand->>name', brandName).order('id', ascending: true).asStream()
+                                        : supabaseClient.from('products').select('*').eq('userDeleted', false).eq('brand->>name', brandName).order('id', ascending: true).limit(limit).asStream();
       await for (final products in response) {
         products.forEach((product) => allProducts.add(ProductModel.fromSnapshot(product)));
       }
@@ -206,7 +206,7 @@ class ProductRepository extends GetxController{
   Future<List<ProductModel>> getProductsForShop({required String shopOwner, int limit = -1}) async {
     try {
       List<ProductModel> allProducts = [];
-      final response = limit == -1 ? supabaseClient.from('products').select('*').eq('userId', shopOwner).order('id', ascending: true).asStream()
+      final response = limit == -1 ? supabaseClient.from('products').select('*').eq('userDeleted', false).eq('userId', shopOwner).order('id', ascending: true).asStream()
                                         : supabaseClient.from('products').select('*').eq('userId', shopOwner).order('id', ascending: true).limit(limit).asStream();
       await for (final products in response) {
         products.forEach((product) => allProducts.add(ProductModel.fromSnapshot(product)));
@@ -221,7 +221,7 @@ class ProductRepository extends GetxController{
   Future<List<ProductModel>> getFavouritesProducts(List<String> productIds) async {
     try {
       List<ProductModel> allProducts = [];
-      final response = supabaseClient.from('products').select('*').filter('id', 'in', productIds).order('id', ascending: true).asStream();
+      final response = supabaseClient.from('products').select('*').eq('userDeleted', false).filter('id', 'in', productIds).order('id', ascending: true).asStream();
 
       await for (final products in response) {
         products.forEach((product) => allProducts.add(ProductModel.fromSnapshot(product)));

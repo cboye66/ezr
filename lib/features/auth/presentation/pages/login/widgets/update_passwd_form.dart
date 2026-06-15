@@ -88,13 +88,11 @@ class _UpdatingPasswdFormState extends State<UpdatingPasswdForm> {
                       AuthButton(
                         buttonText: EasyRTexts.submit,
                         onPressed: () {
-                          //debugPrint('Forgot button pressed');
-                          if (formKey.currentState!.validate() && passwordController.text.trim().toLowerCase() == repeatPasswordController.text.trim().toLowerCase()) {
-                            //debugPrint('Update Validate is true');
+                          if (formKey.currentState!.validate() && passwordController.text.trim() == repeatPasswordController.text.trim()) {
                             context.read<AuthBloc>().add(
                                   AuthUpdatePassword(
                                     password:
-                                        passwordController.text.trim().toLowerCase()
+                                        passwordController.text.trim()
                                   ),
                                 );
                           }

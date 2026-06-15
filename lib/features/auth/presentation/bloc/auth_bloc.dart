@@ -17,16 +17,20 @@ part 'auth_state.dart';
 class AuthBloc extends Bloc<AuthEvent, AuthState> {
   final UserUpdatePassword _userUpdatePassword;
   final UserForgotPassword _userForgotPassword;
-  final UserOTPVerify _userOTPVerify;
+  final UserOTPVerifySignup _userOTPVerifySignup;
+  final UserOTPVerifyForgotPassword _userOTPVerifyForgotPassword;
   final UserSignUp _userSignUp;
   final UserSignIn _userSignIn;
   final UserSignOut _userSignOut;
   final CurrentUser _currentUser;
   final AppUserCubit _appUserCubit;
-  AuthBloc({required UserUpdatePassword userUpdatePassword, required UserForgotPassword userForgotPassword, required UserOTPVerify userOTPVerify, required UserSignUp userSignUp, required UserSignIn userSignIn, required CurrentUser currentUser, required AppUserCubit appUserCubit, required UserSignOut userSignOut})  : 
+  final UserDeleteAccount _userDeleteAccount;
+  AuthBloc({required UserUpdatePassword userUpdatePassword, required UserForgotPassword userForgotPassword, required UserOTPVerifySignup userOTPVerifySignup, required UserOTPVerifyForgotPassword userOTPVerifyForgotPassword, required UserSignUp userSignUp, required UserSignIn userSignIn, required CurrentUser currentUser, required AppUserCubit appUserCubit, required UserSignOut userSignOut, required UserDeleteAccount userDeleteAccount})  : 
+    _userDeleteAccount = userDeleteAccount, 
     _userUpdatePassword = userUpdatePassword,
     _userForgotPassword = userForgotPassword,
-    _userOTPVerify = userOTPVerify,
+    _userOTPVerifySignup = userOTPVerifySignup,
+    _userOTPVerifyForgotPassword = userOTPVerifyForgotPassword,
     _userSignUp = userSignUp, 
     _userSignIn = userSignIn, 
     _userSignOut = userSignOut, 
@@ -36,11 +40,13 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
     //on<AuthEvent>((_, emit) => emit(AuthLoading()));
     on<AuthUpdatePassword>(_onAuthUpdatePassword);
     on<AuthForgotPassword>(_onAuthForgotPassword);
-    on<AuthOTPVerify>(_onAuthOTPVerify);
+    on<AuthOTPVerifySignup>(_onAuthOTPVerifySignup);
+    on<AuthOTPVerifyForgotPassword>(_onAuthOTPVerifyForgotPassword);
     on<AuthSignUp>(_onAuthSignUp);
     on<AuthSignIn>(_onAuthSignIn);
     on<AuthSignOut>(_onAuthSignOut);
     on<AuthCurrentUser>(_onAuthCurrentUser);
+    on<AuthDeleteAccount>(_onAuthDeleteAccount);
     on<AppStarted>(_onAppStarted);
   }
 
@@ -65,9 +71,9 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
     });
   }
 
-  void _onAuthOTPVerify(AuthOTPVerify event, Emitter<AuthState> emit) async {
+  void _onAuthOTPVerifySignup(AuthOTPVerifySignup event, Emitter<AuthState> emit) async {
     //emit(AuthLoading());
-    final res = await _userOTPVerify(
+    final res = await _userOTPVerifySignup(
         UserOTPVerifyParams(email: event.email, otpCode: event.otpCode));
 
     res.fold((l) => emit(AuthFailure(l.message)), (user) {
@@ -75,6 +81,18 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
       //  gt.Get.to(() => const SignInPage(), transition: gt.Transition.fade, duration: const Duration(seconds: 1));
     });
   }
+
+    void _onAuthOTPVerifyForgotPassword(AuthOTPVerifyForgotPassword event, Emitter<AuthState> emit) async {
+    //emit(AuthLoading());
+    final res = await _userOTPVerifyForgotPassword(
+        UserOTPVerifyParams(email: event.email, otpCode: event.otpCode));
+
+    res.fold((l) => emit(AuthFailure(l.message)), (user) {
+      _emitAuthSuccess(user, emit); // emit(AuthSuccess(user))
+      //  gt.Get.to(() => const SignInPage(), transition: gt.Transition.fade, duration: const Duration(seconds: 1));
+    });
+  }
+
 
   void _onAuthUpdatePassword (AuthUpdatePassword event, Emitter<AuthState> emit) async {
     //emit(AuthLoading());
@@ -124,9 +142,26 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
       (l) => emit(AuthFailure(l.message)),
       (user) {
         emit(AuthInitial());
-        gt.Get.off(BaseRoutes.signIn,
-            transition: gt.Transition.fade,
-            duration: const Duration(seconds: 1));
+        // gt.Get.off(BaseRoutes.appHome,
+        //     transition: gt.Transition.fade,
+        //     duration: const Duration(seconds: 1));
+        //gt.Get.off(() => const SignInPage(), transition: gt.Transition.fade, duration: const Duration(seconds: 1));
+      },
+    );
+  }
+
+  void _onAuthDeleteAccount(AuthDeleteAccount event, Emitter<AuthState> emit) async {
+    //emit(AuthLoading());
+
+    final res = await _userDeleteAccount(NoParams());
+    _appUserCubit.updateUser(null);
+    res.fold(
+      (l) => emit(AuthFailure(l.message)),
+      (user) {
+        emit(AuthInitial());
+        // gt.Get.off(BaseRoutes.appHome,
+        //     transition: gt.Transition.fade,
+        //     duration: const Duration(seconds: 1));
         //gt.Get.off(() => const SignInPage(), transition: gt.Transition.fade, duration: const Duration(seconds: 1));
       },
     );

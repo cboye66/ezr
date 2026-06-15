@@ -1,12 +1,10 @@
 import 'package:easyriz/common/core/cubits/app_user/app_user_cubit.dart';
-import 'package:easyriz/common/widgets/containers/dcontainers.dart';
 import 'package:easyriz/common/widgets/design/responsive_design.dart';
 import 'package:easyriz/features/auth/presentation/pages/login/login.dart';
 import 'package:easyriz/common/widgets/layouts/botton_navigation_menu.dart';
 import 'package:easyriz/features/authentication/screens/onboarding/onboarding.dart';
 import 'package:easyriz/init_dependencies.dart';
 import 'package:easyriz/routes/base_routes.dart';
-import 'package:easyriz/utils/constants/sizes.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:get/get.dart';
