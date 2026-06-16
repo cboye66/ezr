@@ -36,7 +36,7 @@ https://www.youtube.com/watch?v=itY1VXp9pkc
 
 # Build for AppStore
 - Open xcode go to Runner window
-- Increase version and version code e.g 1.0.0 to 1.0.1 and 1 -> 2
+- Increase version and version code e.g 1.0.0 to 1.0.1 and 1 -> 2 and do flutter run
 - In Product menu, click Archive. 
 - If build is successful, then in Go to Archive and distribute app
 - The following error is often seen after the distribute is completed "The archive did not include a dSYM for the objective_c.framework with the UUIDs [EB171C7D-AB1A-3FAD-B0E5-6276F0469D26]. Ensure that the archive's dSYM folder includes a DWARF file for objective_c.framework with the expected UUIDs."
