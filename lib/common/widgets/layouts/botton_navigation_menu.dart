@@ -30,9 +30,9 @@ class BottomNavigationMenu extends StatelessWidget {
           indicatorShape: const StarBorder.polygon(sides: 12, squash: 0.1 ),
           destinations: const [
             NavigationDestination(icon: Icon(Iconsax.home), label: 'Home'),
-            NavigationDestination(icon: Icon(Iconsax.shop), label: 'Store'),
-            NavigationDestination(icon: Icon(Iconsax.gallery_favorite), label: 'Favorite'),
-            NavigationDestination(icon: Icon(Iconsax.buildings), label: 'Shops'),
+            NavigationDestination(icon: Icon(Iconsax.lifebuoy), label: 'Brands'),
+            NavigationDestination(icon: Icon(Iconsax.gallery_favorite), label: 'Favorites'),
+            NavigationDestination(icon: Icon(Iconsax.shop), label: 'Shops'),
             NavigationDestination(icon: Icon(Iconsax.user_octagon), label: 'You'),
           ]
         ),

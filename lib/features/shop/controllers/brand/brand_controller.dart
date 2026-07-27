@@ -35,6 +35,7 @@ class BrandController extends EasyRBaseController<BrandModel> {
   @override
   Future<List<BrandModel>> fetchItems() async {
     final fetchedBrands = await _brandRepository.getAllBrands();
+    allItems.assignAll(fetchedBrands);
 
     final fetchedBrandCategories = await _brandRepository.getAllBrandCategories();
 
