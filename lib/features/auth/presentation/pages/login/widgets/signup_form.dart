@@ -134,6 +134,25 @@ class _EasyRSignUpFormState extends State<EasyRSignUpForm> {
                           ]),
                     ),
                   ),                                    
+                  const SizedBox(height:  EasyRSizes.spaceBtwSections),
+                  GestureDetector(
+                    onTap: () {
+                      gt.Get.toNamed(BaseRoutes.appHome);
+                    },
+                    child: RichText(
+                      text: TextSpan(
+                          text: "Go to ",
+                          style: Theme.of(context).textTheme.titleMedium,
+                          children: [
+                            TextSpan(
+                              text: "home page",
+                              style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                                color: EasyRColors.primary,
+                                fontWeight: FontWeight.bold,                              ),
+                            )
+                          ]),
+                    ),
+                  ), 
                 ],
               ),
             ),

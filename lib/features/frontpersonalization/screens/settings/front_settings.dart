@@ -95,11 +95,27 @@ class FrontSettingsScreen extends StatelessWidget {
                   const SizedBox(height: EasyRSizes.spaceBtwSections),
                   
                   Obx(
-                    () => SizedBox(
-                      width: kIsWeb ? EasyRSizes.buttonWidth * 2 : EasyRDeviceUtils.getScreenWidth(context) / 2,
-                      child: controller.settings.value.userRole!.isNotEmpty ? const LogoutWidget()
-                        : ElevatedButton(onPressed: () => Get.offAllNamed(BaseRoutes.login), style: Theme.of(context).iconButtonTheme.style, child: const Text('Login'),     
-                      ),
+                    () => Row(
+                      mainAxisSize: MainAxisSize.max,
+                      children: [
+                        Expanded(
+                          child: SizedBox(
+                            width: kIsWeb ? EasyRSizes.buttonWidth * 2 : EasyRDeviceUtils.getScreenWidth(context) / 2,
+                            child: controller.settings.value.userRole!.isNotEmpty ? const LogoutWidget()
+                              : ElevatedButton(onPressed: () => Get.toNamed(BaseRoutes.login), style: Theme.of(context).iconButtonTheme.style, child: const Text('Sign In'),     
+                            ),
+                          ),
+                        ),
+                        const SizedBox(width: EasyRSizes.spaceBtwItems),
+                        Expanded(
+                          child: SizedBox(
+                            width: kIsWeb ? EasyRSizes.buttonWidth * 2 : EasyRDeviceUtils.getScreenWidth(context) / 2,
+                            child: controller.settings.value.userRole!.isNotEmpty ? const SizedBox.shrink()
+                              : ElevatedButton(onPressed: () => Get.toNamed(BaseRoutes.signUp), style: Theme.of(context).iconButtonTheme.style, child: const Text('Sign Up'),
+                            ),
+                          ),
+                        ),
+                      ],
                     ),
                   ),
                   const SizedBox(height: EasyRSizes.spaceBtwSections * 3),

@@ -70,7 +70,7 @@ class FrontOrderController extends GetxController {
       Get.off(
         () => SuccessScreen(
           title: AppLocalizations.of(Get.context!)!.nFrontshop('orderSuccess'),
-          subtitle: 'Your order will be processed soon!',
+          subtitle: 'Your order will be processed soon! \n \n The retailer will contact you to arrange payment and delivery \n \n Thank you for shopping with Easyriz. ',
           onPressed: () => Get.offAll(() => const BottomNavigationMenu()),
         )
       );
