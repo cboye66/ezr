@@ -30,6 +30,7 @@ https://www.youtube.com/watch?v=itY1VXp9pkc
 
 # Build App bundle release for Playstore
 - In pubspec.yaml increase version and version code e.g 1.0.0+1 to 1.0.1+2
+- Run flutter pub upgrade
 - In root folder run : flutter build appbundle
 - Go to Alpha track in  Closed testing an upload the created bundle from build/app/outputs/bundle/release/
 - After clicking next and save in upload got to Publishing overview and click "Send changes for review"
