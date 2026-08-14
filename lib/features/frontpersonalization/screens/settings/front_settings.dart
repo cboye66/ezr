@@ -15,6 +15,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:get/get.dart';
 import 'package:iconsax/iconsax.dart';
+import 'package:package_info_plus/package_info_plus.dart';
 
 class FrontSettingsScreen extends StatelessWidget {
   const FrontSettingsScreen({super.key});
@@ -118,7 +119,22 @@ class FrontSettingsScreen extends StatelessWidget {
                       ],
                     ),
                   ),
-                  const SizedBox(height: EasyRSizes.spaceBtwSections * 3),
+
+                  const SizedBox(height: EasyRSizes.spaceBtwSections * 2),
+
+                  FutureBuilder<PackageInfo>(
+                    future: PackageInfo.fromPlatform(),
+                    builder: (context, snapshot) {
+                      if (snapshot.hasData) {
+                        final packageInfo = snapshot.data!;
+                        return Text(
+                          'App Version: ${packageInfo.version} (Build: ${packageInfo.buildNumber})',
+                        );
+                      }
+                      return const CircularProgressIndicator();
+                    },
+                  ),
+                  const SizedBox(height: EasyRSizes.spaceBtwSections / 4),
                 ],
               ),
             ),
