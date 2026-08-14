@@ -30,48 +30,55 @@ class EasyRShopCard extends StatelessWidget {
         padding: const EdgeInsets.all(EasyRSizes.sm),
         showBorder: showBorder,
         backgroundColor: Colors.transparent,
+        // child: Column(
+        //   mainAxisSize: MainAxisSize.max,
+        //   children: [
         child: Row(
-          children: [
-            Flexible(
-              child: EasyRCircularImage(
-                image: shop.businessLogo,
-                imageType: ImageType.network,
-                backgroundColor: Colors.transparent,
-                overlayColor: null, //EasyRHelperFunctions.isDarkMode(context) ? EasyRColors.white : EasyRColors.black,
-              ),
-            ),
-            const SizedBox(width: EasyRSizes.spaceBtwItems / 2),
+              //mainAxisSize: MainAxisSize.min,
+              children: [
+                Flexible(
+                  child: EasyRCircularImage(
+                    image: shop.businessLogo,
+                    imageType: ImageType.network,
+                    backgroundColor: Colors.transparent,
+                    overlayColor: null, //EasyRHelperFunctions.isDarkMode(context) ? EasyRColors.white : EasyRColors.black,
+                  ),
+                ),
+                const SizedBox(width: EasyRSizes.spaceBtwItems / 4),
+                
+                Expanded(
+                  child: Column(
+                    children: [
+                      EasyRShopTitleWithVerifiedIcon(title: shop.businessName, shopTextSize: TextSizes.medium),
+                      // Text(
+                      //   '0 products',
+                      //   overflow: TextOverflow.ellipsis,
+                      //   style: Theme.of(context).textTheme.labelMedium,
+                      // ),
+                      FutureBuilder(
+                        future: shopController.getShopProducts(shopOwner: shop.userId),
+                        builder: (context, snapshot) {
+                          const loader = EasyRVerticalProductShimmer();
+                          final widget = EasyRCloudHelperFunctions.checkMultiRecordState(snapshot: snapshot, loader: loader);
             
-            Expanded(
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  EasyRBrandTitleWithVerifiedIcon(title: shop.businessName, brandTextSize: TextSizes.large),
-                  // Text(
-                  //   '0 products',
-                  //   overflow: TextOverflow.ellipsis,
-                  //   style: Theme.of(context).textTheme.labelMedium,
-                  // ),
-                  FutureBuilder(
-                    future: shopController.getShopProducts(shopOwner: shop.userId),
-                    builder: (context, snapshot) {
-                      const loader = EasyRVerticalProductShimmer();
-                      final widget = EasyRCloudHelperFunctions.checkMultiRecordState(snapshot: snapshot, loader: loader);
-
-                      if(widget != null) {
-                        return Text('0 products', overflow: TextOverflow.ellipsis, style: Theme.of(context).textTheme.labelMedium);
-                      }
-
-                      final shopsProducts = snapshot.data!.length;
-                      //return EasyRSortableProducts(products: shopsProducts);
-                      return Text('$shopsProducts products', overflow: TextOverflow.ellipsis, style: Theme.of(context).textTheme.labelMedium);                      
-                    }
-                  )                                                
-                ],
-              ),
-            )
-          ],
-        ),
+                          if(widget != null) {
+                            return Text('0 products', overflow: TextOverflow.ellipsis, style: Theme.of(context).textTheme.labelMedium);
+                          }
+            
+                          final shopsProducts = snapshot.data!.length;
+                          //return EasyRSortableProducts(products: shopsProducts);
+                          return Text('$shopsProducts products', overflow: TextOverflow.ellipsis, style: Theme.of(context).textTheme.labelMedium);                      
+                        }
+                      )                                                
+                    ],
+                  ),
+                )
+              ],
+            ),
+            //const SizedBox(height: EasyRSizes.spaceBtwItems / 6),
+            //EasyRShopTitleWithVerifiedIcon(title: shop.businessName, shopTextSize: TextSizes.medium),
+        //   ],
+        // ),
       ),
     );
   }

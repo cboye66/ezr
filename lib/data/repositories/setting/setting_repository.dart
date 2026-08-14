@@ -53,6 +53,23 @@ class SettingsRepository extends GetxController {
     }
   }
 
+  Future<SettingsModel> getSettingsByUserId(String userId) async {
+    try {
+      final response = await supabaseClient.from('settings').select('*').eq('userId', userId).asStream().first;
+      
+      //final l = (await response.first).length;
+      if(response.isNotEmpty) {
+        return SettingsModel.fromSnapshot(response.first);
+      }  else {
+        return SettingsModel(userId: '');
+      }
+    } catch (e) {
+      EasyRLoggerHelper.error('Repo get settings by user ID failed: $e.toString()');
+      throw Exception('Error occurred while getting settings by user ID. {$e.toString()}');
+    }
+  }
+
+
   Future<void> updateSetting(SettingsModel setting) async {
     try {
       await supabaseClient.from('settings').update(setting.toMapWithId()).eq('userId', setting.userId);

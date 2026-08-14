@@ -20,6 +20,7 @@ class SettingsController extends GetxController {
 
   final formKey = GlobalKey<FormState>();
   final businessNameController = TextEditingController();
+  final deliveryLocationsController = TextEditingController();
   final taxController = TextEditingController();
   final shippingController = TextEditingController();
   final freeShippingThresholdController = TextEditingController();
@@ -41,6 +42,7 @@ class SettingsController extends GetxController {
       settings.refresh();
 
       businessNameController.text = primeSettings.businessName;
+      deliveryLocationsController.text = primeSettings.deliveryLocations;
       taxController.text = primeSettings.taxRate.toString();
       shippingController.text = primeSettings.shippingCost.toString();
       freeShippingThresholdController.text = primeSettings.freeShippingThreshold == null ? ''
@@ -93,12 +95,14 @@ class SettingsController extends GetxController {
       }
 
       settings.value.businessName = businessNameController.text.trim();
+      settings.value.deliveryLocations = deliveryLocationsController.text.trim();
       settings.value.taxRate = double.tryParse(taxController.text.trim()) ?? 0.0;
       settings.value.shippingCost = double.tryParse(shippingController.text.trim()) ?? 0.0;
       settings.value.freeShippingThreshold = double.tryParse(freeShippingThresholdController.text.trim()) ?? 0.0;
 
       Map<String, dynamic> setting = {
         "businessName": settings.value.businessName,
+        "deliveryLocations": settings.value.deliveryLocations,
         "taxRate": settings.value.taxRate,
         "shippingCost": settings.value.shippingCost,
         "freeShippingThreshold": settings.value.freeShippingThreshold

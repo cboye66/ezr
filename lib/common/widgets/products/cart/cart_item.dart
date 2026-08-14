@@ -38,7 +38,9 @@ class EasyRCartItem extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              EasyRBrandTitleWithVerifiedIcon(title: cartItem.brandName ?? ''),
+              cartItem.businessName != null && cartItem.businessName!.isNotEmpty
+                  ? EasyRShopTitleWithVerifiedIcon(title: cartItem.businessName!)
+                  : EasyRBrandTitleWithVerifiedIcon(title: cartItem.brandName ?? ''),
               EasyRProductTitleText(title: cartItem.title, maxLines: 1,),
           
               Text.rich(

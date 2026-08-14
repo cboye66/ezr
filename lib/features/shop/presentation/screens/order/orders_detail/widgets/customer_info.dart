@@ -114,7 +114,7 @@ class CustomerInfo extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: 
                 [
-                  Text('Billing Address',
+                  Text('Delivery Address',
                       style: Theme.of(context).textTheme.headlineMedium),
                   const SizedBox(height: EasyRSizes.spaceBtwSections),
                   if (order.billingAddressSameAsShipping)

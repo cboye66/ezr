@@ -12,11 +12,11 @@ class EasyRBoxesShimmer extends StatelessWidget {
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            EasyRShimmerEffect(width: 110, height: 100),
+            EasyRShimmerEffect(width: 107, height: 100),
             SizedBox(width: EasyRSizes.spaceBtwItems),
-            EasyRShimmerEffect(width: 110, height: 100),
+            EasyRShimmerEffect(width: 107, height: 100),
             SizedBox(width: EasyRSizes.spaceBtwItems),
-            EasyRShimmerEffect(width: 110, height: 100),
+            EasyRShimmerEffect(width: 107, height: 100),
             
           ],
         ),

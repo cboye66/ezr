@@ -1,6 +1,7 @@
 // ignore_for_file: public_member_api_docs, sort_constructors_first
 import 'dart:convert';
 
+import 'package:easyriz/features/personalization/models/settings/setting_model.dart';
 import 'package:easyriz/features/shop/models/brands/brand_model.dart';
 import 'package:easyriz/features/shop/models/products/product_attribute_model.dart';
 import 'package:easyriz/features/shop/models/products/product_variation_model.dart';
@@ -19,6 +20,7 @@ class ProductModel {
   String thumbnail;
   bool? isFeatured;
   BrandModel? brand;
+  SettingsModel? shop;
   String? categoryId;
   String productType;
   String? description;
@@ -41,6 +43,7 @@ class ProductModel {
     required this.thumbnail,
     this.isFeatured,
     this.brand,
+    this.shop,
     this.categoryId,
     required this.productType,
     this.description,
@@ -67,6 +70,7 @@ class ProductModel {
       'description': description ?? '',
       'images': images ?? [],
       'brand': brand!.toMap(),
+      'shop': shop != null ? shop!.toMap() : null,
       'soldQuantity': soldQuantity.toString(),
       'createdAt': createdAt?.toIso8601String(),
       'updatedAt': updatedAt?.toIso8601String(),
@@ -90,6 +94,7 @@ class ProductModel {
       'description': description ?? '',
       'images': images ?? [],
       'brand': brand!.toMap(),
+      'shop': shop != null ? shop!.toMap() : null,
       'soldQuantity': soldQuantity.toString(),
       'createdAt': createdAt?.toIso8601String(),
       'updatedAt': updatedAt?.toIso8601String(),
@@ -125,6 +130,7 @@ class ProductModel {
         soldQuantity: data['soldQuantity'],
         images: images,
         brand: BrandModel.fromProductSnapshot(data['brand']),
+        shop: data['shop'] != null ? SettingsModel.fromSnapshot(data['shop']) : null,
 
         productAttributes: pas,
         productVariations: pvs,

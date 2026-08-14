@@ -18,6 +18,7 @@ class SettingsForm extends StatelessWidget {
     // final controller = sl<SettingsController>();
     
     controller.businessNameController.text = controller.settings.value.businessName;
+    controller.deliveryLocationsController.text = controller.settings.value.deliveryLocations;
     controller.taxController.text = controller.settings.value.taxRate.toString();
     controller.shippingController.text = controller.settings.value.shippingCost.toString();
     controller.freeShippingThresholdController.text = controller.settings.value.freeShippingThreshold.toString();
@@ -52,81 +53,104 @@ class SettingsForm extends StatelessWidget {
                           children: [
                             Expanded(
                               child: TextFormField(
-                                controller: controller.taxController,
-                                decoration: InputDecoration(
-                                  hintText: AppLocalizations.of(context)!.nSettings("tax"),
-                                  label: Text( '${AppLocalizations.of(context)!.nSettings("tax")} (%)'),
+                                controller: controller.deliveryLocationsController,
+                                decoration: const InputDecoration(
+                                  hintText: "Comma separated delivery Locations",
+                                  label: Text( 'Delivery Locations'),
                                   //enabled: false,
-                                  prefixIcon: const Icon(Iconsax.percentage_circle),
+                                  prefixIcon: Icon(Iconsax.car),
                                 ),
-                                validator: (value) => EasyRValidator.validateEmptyText('Tax Rate', value),
+                                validator: (value) => EasyRValidator.validateEmptyText('Delivery Locations', value),
                               ),
                             ),
                             const SizedBox(width: EasyRSizes.spaceBtwInputFields),
-                  
-                            Expanded(
-                              child: TextFormField(
-                                controller: controller.shippingController,
-                                decoration: InputDecoration(
-                                  hintText: AppLocalizations.of(context)!.nSettings("shipping"),
-                                  label: Text(AppLocalizations.of(context)!.nSettings("shipping")),
-                                  prefixIcon: const Icon(Iconsax.ship),
-                                  //enabled: false,
-                                ),
-                                validator: (value) => EasyRValidator.validateEmptyText('Shipping Cost', value),
-                              ),
-                            ),
-                            const SizedBox(width: EasyRSizes.spaceBtwInputFields),
+                            // Expanded(
+                            //   child: TextFormField(
+                            //     controller: controller.taxController,
+                            //     decoration: InputDecoration(
+                            //       hintText: AppLocalizations.of(context)!.nSettings("tax"),
+                            //       label: Text( '${AppLocalizations.of(context)!.nSettings("tax")} (%)'),
+                            //       //enabled: false,
+                            //       prefixIcon: const Icon(Iconsax.percentage_circle),
+                            //     ),
+                            //     validator: (value) => EasyRValidator.validateEmptyText('Tax Rate', value),
+                            //   ),
+                            // ),
+                            // const SizedBox(width: EasyRSizes.spaceBtwInputFields),                  
+                            // Expanded(
+                            //   child: TextFormField(
+                            //     controller: controller.shippingController,
+                            //     decoration: InputDecoration(
+                            //       hintText: AppLocalizations.of(context)!.nSettings("shipping"),
+                            //       label: Text(AppLocalizations.of(context)!.nSettings("shipping")),
+                            //       prefixIcon: const Icon(Iconsax.ship),
+                            //       //enabled: false,
+                            //     ),
+                            //     validator: (value) => EasyRValidator.validateEmptyText('Shipping Cost', value),
+                            //   ),
+                            // ),
+                            // const SizedBox(width: EasyRSizes.spaceBtwInputFields),
                             
-                            Expanded(
-                              child: TextFormField(
-                                controller: controller.freeShippingThresholdController,
-                                decoration: InputDecoration(
-                                  hintText: AppLocalizations.of(context)!.nSettings("free"),
-                                  label: Text(AppLocalizations.of(context)!.nSettings("free")),
-                                  prefixIcon: const Icon(Iconsax.maximize),
-                                  //enabled: false
-                                ),
-                                validator: (value) => EasyRValidator.validateEmptyText('Free Shipping Threshold', value),
-                              ),
-                            ),
+                            // Expanded(
+                            //   child: TextFormField(
+                            //     controller: controller.freeShippingThresholdController,
+                            //     decoration: InputDecoration(
+                            //       hintText: AppLocalizations.of(context)!.nSettings("free"),
+                            //       label: Text(AppLocalizations.of(context)!.nSettings("free")),
+                            //       prefixIcon: const Icon(Iconsax.maximize),
+                            //       //enabled: false
+                            //     ),
+                            //     validator: (value) => EasyRValidator.validateEmptyText('Free Shipping Threshold', value),
+                            //   ),
+                            // ),
                           ],
                         ) : const SizedBox.shrink(),
                         EasyRDeviceUtils.isMobileScreen(context) ?
                           TextFormField(
-                            controller: controller.taxController,
-                            decoration: InputDecoration(
-                              hintText: AppLocalizations.of(context)!.nSettings("tax"),
-                              label: Text( '${AppLocalizations.of(context)!.nSettings("tax")} (%)'),
+                            controller: controller.deliveryLocationsController,
+                            decoration: const InputDecoration(
+                              hintText: "Comma separated delivery Locations",
+                              label: Text( 'Delivery Locations'),
                               //enabled: false,
-                              prefixIcon: const Icon(Iconsax.percentage_circle),
+                              prefixIcon: Icon(Iconsax.truck),
                             ),
-                            validator: (value) => EasyRValidator.validateEmptyText('Tax Rate', value),
+                            validator: (value) => EasyRValidator.validateEmptyText('Delivery Locations', value),
                           ) : const SizedBox.shrink(),
-                        const SizedBox(height: EasyRSizes.spaceBtwInputFields),
-                        EasyRDeviceUtils.isMobileScreen(context) ?
-                          TextFormField(
-                            controller: controller.shippingController,
-                            decoration: InputDecoration(
-                              hintText: AppLocalizations.of(context)!.nSettings("shipping"),
-                              label: Text(AppLocalizations.of(context)!.nSettings("shipping")),
-                              prefixIcon: const Icon(Iconsax.ship),
-                              //enabled: false,
-                            ),
-                            validator: (value) => EasyRValidator.validateEmptyText('Shipping Cost', value),
-                          ) : const SizedBox.shrink(),
-                        const SizedBox(height: EasyRSizes.spaceBtwInputFields),
-                        EasyRDeviceUtils.isMobileScreen(context) ?
-                          TextFormField(
-                            controller: controller.freeShippingThresholdController,
-                            decoration: InputDecoration(
-                              hintText: AppLocalizations.of(context)!.nSettings("free"),
-                              label: Text(AppLocalizations.of(context)!.nSettings("free")),
-                              prefixIcon: const Icon(Iconsax.maximize),
-                              //enabled: false
-                            ),
-                            validator: (value) => EasyRValidator.validateEmptyText('Phone Number', value),
-                          ) : const SizedBox.shrink(),                      
+                        // EasyRDeviceUtils.isMobileScreen(context) ?
+                        //   TextFormField(
+                        //     controller: controller.taxController,
+                        //     decoration: InputDecoration(
+                        //       hintText: AppLocalizations.of(context)!.nSettings("tax"),
+                        //       label: Text( '${AppLocalizations.of(context)!.nSettings("tax")} (%)'),
+                        //       //enabled: false,
+                        //       prefixIcon: const Icon(Iconsax.percentage_circle),
+                        //     ),
+                        //     validator: (value) => EasyRValidator.validateEmptyText('Tax Rate', value),
+                        //   ) : const SizedBox.shrink(),
+                        // const SizedBox(height: EasyRSizes.spaceBtwInputFields),
+                        // EasyRDeviceUtils.isMobileScreen(context) ?
+                        //   TextFormField(
+                        //     controller: controller.shippingController,
+                        //     decoration: InputDecoration(
+                        //       hintText: AppLocalizations.of(context)!.nSettings("shipping"),
+                        //       label: Text(AppLocalizations.of(context)!.nSettings("shipping")),
+                        //       prefixIcon: const Icon(Iconsax.ship),
+                        //       //enabled: false,
+                        //     ),
+                        //     validator: (value) => EasyRValidator.validateEmptyText('Shipping Cost', value),
+                        //   ) : const SizedBox.shrink(),
+                        // const SizedBox(height: EasyRSizes.spaceBtwInputFields),
+                        // EasyRDeviceUtils.isMobileScreen(context) ?
+                        //   TextFormField(
+                        //     controller: controller.freeShippingThresholdController,
+                        //     decoration: InputDecoration(
+                        //       hintText: AppLocalizations.of(context)!.nSettings("free"),
+                        //       label: Text(AppLocalizations.of(context)!.nSettings("free")),
+                        //       prefixIcon: const Icon(Iconsax.maximize),
+                        //       //enabled: false
+                        //     ),
+                        //     validator: (value) => EasyRValidator.validateEmptyText('Phone Number', value),
+                        //   ) : const SizedBox.shrink(),                      
                         const SizedBox(height: EasyRSizes.spaceBtwInputFields),
                         SizedBox(
                           width: double.infinity,

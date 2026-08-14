@@ -63,7 +63,7 @@ class ProductRepository extends GetxController{
   Future<List<ProductCategoryModel>> getAllProductsCategories() async {
     try {
       List<ProductCategoryModel> allProductCategories = [];
-      final response = supabaseClient.from('products_categories').select('*').eq('userDeleted', false).order('id', ascending: true).asStream();
+      final response = supabaseClient.from('products_categories').select('*').order('id', ascending: true).asStream();
 
       await for (final productCategories in response) {
         productCategories.forEach((productCategory) => allProductCategories.add(ProductCategoryModel.fromSnapshot(productCategory)));
@@ -79,7 +79,7 @@ class ProductRepository extends GetxController{
   Future<List<ProductCategoryModel>> getAllProductCategories(String productId) async {
     try {
       List<ProductCategoryModel> allProductCategories = [];
-      final response = supabaseClient.from('products_categories').select('*').eq('productId', productId).eq('userDeleted', false).order('id', ascending: true).asStream();
+      final response = supabaseClient.from('products_categories').select('*').eq('productId', productId).order('id', ascending: true).asStream();
 
       await for (final productCategories in response) {
         productCategories.forEach((productCategory) => allProductCategories.add(ProductCategoryModel.fromSnapshot(productCategory)));
@@ -96,7 +96,7 @@ class ProductRepository extends GetxController{
   Future<List<ProductCategoryModel>> getCategoriesOfSpecificProduct(String productId) async {
     try {
       List<ProductCategoryModel> allProductCategories = [];
-      final response = supabaseClient.from('products_categories').select('*').eq('productId', productId).eq('userDeleted', false).order('id', ascending: true).asStream();
+      final response = supabaseClient.from('products_categories').select('*').eq('productId', productId).order('id', ascending: true).asStream();
 
       await for (final productCategories in response) {
         productCategories.forEach((productCategory) => allProductCategories.add(ProductCategoryModel.fromSnapshot(productCategory)));
@@ -130,7 +130,7 @@ class ProductRepository extends GetxController{
 
   Future<void> removeProductCategory(String productId, String categoryId) async {
     try {
-      await supabaseClient.from('products_categories').delete().eq('productId', productId).eq('categoryId', categoryId).eq('userDeleted', false);    
+      await supabaseClient.from('products_categories').delete().eq('productId', productId).eq('categoryId', categoryId);    
     } catch (e) {
       EasyRLoggerHelper.error(e.toString());
       throw Exception('Error deleting product category: $e');

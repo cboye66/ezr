@@ -6,6 +6,7 @@ class CartItemModel {
   final String? image;
   final String variationId;
   String? brandName;
+  String? businessName;
   final Map<String, String>? selectedVariation;
 
   CartItemModel({
@@ -16,6 +17,7 @@ class CartItemModel {
     this.image, 
     this.selectedVariation,
     this.brandName,
+    this.businessName,
     this.variationId = '',
   });
 
@@ -32,6 +34,7 @@ class CartItemModel {
       'price': price,
       'variationId': variationId,
       'brandName': brandName,
+      'businessName': businessName,
       'selectedVariation': selectedVariation,
     };
   }
@@ -46,6 +49,7 @@ class CartItemModel {
       variationId: data['variationId'],
       selectedVariation: data['selectedVariation'] != null ? Map<String, String>.from(data['selectedVariation']) : null,
       brandName: data['brandName'],
+      businessName: data['businessName'],
     );
   }
 }

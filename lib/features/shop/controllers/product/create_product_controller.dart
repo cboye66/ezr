@@ -1,4 +1,5 @@
 import 'package:easyriz/data/repositories/product/product_repository.dart';
+import 'package:easyriz/data/repositories/setting/setting_repository.dart';
 import 'package:easyriz/features/shop/controllers/product/product_attributes_controller.dart';
 import 'package:easyriz/features/shop/controllers/product/product_controller.dart';
 import 'package:easyriz/features/shop/controllers/product/product_images_controller.dart';
@@ -46,6 +47,7 @@ class CreateProductController extends GetxController {
   final RxList<CategoryModel> selectedCategories = <CategoryModel>[].obs;
 
   final productRepository = Get.put(ProductRepository());
+  final settingsRepository = Get.put(SettingsRepository());
 
   RxBool thumbnailUploader = false.obs;
   RxBool additionalImagesUploader = false.obs;
@@ -126,6 +128,7 @@ class CreateProductController extends GetxController {
         userId: supabaseClient.auth.currentUser!.id,  
         title: title.text.trim(),
         brand: selectedBrand.value,
+        shop: await settingsRepository.getSettingsByUserId(supabaseClient.auth.currentUser!.id),
         productVariations: variations,
         description: description.text.trim(),
         productType: productType.value.toString(),

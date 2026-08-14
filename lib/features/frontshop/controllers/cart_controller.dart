@@ -126,6 +126,7 @@ class CartController extends GetxController {
       image: isVariation && variation.image.isNotEmpty ? variation.image.value : product.thumbnail,
       price: price,
       quantity: quantity,
+      businessName: product.shop != null ? product.shop!.businessName : '',
       brandName: product.brand != null ? product.brand!.name : '',
       selectedVariation: isVariation ? variation.attributeValues : null,
     );

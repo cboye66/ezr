@@ -79,14 +79,16 @@ class EasyRProductMetaData extends StatelessWidget {
         Row(
           children: [
             EasyRCircularImage(
-              image: product.brand != null ? product.brand!.image : '',
-              width: 32,
-              height: 32,
+              image: product.shop != null ? product.shop!.businessLogo : product.brand != null ? product.brand!.image : '',
+              width: 42,
+              height: 42,
               imageType: ImageType.network,
               overlayColor:
                   null, //(dark ? EasyRColors.white : EasyRColors.black).withAlpha(10),
             ),
-            EasyRBrandTitleWithVerifiedIcon(
+            product.shop != null
+                ? EasyRShopTitleWithVerifiedIcon(title: product.shop!.businessName)
+                : EasyRBrandTitleWithVerifiedIcon(
               title: product.brand != null ? product.brand!.name : '',
               brandTextSize: TextSizes.medium,
             ),

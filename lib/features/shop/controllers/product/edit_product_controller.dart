@@ -1,4 +1,5 @@
 import 'package:easyriz/data/repositories/product/product_repository.dart';
+import 'package:easyriz/data/repositories/setting/setting_repository.dart';
 import 'package:easyriz/features/shop/controllers/category/category_controller.dart';
 import 'package:easyriz/features/shop/controllers/product/product_attributes_controller.dart';
 import 'package:easyriz/features/shop/controllers/product/product_controller.dart';
@@ -20,6 +21,7 @@ import 'package:easyriz/utils/popups/loaders.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 
 class EditProductController extends GetxController {
   static EditProductController get instance => Get.find();
@@ -43,6 +45,8 @@ class EditProductController extends GetxController {
   final variationsController = Get.put(ProductVariationController());
   final imagesController = Get.put(ProductImagesController());
   final productRepository = Get.put(ProductRepository());
+
+  final SupabaseClient supabaseClient = sl();
 
   final titleDescriptionFormKey = GlobalKey<FormState>();
   final stockPriceFormKey = GlobalKey<FormState>();
@@ -209,6 +213,7 @@ class EditProductController extends GetxController {
           imagesController.selectedThumbnailImageUrl.value ?? '';
       product.productAttributes =
           ProductAttributeController.instance.productAttributes;
+      product.shop = await Get.put(SettingsRepository()).getSettingsByUserId(supabaseClient.auth.currentUser!.id);
       //);
 
       productDataUploader.value = true;

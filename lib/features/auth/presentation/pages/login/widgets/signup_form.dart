@@ -145,7 +145,7 @@ class _EasyRSignUpFormState extends State<EasyRSignUpForm> {
                           style: Theme.of(context).textTheme.titleMedium,
                           children: [
                             TextSpan(
-                              text: "home page",
+                              text: "App Menu",
                               style: Theme.of(context).textTheme.titleMedium?.copyWith(
                                 color: EasyRColors.primary,
                                 fontWeight: FontWeight.bold,                              ),
