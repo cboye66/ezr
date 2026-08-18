@@ -1,6 +1,4 @@
 import 'package:easyriz/features/personalization/controllers/settings/setting_controller.dart';
-import 'package:easyriz/l10n/app_localizations.dart';
-import 'package:easyriz/utils/popups/loaders.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:easyriz/routes/base_routes.dart';

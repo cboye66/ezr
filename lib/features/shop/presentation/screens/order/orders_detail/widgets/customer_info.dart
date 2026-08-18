@@ -1,14 +1,9 @@
 import 'package:easyriz/common/widgets/containers/rounded_container.dart';
-import 'package:easyriz/common/widgets/images/t_rounded_image.dart';
 import 'package:easyriz/features/shop/controllers/order/order_detail_controller.dart';
 import 'package:easyriz/features/shop/models/orders/order_model.dart';
-import 'package:easyriz/utils/constants/enums.dart';
-import 'package:easyriz/utils/constants/image_strings.dart';
 import 'package:easyriz/utils/constants/sizes.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-
-import '../../../../../../../l10n/app_localizations.dart';
 
 class CustomerInfo extends StatelessWidget {
   const CustomerInfo({super.key, required this.order});

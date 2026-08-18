@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:url_strategy/url_strategy.dart';
+import 'package:flutter_web_plugins/url_strategy.dart';
 import 'app.dart';
 import 'package:easyriz/init_dependencies.dart';
 import 'package:easyriz/common/core/cubits/app_user/app_user_cubit.dart';
@@ -14,7 +14,7 @@ Future<void> main() async {
   // Initialize GetX Local Storage
 
   // Remove # sign from url
-  setPathUrlStrategy();
+  usePathUrlStrategy();
 
   // Main App Starts here...
   //runApp(const App());
