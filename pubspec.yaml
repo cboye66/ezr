@@ -29,6 +29,11 @@ dependencies:
   carousel_slider: ^5.1.1
   readmore: ^3.0.0
 
+  # Notifications
+  firebase_core: ^5.2.0
+  firebase_messaging: ^17.1.0
+  flutter_local_notifications: ^18.0.1
+
   # Web Specific
   web: ^1.1.1
   http: ^1.4.0

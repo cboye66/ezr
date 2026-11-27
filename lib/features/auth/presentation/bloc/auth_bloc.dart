@@ -1,5 +1,6 @@
 import 'package:easyriz/common/core/use_case/use_case.dart';
 import 'package:easyriz/features/auth/domain/usecases/user_otp_verify.dart';
+import 'package:easyriz/features/frontpersonalization/controllers/notification_controller.dart';
 import 'package:easyriz/features/personalization/controllers/settings/setting_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -9,6 +10,7 @@ import 'package:easyriz/features/auth/domain/usecases/user_sign_out.dart';
 import 'package:easyriz/features/auth/domain/usecases/user_sign_up.dart';
 import 'package:easyriz/common/core/cubits/app_user/app_user_cubit.dart';
 import 'package:easyriz/common/core/entities/user_entity.dart';
+import 'package:get/get.dart';
 
 part 'auth_event.dart';
 part 'auth_state.dart';
@@ -133,6 +135,10 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
   }
 
   void _onAuthSignOut(AuthSignOut event, Emitter<AuthState> emit) async {
+    // Remove FCM token before signing out
+    if (Get.isRegistered<NotificationController>()) {
+      await NotificationController.instance.removeTokenOnSignOut();
+    }
     final res = await _userSignOut(NoParams());
     _appUserCubit.updateUser(null);
     SettingsController.instance.clearSettings();
@@ -172,5 +178,9 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
   void _emitAuthSuccess(UserEntity user, Emitter<AuthState> emit) async {
     _appUserCubit.updateUser(user);
     emit(AuthSuccess(user));
+    // Register FCM token after successful auth
+    if (Get.isRegistered<NotificationController>()) {
+      NotificationController.instance.requestPermissionAndRegisterToken();
+    }
   }
 }

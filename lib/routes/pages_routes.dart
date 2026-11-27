@@ -1,6 +1,7 @@
 import 'package:easyriz/common/widgets/layouts/botton_navigation_menu.dart';
 import 'package:easyriz/features/auth/presentation/pages/splash/splash_screen.dart';
 import 'package:easyriz/features/frontpersonalization/screens/addresses/front_addresses.dart';
+import 'package:easyriz/features/frontpersonalization/screens/notifications/notifications_screen.dart';
 import 'package:easyriz/features/frontshop/screens/cart/cart.dart';
 import 'package:easyriz/features/frontshop/screens/checkout/checkout.dart';
 import 'package:easyriz/features/frontshop/screens/order/order.dart';
@@ -152,6 +153,12 @@ class PagesRoutes {
     GetPage(
         name: BaseRoutes.reviews,
         page: () => const AdminReviewsScreen(),
+        middlewares: [AuthMiddleware()]),
+
+    // Notifications
+    GetPage(
+        name: BaseRoutes.notifications,
+        page: () => const NotificationsScreen(),
         middlewares: [AuthMiddleware()]),
   ];
 }

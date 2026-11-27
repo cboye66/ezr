@@ -1,6 +1,8 @@
+import 'package:easyriz/data/repositories/notification/notification_repository.dart';
 import 'package:easyriz/features/auth/domain/usecases/user_otp_verify.dart';
 import 'package:easyriz/features/authentication/controllers/onboarding_controller.dart';
 import 'package:easyriz/features/frontpersonalization/controllers/address_controller.dart';
+import 'package:easyriz/features/frontpersonalization/controllers/notification_controller.dart';
 import 'package:easyriz/features/frontshop/controllers/checkout_controller.dart';
 import 'package:easyriz/features/frontshop/controllers/variation_controller.dart';
 import 'package:easyriz/features/personalization/controllers/profiles/profile_controller.dart';
@@ -18,6 +20,8 @@ import 'package:easyriz/features/auth/domain/usecases/user_sign_in.dart';
 import 'package:easyriz/features/auth/domain/usecases/user_sign_out.dart';
 import 'package:easyriz/features/auth/domain/usecases/user_sign_up.dart';
 import 'package:easyriz/features/auth/presentation/bloc/auth_bloc.dart';
+import 'package:firebase_core/firebase_core.dart';
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:get_it/get_it.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -26,12 +30,16 @@ final sl = GetIt.instance; // sl = service locator
 
 Future<void> initDependencies () async {
   _initAuth();
-  _initUtils(); 
+  _initUtils();
   final supabase = await Supabase.initialize(
-    url: AppSecrets.supabaseUrl , 
+    url: AppSecrets.supabaseUrl ,
     publishableKey: AppSecrets.supabasePublishableKey,
   );
 
+  // Firebase (FCM) is mobile-only — web uses Supabase auth directly.
+  if (!kIsWeb) {
+    await Firebase.initializeApp();
+  }
   await GetStorage.init();
   await EasyRLocalStorage.init('easyriz_storage');
 

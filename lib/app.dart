@@ -1,8 +1,10 @@
 import 'package:easyriz/common/core/cubits/app_user/app_user_cubit.dart';
 import 'package:easyriz/common/widgets/design/responsive_design.dart';
+import 'package:easyriz/data/repositories/notification/notification_repository.dart';
 import 'package:easyriz/features/auth/presentation/pages/login/login.dart';
 import 'package:easyriz/common/widgets/layouts/botton_navigation_menu.dart';
 import 'package:easyriz/features/authentication/screens/onboarding/onboarding.dart';
+import 'package:easyriz/features/frontpersonalization/controllers/notification_controller.dart';
 import 'package:easyriz/init_dependencies.dart';
 import 'package:easyriz/routes/base_routes.dart';
 import 'package:flutter/material.dart';
@@ -13,6 +15,14 @@ import 'l10n/app_localizations.dart';
 import 'package:easyriz/routes/pages_routes.dart';
 import 'utils/constants/text_strings.dart';
 import 'utils/theme/theme.dart';
+
+class _AppBinding extends Bindings {
+  @override
+  void dependencies() {
+    Get.put(NotificationRepository(), permanent: true);
+    Get.put(NotificationController(), permanent: true);
+  }
+}
 
 class App extends StatelessWidget {
   const App({super.key});
@@ -33,6 +43,7 @@ class App extends StatelessWidget {
       theme: EasyRAppTheme.lightTheme,
       darkTheme: EasyRAppTheme.darkTheme,
       getPages: PagesRoutes.pages,
+      initialBinding: _AppBinding(),
       debugShowCheckedModeBanner: false,
       initialRoute: BaseRoutes.appHome,
       unknownRoute: GetPage(name: '/code-404', page: () => const Route404Error()),
@@ -40,7 +51,7 @@ class App extends StatelessWidget {
       home: BlocSelector<AppUserCubit, AppUserState, bool>(
         selector: (state) {
           return state is AppUserLoggedIn;
-        }, 
+        },
         builder: (context, isLoggedIn) {
           if(isLoggedIn) {
             return const BottomNavigationMenu();

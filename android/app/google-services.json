@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "433940626610",
+    "project_id": "boyebuilds-easyriz",
+    "storage_bucket": "boyebuilds-easyriz.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:433940626610:android:a5e61b866df2a1b5209dab",
+        "android_client_info": {
+          "package_name": "com.boyebuilds.easyriz"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAq1ctLWq89gagrXxBEIkXkxUNukLe7aTU"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

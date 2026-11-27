@@ -9,6 +9,9 @@
 // import 'package:flutter/material.dart';
 // import 'package:flutter_test/flutter_test.dart';
 
+void main() {
+  // Widget tests are disabled until the app widget can be tested in isolation.
+}
 
 // void main() {
 //   testWidgets('Counter increments smoke test', (WidgetTester tester) async {

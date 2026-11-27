@@ -53,6 +53,8 @@ class BaseRoutes {
   static const settings = '/settings';
   static const profile = '/profile';
 
+  static const notifications = '/notifications';
+
   static const media = '/media';
 
   static List sideBarOneMenuItems = [
