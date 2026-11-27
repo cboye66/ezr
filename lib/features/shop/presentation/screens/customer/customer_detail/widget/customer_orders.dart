@@ -44,7 +44,7 @@ class CustomerOrders extends StatelessWidget {
                   Text.rich(TextSpan(children: [
                     const TextSpan(text: 'Total Spent '),
                     TextSpan(
-                        text: 'FCFA ${totalAmount.toStringAsFixed(0)}',
+                        text: '${controller.allCustomerOrders.isNotEmpty ? controller.allCustomerOrders.first.currency : ''} ${totalAmount.toStringAsFixed(0)}',
                         style: Theme.of(context)
                             .textTheme
                             .bodyLarge!

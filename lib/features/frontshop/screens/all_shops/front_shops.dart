@@ -7,6 +7,7 @@ import 'package:easyriz/common/widgets/shops/shop_card.dart';
 import 'package:easyriz/common/widgets/texts/area_section_heading.dart';
 import 'package:easyriz/features/frontshop/controllers/shop_controller.dart';
 import 'package:easyriz/features/frontshop/screens/all_shops/shops_products.dart';
+import 'package:easyriz/features/personalization/controllers/profiles/profile_controller.dart';
 import 'package:easyriz/l10n/app_localizations.dart';
 import 'package:easyriz/utils/constants/colors.dart';
 import 'package:easyriz/utils/constants/sizes.dart';
@@ -52,14 +53,16 @@ class AllFrontShopsScreen extends StatelessWidget {
                 if (shopController.isLoading.value) return const EasyRBrandsShimmer();
 
                 if (shopController.allShops.isEmpty) {
-                  return Center(
-                      child: Text(
-                          AppLocalizations.of(context)!
-                              .nFrontshop('noDataFound'),
-                          style: Theme.of(context)
-                              .textTheme
-                              .bodyMedium!
-                              .apply(color: EasyRColors.white)));
+                  return Padding(
+                    padding: const EdgeInsets.all(EasyRSizes.defaultSpace),
+                    child: Text(
+                      AppLocalizations.of(context)!.noCurrencyProducts(
+                        ProfilesController.instance.preferredCurrency.value,
+                      ),
+                      textAlign: TextAlign.center,
+                      style: Theme.of(context).textTheme.bodyMedium,
+                    ),
+                  );
                 }
                 var shopSearch = shopController.allShops.toList();
                 if(shopController.searchQuery.value.length > 2) {

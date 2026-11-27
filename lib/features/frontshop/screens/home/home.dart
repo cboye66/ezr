@@ -7,7 +7,7 @@ import 'package:easyriz/features/frontshop/controllers/product_controller.dart';
 import 'package:easyriz/features/frontshop/screens/all_products/all_products.dart';
 import 'package:easyriz/features/frontshop/screens/home/widgets/home_appbar.dart';
 import 'package:easyriz/features/frontshop/screens/home/widgets/home_categories.dart';
-import 'package:easyriz/features/personalization/controllers/settings/setting_controller.dart';
+import 'package:easyriz/features/personalization/controllers/profiles/profile_controller.dart';
 import 'package:easyriz/l10n/app_localizations.dart';
 import 'package:easyriz/utils/constants/colors.dart';
 import 'package:easyriz/utils/constants/sizes.dart';
@@ -24,7 +24,6 @@ class HomeScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final controller = Get.put(FrontProductController());
-    final settingsController = Get.put(SettingsController());
     return Scaffold(
       body: Column(
         children: [
@@ -83,33 +82,47 @@ class HomeScreen extends StatelessWidget {
                       Obx(() {
                         if (controller.isLoading.value) return const EasyRVerticalProductShimmer();
                             
-                        if (controller.featuredProducts.isEmpty) return Center( child: Text( AppLocalizations.of(context)!.nFrontshop('noDataFound'), style: Theme.of(context).textTheme.bodyMedium));
+                        if (controller.featuredProducts.isEmpty) return Center(
+                          child: Padding(
+                            padding: const EdgeInsets.all(EasyRSizes.defaultSpace),
+                            child: Text(
+                              AppLocalizations.of(context)!.noCurrencyProducts(ProfilesController.instance.preferredCurrency.value),
+                              textAlign: TextAlign.center,
+                              style: Theme.of(context).textTheme.bodyMedium,
+                            ),
+                          ),
+                        );
                     
                         var productsSearch = controller.featuredProducts.toList();
-                    
+
                         if(controller.searchQuery.value.length > 2) {
-                          
-                          productsSearch = controller.allProducts.where((item) => 
-                          item.title.toLowerCase().contains(controller.searchQuery.value.toLowerCase()) || 
-                          (item.description == null ? false : item.description!.toLowerCase().contains(controller.searchQuery.value.toLowerCase()))).toList();
-                    
                           return FutureBuilder(
                             future: controller.fetchAllFeaturedProducts(),
                             builder: (context, snapshot) {
                               const loader = EasyRVerticalProductShimmer();
-                              final widget = EasyRCloudHelperFunctions.checkMultiRecordState(snapshot: snapshot, loader: loader);
-                    
+                              final currency = ProfilesController.instance.preferredCurrency.value;
+                              final nothingFound = Center(
+                                child: Padding(
+                                  padding: const EdgeInsets.all(EasyRSizes.defaultSpace),
+                                  child: Text(
+                                    AppLocalizations.of(context)!.noCurrencyProducts(currency),
+                                    textAlign: TextAlign.center,
+                                    style: Theme.of(context).textTheme.bodyMedium,
+                                  ),
+                                ),
+                              );
+                              final widget = EasyRCloudHelperFunctions.checkMultiRecordState(snapshot: snapshot, loader: loader, nothingFound: nothingFound);
+
                               if(widget != null) return widget;
-                    
-                              final searchedProducts = snapshot.data!;
-                              productsSearch = searchedProducts.where((item) => 
-                                item.title.toLowerCase().contains(controller.searchQuery.value.toLowerCase()) || 
+
+                              final searchedProducts = snapshot.data!.where((item) =>
+                                item.title.toLowerCase().contains(controller.searchQuery.value.toLowerCase()) ||
                                 (item.description == null ? false : item.description!.toLowerCase().contains(controller.searchQuery.value.toLowerCase()))).toList();
+                              if (searchedProducts.isEmpty) return nothingFound;
                               return EasyRGridLayout(
-                                itemCount: productsSearch.length,
+                                itemCount: searchedProducts.length,
                                 itemBuilder: (_, index) => EasyRProductCardVertical(
-                                    product: productsSearch[index]));
-                              
+                                    product: searchedProducts[index]));
                             }
                           );
                         }

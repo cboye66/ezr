@@ -44,7 +44,7 @@ class OrderRows extends DataTableSource {
           )
         ),
 
-        DataCell(Text('FCFA ${order.totalAmount.toStringAsFixed(0)}')),
+        DataCell(Text('${order.currency} ${order.totalAmount.toStringAsFixed(0)}')),
         DataCell(
           EasyRTableActionButtons(
             view: true,

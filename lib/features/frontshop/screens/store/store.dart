@@ -63,7 +63,7 @@ class StoreScreen extends StatelessWidget {
                           if(brandController.isLoading.value) return const EasyRBrandsShimmer();
 
                           if(brandController.featuredBrands.isEmpty) {
-                            return Center(child: Text(AppLocalizations.of(context)!.nFrontshop('noDataFound'), style: Theme.of(context).textTheme.bodyMedium!.apply(color: EasyRColors.white)));
+                            return const SizedBox.shrink();
                           }
                           
                           return EasyRGridLayout(

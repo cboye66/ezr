@@ -1,4 +1,5 @@
 import 'package:easyriz/features/shop/controllers/dashboard/dashboard_controller.dart';
+import 'package:easyriz/features/personalization/controllers/settings/setting_controller.dart';
 import 'package:easyriz/features/shop/presentation/screens/dashboard/widgets/dashboard_cards.dart';
 import 'package:easyriz/features/shop/presentation/screens/dashboard/widgets/order_status.dart';
 import 'package:easyriz/features/shop/presentation/screens/dashboard/widgets/recent_orders.dart';
@@ -45,7 +46,7 @@ class DashboardDesktopScreen extends StatelessWidget {
                                   return EasyRCard(
                                     title: AppLocalizations.of(context)!
                                         .nDashboard('salesTotal'),
-                                    subTitle: 'FCFA 0.00',
+                                    subTitle: '${SettingsController.instance.settings.value.currency} 0.00',
                                   );
                                 }
 
@@ -59,7 +60,7 @@ class DashboardDesktopScreen extends StatelessWidget {
                                   title: AppLocalizations.of(context)!
                                       .nDashboard('salesTotal'),
                                   subTitle:
-                                      'FCFA ${totalSales.toStringAsFixed(2)}',
+                                      '${SettingsController.instance.settings.value.currency} ${totalSales.toStringAsFixed(2)}',
                                   stats: 12.5,
                                 );
                               }),
@@ -71,7 +72,7 @@ class DashboardDesktopScreen extends StatelessWidget {
                                   return EasyRCard(                                   
                                     title: AppLocalizations.of(context)!
                                         .nDashboard('averageSales'),
-                                    subTitle: 'FCFA 0.00',
+                                    subTitle: '${SettingsController.instance.settings.value.currency} 0.00',
                                   );
                                 }
 
@@ -88,7 +89,7 @@ class DashboardDesktopScreen extends StatelessWidget {
                                 return EasyRCard(                                 
                                   title: AppLocalizations.of(context)!
                                       .nDashboard('averageSales'),
-                                  subTitle: 'FCFA ${avgSales.toStringAsFixed(2)}',
+                                  subTitle: '${SettingsController.instance.settings.value.currency} ${avgSales.toStringAsFixed(2)}',
                                   stats: 12.5,
                                 );
                               }),
@@ -188,7 +189,7 @@ class DashboardDesktopScreen2 extends StatelessWidget {
                                     headingIconBgColor: Colors.blue.withAlpha(10),
                                     title: AppLocalizations.of(context)!
                                         .nDashboard('salesTotal'),
-                                    subTitle: 'FCFA 0.00',
+                                    subTitle: '${SettingsController.instance.settings.value.currency} 0.00',
                                   );
                                 }
 
@@ -205,7 +206,7 @@ class DashboardDesktopScreen2 extends StatelessWidget {
                                   title: AppLocalizations.of(context)!
                                       .nDashboard('salesTotal'),
                                   subTitle:
-                                      'FCFA ${totalSales.toStringAsFixed(2)}',
+                                      '${SettingsController.instance.settings.value.currency} ${totalSales.toStringAsFixed(2)}',
                                   stats: 12.5,
                                 );
                               }),
@@ -220,7 +221,7 @@ class DashboardDesktopScreen2 extends StatelessWidget {
                                     headingIconBgColor: Colors.green.withAlpha(10),                                    
                                     title: AppLocalizations.of(context)!
                                         .nDashboard('averageSales'),
-                                    subTitle: 'FCFA 0.00',
+                                    subTitle: '${SettingsController.instance.settings.value.currency} 0.00',
                                   );
                                 }
 
@@ -240,7 +241,7 @@ class DashboardDesktopScreen2 extends StatelessWidget {
                                     headingIconBgColor: Colors.green.withAlpha(10),                                  
                                   title: AppLocalizations.of(context)!
                                       .nDashboard('averageSales'),
-                                  subTitle: 'FCFA ${avgSales.toStringAsFixed(2)}',
+                                  subTitle: '${SettingsController.instance.settings.value.currency} ${avgSales.toStringAsFixed(2)}',
                                   stats: 12.5,
                                 );
                               }),

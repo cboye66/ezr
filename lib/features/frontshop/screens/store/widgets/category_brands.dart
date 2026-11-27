@@ -1,5 +1,3 @@
-import 'dart:math';
-
 import 'package:easyriz/common/widgets/brands/brand_showcase.dart';
 import 'package:easyriz/common/widgets/shimmers/boxes_shimmer.dart';
 import 'package:easyriz/common/widgets/shimmers/list_tile_shimmer.dart';
@@ -17,22 +15,25 @@ class CategoryBrands extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final controller = FrontBrandController.instance;
+    const loader = Column(
+      children: [
+        EasyRListTileShimmer(),
+        SizedBox(height: EasyRSizes.spaceBtwItems),
+        EasyRBoxesShimmer(),
+        SizedBox(height: EasyRSizes.spaceBtwItems),
+      ],
+    );
+
     return FutureBuilder(
       future: controller.getBrandsForCategory(category.id!),
       builder: (context, snapshot) {
-        const loader = Column(
-          children: [
-            EasyRListTileShimmer(),
-            SizedBox(height: EasyRSizes.spaceBtwItems),
-            EasyRBoxesShimmer(),
-            SizedBox(height: EasyRSizes.spaceBtwItems),
-          ],  
+        final widget = EasyRCloudHelperFunctions.checkMultiRecordState(
+          snapshot: snapshot,
+          loader: loader,
+          nothingFound: const SizedBox.shrink(),
         );
+        if (widget != null) return widget;
 
-        final widget = EasyRCloudHelperFunctions.checkMultiRecordState(snapshot:  snapshot, loader: loader);
-        if (widget != null) {
-          return widget;
-        }
         final brands = snapshot.data!;
 
         return ListView.builder(
@@ -44,28 +45,21 @@ class CategoryBrands extends StatelessWidget {
             return FutureBuilder(
               future: controller.getBrandProducts(brandName: brand.name, limit: 3),
               builder: (context, asyncSnapshot) {
-                final widget = EasyRCloudHelperFunctions.checkMultiRecordState(snapshot:  asyncSnapshot, loader: loader);
-                if (widget != null) {
-                  return widget;
+                if (asyncSnapshot.connectionState == ConnectionState.waiting) {
+                  return loader;
                 }
-                final products = asyncSnapshot.data!;                
-                return EasyRBrandShowCase(brand: brand, images: products.map((element) => element.thumbnail).toList(),);
-              }
+                final products = asyncSnapshot.data ?? [];
+                // skip brands with no products — no message per row
+                if (products.isEmpty) return const SizedBox.shrink();
+                return EasyRBrandShowCase(
+                  brand: brand,
+                  images: products.map((e) => e.thumbnail).toList(),
+                );
+              },
             );
-          // return Padding(
-          //   padding: const EdgeInsets.only(bottom: EasyRSizes.spaceBtwItems),
-          //   child: EasyRBrandShowCase(
-          //     title: brand.name,
-          //     images: [
-          //       brand.imageUrl ?? EasyRImages.productImage1,
-          //       brand.imageUrl ?? EasyRImages.productImage1,
-          //       brand.imageUrl ?? EasyRImages.productImage1,
-          //     ],
-          //   ),
-          // );
           },
         );
-      }
+      },
     );
   }
 }

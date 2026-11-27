@@ -1,5 +1,6 @@
 import 'package:easyriz/common/widgets/containers/rounded_container.dart';
 import 'package:easyriz/common/widgets/shimmers/shimmer.dart';
+import 'package:easyriz/features/personalization/controllers/settings/setting_controller.dart';
 import 'package:easyriz/features/shop/controllers/order/order_controller.dart';
 import 'package:easyriz/features/shop/models/orders/order_model.dart';
 import 'package:easyriz/utils/constants/enums.dart';
@@ -17,10 +18,22 @@ class OrderInfo extends StatelessWidget {
 
   final OrderModel order;
   final bool orderStatusChangeable;
+
   @override
   Widget build(BuildContext context) {
     final controller = Get.put(OrderController());
-    controller.orderStatus.value = order.status;
+    final settings = SettingsController.instance.settings.value;
+    final role = UserRole.fromString(settings.userRole);
+    final isAdmin = role == UserRole.admin;
+    final businessName = settings.businessName.trim();
+
+    // For retailer: use their shop's status from shopStatuses (fall back to global)
+    final effectiveStatus = isAdmin
+        ? order.status
+        : order.shopStatuses[businessName] ?? order.status;
+
+    controller.orderStatus.value = effectiveStatus;
+
     return EasyRoundedContainer(
         padding: const EdgeInsets.all(EasyRSizes.defaultSpace),
         child: Column(
@@ -33,11 +46,8 @@ class OrderInfo extends StatelessWidget {
             Text(
               order.docId,
               style: Theme.of(context).textTheme.bodyMedium,
-            ),            
-            const SizedBox(
-              height: EasyRSizes.spaceBtwSections,
             ),
-            // Add more widgets here to display order information
+            const SizedBox(height: EasyRSizes.spaceBtwSections),
             Row(
               children: [
                 Expanded(
@@ -46,8 +56,7 @@ class OrderInfo extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     kIsWeb
-                        ? Text(
-                            AppLocalizations.of(context)!.nOrders('orderDate'))
+                        ? Text(AppLocalizations.of(context)!.nOrders('orderDate'))
                         : const SizedBox.shrink(),
                     Text(order.formattedOrderDate,
                         style: Theme.of(context).textTheme.bodyLarge),
@@ -69,25 +78,22 @@ class OrderInfo extends StatelessWidget {
                     flex: EasyRDeviceUtils.isTabletScreen(context) ? 3 : 2,
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
-                      //mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        //const Text('Status'),
                         Obx(() {
                           if (controller.statusLoader.value) return const EasyRShimmerEffect(width: double.infinity, height: 55);
 
-                          if(!orderStatusChangeable) {
+                          if (!orderStatusChangeable) {
                             return EasyRoundedContainer(
                               padding: const EdgeInsets.symmetric(
                                   horizontal: EasyRSizes.sm, vertical: 0),
-                              backgroundColor: kIsWeb ? EasyRHelperFunctions.getOrderStatusColor(order.status).withValues(alpha: 0.1) : Colors.transparent,
+                              backgroundColor: kIsWeb ? EasyRHelperFunctions.getOrderStatusColor(effectiveStatus).withValues(alpha: 0.1) : Colors.transparent,
                               child: Text(
-                                order.status.name.capitalizeFirst!,
+                                effectiveStatus.name.capitalizeFirst!,
                                 style: Theme.of(context)
                                     .textTheme
                                     .bodyLarge
                                     ?.copyWith(
-                                        color: EasyRHelperFunctions
-                                            .getOrderStatusColor(order.status),
+                                        color: EasyRHelperFunctions.getOrderStatusColor(effectiveStatus),
                                         fontWeight: FontWeight.bold),
                               ),
                             );
@@ -96,10 +102,7 @@ class OrderInfo extends StatelessWidget {
                           return EasyRoundedContainer(
                             padding: const EdgeInsets.symmetric(
                                 horizontal: EasyRSizes.sm, vertical: 0),
-                            //backgroundColor: kIsWeb ? EasyRHelperFunctions.getOrderStatusColor(order.status).withValues(alpha: 0.1) : Colors.transparent,
                             child: DropdownButton<OrderStatus>(
-                              //dropdownColor: Colors.transparent,
-                              //hint: Text('Update order status', style: Theme.of(context).textTheme.bodySmall),
                               items: OrderStatus.values.map((status) {
                                 return DropdownMenuItem(
                                   value: status,
@@ -109,38 +112,27 @@ class OrderInfo extends StatelessWidget {
                                         .textTheme
                                         .bodyLarge
                                         ?.copyWith(
-                                            color: EasyRHelperFunctions
-                                                .getOrderStatusColor(status),
+                                            color: EasyRHelperFunctions.getOrderStatusColor(status),
                                             fontWeight: FontWeight.bold),
                                   ),
                                 );
                               }).toList(),
-                              value: order.status,
+                              value: controller.orderStatus.value,
                               onChanged: (OrderStatus? newStatus) {
-                                // Handle status change
-                                OrderController.instance.updateOrderStatus(order, newStatus!);
+                                if (newStatus != null) {
+                                  controller.orderStatus.value = newStatus;
+                                  OrderController.instance.updateOrderStatus(order, newStatus);
+                                }
                               },
                             ),
                           );
                         })
                       ],
                     )),
-                // Expanded(
-                //   child: Column(
-                //     crossAxisAlignment: CrossAxisAlignment.start,
-                //     children: [
-                //       Text(AppLocalizations.of(context)!.nOrders('orderTotal')),
-                //       Text('FCFA ${order.totalAmount.toStringAsFixed(0)}',
-                //         style: Theme.of(context).textTheme.bodyLarge),
-                //     ],
-                //   )
-                // )
               ],
             ),
-            const SizedBox(
-              height: EasyRSizes.spaceBtwItems,
-            ),
-            Text('${AppLocalizations.of(context)!.nOrders('orderTotal')} \n FCFA ${order.totalAmount.toStringAsFixed(0)}',
+            const SizedBox(height: EasyRSizes.spaceBtwItems),
+            Text('${AppLocalizations.of(context)!.nOrders('orderTotal')} \n ${order.currency} ${order.totalAmount.toStringAsFixed(0)}',
                         style: Theme.of(context).textTheme.bodyLarge),
           ],
         ));

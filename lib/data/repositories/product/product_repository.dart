@@ -11,30 +11,34 @@ class ProductRepository extends GetxController{
 
   final SupabaseClient supabaseClient = sl();
 
-  Future<List<ProductModel>> getFeaturedProducts() async {
+  Future<List<ProductModel>> getFeaturedProducts({String? currency}) async {
     try {
       List<ProductModel> allProducts = [];
-      final response = supabaseClient.from('products').select('*').eq('isFeatured', true).eq('userDeleted', false).limit(4).order('id', ascending: true).asStream();
+      var query = supabaseClient.from('products').select('*').eq('isFeatured', true).eq('userDeleted', false);
+      if (currency != null) query = query.eq('currency', currency);
+      final response = query.limit(4).order('id', ascending: true).asStream();
 
       await for (final products in response) {
         products.forEach((product) => allProducts.add(ProductModel.fromSnapshot(product)));
       }
-      return allProducts;      
+      return allProducts;
     } catch (e) {
       EasyRLoggerHelper.error(e.toString());
       throw Exception('Error fetching products: $e');
     }
   }
 
-  Future<List<ProductModel>> getAllFeaturedProducts() async {
+  Future<List<ProductModel>> getAllFeaturedProducts({String? currency}) async {
     try {
       List<ProductModel> allProducts = [];
-      final response = supabaseClient.from('products').select('*').eq('isFeatured', true).eq('userDeleted', false).order('id', ascending: true).asStream();
+      var query = supabaseClient.from('products').select('*').eq('isFeatured', true).eq('userDeleted', false);
+      if (currency != null) query = query.eq('currency', currency);
+      final response = query.order('id', ascending: true).asStream();
 
       await for (final products in response) {
         products.forEach((product) => allProducts.add(ProductModel.fromSnapshot(product)));
       }
-      return allProducts;      
+      return allProducts;
     } catch (e) {
       EasyRLoggerHelper.error(e.toString());
       throw Exception('Error all fetching products: $e');
@@ -188,45 +192,73 @@ class ProductRepository extends GetxController{
     }    
   }
 
-  Future<List<ProductModel>> getProductsForBrand({required String brandName, int limit = -1}) async {
+  Future<List<ProductModel>> getProductsForBrand({required String brandName, String? currency, int limit = -1}) async {
     try {
       List<ProductModel> allProducts = [];
-      final response = limit == -1 ? supabaseClient.from('products').select('*').eq('userDeleted', false).eq('brand->>name', brandName).order('id', ascending: true).asStream()
-                                        : supabaseClient.from('products').select('*').eq('userDeleted', false).eq('brand->>name', brandName).order('id', ascending: true).limit(limit).asStream();
+      var query = supabaseClient.from('products').select('*').eq('userDeleted', false).eq('brand->>name', brandName);
+      if (currency != null) query = query.eq('currency', currency);
+      final response = limit == -1 ? query.order('id', ascending: true).asStream()
+                                   : query.order('id', ascending: true).limit(limit).asStream();
       await for (final products in response) {
         products.forEach((product) => allProducts.add(ProductModel.fromSnapshot(product)));
       }
-      return allProducts;    
+      return allProducts;
     } catch(e) {
       EasyRLoggerHelper.error(e.toString());
       throw e.toString();
-    }  
+    }
   }
 
-  Future<List<ProductModel>> getProductsForShop({required String shopOwner, int limit = -1}) async {
+  Future<List<ProductModel>> getProductsForShop({required String shopOwner, String? currency, int limit = -1}) async {
     try {
       List<ProductModel> allProducts = [];
-      final response = limit == -1 ? supabaseClient.from('products').select('*').eq('userDeleted', false).eq('userId', shopOwner).order('id', ascending: true).asStream()
-                                        : supabaseClient.from('products').select('*').eq('userId', shopOwner).order('id', ascending: true).limit(limit).asStream();
+      var query = supabaseClient.from('products').select('*').eq('userDeleted', false).eq('userId', shopOwner);
+      if (currency != null) query = query.eq('currency', currency);
+      final response = limit == -1 ? query.order('id', ascending: true).asStream()
+                                   : query.order('id', ascending: true).limit(limit).asStream();
       await for (final products in response) {
         products.forEach((product) => allProducts.add(ProductModel.fromSnapshot(product)));
       }
-      return allProducts;    
+      return allProducts;
     } catch(e) {
       EasyRLoggerHelper.error(e.toString());
       throw e.toString();
-    }  
+    }
   }
 
-  Future<List<ProductModel>> getFavouritesProducts(List<String> productIds) async {
+  Future<Map<String, int>> getShopProductCounts(List<String> userIds, {String? currency}) async {
+    try {
+      if (userIds.isEmpty) return {};
+      var query = supabaseClient
+          .from('products')
+          .select('userId')
+          .filter('userId', 'in', userIds)
+          .eq('userDeleted', false);
+      if (currency != null) query = query.eq('currency', currency);
+      final rows = await query;
+      final counts = <String, int>{};
+      for (final row in rows) {
+        final uid = row['userId'] as String;
+        counts[uid] = (counts[uid] ?? 0) + 1;
+      }
+      return counts;
+    } catch (e) {
+      EasyRLoggerHelper.error(e.toString());
+      return {};
+    }
+  }
+
+  Future<List<ProductModel>> getFavouritesProducts(List<String> productIds, {String? currency}) async {
     try {
       List<ProductModel> allProducts = [];
-      final response = supabaseClient.from('products').select('*').eq('userDeleted', false).filter('id', 'in', productIds).order('id', ascending: true).asStream();
+      var query = supabaseClient.from('products').select('*').eq('userDeleted', false).filter('id', 'in', productIds);
+      if (currency != null) query = query.eq('currency', currency);
+      final response = query.order('id', ascending: true).asStream();
 
       await for (final products in response) {
         products.forEach((product) => allProducts.add(ProductModel.fromSnapshot(product)));
       }
-      return allProducts;      
+      return allProducts;
     } catch (e) {
       EasyRLoggerHelper.error(e.toString());
       throw Exception('Error fetching products: $e');

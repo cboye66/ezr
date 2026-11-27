@@ -1,6 +1,7 @@
 import 'package:easyriz/common/widgets/containers/rounded_container.dart';
 import 'package:easyriz/features/personalization/controllers/settings/setting_controller.dart';
 import 'package:easyriz/l10n/app_localizations.dart';
+import 'package:easyriz/utils/constants/currencies.dart';
 import 'package:easyriz/utils/constants/sizes.dart';
 import 'package:easyriz/utils/device/device_utility.dart';
 import 'package:easyriz/utils/validators/validation.dart';
@@ -151,6 +152,20 @@ class SettingsForm extends StatelessWidget {
                         //     ),
                         //     validator: (value) => EasyRValidator.validateEmptyText('Phone Number', value),
                         //   ) : const SizedBox.shrink(),                      
+                        const SizedBox(height: EasyRSizes.spaceBtwInputFields),
+                        Obx(() => DropdownButtonFormField<String>(
+                          value: controller.selectedCurrency.value,
+                          decoration: const InputDecoration(
+                            label: Text('Currency'),
+                            prefixIcon: Icon(Iconsax.dollar_circle),
+                          ),
+                          items: EasyRCurrencies.supported
+                              .map((c) => DropdownMenuItem(value: c, child: Text(c)))
+                              .toList(),
+                          onChanged: (value) {
+                            if (value != null) controller.selectedCurrency.value = value;
+                          },
+                        )),
                         const SizedBox(height: EasyRSizes.spaceBtwInputFields),
                         SizedBox(
                           width: double.infinity,

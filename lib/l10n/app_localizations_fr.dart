@@ -31,7 +31,7 @@ class AppLocalizationsFr extends AppLocalizations {
         'products': 'Produits',
         'orders': 'Commandes',
         'brands': 'Marques',
-        'customers': 'Clients',
+        'customers': 'Utilisateurs',
         'settings': 'Paramètres',
         'profile': 'Profil',
         'logout': 'Déconnexion',
@@ -444,4 +444,71 @@ class AppLocalizationsFr extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String nFrontProfile(String value) {
+    String _temp0 = intl.Intl.selectLogic(
+      value,
+      {
+        'title': 'Profil',
+        'accountDetails': 'Détails du compte',
+        'username': 'Nom d\'utilisateur',
+        'email': 'Email',
+        'currency': 'Devise',
+        'language': 'Langue',
+        'deleteAccount': 'Supprimer le compte',
+        'editUsername': 'Modifier le nom',
+        'save': 'Enregistrer',
+        'usernameEmpty': 'Le nom d\'utilisateur ne peut pas être vide',
+        'selectCurrency': 'Sélectionner la devise',
+        'selectLanguage': 'Sélectionner la langue',
+        'english': 'English',
+        'french': 'Français',
+        'other': '$value',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String nFrontSettings(String value) {
+    String _temp0 = intl.Intl.selectLogic(
+      value,
+      {
+        'account': 'Compte',
+        'myEasyriz': 'Mon Easyriz',
+        'myAddresses': 'Mes adresses',
+        'myAddressesSub': 'Définir l\'adresse de livraison',
+        'myCart': 'Mon panier',
+        'myCartSub': 'Gérer les articles dans le panier',
+        'myOrders': 'Mes commandes',
+        'myOrdersSub': 'Suivre vos commandes',
+        'goToShop': 'Aller à ma boutique',
+        'signIn': 'Se connecter',
+        'signUp': 'S\'inscrire',
+        'logout': 'Se déconnecter',
+        'appVersion': 'Version de l\'app',
+        'build': 'Build',
+        'preferences': 'Préférences',
+        'other': '$value',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String noCurrencyProducts(String currency) {
+    return 'Aucun produit disponible en $currency. Modifiez votre devise dans les paramètres du profil.';
+  }
+
+  @override
+  String noCurrencyProductsIn(String context, String currency) {
+    return 'Aucun produit dans $context en $currency.';
+  }
+
+  @override
+  String get selectLanguage => 'Sélectionner la langue';
+
+  @override
+  String get language => 'Langue';
 }

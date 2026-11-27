@@ -4,13 +4,19 @@ import 'package:easyriz/features/media/models/image_model.dart';
 import 'package:easyriz/features/personalization/models/profiles/profile_model.dart';
 import 'package:easyriz/init_dependencies.dart';
 import 'package:easyriz/l10n/app_localizations.dart';
+import 'package:easyriz/utils/constants/currencies.dart';
 import 'package:easyriz/utils/helpers/network_manager.dart';
 import 'package:easyriz/utils/logging/logger.dart';
 import 'package:easyriz/utils/popups/full_screen_loader.dart';
 import 'package:easyriz/utils/popups/loaders.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/scheduler.dart';
 import 'package:get/get.dart';
+import 'package:get_storage/get_storage.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
+
+const _kCurrencyKey = 'guest_preferredCurrency';
+const _kLanguageKey = 'guest_preferredLanguage';
 
 class ProfilesController extends GetxController {
 
@@ -18,6 +24,8 @@ class ProfilesController extends GetxController {
 
   RxBool loading = false.obs;
   RxString profileEmail = ''.obs;
+  RxString preferredCurrency = EasyRCurrencies.defaultCurrency.obs;
+  RxString preferredLanguage = 'en'.obs;
   Rx<ProfilesModel> profiles = ProfilesModel(userId: '').obs;
 
   final formKey = GlobalKey<FormState>();
@@ -25,8 +33,17 @@ class ProfilesController extends GetxController {
   final statusMessageController = TextEditingController();
 
   SupabaseClient supabaseClient = sl();
-
+  final _storage = GetStorage();
   final profilesRepository = Get.put(ProfilesRepository());
+
+  void _applyLocale(String languageCode) {
+    final locale = Locale(languageCode);
+    if (SchedulerBinding.instance.schedulerPhase == SchedulerPhase.idle) {
+      Get.updateLocale(locale);
+    } else {
+      WidgetsBinding.instance.addPostFrameCallback((_) => Get.updateLocale(locale));
+    }
+  }
 
   @override
   void onInit() {
@@ -37,13 +54,32 @@ class ProfilesController extends GetxController {
   Future<ProfilesModel> fetchProfileDetails() async {
     try {
       loading.value = true;
+      final user = supabaseClient.auth.currentUser;
+
+      if (user == null) {
+        // Anonymous — read from local storage, fall back to device locale for language
+        final currency = _storage.read<String>(_kCurrencyKey) ?? EasyRCurrencies.defaultCurrency;
+        final deviceLang = Get.deviceLocale?.languageCode ?? 'en';
+        final supportedLang = ['en', 'fr'].contains(deviceLang) ? deviceLang : 'en';
+        final language = _storage.read<String>(_kLanguageKey) ?? supportedLang;
+        preferredCurrency.value = currency;
+        preferredLanguage.value = language;
+        _applyLocale(language);
+        loading.value = false;
+        return ProfilesModel(userId: '');
+      }
+
       final profiles = await profilesRepository.getProfiles();
       this.profiles.value = profiles;
 
       usernameController.text = profiles.username ?? '';
       statusMessageController.text = profiles.statusMessage ?? '';
+      preferredCurrency.value = profiles.preferredCurrency;
+      preferredLanguage.value = profiles.preferredLanguage;
 
-      profileEmail.value = supabaseClient.auth.currentUser?.email ?? '';
+      profileEmail.value = user.email ?? '';
+
+      _applyLocale(profiles.preferredLanguage);
 
       loading.value = false;
       return profiles;
@@ -51,6 +87,37 @@ class ProfilesController extends GetxController {
       EasyRLoggerHelper.error(e.toString());
       EasyRLoaders.errorSnackBar(title: AppLocalizations.of(Get.context!)!.error, message: AppLocalizations.of(Get.context!)!.fetchDataError);
       return ProfilesModel(userId: '');
+    }
+  }
+
+  Future<void> updatePreferredCurrency(String currency) async {
+    preferredCurrency.value = currency;
+    _storage.write(_kCurrencyKey, currency);
+    try {
+      if (supabaseClient.auth.currentUser != null) {
+        await profilesRepository.updateProfileSpecificValue({'preferredCurrency': currency});
+        profiles.value.preferredCurrency = currency;
+      }
+      EasyRLoaders.successSnackBar(title: AppLocalizations.of(Get.context!)!.success, message: AppLocalizations.of(Get.context!)!.updateSuccess);
+    } catch (e) {
+      EasyRLoggerHelper.error(e.toString());
+      EasyRLoaders.errorSnackBar(title: AppLocalizations.of(Get.context!)!.error, message: AppLocalizations.of(Get.context!)!.updateItemError);
+    }
+  }
+
+  Future<void> updatePreferredLanguage(String languageCode) async {
+    preferredLanguage.value = languageCode;
+    _storage.write(_kLanguageKey, languageCode);
+    _applyLocale(languageCode);
+    try {
+      if (supabaseClient.auth.currentUser != null) {
+        await profilesRepository.updateProfileSpecificValue({'preferredLanguage': languageCode});
+        profiles.value.preferredLanguage = languageCode;
+      }
+      EasyRLoaders.successSnackBar(title: AppLocalizations.of(Get.context!)!.success, message: AppLocalizations.of(Get.context!)!.updateSuccess);
+    } catch (e) {
+      EasyRLoggerHelper.error(e.toString());
+      EasyRLoaders.errorSnackBar(title: AppLocalizations.of(Get.context!)!.error, message: AppLocalizations.of(Get.context!)!.updateItemError);
     }
   }
 

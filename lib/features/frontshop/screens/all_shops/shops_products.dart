@@ -3,7 +3,9 @@ import 'package:easyriz/common/widgets/products/sortable/sortable_products.dart'
 import 'package:easyriz/common/widgets/shimmers/vertical_product_shimmer.dart';
 import 'package:easyriz/common/widgets/shops/shop_card.dart';
 import 'package:easyriz/features/frontshop/controllers/shop_controller.dart';
+import 'package:easyriz/features/personalization/controllers/profiles/profile_controller.dart';
 import 'package:easyriz/features/personalization/models/settings/setting_model.dart';
+import 'package:easyriz/l10n/app_localizations.dart';
 import 'package:easyriz/utils/constants/sizes.dart';
 import 'package:easyriz/utils/helpers/cloud_helper_functions.dart';
 import 'package:flutter/material.dart';
@@ -15,6 +17,15 @@ class ShopsProducts extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final controller = FrontShopController.instance;
+    final currency = ProfilesController.instance.preferredCurrency.value;
+    final nothingFound = Padding(
+      padding: const EdgeInsets.all(EasyRSizes.defaultSpace),
+      child: Text(
+        AppLocalizations.of(context)!.noCurrencyProducts(currency),
+        textAlign: TextAlign.center,
+        style: Theme.of(context).textTheme.bodyMedium,
+      ),
+    );
     return Scaffold(
       appBar: EasyRAppBar(title: Text(shop.businessName, style: Theme.of(context).textTheme.headlineMedium,), showBackArrow: true,),
       body: SingleChildScrollView(
@@ -36,17 +47,14 @@ class ShopsProducts extends StatelessWidget {
                 future: controller.getShopProducts(shopOwner: shop.userId),
                 builder: (context, snapshot) {
                   const loader = EasyRVerticalProductShimmer();
-                  final widget = EasyRCloudHelperFunctions.checkMultiRecordState(snapshot: snapshot, loader: loader);
-
-                  if(widget != null) return widget;
-
-                  final shopsProducts = snapshot.data!;
-                  return EasyRSortableProducts(products: shopsProducts);
-                  
+                  final widget = EasyRCloudHelperFunctions.checkMultiRecordState(
+                    snapshot: snapshot, loader: loader, nothingFound: nothingFound);
+                  if (widget != null) return widget;
+                  return EasyRSortableProducts(products: snapshot.data!);
                 }
               )
             ],
-          ),        
+          ),
         ),
       ),
     );

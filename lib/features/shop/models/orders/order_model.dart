@@ -2,6 +2,7 @@ import 'dart:convert' show json;
 
 import 'package:easyriz/features/shop/models/orders/address_model.dart';
 import 'package:easyriz/features/shop/models/orders/cart_item_model.dart';
+import 'package:easyriz/utils/constants/currencies.dart';
 import 'package:easyriz/utils/constants/enums.dart';
 import 'package:easyriz/utils/formatters/formatter.dart';
 
@@ -20,6 +21,8 @@ class OrderModel {
   final List<CartItemModel> items;
   final DateTime? deliveryDate;
   final bool billingAddressSameAsShipping;
+  final String currency;
+  Map<String, OrderStatus> shopStatuses;
 
   OrderModel({
     this.id = '',
@@ -33,10 +36,12 @@ class OrderModel {
     required this.taxCost,
     required this.shippingCost,
     required this.orderDate,
-    required this.status, 
+    required this.status,
     this.deliveryDate,
     this.billingAddressSameAsShipping = true,
-  });
+    this.currency = EasyRCurrencies.defaultCurrency,
+    Map<String, OrderStatus>? shopStatuses,
+  }) : shopStatuses = shopStatuses ?? {};
 
   Map<String, dynamic> toMap() {
     return {
@@ -52,7 +57,9 @@ class OrderModel {
       'orderDate': orderDate?.toIso8601String(),
       'deliveryDate': deliveryDate?.toIso8601String(),
       'status': status.toString(),
-      'billingAddressSameAsShipping': billingAddressSameAsShipping
+      'billingAddressSameAsShipping': billingAddressSameAsShipping,
+      'currency': currency,
+      'shopStatuses': shopStatuses.map((k, v) => MapEntry(k, v.toString())),
     };
   }
 
@@ -70,9 +77,15 @@ class OrderModel {
     List<CartItemModel> orderItems = [];
     data['items'].forEach((item) => orderItems.add(CartItemModel.fromSnapshot(json.decode(item))));
 
-    OrderStatus status = data['status'] == "OrderStatus.delivered" ? OrderStatus.delivered 
-    : data['status'] == "OrderStatus.shipped" ? OrderStatus.shipped 
-    : data['status'] == "OrderStatus.processing" ? OrderStatus.processing : OrderStatus.pending;
+    OrderStatus status = _parseStatus(data['status'] as String?);
+
+    final rawShopStatuses = data['shopStatuses'];
+    Map<String, OrderStatus> shopStatuses = {};
+    if (rawShopStatuses is Map) {
+      shopStatuses = rawShopStatuses.map(
+        (k, v) => MapEntry(k as String, _parseStatus(v as String?)),
+      );
+    }
 
     return OrderModel(
       id: data['id'].toString(),
@@ -81,18 +94,26 @@ class OrderModel {
       deliveryAddress: data['deliveryAddress'] == null ? null : AddressModel.fromSnapshot(data['deliveryAddress']),
       billingAddress: data['billingAddress'] == null ? null : AddressModel.fromSnapshot(data['billingAddress']),
       paymentMethod: data['paymentMethod'],
-      //items: (data['items'] as List<dynamic>).map((itemData) => CartItemModel.fromSnapshot(json.decode(itemData))).toList()
       totalAmount: double.parse((data['totalAmount'] ?? 0.0).toString()),
       taxCost: double.parse((data['taxCost'] ?? 0.0).toString()),
       shippingCost: double.parse((data['shippingCost'] ?? 0.0).toString()),
-      // orderDate: data['orderDate']?.toIso8601String(),
-      // deliveryDate: data['deliveryDate']?.toIso8601String(),
       orderDate: data['orderDate'] != null ? DateTime.parse(data['orderDate']) : null,
       deliveryDate: data['deliveryDate'] != null ? DateTime.parse(data['deliveryDate']) : null,
-      //deliveryDate: data['deliveryDate'] != null ? DateTime.parse(data['deliveryDate']) : null,
       status: status,
       billingAddressSameAsShipping: data['billingAddressSameAsShipping'] ?? false,
       items: orderItems,
+      currency: data['currency'] ?? EasyRCurrencies.defaultCurrency,
+      shopStatuses: shopStatuses,
     );
-  } 
+  }
+
+  static OrderStatus _parseStatus(String? s) {
+    switch (s) {
+      case 'OrderStatus.delivered': return OrderStatus.delivered;
+      case 'OrderStatus.shipped':   return OrderStatus.shipped;
+      case 'OrderStatus.processing': return OrderStatus.processing;
+      case 'OrderStatus.cancelled': return OrderStatus.cancelled;
+      default: return OrderStatus.pending;
+    }
+  }
 }

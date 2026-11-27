@@ -1,5 +1,6 @@
 import 'package:easyriz/data/repositories/product/product_repository.dart';
 import 'package:easyriz/data/repositories/setting/setting_repository.dart';
+import 'package:easyriz/features/personalization/controllers/profiles/profile_controller.dart';
 import 'package:easyriz/features/personalization/models/settings/setting_model.dart';
 import 'package:easyriz/features/shop/models/products/product_model.dart';
 import 'package:easyriz/l10n/app_localizations.dart';
@@ -15,9 +16,11 @@ class FrontShopController extends GetxController {
 
   final RxList<SettingsModel> allShops = <SettingsModel>[].obs;
   final RxList<SettingsModel> featuredShops = <SettingsModel>[].obs;
+  final RxMap<String, int> shopProductCounts = <String, int>{}.obs;
   final RxString searchQuery = ''.obs;
 
   final _shopRepository = Get.put(SettingsRepository());
+  final _productRepository = Get.put(ProductRepository());
   final searchTextController = TextEditingController();
 
   @override
@@ -32,8 +35,13 @@ class FrontShopController extends GetxController {
 
       final shops = await _shopRepository.getAllFrontShops();
       allShops.assignAll(shops);
-
       featuredShops.assignAll(allShops.where((shop) => shop.businessName.isNotEmpty).take(4).toList());
+
+      // batch-load product counts — one query for all shops
+      final userIds = shops.map((s) => s.userId).toList();
+      final currency = ProfilesController.instance.preferredCurrency.value;
+      final counts = await _productRepository.getShopProductCounts(userIds, currency: currency);
+      shopProductCounts.assignAll(counts);
 
     } catch (e) {
       EasyRLoggerHelper.error(e.toString());
@@ -43,21 +51,10 @@ class FrontShopController extends GetxController {
     }
   }
 
-  // Future<List<SettingsModel>> getShopsForCategory(String categoryId) async {
-  //   try {
-      
-  //     final shops = await _shopRepository.getShopsForCategory(categoryId);
-  //     return shops;
-  //   } catch (e) {
-  //     EasyRLoggerHelper.error(e.toString());
-  //     EasyRLoaders.errorSnackBar(title: AppLocalizations.of(Get.context!)!.error, message: AppLocalizations.of(Get.context!)!.fetchDataError);
-  //     return [];
-  //   }
-  // }
-
   Future<List<ProductModel>> getShopProducts({required String shopOwner, int limit = -1}) async {
     try {
-      final products = await ProductRepository.instance.getProductsForShop(shopOwner: shopOwner, limit: limit);
+      final currency = ProfilesController.instance.preferredCurrency.value;
+      final products = await ProductRepository.instance.getProductsForShop(shopOwner: shopOwner, currency: currency, limit: limit);
       return products;
     } catch (e) {
       EasyRLoggerHelper.error(e.toString());

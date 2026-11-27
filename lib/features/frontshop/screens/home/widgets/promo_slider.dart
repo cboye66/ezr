@@ -22,7 +22,7 @@ class EasyRPromoSlider extends StatelessWidget {
       () {
         if (controller.isLoading.value) return const EasyRShimmerEffect(width: double.infinity, height: 190);
 
-        if (controller.activeBanners.isEmpty) return const Center(child: Text('No data found'),);
+        if (controller.activeBanners.isEmpty) return const SizedBox.shrink();
         return Column(
           children: [
             CarouselSlider(

@@ -1,3 +1,4 @@
+import 'package:easyriz/features/personalization/controllers/settings/setting_controller.dart';
 import 'package:easyriz/features/shop/presentation/screens/dashboard/widgets/dashboard_cards.dart';
 import 'package:easyriz/utils/constants/sizes.dart';
 import 'package:flutter/material.dart';
@@ -28,7 +29,7 @@ class CardsTabletScreen extends StatelessWidget {
                       headingIconColor: Colors.green,
                       headingIconBgColor: Colors.green.withAlpha(10),                      
                       title: 'Sales Total',
-                      subTitle: 'FCFA 366.3',
+                      subTitle: '${SettingsController.instance.settings.value.currency} 366.3',
                       stats: 12.5)),
               const SizedBox(width: EasyRSizes.spaceBtwItems),
               Expanded(
@@ -37,7 +38,7 @@ class CardsTabletScreen extends StatelessWidget {
                       headingIconColor: Colors.green,
                       headingIconBgColor: Colors.green.withAlpha(10),                      
                       title: 'Average Sales',
-                      subTitle: 'FCFA 366.3',
+                      subTitle: '${SettingsController.instance.settings.value.currency} 366.3',
                       stats: 12.5)),
             ],
           ),

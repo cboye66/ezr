@@ -93,29 +93,33 @@ class MediaUploader extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      Row(
-                        children: [
-                          Text('Select folder', style: Theme.of(context).textTheme.headlineSmall),
-                          const SizedBox(width: EasyRSizes.spaceBtwItems),
-                          MediaFolderDropDown(onChanged: (MediaCategory? newValue){
-                            if (newValue != null) {
-                                controller.selectedPath.value = newValue;
-                            }
-                          }),
-                        ],
+                      Expanded(
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Text('Select folder', style: Theme.of(context).textTheme.headlineSmall),
+                            const SizedBox(width: EasyRSizes.spaceBtwItems),
+                            Expanded(
+                              child: MediaFolderDropDown(onChanged: (MediaCategory? newValue){
+                                if (newValue != null) {
+                                  controller.selectedPath.value = newValue;
+                                }
+                              }),
+                            ),
+                          ],
+                        ),
                       ),
-                      
                       Row(
+                        mainAxisSize: MainAxisSize.min,
                         children: [
                           TextButton(onPressed:() => controller.selectedImagesToUpload.clear(), child: const Text('Remove All')),
-                          const SizedBox(height: EasyRSizes.spaceBtwItems,),
-                          EasyRDeviceUtils.isMobileScreen(context) 
-                          ? const SizedBox.shrink() 
-                          : SizedBox(width: EasyRSizes.buttonWidth, 
-                          child: ElevatedButton(
-                              onPressed: () => controller.uploadImagesConfirmation(), 
+                          const SizedBox(width: EasyRSizes.spaceBtwItems),
+                          EasyRDeviceUtils.isMobileScreen(context)
+                          ? const SizedBox.shrink()
+                          : SizedBox(width: EasyRSizes.buttonWidth,
+                            child: ElevatedButton(
+                              onPressed: () => controller.uploadImagesConfirmation(),
                               child: const Text('Upload')
                             )
                           )

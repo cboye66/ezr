@@ -1,4 +1,5 @@
 import 'package:easyriz/data/repositories/product/product_repository.dart';
+import 'package:easyriz/features/personalization/controllers/profiles/profile_controller.dart';
 import 'package:easyriz/features/shop/models/products/product_model.dart';
 import 'package:easyriz/l10n/app_localizations.dart';
 import 'package:easyriz/utils/logging/logger.dart';
@@ -15,9 +16,8 @@ class AllProductsController extends GetxController {
 
   Future<List<ProductModel>> getAllProductsByQuery(String query) async {
     try {
-
-      final products = await repository.getAllFeaturedProducts();
-
+      final currency = ProfilesController.instance.preferredCurrency.value;
+      final products = await repository.getAllFeaturedProducts(currency: currency);
       return products;
     } catch (e) {
       EasyRLoggerHelper.error(e.toString());

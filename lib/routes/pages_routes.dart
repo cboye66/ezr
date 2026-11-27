@@ -24,6 +24,7 @@ import 'package:easyriz/features/shop/presentation/screens/order/orders_detail/o
 import 'package:easyriz/features/shop/presentation/screens/product/all_products/products.dart';
 import 'package:easyriz/features/shop/presentation/screens/product/create_product/create_product.dart';
 import 'package:easyriz/features/shop/presentation/screens/product/edit_product/edit_product.dart';
+import 'package:easyriz/features/shop/presentation/screens/reviews/admin_reviews_screen.dart';
 import 'package:get/get.dart';
 import 'package:easyriz/routes/base_routes.dart';
 import 'package:easyriz/routes/auth_middleware.dart';
@@ -145,6 +146,12 @@ class PagesRoutes {
     GetPage(
         name: BaseRoutes.settings,
         page: () => const SettingsScreen(),
+        middlewares: [AuthMiddleware()]),
+
+    // Reviews
+    GetPage(
+        name: BaseRoutes.reviews,
+        page: () => const AdminReviewsScreen(),
         middlewares: [AuthMiddleware()]),
   ];
 }

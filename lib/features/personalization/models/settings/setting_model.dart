@@ -1,4 +1,6 @@
 // ignore_for_file: public_member_api_docs, sort_constructors_first
+import 'package:easyriz/utils/constants/currencies.dart';
+
 class SettingsModel {
   final String? id;
   final String userId;
@@ -9,7 +11,7 @@ class SettingsModel {
   String businessName;
   String deliveryLocations;
   String? businessLogo;
-
+  String currency;
 
   SettingsModel({
     this.id,
@@ -21,6 +23,7 @@ class SettingsModel {
     this.deliveryLocations = '',
     this.userRole = '',
     this.businessLogo = '',
+    this.currency = EasyRCurrencies.defaultCurrency,
   });
   //static SettingsModel empty() => SettingsModel(userId: '', taxRate: 0.0, shippingCost: 0.0,  businessName: '', deliveryLocations: '', businessLogo: '');
 
@@ -28,12 +31,13 @@ class SettingsModel {
     return {
       'userId': userId,
       'userRole': userRole,
-      'taxRate': taxRate, 
+      'taxRate': taxRate,
       'shippingCost': shippingCost,
       'freeShippingThreshold': freeShippingThreshold,
       'businessName': businessName,
       'deliveryLocations': deliveryLocations,
-      'businessLogo': businessLogo 
+      'businessLogo': businessLogo,
+      'currency': currency,
     };
   }
 
@@ -42,12 +46,13 @@ class SettingsModel {
       'id': id ?? '',
       'userId': userId,
       'userRole': userRole,
-      'taxRate': taxRate, 
+      'taxRate': taxRate,
       'shippingCost': shippingCost,
       'freeShippingThreshold': freeShippingThreshold,
       'businessName': businessName,
       'deliveryLocations': deliveryLocations,
-      'businessLogo': businessLogo 
+      'businessLogo': businessLogo,
+      'currency': currency,
     };
   }
 
@@ -61,8 +66,9 @@ class SettingsModel {
       freeShippingThreshold: double.parse((data['freeShippingThreshold'] ?? 0.0).toString()),
       businessName: data['businessName'] ?? '',
       deliveryLocations: data['deliveryLocations'] ?? '',
-      businessLogo: data['businessLogo']
-    );    
+      businessLogo: data['businessLogo'],
+      currency: data['currency'] ?? EasyRCurrencies.defaultCurrency,
+    );
   }
 
 }

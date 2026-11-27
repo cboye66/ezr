@@ -5,6 +5,7 @@ import 'package:easyriz/features/personalization/models/settings/setting_model.d
 import 'package:easyriz/features/shop/models/brands/brand_model.dart';
 import 'package:easyriz/features/shop/models/products/product_attribute_model.dart';
 import 'package:easyriz/features/shop/models/products/product_variation_model.dart';
+import 'package:easyriz/utils/constants/currencies.dart';
 import 'package:easyriz/utils/formatters/formatter.dart';
 
 class ProductModel {
@@ -29,6 +30,7 @@ class ProductModel {
  
   List<ProductAttributeModel>? productAttributes;
   List<ProductVariationModel>? productVariations;
+  String currency;
 
   ProductModel({
     this.id,
@@ -51,6 +53,7 @@ class ProductModel {
     this.soldQuantity = 0,
     this.productAttributes,
     this.productVariations,
+    this.currency = EasyRCurrencies.defaultCurrency,
   });
 
   static ProductModel empty() => ProductModel(stock: 0, price: 0.0, title: '', userId: '', thumbnail: '', productType: '');
@@ -76,6 +79,7 @@ class ProductModel {
       'updatedAt': updatedAt?.toIso8601String(),
       'productAttributes': productAttributes != null ? productAttributes!.map((e) => e.toMap()).toList() : [],
       'productVariations': productAttributes != null ? productVariations!.map((e) => e.toMap()).toList() : [],
+      'currency': currency,
     };
   }
   Map<String, dynamic> toMapWithId() {
@@ -100,6 +104,7 @@ class ProductModel {
       'updatedAt': updatedAt?.toIso8601String(),
       'productAttributes': productAttributes != null ? productAttributes!.map((e) => e.toMap()).toList() : [],
       'productVariations': productAttributes != null ? productVariations!.map((e) => e.toMap()).toList() : [],
+      'currency': currency,
     };
   }
 
@@ -136,6 +141,7 @@ class ProductModel {
         productVariations: pvs,
         createdAt: data['createdAt'] != null ? DateTime.parse(data['createdAt']) : null,
         updatedAt: data['updatedAt'] != null ? DateTime.parse(data['updatedAt']) : null,
+        currency: data['currency'] ?? EasyRCurrencies.defaultCurrency,
       );
 
       return product;

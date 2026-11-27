@@ -2,6 +2,7 @@ import 'package:easyriz/common/widgets/containers/circular_container.dart';
 import 'package:easyriz/common/widgets/containers/rounded_container.dart';
 import 'package:easyriz/common/widgets/icons/t_circular_icon.dart';
 import 'package:easyriz/common/widgets/loaders/loader_animation.dart';
+import 'package:easyriz/features/personalization/controllers/settings/setting_controller.dart';
 import 'package:easyriz/features/shop/controllers/dashboard/dashboard_controller.dart';
 import 'package:easyriz/utils/constants/enums.dart';
 import 'package:easyriz/utils/constants/sizes.dart';
@@ -102,7 +103,7 @@ class _OrderStatusPieChartState extends State<OrderStatusPieChart> {
                     ],
                   )),
                   DataCell(Text(count.toString())),
-                  DataCell(Text('FCFA ${totalAmount.toStringAsFixed(0)}')),
+                  DataCell(Text('${SettingsController.instance.settings.value.currency} ${totalAmount.toStringAsFixed(0)}')),
                 ]);
               }).toList()
             ),
@@ -210,7 +211,7 @@ class _OrderStatusPieChartState2 extends State<OrderStatusPieChart> {
                       ],
                     )),
                     DataCell(Text(count.toString())),
-                    DataCell(Text('FCFA ${totalAmount.toStringAsFixed(0)}')),
+                    DataCell(Text('${SettingsController.instance.settings.value.currency} ${totalAmount.toStringAsFixed(0)}')),
                   ]);
                 }).toList()
               ),

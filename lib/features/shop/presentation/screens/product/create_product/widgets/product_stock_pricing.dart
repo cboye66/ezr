@@ -1,5 +1,6 @@
 import 'package:easyriz/features/shop/controllers/product/create_product_controller.dart';
 import 'package:easyriz/l10n/app_localizations.dart';
+import 'package:easyriz/utils/constants/currencies.dart';
 import 'package:easyriz/utils/constants/enums.dart';
 import 'package:easyriz/utils/constants/sizes.dart';
 import 'package:easyriz/utils/validators/validation.dart';
@@ -20,6 +21,23 @@ class ProductStockAndPricing extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
+                  FractionallySizedBox(
+                    widthFactor: 0.45,
+                    child: Obx(() => DropdownButtonFormField<String>(
+                      value: createController.selectedCurrency.value,
+                      decoration: const InputDecoration(
+                        labelText: 'Currency',
+                        hintText: 'Select currency',
+                      ),
+                      items: EasyRCurrencies.supported
+                          .map((c) => DropdownMenuItem(value: c, child: Text(c)))
+                          .toList(),
+                      onChanged: (value) {
+                        if (value != null) createController.selectedCurrency.value = value;
+                      },
+                    )),
+                  ),
+                  const SizedBox(height: EasyRSizes.spaceBtwInputFields),
                   FractionallySizedBox(
                     widthFactor: 0.45,
                     child: TextFormField(

@@ -7,7 +7,7 @@
   "code404"  : "Where do we go from here",
   "code404b" : "How did we move into an uncompleted building",
 
-  "nSideBarItems": "{value, select, media{Media} categories{Categories} banners{Banners} products{Products} orders{Orders} brands{Marques} customers{Customers} settings{Settings} profile{Profile} logout{Logout} other{{value}}}",
+  "nSideBarItems": "{value, select, media{Media} categories{Categories} banners{Banners} products{Products} orders{Orders} brands{Marques} customers{Users} settings{Settings} profile{Profile} logout{Logout} other{{value}}}",
   "@nSideBarItems": {
     "placeholders": {
       "value": {
@@ -146,6 +146,53 @@
         "type": "String"
       }
     }
-  }  
+  },
+  "nFrontProfile": "{value, select, title{Profile} accountDetails{Account Details} username{Username} email{Email} currency{Currency} language{Language} deleteAccount{Delete Account} editUsername{Edit Username} save{Save} usernameEmpty{Username cannot be empty} selectCurrency{Select Currency} selectLanguage{Select Language} english{English} french{Français} other{{value}}}",
+  "@nFrontProfile": {
+    "description": "A translation for the shopper profile screen",
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "nFrontSettings": "{value, select, account{Account} myEasyriz{My Easyriz} myAddresses{My Addresses} myAddressesSub{Set delivery address} myCart{My Cart} myCartSub{Manage items in cart} myOrders{My Orders} myOrdersSub{Track your order status and history} goToShop{Go to my shop} signIn{Sign In} signUp{Sign Up} logout{Logout} appVersion{App Version} build{Build} preferences{Preferences} other{{value}}}",
+  "@nFrontSettings": {
+    "description": "A translation for the shopper settings/account screen",
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "noCurrencyProducts": "No products available in {currency}. Change your currency in profile settings.",
+  "@noCurrencyProducts": {
+    "description": "Empty state message shown when no products match the user's preferred currency",
+    "placeholders": {
+      "currency": {
+        "type": "String"
+      }
+    }
+  },
+  "noCurrencyProductsIn": "No products in {context} in {currency}.",
+  "@noCurrencyProductsIn": {
+    "description": "Context-specific empty state: no products for this category/brand/shop in the selected currency",
+    "placeholders": {
+      "context": {
+        "type": "String"
+      },
+      "currency": {
+        "type": "String"
+      }
+    }
+  },
+  "selectLanguage": "Select Language",
+  "@selectLanguage": {
+    "description": "Title for the language picker bottom sheet"
+  },
+  "language": "Language",
+  "@language": {
+    "description": "Label for the language setting row in profile"
+  }
 
 }

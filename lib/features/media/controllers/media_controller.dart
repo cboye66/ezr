@@ -131,24 +131,30 @@ class MediaController extends GetxController {
         }
       }
     } else {
-      final XFile? xFile = await imagePicker.pickImage(
-          source: fromCamera ? ImageSource.camera : ImageSource.gallery);
-
-      if (xFile != null) {
-        // Get image size information if needed
-        // final result = await ImageSizeGetter.getSizeResult(
-        //     MemoryInput(await xFile.readAsBytes()));
-        // Size available: result.size.width, result.size.height
-
-        final image = ImageModel(
-          url: '',
-          userId: user!.id,
-          folder: '',
-          file: File(xFile.path),
-          filename: xFile.name,
-          localImageToDisplay: Uint8List.fromList(await xFile.readAsBytes()),
-        );
-        selectedImagesToUpload.add(image);
+      if (fromCamera) {
+        final XFile? xFile = await imagePicker.pickImage(source: ImageSource.camera);
+        if (xFile != null) {
+          selectedImagesToUpload.add(ImageModel(
+            url: '',
+            userId: user!.id,
+            folder: '',
+            file: File(xFile.path),
+            filename: xFile.name,
+            localImageToDisplay: Uint8List.fromList(await xFile.readAsBytes()),
+          ));
+        }
+      } else {
+        final List<XFile> xFiles = await imagePicker.pickMultiImage();
+        for (final xFile in xFiles) {
+          selectedImagesToUpload.add(ImageModel(
+            url: '',
+            userId: user!.id,
+            folder: '',
+            file: File(xFile.path),
+            filename: xFile.name,
+            localImageToDisplay: Uint8List.fromList(await xFile.readAsBytes()),
+          ));
+        }
       }
     }
   }

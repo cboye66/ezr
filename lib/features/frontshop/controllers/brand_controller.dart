@@ -1,5 +1,6 @@
 import 'package:easyriz/data/repositories/brand/brand_repository.dart';
 import 'package:easyriz/data/repositories/product/product_repository.dart';
+import 'package:easyriz/features/personalization/controllers/profiles/profile_controller.dart';
 import 'package:easyriz/features/shop/models/brands/brand_model.dart';
 import 'package:easyriz/features/shop/models/products/product_model.dart';
 import 'package:easyriz/l10n/app_localizations.dart';
@@ -58,8 +59,8 @@ class FrontBrandController extends GetxController {
 
   Future<List<ProductModel>> getBrandProducts({required String brandName, int limit = -1}) async {
     try {
-      
-      final products = await ProductRepository.instance.getProductsForBrand(brandName: brandName, limit: limit);
+      final currency = ProfilesController.instance.preferredCurrency.value;
+      final products = await ProductRepository.instance.getProductsForBrand(brandName: brandName, currency: currency, limit: limit);
       return products;
     } catch (e) {
       EasyRLoggerHelper.error(e.toString());

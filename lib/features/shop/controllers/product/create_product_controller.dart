@@ -1,5 +1,6 @@
 import 'package:easyriz/data/repositories/product/product_repository.dart';
 import 'package:easyriz/data/repositories/setting/setting_repository.dart';
+import 'package:easyriz/features/personalization/controllers/settings/setting_controller.dart';
 import 'package:easyriz/features/shop/controllers/product/product_attributes_controller.dart';
 import 'package:easyriz/features/shop/controllers/product/product_controller.dart';
 import 'package:easyriz/features/shop/controllers/product/product_images_controller.dart';
@@ -10,6 +11,7 @@ import 'package:easyriz/features/shop/models/products/product_model.dart';
 import 'package:easyriz/features/shop/models/categories/category_model.dart';
 import 'package:easyriz/init_dependencies.dart';
 import 'package:easyriz/l10n/app_localizations.dart';
+import 'package:easyriz/utils/constants/currencies.dart';
 import 'package:easyriz/utils/constants/enums.dart';
 import 'package:easyriz/utils/constants/image_strings.dart';
 import 'package:easyriz/utils/constants/sizes.dart';
@@ -29,6 +31,16 @@ class CreateProductController extends GetxController {
   final isLoading = false.obs;
   final productType = ProductType.single.obs;
   final productVisibility = ProductVisibility.hidden.obs;
+  late final RxString selectedCurrency;
+
+  @override
+  void onInit() {
+    final defaultCurrency = Get.isRegistered<SettingsController>()
+        ? SettingsController.instance.settings.value.currency
+        : EasyRCurrencies.defaultCurrency;
+    selectedCurrency = defaultCurrency.obs;
+    super.onInit();
+  }
 
   //RxString imageURL = ''.obs;
   //final isFeatured = false.obs;
@@ -125,7 +137,7 @@ class CreateProductController extends GetxController {
       final product = ProductModel(
         sku: '',
         isFeatured: true,
-        userId: supabaseClient.auth.currentUser!.id,  
+        userId: supabaseClient.auth.currentUser!.id,
         title: title.text.trim(),
         brand: selectedBrand.value,
         shop: await settingsRepository.getSettingsByUserId(supabaseClient.auth.currentUser!.id),
@@ -141,6 +153,7 @@ class CreateProductController extends GetxController {
         thumbnail: imagesController.selectedThumbnailImageUrl.value ?? '',
         productAttributes:
             ProductAttributeController.instance.productAttributes,
+        currency: selectedCurrency.value,
       );
 
       productDataUploader.value = true;
@@ -194,6 +207,9 @@ class CreateProductController extends GetxController {
     isLoading.value = false;
     productType.value = ProductType.single;
     productVisibility.value = ProductVisibility.hidden;
+    selectedCurrency.value = Get.isRegistered<SettingsController>()
+        ? SettingsController.instance.settings.value.currency
+        : EasyRCurrencies.defaultCurrency;
     stockPriceFormKey.currentState?.reset();
     titleDescriptionFormKey.currentState?.reset();
 

@@ -1,4 +1,5 @@
 import 'package:easyriz/data/repositories/product/product_repository.dart';
+import 'package:easyriz/features/personalization/controllers/profiles/profile_controller.dart';
 import 'package:easyriz/features/shop/models/products/product_model.dart';
 import 'package:easyriz/l10n/app_localizations.dart';
 import 'package:easyriz/utils/constants/enums.dart';
@@ -22,22 +23,18 @@ class FrontProductController extends GetxController {
 
   @override
   void onInit() {
-
     fetchFeaturedProducts();
+    ever(ProfilesController.instance.preferredCurrency, (_) => fetchFeaturedProducts());
     super.onInit();
   }
+
+  String get _currency => ProfilesController.instance.preferredCurrency.value;
 
   void fetchFeaturedProducts() async {
     try {
       isLoading.value = true;
-
-      if (allProducts.isEmpty) {
-        allProducts.assignAll(await _productRepository.getFeaturedProducts());
-      }
-
+      allProducts.assignAll(await _productRepository.getFeaturedProducts(currency: _currency));
       featuredProducts.assignAll(allProducts.where((pdt) => pdt.isFeatured ?? true).take(4).toList());
-      //featuredCategories.assignAll(allCategories.where((cat)=> cat.isFeatured && cat.parentId != null ).take(8).toList());
-
     } catch (e) {
       EasyRLoggerHelper.error(e.toString());
       EasyRLoaders.errorSnackBar(title: AppLocalizations.of(Get.context!)!.error, message: AppLocalizations.of(Get.context!)!.fetchDataError);
@@ -48,17 +45,12 @@ class FrontProductController extends GetxController {
 
   Future<List<ProductModel>> fetchAllFeaturedProducts() async {
     try {
-      final products = await _productRepository.getAllFeaturedProducts();
-        //.then((products) => products.where((pdt) => pdt.isFeatured ?? true).toList());
-
-      return products; 
-
+      return await _productRepository.getAllFeaturedProducts(currency: _currency);
     } catch (e) {
       EasyRLoggerHelper.error(e.toString());
       EasyRLoaders.errorSnackBar(title: AppLocalizations.of(Get.context!)!.error, message: AppLocalizations.of(Get.context!)!.fetchDataError);
       return [];
     }
-
   }  
 
   String getProductPrice(ProductModel product) {
@@ -86,7 +78,7 @@ class FrontProductController extends GetxController {
       if(smallestPrice.isEqual(largestPrice)) {
         return largestPrice.toString();
       } else {
-        return '$smallestPrice - FCFA $largestPrice';
+        return '$smallestPrice - ${product.currency} $largestPrice';
       }
     }
   }

@@ -9,7 +9,6 @@ import 'package:easyriz/routes/base_routes.dart';
 import 'package:easyriz/utils/constants/enums.dart';
 
 import 'package:easyriz/utils/constants/sizes.dart';
-import 'package:easyriz/utils/helpers/helper_functions.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -23,7 +22,6 @@ class ProductDetailScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final dark = EasyRHelperFunctions.isDarkMode(context);
     return Scaffold(
       bottomNavigationBar: EasyRBottomAddToCart(product: product),
       body: SingleChildScrollView(
@@ -60,9 +58,9 @@ class ProductDetailScreen extends StatelessWidget {
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      const EasyRSectionHeading(title: 'Reviews (199)',),
+                      const EasyRSectionHeading(title: 'Reviews',),
                       IconButton(
-                        onPressed: () =>  Get.to(() => const EasyRProductReviewScreen()),
+                        onPressed: () => Get.to(() => EasyRProductReviewScreen(productId: product.id ?? '')),
                         icon: const Icon(Icons.arrow_forward),
                       ),
                     ],

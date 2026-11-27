@@ -28,29 +28,26 @@ class CategoryRepository extends GetxController{
   }
 
 
-  Future<List<ProductModel>> getProductsForCategory(String categoryId, {int limit = 10}) async {
+  Future<List<ProductModel>> getProductsForCategory(String categoryId, {int limit = 10, String? currency}) async {
     try {
       List<String> productIds = [];
       final response = supabaseClient.from('products_categories').select('productId').eq('categoryId', categoryId).order('id', ascending: true);
 
       final bay = await response.asStream().first;
-
       bay.forEach((Id) => productIds.add(Id['productId'].toString()));
-        
-      List<ProductModel> products =[];
-      Stream<List<Map<String, dynamic>>> result;
-      if(limit == -1) {
-        result = supabaseClient.from('products').select('*').filter('id', 'in', productIds).order('id', ascending: true).asStream();
-      }else{
-        result = supabaseClient.from('products').select('*').filter('id', 'in', productIds).order('id', ascending: true).limit(limit).asStream();
-      }
-      //final result = supabaseClient.from('products').select('*').filter('id', 'in', productIds).order('id', ascending: true).limit(limit).asStream();
+
+      List<ProductModel> products = [];
+      var query = supabaseClient.from('products').select('*').filter('id', 'in', productIds).eq('userDeleted', false);
+      if (currency != null) query = query.eq('currency', currency);
+      final result = limit == -1
+          ? query.order('id', ascending: true).asStream()
+          : query.order('id', ascending: true).limit(limit).asStream();
 
       await for (final productList in result) {
         productList.forEach((product) => products.add(ProductModel.fromSnapshot(product)));
       }
 
-      return products;      
+      return products;
     } catch (e) {
       EasyRLoggerHelper.error('Error fetching products for category: $e');
       throw Exception('Error fetching products for category: $e');

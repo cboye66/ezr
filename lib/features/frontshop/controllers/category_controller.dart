@@ -1,4 +1,5 @@
 import 'package:easyriz/data/repositories/category/category_repository.dart';
+import 'package:easyriz/features/personalization/controllers/profiles/profile_controller.dart';
 import 'package:easyriz/features/shop/models/categories/category_model.dart';
 import 'package:easyriz/features/shop/models/products/product_model.dart';
 import 'package:easyriz/l10n/app_localizations.dart';
@@ -57,7 +58,8 @@ class FrontCategoryController extends GetxController{
 
   Future<List<ProductModel>> getCategoryProducts({required String categoryId, int limit = 4}) async {
     try {
-      final products = await _categoryRepository.getProductsForCategory(categoryId, limit: limit);
+      final currency = ProfilesController.instance.preferredCurrency.value;
+      final products = await _categoryRepository.getProductsForCategory(categoryId, limit: limit, currency: currency);
       return products;
 
     } catch (e) {
@@ -65,5 +67,5 @@ class FrontCategoryController extends GetxController{
       EasyRLoaders.errorSnackBar(title: AppLocalizations.of(Get.context!)!.error, message: AppLocalizations.of(Get.context!)!.fetchDataError);
       return [];
     }
-  } 
+  }
 }

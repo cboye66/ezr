@@ -122,7 +122,7 @@ abstract class AppLocalizations {
   /// No description provided for @nSideBarItems.
   ///
   /// In en, this message translates to:
-  /// **'{value, select, media{Media} categories{Categories} banners{Banners} products{Products} orders{Orders} brands{Marques} customers{Customers} settings{Settings} profile{Profile} logout{Logout} other{{value}}}'**
+  /// **'{value, select, media{Media} categories{Categories} banners{Banners} products{Products} orders{Orders} brands{Marques} customers{Users} settings{Settings} profile{Profile} logout{Logout} other{{value}}}'**
   String nSideBarItems(String value);
 
   /// A translation for brands
@@ -316,6 +316,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{value, select, home{Home} store{Store} wishlist{Wishlist} profile{Profile} search{Search} cart{Cart} checkout{Checkout} checkoutAmount{CheckOut} orders{My Orders} productDetails{Product Details} reviews{Reviews} reviewsAndRatings{Review & Ratings} brands{Brands} shops{Shops} brandsAndShops{Brands and Shops} categories{Categories} popularCategories{Popular Categories} allProducts{All Products} featuredProducts{Featured Products} popularProducts{Popular Products} specialOffer{Special Offer} viewAll{View All} addToCart{Add to Cart} buyNow{Buy Now} placeOrder{Place Order} orderReview{Order Review} orderSuccess{Success! Your order has been placed} price{Price} stock{Stock} status{Status} inStock{In Stock} outOfStock{Out of Stock} description{Description} attributes{Attributes} variations{Variation} colors{Colors} size{Size} quantity{Quantity} subtotal{Subtotal} total{Total Price} shippingFee{Shipping Fee} taxFee{Tax Fee} paymentMethod{Payment Method} billingAddress{Billing Address} change{Change} close{Close} noDataFound{No data found!} youMightLike{You might like} featuredBrands{Featured Brands} apply{Apply} clear{Clear} filter{Filter} sortBy{Sort By} priceLowest{Price: Low to High} priceHighest{Price: High to Low} newest{Newest} popular{Popular} rating{Rating} ratingAndShare{Rating & Share} share{Share} writeReview{Write a Review} submitReview{Submit Review} showMore{Show more} showLess{Show less} readMore{Read more} other{{value}}}'**
   String nFrontshop(String value);
+
+  /// A translation for the shopper profile screen
+  ///
+  /// In en, this message translates to:
+  /// **'{value, select, title{Profile} accountDetails{Account Details} username{Username} email{Email} currency{Currency} language{Language} deleteAccount{Delete Account} editUsername{Edit Username} save{Save} usernameEmpty{Username cannot be empty} selectCurrency{Select Currency} selectLanguage{Select Language} english{English} french{Français} other{{value}}}'**
+  String nFrontProfile(String value);
+
+  /// A translation for the shopper settings/account screen
+  ///
+  /// In en, this message translates to:
+  /// **'{value, select, account{Account} myEasyriz{My Easyriz} myAddresses{My Addresses} myAddressesSub{Set delivery address} myCart{My Cart} myCartSub{Manage items in cart} myOrders{My Orders} myOrdersSub{Track your order status and history} goToShop{Go to my shop} signIn{Sign In} signUp{Sign Up} logout{Logout} appVersion{App Version} build{Build} preferences{Preferences} other{{value}}}'**
+  String nFrontSettings(String value);
+
+  /// Empty state message shown when no products match the user's preferred currency
+  ///
+  /// In en, this message translates to:
+  /// **'No products available in {currency}. Change your currency in profile settings.'**
+  String noCurrencyProducts(String currency);
+
+  /// Context-specific empty state: no products for this category/brand/shop in the selected currency
+  ///
+  /// In en, this message translates to:
+  /// **'No products in {context} in {currency}.'**
+  String noCurrencyProductsIn(String context, String currency);
+
+  /// Title for the language picker bottom sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Select Language'**
+  String get selectLanguage;
+
+  /// Label for the language setting row in profile
+  ///
+  /// In en, this message translates to:
+  /// **'Language'**
+  String get language;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

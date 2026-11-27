@@ -20,12 +20,7 @@ class HomeCategories extends StatelessWidget {
       }
 
       if (categoryController.featuredCategories.isEmpty) {
-        return Center(
-            child: Text(AppLocalizations.of(context)!.nFrontshop('noDataFound'),
-                style: Theme.of(context)
-                    .textTheme
-                    .bodyMedium!
-                    .apply(color: Colors.white)));
+        return const SizedBox.shrink();
       }
       return SizedBox(
         height: 125,

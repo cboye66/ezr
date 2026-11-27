@@ -16,6 +16,8 @@ class UserModel {
   String? profilePicture;
   String phoneNumber;
   AppRole role;
+  /// Role in the settings/shop system (admin, editor, viewer).
+  UserRole userRole;
   DateTime? createdAt;
   DateTime? updatedAt;
   List<OrderModel>? orders;
@@ -30,6 +32,7 @@ class UserModel {
     this.firstName,
     this.lastName,
     this.role = AppRole.user,
+    this.userRole = UserRole.viewer,
     this.createdAt,
     this.updatedAt,
     this.orders,
@@ -47,6 +50,7 @@ class UserModel {
       'lastName': lastName,
       'phoneNumber': phoneNumber,
       'role': role.name.toString(),
+      'userRole': userRole.name,
       'createdAt': createdAt?.toIso8601String(),
       'updatedAt': updatedAt?.toIso8601String(),
       'orders': orders != null ? orders!.map((e) => e.toMap()).toList() : [],
@@ -64,6 +68,7 @@ class UserModel {
       'lastName': lastName,
       'phoneNumber': phoneNumber,
       'role': role.name.toString(),
+      'userRole': userRole.name,
       'createdAt': createdAt?.toIso8601String(),
       'updatedAt': updatedAt?.toIso8601String(),
       'orders': orders != null ? orders!.map((e) => e.toMap()).toList() : [],
@@ -76,19 +81,23 @@ class UserModel {
     List<OrderModel> uOrders = [];
     List<AddressModel> uAddresses = [];
 
-
-    data['orders'].forEach((item) => uOrders.add(OrderModel.fromSnapshot(json.decode(item))));
-    data['addresses'].forEach((item) => uAddresses.add(AddressModel.fromSnapshot(json.decode(item))));
+    if (data['orders'] != null) {
+      (data['orders'] as List).forEach((item) => uOrders.add(OrderModel.fromSnapshot(json.decode(item))));
+    }
+    if (data['addresses'] != null) {
+      (data['addresses'] as List).forEach((item) => uAddresses.add(AddressModel.fromSnapshot(json.decode(item))));
+    }
 
     return UserModel(
       id: data['id'].toString(),
-      email: data['email'],
+      email: data['email'] ?? '',
       firstName: data['firstName'],
-      username: data['username'],
+      username: data['username'] ?? '',
       profilePicture: data['profilePicture'],
       lastName: data['lastName'],
-      phoneNumber: data['phoneNumber'],
+      phoneNumber: data['phoneNumber'] ?? '',
       role: data['role'] == AppRole.admin.name.toString() ? AppRole.admin : AppRole.user,
+      userRole: UserRole.fromString(data['userRole'] as String?),
       createdAt: data['createdAt'] != null ? DateTime.parse(data['createdAt']) : null,
       updatedAt: data['updatedAt'] != null ? DateTime.parse(data['updatedAt']) : null,
 

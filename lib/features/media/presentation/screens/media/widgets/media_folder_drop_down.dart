@@ -12,10 +12,10 @@ class MediaFolderDropDown extends StatelessWidget {
   Widget build(BuildContext context) {
     final controller = MediaController.instance;
     return Obx(
-      () => SizedBox(
-        width: 150,
+      () => ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 150),
         child: DropdownButtonFormField(
-          isExpanded: false,
+          isExpanded: true,
           initialValue: controller.selectedPath.value,
           items: MediaCategory.values.map((e) => DropdownMenuItem(value: e, child: Text(e.name.capitalize.toString()))).toList(),
           onChanged: onChanged

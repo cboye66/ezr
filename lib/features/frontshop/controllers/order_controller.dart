@@ -9,6 +9,7 @@ import 'package:easyriz/features/frontshop/controllers/checkout_controller.dart'
 import 'package:easyriz/features/shop/models/orders/order_model.dart';
 import 'package:easyriz/init_dependencies.dart';
 import 'package:easyriz/l10n/app_localizations.dart';
+import 'package:easyriz/utils/constants/currencies.dart';
 import 'package:easyriz/utils/constants/enums.dart';
 import 'package:easyriz/utils/constants/image_strings.dart';
 import 'package:easyriz/utils/logging/logger.dart';
@@ -50,7 +51,7 @@ class FrontOrderController extends GetxController {
       
       var rng = Random();
       var oDate = DateTime.now();
-      final order = OrderModel( 
+      final order = OrderModel(
         userId: userId,
         docId: "ER${oDate.day}${oDate.month}${oDate.weekday}${oDate.year - 2000}-0${rng.nextInt(1000)}-${oDate.hour}${oDate.minute}${oDate.second}-${oDate.millisecond}",
         status: OrderStatus.pending,
@@ -62,6 +63,7 @@ class FrontOrderController extends GetxController {
         billingAddressSameAsShipping: true,
         shippingCost: 0.0,
         taxCost: 0.0,
+        currency: cartController.cartItems.isNotEmpty ? cartController.cartItems.first.currency : EasyRCurrencies.defaultCurrency,
       );
       await orderRepository.createOrder(order);
 

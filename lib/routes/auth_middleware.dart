@@ -1,4 +1,5 @@
 import 'package:easyriz/features/personalization/controllers/settings/setting_controller.dart';
+import 'package:easyriz/utils/constants/enums.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:easyriz/routes/base_routes.dart';
@@ -13,16 +14,14 @@ class AuthViewerMiddleware extends GetMiddleware {
   RouteSettings? redirect(String? route) {
     final authBloc = sl<AuthBloc>();
 
-    // If still checking auth, redirect to splash
     if (authBloc.state is AuthLoading) {
       return const RouteSettings(name: BaseRoutes.splash);
     }
 
     if (authBloc.state is AuthSuccess) {
-      return null; // User is authenticated, proceed to the requested route
+      return null;
     } else {
-      return const RouteSettings(
-          name: BaseRoutes.login); // Redirect to login if not authenticated
+      return const RouteSettings(name: BaseRoutes.login);
     }
   }
 }
@@ -35,30 +34,32 @@ class AuthMiddleware extends GetMiddleware {
   RouteSettings? redirect(String? route) {
     final authBloc = sl<AuthBloc>();
 
-    // If still checking auth, redirect to splash
-    // if (authBloc.state is AuthLoading) {
-    //   return const RouteSettings(name: BaseRoutes.splash);
-    // }
+    if (authBloc.state is AuthSuccess) {
+      final controller = SettingsController.instance;
 
-    if(authBloc.state is AuthSuccess) {
- 
-      //SettingsController controller =  sl<SettingsController>();
-      SettingsController controller = SettingsController.instance;
-      //controller.onInit();
-
-      controller = controller.settings.value.userRole != null ? controller : Get.put(SettingsController());
-
-      if(controller.settings.value.userRole!.isNotEmpty && controller.settings.value.userRole != 'viewer') {
-        return null; // User is authenticated, proceed to the requested route
-      }
-
-      // If the user is a viewer, restrict access to certain routes even if authenticated
-      if(['/addresses', '/cart-items', '/checkout', '/user-orders', '/update-password'].contains(route)) {
+      // Settings not loaded yet — let the route proceed; the screen itself
+      // will re-evaluate once SettingsController.fetchSettingDetails() finishes.
+      if (controller.settings.value.userId.isEmpty) {
         return null;
       }
+
+      final role = UserRole.fromString(controller.settings.value.userRole);
+
+      if (role.canAccessDashboard) {
+        return null;
+      }
+
+      // Viewers may access their own shopper routes
+      const shopperRoutes = {
+        '/addresses', '/cart-items', '/checkout', '/user-orders', '/update-password',
+      };
+      if (shopperRoutes.contains(route)) {
+        return null;
+      }
+
       return const RouteSettings(name: BaseRoutes.appHome);
     } else {
-      return const RouteSettings(name: BaseRoutes.login); // Redirect to login if not authenticated
+      return const RouteSettings(name: BaseRoutes.login);
     }
   }
 }

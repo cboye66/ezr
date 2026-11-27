@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:easyriz/data/repositories/product/product_repository.dart';
+import 'package:easyriz/features/personalization/controllers/profiles/profile_controller.dart';
 import 'package:easyriz/features/shop/models/products/product_model.dart';
 import 'package:easyriz/init_dependencies.dart';
 import 'package:easyriz/utils/local_storage/storage_utility.dart';
@@ -54,6 +55,7 @@ class FavouritesController extends GetxController {
   }
 
   Future<List<ProductModel>> favouriteProducts() async {
-    return await ProductRepository.instance.getFavouritesProducts(favourites.keys.toList());  
+    final currency = ProfilesController.instance.preferredCurrency.value;
+    return await ProductRepository.instance.getFavouritesProducts(favourites.keys.toList(), currency: currency);
   }
 }

@@ -13,6 +13,12 @@ import 'package:get/get.dart';
 class CustomerRows extends DataTableSource {
   final controller = CustomerController.instance;
 
+  Color _roleColor(UserRole role) => switch (role) {
+        UserRole.admin  => EasyRColors.primary,
+        UserRole.editor => Colors.orange,
+        UserRole.viewer => EasyRColors.darkerGrey,
+      };
+
   @override
   DataRow? getRow(int index) {
     final customer = controller.filteredItems[index];
@@ -24,35 +30,70 @@ class CustomerRows extends DataTableSource {
           Row(
             children: [
               EasyRoundedImage(
-                width: 50,
-                height: 50,
-                image: customer.profilePicture ?? EasyRImages.defaultImage,
-                imageType: customer.profilePicture != null ? ImageType.network : ImageType.asset,
+                width: 40,
+                height: 40,
+                image: customer.profilePicture != null && customer.profilePicture!.isNotEmpty
+                    ? customer.profilePicture!
+                    : EasyRImages.defaultImage,
+                imageType: customer.profilePicture != null && customer.profilePicture!.isNotEmpty
+                    ? ImageType.network
+                    : ImageType.asset,
                 borderRadius: EasyRSizes.borderRadiusMd,
                 backgroundColor: EasyRColors.primaryBackground,
               ),
-              const SizedBox(width: EasyRSizes.spaceBtwItems),
+              const SizedBox(width: EasyRSizes.spaceBtwItems / 2),
               Expanded(
                 child: Text(
-                  customer.fullName,
-                  maxLines: 2,
+                  customer.username,
+                  maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: Theme.of(Get.context!).textTheme.bodyLarge!.apply(color: EasyRColors.primary),
-                )
+                  style: Theme.of(Get.context!).textTheme.bodyLarge,
+                ),
               ),
             ],
-          )
+          ),
         ),
-    
-        DataCell(Text(customer.email)),
-        DataCell(Text(customer.phoneNumber)),
-        DataCell(Text(customer.createdAt == null ? '' : customer.formattedCreatedAt)),
+
+        DataCell(Text(
+          customer.email.isNotEmpty ? customer.email : '—',
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+        )),
+
+        DataCell(
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+            decoration: BoxDecoration(
+              color: _roleColor(customer.userRole).withValues(alpha: 0.1),
+              borderRadius: BorderRadius.circular(EasyRSizes.borderRadiusSm),
+              border: Border.all(color: _roleColor(customer.userRole).withValues(alpha: 0.4)),
+            ),
+            child: Text(
+              customer.userRole.name,
+              style: TextStyle(
+                color: _roleColor(customer.userRole),
+                fontSize: 12,
+                fontWeight: FontWeight.w500,
+              ),
+            ),
+          ),
+        ),
+
+        DataCell(Text(
+          customer.createdAt == null ? '—' : customer.formattedCreatedAt,
+        )),
 
         DataCell(
           EasyRTableActionButtons(
-            onEditPressed: () => Get.toNamed(BaseRoutes.customerDetails, arguments: customer, parameters: {'q': customer.id!} ),
+            view: true,
+            onViewPressed: () => Get.toNamed(
+              BaseRoutes.customerDetails,
+              arguments: customer,
+              parameters: {'q': customer.id ?? ''},
+            ),
+            onEditPressed: () => controller.showRoleEditor(Get.context!, customer),
             onDeletePressed: () => controller.confirmDeleteItem(customer),
-          )
+          ),
         ),
       ],
     );

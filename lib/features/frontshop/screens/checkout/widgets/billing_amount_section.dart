@@ -1,4 +1,5 @@
 import 'package:easyriz/features/frontshop/controllers/cart_controller.dart';
+import 'package:easyriz/utils/constants/currencies.dart';
 import 'package:easyriz/utils/helpers/helper_functions.dart';
 import 'package:easyriz/utils/helpers/pricing_calculator.dart';
 import 'package:flutter/material.dart';
@@ -12,6 +13,7 @@ class EasyRBillingAmountSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final cartController = CartController.instance;
+    final currency = cartController.cartItems.isNotEmpty ? cartController.cartItems.first.currency : EasyRCurrencies.defaultCurrency;
     final subtotal = cartController.totalCartPrice.value;
     final taxOnItems = double.parse(EasyRPricingCalculator.calculateTax(subtotal, 'Any'));
     final deliveryCost = double.parse(EasyRPricingCalculator.calculateShippingCost(subtotal, 'Any'));
@@ -27,7 +29,7 @@ class EasyRBillingAmountSection extends StatelessWidget {
               style: Theme.of(context).textTheme.bodyMedium,
             ),
             Text(
-              'FCFA $subtotal',
+              '$currency $subtotal',
               style: Theme.of(context).textTheme.bodyMedium,
             ),
           ],
@@ -45,7 +47,7 @@ class EasyRBillingAmountSection extends StatelessWidget {
               style: Theme.of(context).textTheme.bodyMedium,
             ),
             Text(
-              'FCFA ${deliveryCost.toStringAsFixed(0)}',
+              '$currency ${deliveryCost.toStringAsFixed(0)}',
               style: Theme.of(context).textTheme.labelLarge,
             ),
           ],
@@ -63,7 +65,7 @@ class EasyRBillingAmountSection extends StatelessWidget {
               style: Theme.of(context).textTheme.bodyMedium,
             ),
             Text(
-              'FCFA ${taxOnItems.toStringAsFixed(0)}',
+              '$currency ${taxOnItems.toStringAsFixed(0)}',
               style: Theme.of(context).textTheme.labelLarge,
             ),
           ],
@@ -81,7 +83,7 @@ class EasyRBillingAmountSection extends StatelessWidget {
               style: Theme.of(context).textTheme.bodyMedium,
             ),
             Text(
-              'FCFA $totalCost',
+              '$currency $totalCost',
               style: Theme.of(context).textTheme.titleMedium,
             ),
           ],

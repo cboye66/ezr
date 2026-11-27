@@ -11,6 +11,7 @@ import 'package:easyriz/features/shop/models/products/product_model.dart';
 import 'package:easyriz/features/shop/models/categories/category_model.dart';
 import 'package:easyriz/init_dependencies.dart';
 import 'package:easyriz/l10n/app_localizations.dart';
+import 'package:easyriz/utils/constants/currencies.dart';
 import 'package:easyriz/utils/constants/enums.dart';
 import 'package:easyriz/utils/constants/image_strings.dart';
 import 'package:easyriz/utils/constants/sizes.dart';
@@ -59,6 +60,7 @@ class EditProductController extends GetxController {
   RxBool additionalImagesUploader = false.obs;
   RxBool productDataUploader = false.obs;
   RxBool categoriesRelationshipUploader = false.obs;
+  RxString selectedCurrency = EasyRCurrencies.defaultCurrency.obs;
 
   void toggleSelection(CategoryModel category) {
     if (selectedCategories.contains(category)) {
@@ -86,6 +88,7 @@ class EditProductController extends GetxController {
 
       selectedBrand.value = product.brand;
       brandTextField.text = product.brand?.name ?? '';
+      selectedCurrency.value = product.currency;
 
       if (product.images != null) {
         imagesController.selectedThumbnailImageUrl.value = product.thumbnail;
@@ -214,6 +217,7 @@ class EditProductController extends GetxController {
       product.productAttributes =
           ProductAttributeController.instance.productAttributes;
       product.shop = await Get.put(SettingsRepository()).getSettingsByUserId(supabaseClient.auth.currentUser!.id);
+      product.currency = selectedCurrency.value;
       //);
 
       productDataUploader.value = true;

@@ -3,6 +3,7 @@ import 'package:easyriz/l10n/app_localizations.dart';
 import 'package:easyriz/utils/constants/colors.dart';
 import 'package:easyriz/utils/popups/loaders.dart';
 import 'package:get/get.dart' as gt;
+import 'package:get_storage/get_storage.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:iconsax/iconsax.dart';
@@ -24,15 +25,39 @@ class EasyRLoginForm extends StatefulWidget {
 }
 
 class _EasyRLoginFormState extends State<EasyRLoginForm> {
+  static const _kRememberMeKey = 'login_rememberMe';
+  static const _kSavedEmailKey = 'login_savedEmail';
+
+  final _storage = GetStorage();
   final formKey = GlobalKey<FormState>();
   final emailController = TextEditingController();
   final passwordController = TextEditingController();
+  bool _rememberMe = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _rememberMe = _storage.read<bool>(_kRememberMeKey) ?? false;
+    if (_rememberMe) {
+      emailController.text = _storage.read<String>(_kSavedEmailKey) ?? '';
+    }
+  }
 
   @override
   void dispose() {
     emailController.dispose();
     passwordController.dispose();
     super.dispose();
+  }
+
+  void _onLoginSuccess() {
+    if (_rememberMe) {
+      _storage.write(_kRememberMeKey, true);
+      _storage.write(_kSavedEmailKey, emailController.text.trim().toLowerCase());
+    } else {
+      _storage.remove(_kRememberMeKey);
+      _storage.remove(_kSavedEmailKey);
+    }
   }
 
   @override
@@ -42,14 +67,13 @@ class _EasyRLoginFormState extends State<EasyRLoginForm> {
       child: BlocConsumer<AuthBloc, AuthState>(
         listener: (context, state) {
           if(state is AuthFailure) {
-            // showSnackBar(context, state.message);
             if(state.message == "Email not confirmed") {
               gt.Get.offAllNamed(BaseRoutes.verifyEmail, arguments:  emailController.text.trim().toLowerCase());
             } else {
-              //print(state.message);
               EasyRLoaders.errorSnackBar(title: AppLocalizations.of(context)!.error, message: AppLocalizations.of(gt.Get.context!)!.fetchDataError);
             }
           } else if(state is AuthSuccess) {
+            _onLoginSuccess();
             gt.Get.offAllNamed(BaseRoutes.appHome);
           }
         },
@@ -63,7 +87,6 @@ class _EasyRLoginFormState extends State<EasyRLoginForm> {
               padding: const EdgeInsets.symmetric(vertical: EasyRSizes.spaceBtwSections),
               child: Column(
                 children: [
-                  //const SizedBox(height: EasyRSizes.spaceBtwSections),
                   AuthField(prefixIcon: const Icon(Iconsax.message_square), labelText: EasyRTexts.email, controller: emailController, hintText: EasyRTexts.email, isEmailField: true),
 
                   const SizedBox(height: EasyRSizes.spaceBtwInputFields),
@@ -76,7 +99,10 @@ class _EasyRLoginFormState extends State<EasyRLoginForm> {
                       Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          Checkbox(value: false, onChanged: (value) {}),
+                          Checkbox(
+                            value: _rememberMe,
+                            onChanged: (value) => setState(() => _rememberMe = value ?? false),
+                          ),
                           const Text(EasyRTexts.rememberMe),
                         ],
                       ),
@@ -93,8 +119,7 @@ class _EasyRLoginFormState extends State<EasyRLoginForm> {
                       if (formKey.currentState!.validate()) {
                         context.read<AuthBloc>().add(
                               AuthSignIn(
-                                email:
-                                    emailController.text.trim().toLowerCase(),
+                                email: emailController.text.trim().toLowerCase(),
                                 password: passwordController.text.trim(),
                               ),
                             );
@@ -104,12 +129,7 @@ class _EasyRLoginFormState extends State<EasyRLoginForm> {
                   const SizedBox(height:  EasyRSizes.spaceBtwSections * 2),
                   GestureDetector(
                     onTap: () {
-                      // Navigator.push(
-                      //   context,
-                      //   SignUpPage.route(),
-                      // );
                       gt.Get.toNamed(BaseRoutes.signUp);
-                      //  gt.Get.toNamed(BaseRoutes.landing, transition: gt.Transition.fade, duration: const Duration(seconds: 1));
                     },
                     child: RichText(
                       text: TextSpan(
@@ -122,7 +142,6 @@ class _EasyRLoginFormState extends State<EasyRLoginForm> {
                                   .textTheme
                                   .titleMedium
                                   ?.copyWith(
-                                    //color: ColorPalette.gradient2,
                                     fontWeight: FontWeight.bold,
                                     color: EasyRColors.primary
                                   ),
@@ -144,11 +163,12 @@ class _EasyRLoginFormState extends State<EasyRLoginForm> {
                               text: "App Menu",
                               style: Theme.of(context).textTheme.titleMedium?.copyWith(
                                 color: EasyRColors.primary,
-                                fontWeight: FontWeight.bold,                              ),
+                                fontWeight: FontWeight.bold,
+                              ),
                             )
                           ]),
                     ),
-                  ),                                                     
+                  ),
                 ],
               ),
             ),

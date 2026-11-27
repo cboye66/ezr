@@ -1,5 +1,6 @@
 import 'package:easyriz/common/widgets/containers/rounded_container.dart';
 import 'package:easyriz/common/widgets/images/t_rounded_image.dart';
+import 'package:easyriz/features/personalization/controllers/settings/setting_controller.dart';
 import 'package:easyriz/features/shop/models/users/user_model.dart';
 import 'package:easyriz/utils/constants/colors.dart';
 import 'package:easyriz/utils/constants/enums.dart';
@@ -119,7 +120,7 @@ class CustomerInfo extends StatelessWidget {
                   children: [
                     Text('Average Order Value',
                         style: Theme.of(context).textTheme.titleLarge),
-                    const Text('FCFA 248.23'),
+                    Text('${SettingsController.instance.settings.value.currency} 248.23'),
                   ],
                 ),
               ),

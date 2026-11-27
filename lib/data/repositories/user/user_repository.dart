@@ -1,7 +1,7 @@
 import 'package:easyriz/features/shop/models/orders/order_model.dart';
 import 'package:easyriz/features/shop/models/users/user_model.dart';
 import 'package:easyriz/init_dependencies.dart';
-import 'package:easyriz/utils/helpers/helper_functions.dart';
+import 'package:easyriz/utils/constants/enums.dart';
 import 'package:easyriz/utils/logging/logger.dart';
 import 'package:get/get.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -14,25 +14,41 @@ class UserRepository extends GetxController{
 
   Future<List<UserModel>> getAllUsers() async {
     try {
-      ////////////////////////////////////////
-      List<OrderModel> allOrders = [];
-      final response = supabaseClient.from('orders').select('*').order('id', ascending: true).asStream();
+      // Fetch all profiles (username, profileImage, userId, createdAt)
+      final profileRows = await supabaseClient
+          .from('profiles')
+          .select('userId, username, profileImage, createdAt')
+          .order('createdAt', ascending: true);
 
-      await for (final orders in response) {
-        orders.forEach((order) => allOrders.add(OrderModel.fromSnapshot(order)));
-      }      
-      return EasyRHelperFunctions.generateUsers(36);
-      
-      /////////-remove-and-uncomment all below-//////////
+      if (profileRows.isEmpty) return [];
 
-      // List<UserModel> allUsers = [];
-      // final response = supabaseClient.from('users').select('*').order('id', ascending: true).asStream();
+      final userIds = profileRows.map((r) => r['userId'] as String).toList();
 
-      // await for (final users in response) {
-      //   users.forEach((user) => allUsers.add(UserModel.fromSnapshot(user)));
-      // }
+      // Batch-fetch settings for role lookup
+      final settingsRows = await supabaseClient
+          .from('settings')
+          .select('userId, userRole')
+          .filter('userId', 'in', userIds);
 
-      // return allUsers;      
+      final roleByUserId = <String, String>{
+        for (final s in settingsRows)
+          (s['userId'] as String): (s['userRole'] as String? ?? ''),
+      };
+
+      return profileRows.map((row) {
+        final userId = row['userId'] as String;
+        return UserModel(
+          id: userId,
+          email: '',
+          username: row['username'] as String? ?? '',
+          profilePicture: row['profileImage'] as String?,
+          phoneNumber: '',
+          userRole: UserRole.fromString(roleByUserId[userId]),
+          createdAt: row['createdAt'] != null
+              ? DateTime.tryParse(row['createdAt'] as String)
+              : null,
+        );
+      }).toList();
     } catch (e) {
       EasyRLoggerHelper.error('Repo getting users failed: $e.toString()');
       throw Exception('Error fetching users: $e');
@@ -41,33 +57,22 @@ class UserRepository extends GetxController{
 
   Future<List<OrderModel>> fetchUserOrders(String userId) async {
     try {
-      ////////////////////////////////////////
       List<OrderModel> allOrders = [];
-      final response = supabaseClient.from('orders').select('*').order('id', ascending: true).asStream();
+      final response = supabaseClient.from('orders').select('*').eq('userId', userId).order('id', ascending: true).asStream();
 
       await for (final orders in response) {
         orders.forEach((order) => allOrders.add(OrderModel.fromSnapshot(order)));
-      }        
-      return EasyRHelperFunctions.generateOrders(5);
-      /////////-remove-and-uncomment all below-//////////
-
-      // List<OrderModel> allOrders = [];
-      // final response = supabaseClient.from('orders').select('*').eq('id', userId).order('id', ascending: true).asStream();
-
-      // await for (final users in response) {
-      //   users.forEach((user) => allOrders.add(OrderModel.fromSnapshot(user)));
-      // }
-
-      // return allOrders;      
+      }
+      return allOrders;
     } catch (e) {
-      throw Exception('Error fetching users: $e');
+      throw Exception('Error fetching user orders: $e');
     }
   }
 
   Future<UserModel> fetchUserDetails(String userId) async {
     try {
       List<UserModel> allUsers = [];
-      final response = supabaseClient.from('users').select('*').eq('id', userId).order('id', ascending: true).asStream();
+      final response = supabaseClient.from('profiles').select('*').eq('userId', userId).order('id', ascending: true).asStream();
 
       await for (final users in response) {
         users.forEach((user) => allUsers.add(UserModel.fromSnapshot(user)));
@@ -77,35 +82,45 @@ class UserRepository extends GetxController{
         return allUsers.first;
       } else {
         throw 'No user found with this id, $userId';
-      }      
+      }
     } catch (e) {
       throw Exception('Error fetching users: $e');
     }
-  }  
+  }
 
   Future<void> deleteUser(String? userId) async {
     try {
-      await supabaseClient.from('users').delete().eq('id', userId ?? '');    
+      await supabaseClient.from('profiles').delete().eq('userId', userId ?? '');
     } catch (e) {
       throw Exception('Error deleting users: $e');
     }
   }
 
+  Future<void> updateUserRole(String userId, UserRole role) async {
+    try {
+      await supabaseClient
+          .from('settings')
+          .update({'userRole': role.name})
+          .eq('userId', userId);
+    } catch (e) {
+      throw Exception('Error updating user role: $e');
+    }
+  }
+
   Future<String> createUser(UserModel user) async {
     try {
-      final insertedRow = await supabaseClient.from('users').insert(user.toMap()).select('id');
+      final insertedRow = await supabaseClient.from('profiles').insert(user.toMap()).select('id');
 
       //get insert id and return
       return (insertedRow.first['id']).toString();
     } catch(error) {
-      //print(error.toString());
       throw error.toString();
     }
   }
 
   Future<void> updateUser(UserModel user) async {
     try {
-      await supabaseClient.from('users').update(user.toMapWithId()).eq('id', user.id ?? '');
+      await supabaseClient.from('profiles').update(user.toMapWithId()).eq('userId', user.id ?? '');
     } catch(error) {
       throw error.toString();
     }

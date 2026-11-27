@@ -129,6 +129,7 @@ class CartController extends GetxController {
       businessName: product.shop != null ? product.shop!.businessName : '',
       brandName: product.brand != null ? product.brand!.name : '',
       selectedVariation: isVariation ? variation.attributeValues : null,
+      currency: product.currency,
     );
   } 
 
@@ -161,7 +162,6 @@ class CartController extends GetxController {
   }
 
   void loadCartItems() {
-    localStorage.writeData("check", "dtest");
     final storedCartItems = localStorage.readData<List<dynamic>>('cartItems');
     if (storedCartItems != null) {
      // cartItems.value = storedCartItems.map((item) => CartItemModel.fromSnapshot(Map<String, dynamic>.from(item))).toList();

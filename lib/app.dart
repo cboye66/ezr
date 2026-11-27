@@ -29,7 +29,7 @@ class App extends StatelessWidget {
       supportedLocales: AppLocalizations.supportedLocales,
       title: EasyRTexts.appName,
       themeMode: ThemeMode.light,
-      //locale: const Locale('fr'),
+      locale: Get.deviceLocale,
       theme: EasyRAppTheme.lightTheme,
       darkTheme: EasyRAppTheme.darkTheme,
       getPages: PagesRoutes.pages,

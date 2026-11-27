@@ -82,11 +82,13 @@ class SettingsRepository extends GetxController {
   Future<void> updateSettingSpecificValue(Map<String, dynamic> data) async {
     try {
       final User? user = supabaseClient.auth.currentUser;
-      await supabaseClient.from('settings').update(data).eq('userId', user!.id);
+      // Strip fields that must only be changed server-side
+      final sanitised = Map<String, dynamic>.from(data)..remove('userRole');
+      await supabaseClient.from('settings').update(sanitised).eq('userId', user!.id);
     } catch(error) {
       EasyRLoggerHelper.error('Repo updating settings specific value failed: $error.toString()');
       throw error.toString();
-    }    
+    }
   }
 
 }

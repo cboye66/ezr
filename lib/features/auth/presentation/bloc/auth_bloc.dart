@@ -1,9 +1,8 @@
 import 'package:easyriz/common/core/use_case/use_case.dart';
 import 'package:easyriz/features/auth/domain/usecases/user_otp_verify.dart';
+import 'package:easyriz/features/personalization/controllers/settings/setting_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:get/get.dart' as gt;
-import 'package:easyriz/routes/base_routes.dart';
 import 'package:easyriz/features/auth/domain/usecases/current_user.dart';
 import 'package:easyriz/features/auth/domain/usecases/user_sign_in.dart';
 import 'package:easyriz/features/auth/domain/usecases/user_sign_out.dart';
@@ -134,19 +133,12 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
   }
 
   void _onAuthSignOut(AuthSignOut event, Emitter<AuthState> emit) async {
-    //emit(AuthLoading());
-
     final res = await _userSignOut(NoParams());
     _appUserCubit.updateUser(null);
+    SettingsController.instance.clearSettings();
     res.fold(
       (l) => emit(AuthFailure(l.message)),
-      (user) {
-        emit(AuthInitial());
-        // gt.Get.off(BaseRoutes.appHome,
-        //     transition: gt.Transition.fade,
-        //     duration: const Duration(seconds: 1));
-        //gt.Get.off(() => const SignInPage(), transition: gt.Transition.fade, duration: const Duration(seconds: 1));
-      },
+      (user) => emit(AuthInitial()),
     );
   }
 

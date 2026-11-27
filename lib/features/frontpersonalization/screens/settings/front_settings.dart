@@ -5,11 +5,16 @@ import 'package:easyriz/common/widgets/list_tiles/user_profile_tile.dart';
 import 'package:easyriz/common/widgets/texts/area_section_heading.dart';
 import 'package:easyriz/features/auth/presentation/bloc/auth_bloc.dart';
 import 'package:easyriz/features/frontpersonalization/screens/profile/front_profile.dart';
+import 'package:easyriz/features/personalization/controllers/profiles/profile_controller.dart';
 import 'package:easyriz/features/personalization/controllers/settings/setting_controller.dart';
+import 'package:easyriz/l10n/app_localizations.dart';
 import 'package:easyriz/routes/base_routes.dart';
 import 'package:easyriz/utils/constants/colors.dart';
+import 'package:easyriz/utils/constants/currencies.dart';
+import 'package:easyriz/utils/constants/enums.dart';
 import 'package:easyriz/utils/constants/sizes.dart';
 import 'package:easyriz/utils/device/device_utility.dart';
+import 'package:easyriz/utils/helpers/helper_functions.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -22,145 +27,238 @@ class FrontSettingsScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final controller = SettingsController.instance; // Get.put(SettingsController());
-    controller.onInit();
-    return Scaffold(
-      body: SingleChildScrollView(
-        child: Column(
-          children: [
-            EasyRPrimaryHeaderContainer(
-              child: Column(
-                children: [
-                  EasyRAppBar(title: Text('Account', style: Theme.of(context).textTheme.headlineMedium!.apply(color: EasyRColors.white))),
-                  const SizedBox(height: EasyRSizes.spaceBtwItems),
-                  EasyRUserProfileTile(onPressed: () => Get.to(() => const FrontProfileScreen())),
-                  const SizedBox(height: EasyRSizes.spaceBtwSections),
-                ],
-              )
-            ),
-            
-            Padding(
-              padding: const EdgeInsets.all(EasyRSizes.defaultSpace),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  const EasyRAreaSectionHeading(title: 'My Easyriz', showActionButton: false,),
-                  const SizedBox(height: EasyRSizes.spaceBtwItems),
-
-                  EasyRSettingsMenuTile(icon: Iconsax.safe_home, title: 'My Addresses', subTitle: 'Setting delivery address', onTap: () => Get.toNamed(BaseRoutes.addresses),),
-                  EasyRSettingsMenuTile(icon: Iconsax.shopping_cart, title: 'My Cart', subTitle: 'Manage items in cart', onTap: () => Get.toNamed(BaseRoutes.cartItems),),
-                  EasyRSettingsMenuTile(icon: Iconsax.bag_tick, title: 'My Orders', subTitle: 'Track your order status and history', onTap: () => Get.toNamed(BaseRoutes.userOrders),),
-                  // EasyRSettingsMenuTile(icon: Iconsax.bank, title: 'Bank account', subTitle: 'Balance to registered account', onTap: () {},),
-                  // EasyRSettingsMenuTile(icon: Iconsax.discount_shape, title: 'My Coupons', subTitle: 'Check available coupons', onTap: () {},),
-                  // EasyRSettingsMenuTile(icon: Iconsax.notification, title: 'Notifications', subTitle: 'Set notifications', onTap: () {},),
-                  // EasyRSettingsMenuTile(icon: Iconsax.security_card, title: 'Account Privacy', subTitle: 'Manage account privacy', onTap: () {},),
-
-                  // App Settings
-                  // const SizedBox(height: EasyRSizes.spaceBtwSections),
-                  // const EasyRAreaSectionHeading(title: 'App Settings', showActionButton: false,),
-
-                  // const SizedBox(height: EasyRSizes.spaceBtwItems),
-                  // EasyRSettingsMenuTile(
-                  //   icon: Iconsax.location, 
-                  //   title: 'Geolocation', subTitle: 'Set recommendation based on location', 
-                  //   trailing: Switch(value: true, onChanged: (value) {},),
-                  // ),
-                  // EasyRSettingsMenuTile(
-                  //   icon: Iconsax.security_user, 
-                  //   title: 'Safe Mode', subTitle: 'Search result is save for all ages', 
-                  //   trailing: Switch(value: false, onChanged: (value) {},),
-                  // ),
-                  // EasyRSettingsMenuTile(
-                  //   icon: Iconsax.image, 
-                  //   title: 'Image Quality', subTitle: 'Set image quality to seen', 
-                  //   trailing: Switch(value: false, onChanged: (value) {},),
-                  // ),             
-
-
-                  // -- Mode Switch Button
-                  const SizedBox(height: EasyRSizes.spaceBtwSections),
-                  Obx(
-                    () => controller.settings.value.userRole!.isNotEmpty && controller.settings.value.userRole != 'viewer' ?
-                    
-                      SizedBox(
-                        width: kIsWeb ? EasyRSizes.buttonWidth * 2 : double.infinity,
-                        //child: ElevatedButton(onPressed: () => Get.offAll(() => const DashboardScreen()), style: Theme.of(context).iconButtonTheme.style, child: const Text('Go to my shop'),),
-                        child: ElevatedButton(onPressed:  () => controller.settings.value.userRole != 'viewer' ? 
-                        Get.offAndToNamed(BaseRoutes.dashboard) : null, style: controller.settings.value.userRole != 'viewer' ? 
-                        Theme.of(context).iconButtonTheme.style : null, child: const Text('Go to my shop'),),
-                        //child: ElevatedButton(onPressed: () => Get.to(() => const DashboardScreen()), style: Theme.of(context).iconButtonTheme.style, child: const Text('Switch to my shop'),),
-                      ) : const SizedBox.shrink(), //Text('${controller.settings.value.userRole.toString()}'),
-                    ),
-
-                  // -- Logout Button
-                  const SizedBox(height: EasyRSizes.spaceBtwSections),
-                  
-                  Obx(
-                    () => Row(
-                      mainAxisSize: MainAxisSize.max,
-                      children: [
-                        Expanded(
-                          child: SizedBox(
-                            width: kIsWeb ? EasyRSizes.buttonWidth * 2 : EasyRDeviceUtils.getScreenWidth(context) / 2,
-                            child: controller.settings.value.userRole!.isNotEmpty ? const LogoutWidget()
-                              : ElevatedButton(onPressed: () => Get.toNamed(BaseRoutes.login), style: Theme.of(context).iconButtonTheme.style, child: const Text('Sign In'),     
-                            ),
-                          ),
-                        ),
-                        const SizedBox(width: EasyRSizes.spaceBtwItems),
-                        Expanded(
-                          child: SizedBox(
-                            width: kIsWeb ? EasyRSizes.buttonWidth * 2 : EasyRDeviceUtils.getScreenWidth(context) / 2,
-                            child: controller.settings.value.userRole!.isNotEmpty ? const SizedBox.shrink()
-                              : ElevatedButton(onPressed: () => Get.toNamed(BaseRoutes.signUp), style: Theme.of(context).iconButtonTheme.style, child: const Text('Sign Up'),
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-
-                  const SizedBox(height: EasyRSizes.spaceBtwSections * 2),
-
-                  FutureBuilder<PackageInfo>(
-                    future: PackageInfo.fromPlatform(),
-                    builder: (context, snapshot) {
-                      if (snapshot.hasData) {
-                        final packageInfo = snapshot.data!;
-                        return Text(
-                          'App Version: ${packageInfo.version} (Build: ${packageInfo.buildNumber})',
-                        );
-                      }
-                      return const CircularProgressIndicator();
-                    },
-                  ),
-                  const SizedBox(height: EasyRSizes.spaceBtwSections / 4),
-                ],
+    final settingsController = SettingsController.instance;
+    if (settingsController.settings.value.userId.isEmpty) {
+      WidgetsBinding.instance.addPostFrameCallback((_) => settingsController.fetchSettingDetails());
+    }
+    return Obx(() {
+      final _ = ProfilesController.instance.preferredLanguage.value;
+      final l = AppLocalizations.of(context)!;
+      return Scaffold(
+        body: SingleChildScrollView(
+          child: Column(
+            children: [
+              EasyRPrimaryHeaderContainer(
+                child: Column(
+                  children: [
+                    EasyRAppBar(title: Text(l.nFrontSettings('account'), style: Theme.of(context).textTheme.headlineMedium!.apply(color: EasyRColors.white))),
+                    const SizedBox(height: EasyRSizes.spaceBtwItems),
+                    EasyRUserProfileTile(onPressed: () => Get.to(() => const FrontProfileScreen())),
+                    const SizedBox(height: EasyRSizes.spaceBtwSections),
+                  ],
+                ),
               ),
-            ),
-          ],
+
+              Padding(
+                padding: const EdgeInsets.all(EasyRSizes.defaultSpace),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    EasyRAreaSectionHeading(title: l.nFrontSettings('myEasyriz'), showActionButton: false),
+                    const SizedBox(height: EasyRSizes.spaceBtwItems),
+
+                    EasyRSettingsMenuTile(
+                      icon: Iconsax.safe_home,
+                      title: l.nFrontSettings('myAddresses'),
+                      subTitle: l.nFrontSettings('myAddressesSub'),
+                      onTap: () => Get.toNamed(BaseRoutes.addresses),
+                    ),
+                    EasyRSettingsMenuTile(
+                      icon: Iconsax.shopping_cart,
+                      title: l.nFrontSettings('myCart'),
+                      subTitle: l.nFrontSettings('myCartSub'),
+                      onTap: () => Get.toNamed(BaseRoutes.cartItems),
+                    ),
+                    EasyRSettingsMenuTile(
+                      icon: Iconsax.bag_tick,
+                      title: l.nFrontSettings('myOrders'),
+                      subTitle: l.nFrontSettings('myOrdersSub'),
+                      onTap: () => Get.toNamed(BaseRoutes.userOrders),
+                    ),
+
+                    const SizedBox(height: EasyRSizes.spaceBtwSections),
+                    EasyRAreaSectionHeading(title: l.nFrontSettings('preferences'), showActionButton: false),
+                    const SizedBox(height: EasyRSizes.spaceBtwItems),
+                    Obx(() {
+                      final profilesController = ProfilesController.instance;
+                      return Column(
+                        children: [
+                          EasyRSettingsMenuTile(
+                            icon: Iconsax.dollar_circle,
+                            title: l.nFrontProfile('currency'),
+                            subTitle: profilesController.preferredCurrency.value,
+                            onTap: () => _showCurrencyPicker(context, profilesController, l),
+                          ),
+                          EasyRSettingsMenuTile(
+                            icon: Iconsax.language_circle,
+                            title: l.nFrontProfile('language'),
+                            subTitle: profilesController.preferredLanguage.value == 'fr'
+                                ? l.nFrontProfile('french')
+                                : l.nFrontProfile('english'),
+                            onTap: () => _showLanguagePicker(context, profilesController, l),
+                          ),
+                        ],
+                      );
+                    }),
+
+                    const SizedBox(height: EasyRSizes.spaceBtwSections),
+                    Obx(() {
+                      final role = UserRole.fromString(settingsController.settings.value.userRole);
+                      return role.canAccessDashboard
+                          ? SizedBox(
+                              width: kIsWeb ? EasyRSizes.buttonWidth * 2 : double.infinity,
+                              child: ElevatedButton(
+                                onPressed: () => Get.offAndToNamed(BaseRoutes.dashboard),
+                                style: Theme.of(context).iconButtonTheme.style,
+                                child: Text(l.nFrontSettings('goToShop')),
+                              ),
+                            )
+                          : const SizedBox.shrink();
+                    }),
+
+                    const SizedBox(height: EasyRSizes.spaceBtwSections),
+                    Obx(() {
+                      final isLoggedIn = settingsController.settings.value.userId.isNotEmpty;
+                      return Row(
+                        mainAxisSize: MainAxisSize.max,
+                        children: [
+                          Expanded(
+                            child: SizedBox(
+                              width: kIsWeb ? EasyRSizes.buttonWidth * 2 : EasyRDeviceUtils.getScreenWidth(context) / 2,
+                              child: isLoggedIn
+                                  ? const LogoutWidget()
+                                  : ElevatedButton(
+                                      onPressed: () => Get.toNamed(BaseRoutes.login),
+                                      style: Theme.of(context).iconButtonTheme.style,
+                                      child: Text(l.nFrontSettings('signIn')),
+                                    ),
+                            ),
+                          ),
+                          const SizedBox(width: EasyRSizes.spaceBtwItems),
+                          Expanded(
+                            child: SizedBox(
+                              width: kIsWeb ? EasyRSizes.buttonWidth * 2 : EasyRDeviceUtils.getScreenWidth(context) / 2,
+                              child: isLoggedIn
+                                  ? const SizedBox.shrink()
+                                  : ElevatedButton(
+                                      onPressed: () => Get.toNamed(BaseRoutes.signUp),
+                                      style: Theme.of(context).iconButtonTheme.style,
+                                      child: Text(l.nFrontSettings('signUp')),
+                                    ),
+                            ),
+                          ),
+                        ],
+                      );
+                    }),
+
+                    const SizedBox(height: EasyRSizes.spaceBtwSections * 2),
+
+                    FutureBuilder<PackageInfo>(
+                      future: PackageInfo.fromPlatform(),
+                      builder: (context, snapshot) {
+                        if (snapshot.hasData) {
+                          final packageInfo = snapshot.data!;
+                          return Text(
+                            '${l.nFrontSettings('appVersion')}: ${packageInfo.version} (${l.nFrontSettings('build')}: ${packageInfo.buildNumber})',
+                          );
+                        }
+                        return const CircularProgressIndicator();
+                      },
+                    ),
+                    const SizedBox(height: EasyRSizes.spaceBtwSections / 4),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+      );
+    });
+  }
+
+  void _showCurrencyPicker(BuildContext context, ProfilesController controller, AppLocalizations l) {
+    Get.bottomSheet(
+      Material(
+        color: EasyRHelperFunctions.isDarkMode(context) ? EasyRColors.darkGrey : EasyRColors.white,
+        borderRadius: const BorderRadius.vertical(top: Radius.circular(EasyRSizes.cardRadiusLg)),
+        child: Padding(
+          padding: const EdgeInsets.all(EasyRSizes.defaultSpace),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(l.nFrontProfile('selectCurrency'), style: Theme.of(context).textTheme.headlineSmall),
+              const SizedBox(height: EasyRSizes.spaceBtwItems),
+              ...EasyRCurrencies.supported.map((currency) => ListTile(
+                title: Text(currency),
+                trailing: Obx(() => controller.preferredCurrency.value == currency
+                    ? Icon(Icons.check, color: EasyRColors.primary)
+                    : const SizedBox.shrink()),
+                onTap: () {
+                  controller.updatePreferredCurrency(currency);
+                  Get.back();
+                },
+              )),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  void _showLanguagePicker(BuildContext context, ProfilesController controller, AppLocalizations l) {
+    final languages = [
+      {'code': 'en', 'label': l.nFrontProfile('english')},
+      {'code': 'fr', 'label': l.nFrontProfile('french')},
+    ];
+    Get.bottomSheet(
+      Material(
+        color: EasyRHelperFunctions.isDarkMode(context) ? EasyRColors.darkGrey : EasyRColors.white,
+        borderRadius: const BorderRadius.vertical(top: Radius.circular(EasyRSizes.cardRadiusLg)),
+        child: Padding(
+          padding: const EdgeInsets.all(EasyRSizes.defaultSpace),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(l.nFrontProfile('selectLanguage'), style: Theme.of(context).textTheme.headlineSmall),
+              const SizedBox(height: EasyRSizes.spaceBtwItems),
+              ...languages.map((lang) => ListTile(
+                title: Text(lang['label']!),
+                trailing: Obx(() => controller.preferredLanguage.value == lang['code']
+                    ? Icon(Icons.check, color: EasyRColors.primary)
+                    : const SizedBox.shrink()),
+                onTap: () {
+                  controller.updatePreferredLanguage(lang['code']!);
+                  Get.back();
+                },
+              )),
+            ],
+          ),
         ),
       ),
     );
   }
 }
+
 class LogoutWidget extends StatelessWidget {
-  const LogoutWidget({
-    super.key,
-  });
+  const LogoutWidget({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context)!;
     return BlocConsumer<AuthBloc, AuthState>(
       builder: (context, state) {
-        return ElevatedButton(onPressed: () {
-          context.read<AuthBloc>().add(AuthSignOut());
-          Get.offAllNamed(BaseRoutes.appHome);
-        }, style: Theme.of(context).iconButtonTheme.style, child: const Text('Logout'),     
-                            );
+        return ElevatedButton(
+          onPressed: () {
+            context.read<AuthBloc>().add(AuthSignOut());
+            Get.offAllNamed(BaseRoutes.appHome);
+          },
+          style: Theme.of(context).iconButtonTheme.style,
+          child: Text(l.nFrontSettings('logout')),
+        );
       },
       listener: (context, state) {},
     );
   }
 }
-

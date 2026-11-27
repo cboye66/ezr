@@ -7,6 +7,7 @@ import 'package:easyriz/common/widgets/shimmers/brand_shimmer.dart';
 import 'package:easyriz/common/widgets/texts/area_section_heading.dart';
 import 'package:easyriz/features/frontshop/controllers/brand_controller.dart';
 import 'package:easyriz/features/frontshop/screens/brands_shops/brands_shops_products.dart';
+import 'package:easyriz/features/personalization/controllers/profiles/profile_controller.dart';
 import 'package:easyriz/l10n/app_localizations.dart';
 import 'package:easyriz/utils/constants/colors.dart';
 import 'package:easyriz/utils/constants/sizes.dart';
@@ -58,14 +59,16 @@ class AllBrandsShopsScreen extends StatelessWidget {
                   return const EasyRBrandsShimmer();
 
                 if (brandController.allBrands.isEmpty) {
-                  return Center(
-                      child: Text(
-                          AppLocalizations.of(context)!
-                              .nFrontshop('noDataFound'),
-                          style: Theme.of(context)
-                              .textTheme
-                              .bodyMedium!
-                              .apply(color: EasyRColors.white)));
+                  return Padding(
+                    padding: const EdgeInsets.all(EasyRSizes.defaultSpace),
+                    child: Text(
+                      AppLocalizations.of(context)!.noCurrencyProducts(
+                        ProfilesController.instance.preferredCurrency.value,
+                      ),
+                      textAlign: TextAlign.center,
+                      style: Theme.of(context).textTheme.bodyMedium,
+                    ),
+                  );
                 }
                 var brandSearch = brandController.allBrands.filter((item) => item.isFeatured).toList();
                 if(brandController.searchQuery.value.length > 2) {

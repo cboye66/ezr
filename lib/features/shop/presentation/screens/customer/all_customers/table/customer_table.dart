@@ -5,8 +5,6 @@ import 'package:easyriz/features/shop/presentation/screens/customer/all_customer
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
-import '../../../../../../../l10n/app_localizations.dart';
-
 class CustomerTable extends StatelessWidget {
   const CustomerTable({super.key});
 
@@ -27,18 +25,16 @@ class CustomerTable extends StatelessWidget {
         sortAscending: controller.sortAscending.value,
         columns: [
           DataColumn2(
-              label: Text(AppLocalizations.of(context)!.nCustomers('1')),
-              onSort: (columnIndex, ascending) =>
-                  controller.sortByName(columnIndex, ascending)),
-          DataColumn2(
-              label: Text(AppLocalizations.of(context)!.nCustomers('email'))),
-          DataColumn2(
-              label: Text(AppLocalizations.of(context)!.nCustomers('phone'))),
+            label: const Text('Username'),
+            onSort: (columnIndex, ascending) =>
+                controller.sortByName(columnIndex, ascending),
+          ),
+          const DataColumn2(label: Text('Email')),
+          const DataColumn2(label: Text('Role'), fixedWidth: 90),
           const DataColumn2(label: Text('Registered')),
-          const DataColumn2(label: Text('Action'), fixedWidth: 110),
+          const DataColumn2(label: Text('Actions'), fixedWidth: 115),
         ],
         source: CustomerRows(),
-        // You can customize other properties as needed
       );
     });
   }

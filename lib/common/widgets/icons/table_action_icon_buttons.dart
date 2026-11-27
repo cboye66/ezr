@@ -14,47 +14,42 @@ class EasyRTableActionButtons extends StatelessWidget {
     this.onDeletePressed,
   });
 
-  /// Flag to determine whether the view button is enabled
   final bool view;
-
-  /// Flag to determine whether the edit button is enabled
   final bool edit;
-
-  /// Flag to determine whether the delete button is enabled
   final bool delete;
-
-  /// Callback function for when the view button is pressed
   final VoidCallback? onViewPressed;
-
-  /// Callback function for when the edit button is pressed
   final VoidCallback? onEditPressed;
-
-  /// Callback function for when the delete button is pressed
   final VoidCallback? onDeletePressed;
 
   @override
   Widget build(BuildContext context) {
     return Row(
+      mainAxisSize: MainAxisSize.min,
       children: [
-        if (view)
-          IconButton(
-            iconSize: 18,
-            onPressed: onViewPressed,
-            icon: const Icon(Iconsax.eye, color: EasyRColors.darkerGrey),
-          ),
-        if (edit)
-          IconButton(
-            iconSize: 18,
-            onPressed: onEditPressed,
-            icon: const Icon(Iconsax.edit, color: EasyRColors.primary),
-          ),
-        if (delete)
-          IconButton(
-            iconSize: 18,
-            onPressed: onDeletePressed,
-            icon: const Icon(Iconsax.trash, color: EasyRColors.error),
-          ),
+        if (view) _ActionIcon(icon: Iconsax.eye, color: EasyRColors.darkerGrey, onTap: onViewPressed),
+        if (edit) _ActionIcon(icon: Iconsax.edit, color: EasyRColors.primary, onTap: onEditPressed),
+        if (delete) _ActionIcon(icon: Iconsax.trash, color: EasyRColors.error, onTap: onDeletePressed),
       ],
     );
   }
 }
+
+class _ActionIcon extends StatelessWidget {
+  const _ActionIcon({required this.icon, required this.color, this.onTap});
+  final IconData icon;
+  final Color color;
+  final VoidCallback? onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return InkWell(
+      onTap: onTap,
+      borderRadius: BorderRadius.circular(4),
+      child: Padding(
+        padding: const EdgeInsets.all(6),
+        child: Icon(icon, size: 16, color: color),
+      ),
+    );
+  }
+}
+

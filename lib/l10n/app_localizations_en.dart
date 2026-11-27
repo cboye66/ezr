@@ -31,7 +31,7 @@ class AppLocalizationsEn extends AppLocalizations {
         'products': 'Products',
         'orders': 'Orders',
         'brands': 'Marques',
-        'customers': 'Customers',
+        'customers': 'Users',
         'settings': 'Settings',
         'profile': 'Profile',
         'logout': 'Logout',
@@ -444,4 +444,71 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String nFrontProfile(String value) {
+    String _temp0 = intl.Intl.selectLogic(
+      value,
+      {
+        'title': 'Profile',
+        'accountDetails': 'Account Details',
+        'username': 'Username',
+        'email': 'Email',
+        'currency': 'Currency',
+        'language': 'Language',
+        'deleteAccount': 'Delete Account',
+        'editUsername': 'Edit Username',
+        'save': 'Save',
+        'usernameEmpty': 'Username cannot be empty',
+        'selectCurrency': 'Select Currency',
+        'selectLanguage': 'Select Language',
+        'english': 'English',
+        'french': 'Français',
+        'other': '$value',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String nFrontSettings(String value) {
+    String _temp0 = intl.Intl.selectLogic(
+      value,
+      {
+        'account': 'Account',
+        'myEasyriz': 'My Easyriz',
+        'myAddresses': 'My Addresses',
+        'myAddressesSub': 'Set delivery address',
+        'myCart': 'My Cart',
+        'myCartSub': 'Manage items in cart',
+        'myOrders': 'My Orders',
+        'myOrdersSub': 'Track your order status and history',
+        'goToShop': 'Go to my shop',
+        'signIn': 'Sign In',
+        'signUp': 'Sign Up',
+        'logout': 'Logout',
+        'appVersion': 'App Version',
+        'build': 'Build',
+        'preferences': 'Preferences',
+        'other': '$value',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String noCurrencyProducts(String currency) {
+    return 'No products available in $currency. Change your currency in profile settings.';
+  }
+
+  @override
+  String noCurrencyProductsIn(String context, String currency) {
+    return 'No products in $context in $currency.';
+  }
+
+  @override
+  String get selectLanguage => 'Select Language';
+
+  @override
+  String get language => 'Language';
 }

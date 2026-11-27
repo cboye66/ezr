@@ -4,7 +4,7 @@
   "code404": "Où allons-nous à partir d'ici ?",
   "code404b": "Comment avons-nous pu emménager dans un bâtiment inachevé?",
 
-  "nSideBarItems": "{value, select, media{Médias} categories{Catégories} banners{Bannières} products{Produits} orders{Commandes} brands{Marques} customers{Clients} settings{Paramètres} profile{Profil} logout{Déconnexion} other{{value}}}",
+  "nSideBarItems": "{value, select, media{Médias} categories{Catégories} banners{Bannières} products{Produits} orders{Commandes} brands{Marques} customers{Utilisateurs} settings{Paramètres} profile{Profil} logout{Déconnexion} other{{value}}}",
   "@nSideBarItems": {
     "placeholders": {
       "value": {
@@ -142,6 +142,53 @@
         "type": "String"
       }
     }
-  }  
+  },
+  "nFrontProfile": "{value, select, title{Profil} accountDetails{Détails du compte} username{Nom d'utilisateur} email{Email} currency{Devise} language{Langue} deleteAccount{Supprimer le compte} editUsername{Modifier le nom} save{Enregistrer} usernameEmpty{Le nom d'utilisateur ne peut pas être vide} selectCurrency{Sélectionner la devise} selectLanguage{Sélectionner la langue} english{English} french{Français} other{{value}}}",
+  "@nFrontProfile": {
+    "description": "Traduction pour l'écran de profil client",
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "nFrontSettings": "{value, select, account{Compte} myEasyriz{Mon Easyriz} myAddresses{Mes adresses} myAddressesSub{Définir l'adresse de livraison} myCart{Mon panier} myCartSub{Gérer les articles dans le panier} myOrders{Mes commandes} myOrdersSub{Suivre vos commandes} goToShop{Aller à ma boutique} signIn{Se connecter} signUp{S'inscrire} logout{Se déconnecter} appVersion{Version de l'app} build{Build} preferences{Préférences} other{{value}}}",
+  "@nFrontSettings": {
+    "description": "Traduction pour l'écran paramètres/compte client",
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "noCurrencyProducts": "Aucun produit disponible en {currency}. Modifiez votre devise dans les paramètres du profil.",
+  "@noCurrencyProducts": {
+    "description": "Message d'état vide affiché quand aucun produit ne correspond à la devise préférée",
+    "placeholders": {
+      "currency": {
+        "type": "String"
+      }
+    }
+  },
+  "noCurrencyProductsIn": "Aucun produit dans {context} en {currency}.",
+  "@noCurrencyProductsIn": {
+    "description": "Message contextuel : aucun produit pour cette catégorie/marque/boutique dans la devise choisie",
+    "placeholders": {
+      "context": {
+        "type": "String"
+      },
+      "currency": {
+        "type": "String"
+      }
+    }
+  },
+  "selectLanguage": "Sélectionner la langue",
+  "@selectLanguage": {
+    "description": "Titre du panneau de sélection de langue"
+  },
+  "language": "Langue",
+  "@language": {
+    "description": "Étiquette pour la ligne de paramètre de langue dans le profil"
+  }
 
 }

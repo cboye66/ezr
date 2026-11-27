@@ -4,6 +4,7 @@ import 'package:easyriz/features/media/models/image_model.dart';
 import 'package:easyriz/features/personalization/models/settings/setting_model.dart';
 import 'package:easyriz/init_dependencies.dart';
 import 'package:easyriz/l10n/app_localizations.dart';
+import 'package:easyriz/utils/constants/currencies.dart';
 import 'package:easyriz/utils/helpers/network_manager.dart';
 import 'package:easyriz/utils/logging/logger.dart';
 import 'package:easyriz/utils/popups/full_screen_loader.dart';
@@ -17,6 +18,7 @@ class SettingsController extends GetxController {
 
   RxBool loading = false.obs;
   Rx<SettingsModel> settings = SettingsModel(userId: '').obs;
+  RxString selectedCurrency = EasyRCurrencies.defaultCurrency.obs;
 
   final formKey = GlobalKey<FormState>();
   final businessNameController = TextEditingController();
@@ -33,9 +35,14 @@ class SettingsController extends GetxController {
     super.onInit();
   }
 
-  Future<SettingsModel> fetchSettingDetails() async {
-    try {
+  void clearSettings() {
+    settings.value = SettingsModel(userId: '');
+    settings.refresh();
+  }
+
+  Future<SettingsModel> fetchSettingDetails() async {    try {
       loading.value = true;
+
       final primeSettings = await settingsRepository.getSettings();
 
       settings.value = primeSettings;
@@ -47,6 +54,7 @@ class SettingsController extends GetxController {
       shippingController.text = primeSettings.shippingCost.toString();
       freeShippingThresholdController.text = primeSettings.freeShippingThreshold == null ? ''
         : primeSettings.freeShippingThreshold.toString();
+      selectedCurrency.value = primeSettings.currency;
 
       loading.value = false;
       return primeSettings;
@@ -99,13 +107,15 @@ class SettingsController extends GetxController {
       settings.value.taxRate = double.tryParse(taxController.text.trim()) ?? 0.0;
       settings.value.shippingCost = double.tryParse(shippingController.text.trim()) ?? 0.0;
       settings.value.freeShippingThreshold = double.tryParse(freeShippingThresholdController.text.trim()) ?? 0.0;
+      settings.value.currency = selectedCurrency.value;
 
       Map<String, dynamic> setting = {
         "businessName": settings.value.businessName,
         "deliveryLocations": settings.value.deliveryLocations,
         "taxRate": settings.value.taxRate,
         "shippingCost": settings.value.shippingCost,
-        "freeShippingThreshold": settings.value.freeShippingThreshold
+        "freeShippingThreshold": settings.value.freeShippingThreshold,
+        "currency": settings.value.currency,
       };
       await settingsRepository.updateSettingSpecificValue(setting);
 

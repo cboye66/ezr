@@ -1,4 +1,5 @@
 import 'package:easyriz/features/shop/controllers/dashboard/dashboard_controller.dart';
+import 'package:easyriz/features/personalization/controllers/settings/setting_controller.dart';
 import 'package:easyriz/features/shop/presentation/screens/dashboard/widgets/dashboard_cards.dart';
 import 'package:easyriz/features/shop/presentation/screens/dashboard/widgets/order_status.dart';
 import 'package:easyriz/features/shop/presentation/screens/dashboard/widgets/recent_orders.dart';
@@ -36,13 +37,13 @@ class DashboardMobileScreen extends StatelessWidget {
                     EasyRCard(
                       title: AppLocalizations.of(context)!
                           .nDashboard('salesTotal'),
-                      subTitle: 'FCFA 0.00',
+                      subTitle: '${SettingsController.instance.settings.value.currency} 0.00',
                     ),
                     const SizedBox(height: EasyRSizes.spaceBtwItems),
                     EasyRCard(
                       title: AppLocalizations.of(context)!
                           .nDashboard('averageSales'),
-                      subTitle: 'FCFA 0.00',
+                      subTitle: '${SettingsController.instance.settings.value.currency} 0.00',
                     ),
                     const SizedBox(height: EasyRSizes.spaceBtwItems),
                     EasyRCard(                      
@@ -75,14 +76,14 @@ class DashboardMobileScreen extends StatelessWidget {
                   EasyRCard(
                     title:
                         AppLocalizations.of(context)!.nDashboard('salesTotal'),
-                    subTitle: 'FCFA ${totalSales.toStringAsFixed(2)}',
+                    subTitle: '${SettingsController.instance.settings.value.currency} ${totalSales.toStringAsFixed(2)}',
                     stats: 12.5,
                   ),
                   const SizedBox(height: EasyRSizes.spaceBtwItems),
                   EasyRCard(  
                     title: AppLocalizations.of(context)!
                         .nDashboard('averageSales'),
-                    subTitle: 'FCFA ${avgSales.toStringAsFixed(2)}',
+                    subTitle: '${SettingsController.instance.settings.value.currency} ${avgSales.toStringAsFixed(2)}',
                     stats: 12.5,
                   ),
                   const SizedBox(height: EasyRSizes.spaceBtwItems),
@@ -147,7 +148,7 @@ class DashboardMobileScreen2 extends StatelessWidget {
                       headingIconBgColor: Colors.blue.withAlpha(10),
                       title: AppLocalizations.of(context)!
                           .nDashboard('salesTotal'),
-                      subTitle: 'FCFA 0.00',
+                      subTitle: '${SettingsController.instance.settings.value.currency} 0.00',
                     ),
                     const SizedBox(height: EasyRSizes.spaceBtwItems),
                     EasyRCard2(
@@ -156,7 +157,7 @@ class DashboardMobileScreen2 extends StatelessWidget {
                       headingIconBgColor: Colors.green.withAlpha(10), 
                       title: AppLocalizations.of(context)!
                           .nDashboard('averageSales'),
-                      subTitle: 'FCFA 0.00',
+                      subTitle: '${SettingsController.instance.settings.value.currency} 0.00',
                     ),
                     const SizedBox(height: EasyRSizes.spaceBtwItems),
                     EasyRCard2(
@@ -198,7 +199,7 @@ class DashboardMobileScreen2 extends StatelessWidget {
                     headingIconBgColor: Colors.blue.withAlpha(10),
                     title:
                         AppLocalizations.of(context)!.nDashboard('salesTotal'),
-                    subTitle: 'FCFA ${totalSales.toStringAsFixed(2)}',
+                    subTitle: '${SettingsController.instance.settings.value.currency} ${totalSales.toStringAsFixed(2)}',
                     stats: 12.5,
                   ),
                   const SizedBox(height: EasyRSizes.spaceBtwItems),
@@ -208,7 +209,7 @@ class DashboardMobileScreen2 extends StatelessWidget {
                     headingIconBgColor: Colors.green.withAlpha(10),   
                     title: AppLocalizations.of(context)!
                         .nDashboard('averageSales'),
-                    subTitle: 'FCFA ${avgSales.toStringAsFixed(2)}',
+                    subTitle: '${SettingsController.instance.settings.value.currency} ${avgSales.toStringAsFixed(2)}',
                     stats: 12.5,
                   ),
                   const SizedBox(height: EasyRSizes.spaceBtwItems),

@@ -1,11 +1,14 @@
 // ignore_for_file: public_member_api_docs, sort_constructors_first
+import 'package:easyriz/utils/constants/currencies.dart';
+
 class ProfilesModel {
   final String? id;
   final String userId;
   String? username;
   String? profileImage;
   String? statusMessage;
-
+  String preferredCurrency;
+  String preferredLanguage;
 
   ProfilesModel({
     this.id,
@@ -13,14 +16,18 @@ class ProfilesModel {
     this.username,
     this.profileImage,
     this.statusMessage,
+    this.preferredCurrency = EasyRCurrencies.defaultCurrency,
+    this.preferredLanguage = 'en',
   });
 
   Map<String, dynamic> toMap(){
     return {
       'userId': userId,
-      'username': username, 
+      'username': username,
       'profileImage': profileImage,
-      'statusMessage': statusMessage
+      'statusMessage': statusMessage,
+      'preferredCurrency': preferredCurrency,
+      'preferredLanguage': preferredLanguage,
     };
   }
 
@@ -28,9 +35,11 @@ class ProfilesModel {
     return {
       'id': id ?? '',
       'userId': userId,
-      'username': username, 
+      'username': username,
       'profileImage': profileImage,
-      'statusMessage': statusMessage
+      'statusMessage': statusMessage,
+      'preferredCurrency': preferredCurrency,
+      'preferredLanguage': preferredLanguage,
     };
   }
 
@@ -40,8 +49,10 @@ class ProfilesModel {
       userId: data['userId'],
       username: data['username'],
       profileImage: data['profileImage'],
-      statusMessage: data['statusMessage']
-    );    
+      statusMessage: data['statusMessage'],
+      preferredCurrency: data['preferredCurrency'] ?? EasyRCurrencies.defaultCurrency,
+      preferredLanguage: data['preferredLanguage'] ?? 'en',
+    );
   }
 
 }

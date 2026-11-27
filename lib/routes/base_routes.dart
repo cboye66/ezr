@@ -48,6 +48,8 @@ class BaseRoutes {
   static const customers = '/customers';
   static const customerDetails = '/customer-details';
 
+  static const reviews = '/reviews';
+
   static const settings = '/settings';
   static const profile = '/profile';
 

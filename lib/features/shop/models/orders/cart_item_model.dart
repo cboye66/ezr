@@ -1,3 +1,5 @@
+import 'package:easyriz/utils/constants/currencies.dart';
+
 class CartItemModel {
   final String productId;
   final String title;
@@ -8,17 +10,19 @@ class CartItemModel {
   String? brandName;
   String? businessName;
   final Map<String, String>? selectedVariation;
+  String currency;
 
   CartItemModel({
-    required this.productId, 
-    required this.title, 
-    required this.quantity, 
-    this.price = 0.0, 
-    this.image, 
+    required this.productId,
+    required this.title,
+    required this.quantity,
+    this.price = 0.0,
+    this.image,
     this.selectedVariation,
     this.brandName,
     this.businessName,
     this.variationId = '',
+    this.currency = EasyRCurrencies.defaultCurrency,
   });
 
   String get totalAmount => (price * quantity).toStringAsFixed(0);
@@ -36,6 +40,7 @@ class CartItemModel {
       'brandName': brandName,
       'businessName': businessName,
       'selectedVariation': selectedVariation,
+      'currency': currency,
     };
   }
 
@@ -50,6 +55,7 @@ class CartItemModel {
       selectedVariation: data['selectedVariation'] != null ? Map<String, String>.from(data['selectedVariation']) : null,
       brandName: data['brandName'],
       businessName: data['businessName'],
+      currency: data['currency'] ?? EasyRCurrencies.defaultCurrency,
     );
   }
 }
