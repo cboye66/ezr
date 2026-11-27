@@ -48,6 +48,7 @@ class EasyRShopCard extends StatelessWidget {
                 
                 Expanded(
                   child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
                     children: [
                       EasyRShopTitleWithVerifiedIcon(title: shop.businessName, shopTextSize: TextSizes.medium),
                       // Text(

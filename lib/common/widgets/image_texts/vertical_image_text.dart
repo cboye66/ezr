@@ -24,6 +24,7 @@ class EasyRVerticalImageText extends StatelessWidget {
       child: Padding(
         padding: const EdgeInsets.only(right: EasyRSizes.spaceBtwItems / 2),
         child: Column(
+          crossAxisAlignment: CrossAxisAlignment.center,
           children: [
             EasyRCircularImage(
               image: image,
@@ -49,7 +50,7 @@ class EasyRVerticalImageText extends StatelessWidget {
             //     ),
             //   ),
             // ),
-            const SizedBox(height: EasyRSizes.spaceBtwItems / 2,),
+            const SizedBox(height: EasyRSizes.spaceBtwItems / 4,),
             SizedBox(
               width: 70, 
               child: Text(
@@ -59,6 +60,7 @@ class EasyRVerticalImageText extends StatelessWidget {
                 overflow: TextOverflow.ellipsis,
               ),
             ),
+            
             
           ],
         ),

@@ -29,12 +29,15 @@ class EasyRProductAttributes extends StatelessWidget {
               backgroundColor: dark ? EasyRColors.darkerGrey : EasyRColors.grey,
               child: Column(
                 children: [
-                  /// Title, Price and Stock Status
-                  Row(
-                    children: [
                       EasyRSectionHeading(
                           title: AppLocalizations.of(context)!
                               .nFrontshop('variations')),
+                  /// Title, Price and Stock Status
+                  Row(
+                    children: [
+                      // EasyRSectionHeading(
+                      //     title: AppLocalizations.of(context)!
+                      //         .nFrontshop('variations')),
                       const SizedBox(width: EasyRSizes.spaceBtwItems),
                       Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
@@ -64,7 +67,7 @@ class EasyRProductAttributes extends StatelessWidget {
 
                               /// Sale Price
                               EasyRProductPriceText(
-                                  price: controller.getVariationPrice()),
+                                  price: controller.getVariationPrice(), isLarge: true,),
                             ],
                           ),
 

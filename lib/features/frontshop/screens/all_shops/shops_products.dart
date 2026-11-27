@@ -24,6 +24,14 @@ class ShopsProducts extends StatelessWidget {
             children: [
               EasyRShopCard(showBorder: true, shop: shop),
               const SizedBox(height: EasyRSizes.spaceBtwSections),
+              SizedBox(
+                width: double.infinity,
+                child: Text(
+                  'Products',
+                  style: Theme.of(context).textTheme.headlineSmall,
+                  textAlign: TextAlign.start,
+                ),
+              ),
               FutureBuilder(
                 future: controller.getShopProducts(shopOwner: shop.userId),
                 builder: (context, snapshot) {

@@ -28,6 +28,9 @@ https://docs.flutter.dev/deployment/android
 
 https://www.youtube.com/watch?v=itY1VXp9pkc 
 
+Deep Links
+https://medium.com/@muhammad.fathy/deep-linking-in-flutter-a-comprehensive-guide-android-315360905a80 
+
 # Rootkeys
 /Users/I505797/easyriz-keystore.jks
 

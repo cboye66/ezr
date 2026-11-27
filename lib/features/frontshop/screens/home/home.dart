@@ -34,7 +34,7 @@ class HomeScreen extends StatelessWidget {
                 const EasyRHomeAppBar(),
                 const SizedBox(height: EasyRSizes.spaceBtwSections / 2),
                 EasyRSearchContainer(
-                  text: 'Search shops ...',
+                  text: 'Search products ...',
                   useFormField: true,
                   showBackground: true,
                   showBorder: false,
