@@ -5,8 +5,14 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [2.0.0+8] - 2026-11-28
+
 ### Added
 
+- **Push notifications via Firebase Cloud Messaging** — shoppers receive push notifications for order updates; bell icon with unread badge on home appbar; in-app notifications screen with mark-all-read; FCM token saved on sign-in and removed on sign-out
+- `NotificationModel`, `NotificationRepository`, `NotificationController` — full notification lifecycle management
+- `/notifications` route (authenticated)
+- `device_tokens` and `notifications` Supabase tables with RLS policies; Edge Function `send-push-notification` sends FCM and persists to `notifications`
 - **Multi-currency support** — products now carry a `currency` field; shoppers pick a preferred currency in their profile and all product lists filter accordingly
 - **Per-shop order status** — orders with items from multiple shops now track a `shopStatuses` map; each retailer can update only their own shop's status; shopper order detail groups items by shop and shows the per-shop status
 - **Verified-purchase product reviews** — shoppers can review products they have actually bought; entry point from order detail screen; average rating and breakdown shown on product review screen
@@ -22,6 +28,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Currency dropdown on product create / edit forms (admin)
 - Currency picker in shopper profile screen
 - `/reviews` route and sidebar entry for the admin panel
+- 153 unit tests across models and utils (validators, formatters, pricing, enums, all major models)
 
 ### Changed
 
@@ -34,6 +41,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Admin / retailer order status update: admins update the global `status`; retailers update `shopStatuses[businessName]` with lazy seeding for pre-existing orders
 - Media uploader gallery picker now selects multiple images on mobile (was single-image only); camera picker remains single
 - Media uploader folder-selector row no longer overflows on narrow screens
+- iOS minimum deployment target set to 15.0 in Podfile (required by Firebase SDK)
 
 ### Fixed
 
