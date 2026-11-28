@@ -1,7 +1,7 @@
 name: easyriz
 description: "An E-commerce platform focused on providing a seamless shopping experience."
 publish_to: 'none'
-version: 2.0.0+8
+version: 2.0.1+9
 
 environment:
   sdk: '>=3.3.0 <4.0.0'
