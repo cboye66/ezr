@@ -21,6 +21,8 @@ class CreateBannerController extends GetxController {
   final loading = false.obs;
   final isActive = false.obs;
   final RxString targetScreen = AppScreens.allAppScreensItems[0].obs;
+  final RxString targetType = 'route'.obs;
+  final targetIdController = TextEditingController();
   final formKey = GlobalKey<FormState>();
   final SupabaseClient supabaseClient = sl();
 
@@ -53,7 +55,9 @@ class CreateBannerController extends GetxController {
         userId: supabaseClient.auth.currentUser!.id,
         active: isActive.value,
         imageUrl: imageURL.value,
-        targetScreen: targetScreen.value,
+        targetScreen: targetType.value == 'route' ? targetScreen.value : '',
+        targetType: targetType.value,
+        targetId: targetType.value != 'route' ? targetIdController.text.trim() : null,
         createdAt: DateTime.now()
       );
 

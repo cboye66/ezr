@@ -9,6 +9,10 @@ class BannerModel {
   String userId;
   String imageUrl;
   String targetScreen;
+  // 'route' | 'shop' | 'product' — drives tap navigation
+  String targetType;
+  // shopUserId or productId when targetType is 'shop'/'product'
+  String? targetId;
   bool active;
   DateTime? createdAt;
   DateTime? updatedAt;
@@ -18,6 +22,8 @@ class BannerModel {
     required this.userId,
     required this.imageUrl,
     required this.targetScreen,
+    this.targetType = 'route',
+    this.targetId,
     this.active = false,
     this.createdAt,
     this.updatedAt,
@@ -31,6 +37,8 @@ class BannerModel {
       'imageUrl': imageUrl,
       'userId': userId,
       'targetScreen': targetScreen,
+      'targetType': targetType,
+      'targetId': targetId,
       'active': active,
       'createdAt': createdAt?.toIso8601String(),
       'updatedAt': updatedAt?.toIso8601String(),
@@ -42,6 +50,8 @@ class BannerModel {
       'imageUrl': imageUrl,
       'userId': userId,
       'targetScreen': targetScreen,
+      'targetType': targetType,
+      'targetId': targetId,
       'active': active,
     };
   }
@@ -52,6 +62,8 @@ class BannerModel {
       'imageUrl': imageUrl,
       'userId': userId,
       'targetScreen': targetScreen,
+      'targetType': targetType,
+      'targetId': targetId,
       'active': active,
       'createdAt': createdAt?.toIso8601String(),
       'updatedAt': updatedAt?.toIso8601String(),
@@ -64,6 +76,8 @@ class BannerModel {
       imageUrl: map['imageUrl'],
       userId: map['userId'],
       targetScreen: map['targetScreen'],
+      targetType: map['targetType'] ?? 'route',
+      targetId: map['targetId'],
       active: map['active'],
       createdAt:
           map['createdAt'] != null ? DateTime.parse(map['createdAt']) : null,

@@ -45,6 +45,9 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
             final n = items[index];
             return ListTile(
               contentPadding: EdgeInsets.zero,
+              onTap: n.orderId != null
+                  ? () => NotificationController.instance.navigateToOrder(n.orderId!, type: n.type)
+                  : null,
               leading: Icon(
                 Icons.notifications_outlined,
                 color: n.isRead

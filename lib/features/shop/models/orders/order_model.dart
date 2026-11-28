@@ -23,6 +23,8 @@ class OrderModel {
   final bool billingAddressSameAsShipping;
   final String currency;
   Map<String, OrderStatus> shopStatuses;
+  // key = businessName, value = shopUserId — used to route FCM notifications to retailers
+  Map<String, String> shopUserIds;
 
   OrderModel({
     this.id = '',
@@ -41,7 +43,9 @@ class OrderModel {
     this.billingAddressSameAsShipping = true,
     this.currency = EasyRCurrencies.defaultCurrency,
     Map<String, OrderStatus>? shopStatuses,
-  }) : shopStatuses = shopStatuses ?? {};
+    Map<String, String>? shopUserIds,
+  }) : shopStatuses = shopStatuses ?? {},
+       shopUserIds = shopUserIds ?? {};
 
   Map<String, dynamic> toMap() {
     return {
@@ -60,6 +64,7 @@ class OrderModel {
       'billingAddressSameAsShipping': billingAddressSameAsShipping,
       'currency': currency,
       'shopStatuses': shopStatuses.map((k, v) => MapEntry(k, v.toString())),
+      'shopUserIds': shopUserIds,
     };
   }
 
@@ -87,6 +92,12 @@ class OrderModel {
       );
     }
 
+    final rawShopUserIds = data['shopUserIds'];
+    Map<String, String> shopUserIds = {};
+    if (rawShopUserIds is Map) {
+      shopUserIds = rawShopUserIds.map((k, v) => MapEntry(k as String, v as String));
+    }
+
     return OrderModel(
       id: data['id'].toString(),
       userId: data['userId'],
@@ -104,6 +115,7 @@ class OrderModel {
       items: orderItems,
       currency: data['currency'] ?? EasyRCurrencies.defaultCurrency,
       shopStatuses: shopStatuses,
+      shopUserIds: shopUserIds,
     );
   }
 

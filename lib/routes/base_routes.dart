@@ -20,6 +20,11 @@ class BaseRoutes {
   static const cartItem = '/cart-items';
   static const cartItems = '/cart-items';
   static const userOrders = '/user-orders';
+  static const userOrderDetails = '/user-order-details';
+
+  // Deep link entry points
+  static const shopById = '/shop-by-id';
+  static const productById = '/product-by-id';
 
   // Internal pages
   static const dashboard = '/dashboard';
@@ -29,6 +34,7 @@ class BaseRoutes {
   static const createProduct = '/create-product';
   static const orders = '/orders';
   static const orderDetails = '/order-details';
+  static const adminOrderDetailsById = '/admin-order-details-by-id';
   static const tenants = '/tenants';
   static const payments = '/payments';
   static const maintenance = '/maintenance';

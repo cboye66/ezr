@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>EasyRiz — Opening in app…</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    body { font-family: sans-serif; text-align: center; padding: 60px 20px; background: #f9f9f9; }
+    h1 { color: #333; }
+    p { color: #666; }
+    .stores { margin-top: 32px; display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+    .stores a { display: inline-block; padding: 12px 24px; border-radius: 8px; background: #000; color: #fff; text-decoration: none; font-weight: 600; }
+    .stores a.android { background: #3ddc84; color: #000; }
+  </style>
+  <script>
+    // Try to open the app via the universal/app link.
+    // The browser will fall through to this page if the app is not installed.
+    (function() {
+      var path = window.location.pathname; // e.g. /shop/abc123
+      var deepLink = 'https://easyriz.com' + path;
+      // iOS / Android will intercept the navigation and open the app.
+      // If not installed the page just loads normally.
+      window.location.replace(deepLink);
+    })();
+  </script>
+</head>
+<body>
+  <h1>Opening EasyRiz…</h1>
+  <p>If the app didn't open automatically, download it below.</p>
+  <div class="stores">
+    <a class="android" href="https://play.google.com/store/apps/details?id=com.boyebuilds.easyriz" target="_blank">
+      Get it on Google Play
+    </a>
+    <a href="https://apps.apple.com/app/easyriz/REPLACE_WITH_APP_STORE_ID" target="_blank">
+      Download on the App Store
+    </a>
+  </div>
+</body>
+</html>

@@ -192,7 +192,10 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
     
       await supabaseClient.auth.resetPasswordForEmail(
         email,
-        redirectTo: 'https://cboye66.github.io/ezr/update-password'
+        redirectTo: const String.fromEnvironment(
+          'PASSWORD_RESET_URL',
+          defaultValue: 'https://cboye66.github.io/ezr/update-password',
+        ),
       );
 
     } on AuthException catch (e) {

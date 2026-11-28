@@ -120,7 +120,6 @@ class _OrderStatusPieChartState2 extends State<OrderStatusPieChart> {
   @override
   Widget build(BuildContext context) {
     final controller = DashboardController.instance;
-    print('order status ${controller.orderStatusData.isEmpty.toString()} ${controller.orderStatusData.length}');
     return EasyRoundedContainer(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,

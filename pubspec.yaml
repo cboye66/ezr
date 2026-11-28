@@ -1,7 +1,7 @@
 name: easyriz
 description: "An E-commerce platform focused on providing a seamless shopping experience."
 publish_to: 'none'
-version: 2.0.1+9
+version: 2.0.2+11
 
 environment:
   sdk: '>=3.3.0 <4.0.0'
@@ -33,6 +33,10 @@ dependencies:
   firebase_core: ^5.2.0
   firebase_messaging: ^17.1.0
   flutter_local_notifications: ^18.0.1
+
+  # Deep links + sharing
+  app_links: ^6.4.0
+  share_plus: ^13.3.1
 
   # Web Specific
   web: ^1.1.1

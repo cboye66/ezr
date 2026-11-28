@@ -9,6 +9,7 @@ class CartItemModel {
   final String variationId;
   String? brandName;
   String? businessName;
+  String? shopUserId;
   final Map<String, String>? selectedVariation;
   String currency;
 
@@ -21,6 +22,7 @@ class CartItemModel {
     this.selectedVariation,
     this.brandName,
     this.businessName,
+    this.shopUserId,
     this.variationId = '',
     this.currency = EasyRCurrencies.defaultCurrency,
   });
@@ -39,6 +41,7 @@ class CartItemModel {
       'variationId': variationId,
       'brandName': brandName,
       'businessName': businessName,
+      'shopUserId': shopUserId,
       'selectedVariation': selectedVariation,
       'currency': currency,
     };
@@ -55,6 +58,7 @@ class CartItemModel {
       selectedVariation: data['selectedVariation'] != null ? Map<String, String>.from(data['selectedVariation']) : null,
       brandName: data['brandName'],
       businessName: data['businessName'],
+      shopUserId: data['shopUserId'],
       currency: data['currency'] ?? EasyRCurrencies.defaultCurrency,
     );
   }

@@ -5,6 +5,7 @@ import 'package:easyriz/features/auth/presentation/pages/login/login.dart';
 import 'package:easyriz/common/widgets/layouts/botton_navigation_menu.dart';
 import 'package:easyriz/features/authentication/screens/onboarding/onboarding.dart';
 import 'package:easyriz/features/frontpersonalization/controllers/notification_controller.dart';
+import 'package:easyriz/features/frontshop/controllers/deep_link_controller.dart';
 import 'package:easyriz/init_dependencies.dart';
 import 'package:easyriz/routes/base_routes.dart';
 import 'package:flutter/material.dart';
@@ -21,6 +22,7 @@ class _AppBinding extends Bindings {
   void dependencies() {
     Get.put(NotificationRepository(), permanent: true);
     Get.put(NotificationController(), permanent: true);
+    Get.put(DeepLinkController(), permanent: true);
   }
 }
 

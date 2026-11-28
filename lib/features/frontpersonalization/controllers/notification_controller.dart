@@ -2,6 +2,7 @@ import 'dart:io' show Platform;
 
 import 'package:easyriz/data/repositories/notification/notification_repository.dart';
 import 'package:easyriz/features/shop/models/notifications/notification_model.dart';
+import 'package:easyriz/routes/base_routes.dart';
 import 'package:easyriz/utils/logging/logger.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/foundation.dart' show kIsWeb;
@@ -28,6 +29,15 @@ class NotificationController extends GetxController {
     _initLocalNotifications();
     FirebaseMessaging.onBackgroundMessage(_firebaseMessagingBackgroundHandler);
     FirebaseMessaging.onMessage.listen(_handleForegroundMessage);
+
+    // Tap while app is in background (not killed)
+    FirebaseMessaging.onMessageOpenedApp.listen(_handleNotificationTap);
+
+    // Tap from killed state (cold start)
+    _messaging.getInitialMessage().then((message) {
+      if (message != null) _handleNotificationTap(message);
+    });
+
     super.onInit();
   }
 
@@ -46,10 +56,9 @@ class NotificationController extends GetxController {
       if (settings.authorizationStatus == AuthorizationStatus.authorized ||
           settings.authorizationStatus == AuthorizationStatus.provisional) {
         final token = await _messaging.getToken();
-        EasyRLoggerHelper.info('FCM token: $token');
         if (token != null) {
           final userId = Supabase.instance.client.auth.currentUser?.id;
-          EasyRLoggerHelper.info('FCM userId: $userId');
+          EasyRLoggerHelper.info('FCM token registered for userId=$userId');
           if (userId != null) {
             final platform = Platform.isIOS ? 'ios' : 'android';
             await NotificationRepository.instance.saveDeviceToken(userId, token, platform);
@@ -98,28 +107,25 @@ class NotificationController extends GetxController {
     unreadCount.value = 0;
   }
 
-  void _initLocalNotifications() {
-    if (kIsWeb) return;
-    const androidSettings = AndroidInitializationSettings('@mipmap/ic_launcher');
-    const iosSettings = DarwinInitializationSettings();
-    const initSettings = InitializationSettings(android: androidSettings, iOS: iosSettings);
-    _localNotifications.initialize(initSettings);
-
-    // Android 8+ notification channel
-    const channel = AndroidNotificationChannel(
-      'easyriz_default',
-      'EasyRiz Notifications',
-      description: 'Order and shop notifications',
-      importance: Importance.high,
-    );
-    _localNotifications
-        .resolvePlatformSpecificImplementation<AndroidFlutterLocalNotificationsPlugin>()
-        ?.createNotificationChannel(channel);
+  /// Navigate to the right order screen based on notification type.
+  /// 'new_order' → admin order details (retailer)
+  /// 'order_status_update' or any other → shopper order details
+  void navigateToOrder(String orderId, {String? type}) {
+    if (type == 'new_order') {
+      Get.toNamed(BaseRoutes.adminOrderDetailsById, arguments: orderId);
+    } else {
+      Get.toNamed(BaseRoutes.userOrderDetails, arguments: orderId);
+    }
   }
 
   void _handleForegroundMessage(RemoteMessage message) {
     final notification = message.notification;
     if (notification == null) return;
+
+    final orderId = message.data['orderId'] as String?;
+    final type = message.data['type'] as String?;
+    // payload encodes navigation target so local-notification tap can route correctly
+    final payload = (type != null && orderId != null) ? '$type:$orderId' : null;
 
     _localNotifications.show(
       notification.hashCode,
@@ -135,8 +141,47 @@ class NotificationController extends GetxController {
         ),
         iOS: DarwinNotificationDetails(),
       ),
+      payload: payload,
     );
 
     unreadCount.value = unreadCount.value + 1;
+  }
+
+  void _handleNotificationTap(RemoteMessage message) {
+    final orderId = message.data['orderId'] as String?;
+    final type = message.data['type'] as String?;
+    if (orderId != null && orderId.isNotEmpty) {
+      navigateToOrder(orderId, type: type);
+    }
+  }
+
+  void _initLocalNotifications() {
+    if (kIsWeb) return;
+    const androidSettings = AndroidInitializationSettings('@mipmap/ic_launcher');
+    const iosSettings = DarwinInitializationSettings();
+    const initSettings = InitializationSettings(android: androidSettings, iOS: iosSettings);
+    _localNotifications.initialize(
+      initSettings,
+      onDidReceiveNotificationResponse: (details) {
+        final payload = details.payload;
+        if (payload != null && payload.isNotEmpty) {
+          final sep = payload.indexOf(':');
+          if (sep > 0 && sep < payload.length - 1) {
+            navigateToOrder(payload.substring(sep + 1), type: payload.substring(0, sep));
+          }
+        }
+      },
+    );
+
+    // Android 8+ notification channel
+    const channel = AndroidNotificationChannel(
+      'easyriz_default',
+      'EasyRiz Notifications',
+      description: 'Order and shop notifications',
+      importance: Importance.high,
+    );
+    _localNotifications
+        .resolvePlatformSpecificImplementation<AndroidFlutterLocalNotificationsPlugin>()
+        ?.createNotificationChannel(channel);
   }
 }

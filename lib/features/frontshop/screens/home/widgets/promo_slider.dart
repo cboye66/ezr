@@ -1,6 +1,7 @@
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:easyriz/common/widgets/shimmers/shimmer.dart';
 import 'package:easyriz/features/frontshop/controllers/banner_controller.dart';
+import 'package:easyriz/routes/base_routes.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -14,6 +15,25 @@ class EasyRPromoSlider extends StatelessWidget {
   const EasyRPromoSlider({
     super.key
   });
+
+  void _onBannerTap(banner) {
+    switch (banner.targetType) {
+      case 'shop':
+        if (banner.targetId != null && banner.targetId!.isNotEmpty) {
+          Get.toNamed(BaseRoutes.shopById, arguments: banner.targetId);
+        }
+        break;
+      case 'product':
+        if (banner.targetId != null && banner.targetId!.isNotEmpty) {
+          Get.toNamed(BaseRoutes.productById, arguments: banner.targetId);
+        }
+        break;
+      default:
+        if (banner.targetScreen.isNotEmpty) {
+          Get.toNamed(banner.targetScreen);
+        }
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -32,10 +52,10 @@ class EasyRPromoSlider extends StatelessWidget {
               ),
               items: controller.activeBanners.map(
                 (banner) => EasyRoundedImage(
-                  image: banner.imageUrl, 
-                  imageType: ImageType.network, 
+                  image: banner.imageUrl,
+                  imageType: ImageType.network,
                   width: double.infinity,
-                  onTap: () => Get.toNamed(banner.targetScreen),
+                  onTap: () => _onBannerTap(banner),
                 )
               ).toList(),
             ),

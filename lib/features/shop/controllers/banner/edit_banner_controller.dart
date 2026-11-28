@@ -20,6 +20,8 @@ class EditBannerController extends GetxController {
   final loading = false.obs;
   final isActive = false.obs;
   final targetScreen = ''.obs;
+  final targetType = 'route'.obs;
+  final targetIdController = TextEditingController();
   final formKey = GlobalKey<FormState>();
   final repository = Get.put(BannerRepository());
 
@@ -27,6 +29,8 @@ class EditBannerController extends GetxController {
     imageURL.value = banner.imageUrl;
     isActive.value = banner.active;
     targetScreen.value = banner.targetScreen;
+    targetType.value = banner.targetType;
+    targetIdController.text = banner.targetId ?? '';
   }
 
   void pickImage() async {
@@ -52,10 +56,14 @@ class EditBannerController extends GetxController {
 
       if (banner.imageUrl != imageURL.value ||
           banner.targetScreen != targetScreen.value ||
+          banner.targetType != targetType.value ||
+          banner.targetId != targetIdController.text.trim() ||
           banner.active != isActive.value) {
 
         banner.imageUrl = imageURL.value;
-        banner.targetScreen = targetScreen.value;
+        banner.targetScreen = targetType.value == 'route' ? targetScreen.value : '';
+        banner.targetType = targetType.value;
+        banner.targetId = targetType.value != 'route' ? targetIdController.text.trim() : null;
         banner.active = isActive.value;
         banner.updatedAt = DateTime.now();
 

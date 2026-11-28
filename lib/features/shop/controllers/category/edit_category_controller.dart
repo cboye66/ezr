@@ -59,7 +59,6 @@ class EditCategoryController extends GetxController {
         return;
       }
 
-      print('Make ${selectedParent.value.id}');
       category = CategoryModel(
         id: category.id,
         userId: supabaseClient.auth.currentUser!.id, 

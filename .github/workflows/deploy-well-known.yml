@@ -1,0 +1,28 @@
+name: Deploy deep link verification files to easyriz.com
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.well-known/**'
+      - 'docs/**'
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Copy .well-known into docs/
+        run: |
+          mkdir -p docs/.well-known
+          cp .well-known/assetlinks.json docs/.well-known/assetlinks.json
+          cp .well-known/apple-app-site-association docs/.well-known/apple-app-site-association
+
+      - name: Deploy to GitHub Pages
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./docs
+          # Keeps any existing content on the gh-pages branch (the Flutter web build)
+          keep_files: true

@@ -7,6 +7,9 @@ class NotificationModel {
   final String body;
   final bool isRead;
   final DateTime? createdAt;
+  // 'order_status_update' | 'new_order' | null for generic notifications
+  final String? type;
+  final String? orderId;
 
   const NotificationModel({
     this.id,
@@ -15,6 +18,8 @@ class NotificationModel {
     required this.body,
     this.isRead = false,
     this.createdAt,
+    this.type,
+    this.orderId,
   });
 
   static NotificationModel empty() => const NotificationModel(userId: '', title: '', body: '');
@@ -28,6 +33,8 @@ class NotificationModel {
         body: body,
         isRead: isRead ?? this.isRead,
         createdAt: createdAt,
+        type: type,
+        orderId: orderId,
       );
 
   Map<String, dynamic> toMap() => {
@@ -36,6 +43,8 @@ class NotificationModel {
         'body': body,
         'isRead': isRead,
         'createdAt': createdAt?.toIso8601String(),
+        'type': type,
+        'orderId': orderId,
       };
 
   factory NotificationModel.fromSnapshot(Map<String, dynamic> data) => NotificationModel(
@@ -45,5 +54,7 @@ class NotificationModel {
         body: data['body'] ?? '',
         isRead: data['read'] ?? false,
         createdAt: data['created_at'] != null ? DateTime.parse(data['created_at']) : null,
+        type: data['type'],
+        orderId: data['order_id']?.toString(),
       );
 }

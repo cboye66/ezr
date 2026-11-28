@@ -113,8 +113,23 @@ class ProductRepository extends GetxController{
     }    
   }
 
-  Future<void> deleteProduct(String? productId) async {
+  Future<ProductModel?> fetchProductById(String productId) async {
     try {
+      final rows = await supabaseClient
+          .from('products')
+          .select('*')
+          .eq('id', productId)
+          .eq('userDeleted', false)
+          .limit(1);
+      if (rows.isEmpty) return null;
+      return ProductModel.fromSnapshot(rows.first);
+    } catch (e) {
+      EasyRLoggerHelper.error('fetchProductById: $e');
+      return null;
+    }
+  }
+
+  Future<void> deleteProduct(String? productId) async {    try {
       await deleteProductCategories(productId);
       await supabaseClient.from('products').delete().eq('id', productId ?? '');    
     } catch (e) {

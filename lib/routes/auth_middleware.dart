@@ -52,6 +52,7 @@ class AuthMiddleware extends GetMiddleware {
       // Viewers may access their own shopper routes
       const shopperRoutes = {
         '/addresses', '/cart-items', '/checkout', '/user-orders', '/update-password',
+        '/user-order-details', '/notifications',
       };
       if (shopperRoutes.contains(route)) {
         return null;

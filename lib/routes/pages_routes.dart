@@ -4,7 +4,10 @@ import 'package:easyriz/features/frontpersonalization/screens/addresses/front_ad
 import 'package:easyriz/features/frontpersonalization/screens/notifications/notifications_screen.dart';
 import 'package:easyriz/features/frontshop/screens/cart/cart.dart';
 import 'package:easyriz/features/frontshop/screens/checkout/checkout.dart';
+import 'package:easyriz/features/frontshop/screens/all_shops/shop_by_id_screen.dart';
 import 'package:easyriz/features/frontshop/screens/order/order.dart';
+import 'package:easyriz/features/frontshop/screens/order/order_details_by_id.dart';
+import 'package:easyriz/features/frontshop/screens/product_details/product_by_id_screen.dart';
 import 'package:easyriz/features/media/presentation/screens/media/media.dart';
 import 'package:easyriz/features/personalization/screens/profile/profile.dart';
 import 'package:easyriz/features/personalization/screens/settings/settings.dart';
@@ -20,6 +23,7 @@ import 'package:easyriz/features/shop/presentation/screens/category/edit_categor
 import 'package:easyriz/features/shop/presentation/screens/customer/all_customers/customers.dart';
 import 'package:easyriz/features/shop/presentation/screens/customer/customer_detail/customer_details.dart';
 import 'package:easyriz/features/shop/presentation/screens/dashboard/dashboard.dart';
+import 'package:easyriz/features/shop/presentation/screens/order/admin_order_details_by_id.dart';
 import 'package:easyriz/features/shop/presentation/screens/order/all_orders/orders.dart';
 import 'package:easyriz/features/shop/presentation/screens/order/orders_detail/order_details.dart';
 import 'package:easyriz/features/shop/presentation/screens/product/all_products/products.dart';
@@ -52,6 +56,9 @@ class PagesRoutes {
     GetPage(name: BaseRoutes.checkout, page: () => const CheckoutScreen(), middlewares: [AuthMiddleware()]),
     GetPage(name: BaseRoutes.addresses, page: () => const FrontUserAddressesScreen(), middlewares: [AuthMiddleware()]),
     GetPage(name: BaseRoutes.userOrders, page: () => const OrderScreen(), middlewares: [AuthMiddleware()]),
+    GetPage(name: BaseRoutes.userOrderDetails, page: () => const FrontOrderDetailsByIdScreen(), middlewares: [AuthMiddleware()]),
+    GetPage(name: BaseRoutes.shopById, page: () => const ShopByIdScreen()),
+    GetPage(name: BaseRoutes.productById, page: () => const ProductByIdScreen()),
 
 
     // with middleware
@@ -113,6 +120,10 @@ class PagesRoutes {
     GetPage(
         name: BaseRoutes.orderDetails,
         page: () => const OrderDetailsScreen(),
+        middlewares: [AuthMiddleware()]),
+    GetPage(
+        name: BaseRoutes.adminOrderDetailsById,
+        page: () => const AdminOrderDetailsByIdScreen(),
         middlewares: [AuthMiddleware()]),
 
     // Brands Routes

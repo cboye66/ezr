@@ -87,6 +87,42 @@ class CreateBannerForm extends StatelessWidget {
                   }).toList(),
                 );
               }),
+              const SizedBox(height: EasyRSizes.spaceBtwInputFields),
+
+              // Target type selector
+              Text('Banner target type', style: Theme.of(context).textTheme.bodyMedium),
+              Obx(() => DropdownButton<String>(
+                value: controller.targetType.value,
+                onChanged: (v) => controller.targetType.value = v!,
+                items: const [
+                  DropdownMenuItem(value: 'route', child: Text('App screen')),
+                  DropdownMenuItem(value: 'shop', child: Text('Shop')),
+                  DropdownMenuItem(value: 'product', child: Text('Product')),
+                ],
+              )),
+              Obx(() => controller.targetType.value != 'route'
+                  ? Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        const SizedBox(height: EasyRSizes.spaceBtwItems),
+                        Text(
+                          controller.targetType.value == 'shop'
+                              ? 'Shop owner user ID'
+                              : 'Product ID',
+                          style: Theme.of(context).textTheme.bodyMedium,
+                        ),
+                        const SizedBox(height: EasyRSizes.spaceBtwItems / 2),
+                        TextFormField(
+                          controller: controller.targetIdController,
+                          decoration: InputDecoration(
+                            hintText: controller.targetType.value == 'shop'
+                                ? 'e.g. a1b2c3d4-...'
+                                : 'e.g. 42',
+                          ),
+                        ),
+                      ],
+                    )
+                  : const SizedBox.shrink()),
               const SizedBox(height: EasyRSizes.spaceBtwInputFields * 2),
               SizedBox(
                 width: double.infinity,

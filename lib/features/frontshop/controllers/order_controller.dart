@@ -48,7 +48,19 @@ class FrontOrderController extends GetxController {
       final userId = supabaseClient.auth.currentUser!.id;
 
       if(userId.isEmpty) return;
-      
+
+      // Build per-shop maps from cart items for retailer notifications.
+      final Map<String, OrderStatus> shopStatuses = {};
+      final Map<String, String> shopUserIds = {};
+      for (final item in cartController.cartItems) {
+        final name = item.businessName ?? '';
+        final uid = item.shopUserId ?? '';
+        if (name.isNotEmpty) {
+          shopStatuses[name] = OrderStatus.pending;
+          if (uid.isNotEmpty) shopUserIds[name] = uid;
+        }
+      }
+
       var rng = Random();
       var oDate = DateTime.now();
       final order = OrderModel(
@@ -64,6 +76,8 @@ class FrontOrderController extends GetxController {
         shippingCost: 0.0,
         taxCost: 0.0,
         currency: cartController.cartItems.isNotEmpty ? cartController.cartItems.first.currency : EasyRCurrencies.defaultCurrency,
+        shopStatuses: shopStatuses,
+        shopUserIds: shopUserIds,
       );
       await orderRepository.createOrder(order);
 

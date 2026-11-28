@@ -1,10 +1,10 @@
+import 'package:flutter/foundation.dart' show kReleaseMode;
 import 'package:logger/logger.dart';
 
 class EasyRLoggerHelper {
   static final Logger _logger = Logger(
     printer: PrettyPrinter(),
-    // Customize the log levels based on your needs
-    level: Level.debug,
+    level: kReleaseMode ? Level.warning : Level.debug,
   );
 
   static void debug(String message) {

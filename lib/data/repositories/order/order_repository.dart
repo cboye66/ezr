@@ -84,6 +84,24 @@ class OrderRepository extends GetxController{
     } catch(error) {
       EasyRLoggerHelper.error(error.toString());
       throw error.toString();
-    }    
+    }
+  }
+
+  Future<OrderModel?> fetchOrderById(String orderId) async {
+    try {
+      final userId = supabaseClient.auth.currentUser?.id;
+      if (userId == null) return null;
+      final rows = await supabaseClient
+          .from('orders')
+          .select('*')
+          .eq('id', orderId)
+          .eq('userId', userId)
+          .limit(1);
+      if (rows.isEmpty) return null;
+      return OrderModel.fromSnapshot(rows.first);
+    } catch (e) {
+      EasyRLoggerHelper.error('fetchOrderById: $e');
+      return null;
+    }
   }
 }

@@ -9,6 +9,7 @@ import 'package:easyriz/l10n/app_localizations.dart';
 import 'package:easyriz/utils/constants/sizes.dart';
 import 'package:easyriz/utils/helpers/cloud_helper_functions.dart';
 import 'package:flutter/material.dart';
+import 'package:share_plus/share_plus.dart';
 
 class ShopsProducts extends StatelessWidget {
   const ShopsProducts({super.key, required this.shop});
@@ -27,7 +28,19 @@ class ShopsProducts extends StatelessWidget {
       ),
     );
     return Scaffold(
-      appBar: EasyRAppBar(title: Text(shop.businessName, style: Theme.of(context).textTheme.headlineMedium,), showBackArrow: true,),
+      appBar: EasyRAppBar(
+        title: Text(shop.businessName, style: Theme.of(context).textTheme.headlineMedium),
+        showBackArrow: true,
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.share_outlined),
+            tooltip: 'Share shop',
+            onPressed: () => Share.share(
+              'Check out ${shop.businessName} on EasyRiz!\nhttps://easyriz.com/shop/${shop.userId}',
+            ),
+          ),
+        ],
+      ),
       body: SingleChildScrollView(
         child: Padding(
           padding: const EdgeInsets.all(EasyRSizes.defaultSpace),
