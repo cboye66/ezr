@@ -21,39 +21,41 @@ class ProductStockAndPricing extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  FractionallySizedBox(
-                    widthFactor: 0.45,
-                    child: Obx(() => DropdownButtonFormField<String>(
-                      value: createController.selectedCurrency.value,
-                      decoration: const InputDecoration(
-                        labelText: 'Currency',
-                        hintText: 'Select currency',
+                  Row(
+                    children: [
+                      Expanded(
+                        child: Obx(() => DropdownButtonFormField<String>(
+                          initialValue: createController.selectedCurrency.value,
+                          decoration: const InputDecoration(
+                            labelText: 'Currency',
+                            hintText: 'Select currency',
+                          ),
+                          items: EasyRCurrencies.supported
+                              .map((c) => DropdownMenuItem(value: c, child: Text(c)))
+                              .toList(),
+                          onChanged: (value) {
+                            if (value != null) createController.selectedCurrency.value = value;
+                          },
+                        )),
                       ),
-                      items: EasyRCurrencies.supported
-                          .map((c) => DropdownMenuItem(value: c, child: Text(c)))
-                          .toList(),
-                      onChanged: (value) {
-                        if (value != null) createController.selectedCurrency.value = value;
-                      },
-                    )),
-                  ),
-                  const SizedBox(height: EasyRSizes.spaceBtwInputFields),
-                  FractionallySizedBox(
-                    widthFactor: 0.45,
-                    child: TextFormField(
-                      controller: createController.stock,
-                      decoration: InputDecoration(
-                          labelText:
+                      const SizedBox(width: EasyRSizes.spaceBtwInputFields),
+                      Expanded(
+                        child: TextFormField(
+                          controller: createController.stock,
+                          decoration: InputDecoration(
+                              labelText:
+                                  AppLocalizations.of(context)!.nProducts('stock'),
+                              hintText: 'Add Stock, only numbers are allowed'),
+                          validator: (value) => EasyRValidator.validateEmptyText(
                               AppLocalizations.of(context)!.nProducts('stock'),
-                          hintText: 'Add Stock, only numbers are allowed'),
-                      validator: (value) => EasyRValidator.validateEmptyText(
-                          AppLocalizations.of(context)!.nProducts('stock'),
-                          value),
-                      keyboardType: TextInputType.number,
-                      inputFormatters: <TextInputFormatter>[
-                        FilteringTextInputFormatter.digitsOnly
-                      ],
-                    ),
+                              value),
+                          keyboardType: TextInputType.number,
+                          inputFormatters: <TextInputFormatter>[
+                            FilteringTextInputFormatter.digitsOnly
+                          ],
+                        ),
+                      ),
+                    ],
                   ),
                   const SizedBox(height: EasyRSizes.spaceBtwInputFields),
                   Row(
@@ -86,7 +88,7 @@ class ProductStockAndPricing extends StatelessWidget {
                                 .nProducts('salePrice'),
                             hintText: 'Price with up to 2 decimals'),
                         validator: (value) => EasyRValidator.validateEmptyText(
-                            AppLocalizations.of(context)!.nProducts('price'),
+                            AppLocalizations.of(context)!.nProducts('salePrice'),
                             value),
                         keyboardType: const TextInputType.numberWithOptions(
                             decimal: true),

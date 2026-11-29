@@ -12,9 +12,7 @@ class ProfileImageAndMeta extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final controller = Get.put(ProfilesController());
-    // final controller = ProfilesController.instance;
-    //final controller = sl<ProfilesController>();
+    final controller = ProfilesController.instance;
     return EasyRoundedContainer(
       padding: const EdgeInsets.symmetric(vertical: EasyRSizes.lg, horizontal: EasyRSizes.md),
       child: Row(

@@ -3,7 +3,6 @@ import 'package:easyriz/data/repositories/user/user_repository.dart';
 import 'package:easyriz/features/shop/models/users/user_model.dart';
 import 'package:easyriz/utils/constants/enums.dart';
 import 'package:easyriz/utils/popups/loaders.dart';
-import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 class CustomerController extends EasyRBaseController<UserModel> {
@@ -51,32 +50,4 @@ class CustomerController extends EasyRBaseController<UserModel> {
     }
   }
 
-  void showRoleEditor(BuildContext context, UserModel user) {
-    final selectedRole = Rx<UserRole>(user.userRole);
-    Get.defaultDialog(
-      title: 'Edit Role — ${user.username}',
-      content: Obx(() => Column(
-        mainAxisSize: MainAxisSize.min,
-        children: UserRole.values.map((role) => RadioListTile<UserRole>(
-          title: Text(role.name),
-          value: role,
-          // ignore: deprecated_member_use
-          groupValue: selectedRole.value,
-          // ignore: deprecated_member_use
-          onChanged: (v) => selectedRole.value = v!,
-        )).toList(),
-      )),
-      confirm: ElevatedButton(
-        onPressed: () {
-          Get.back();
-          updateUserRole(user, selectedRole.value);
-        },
-        child: const Text('Save'),
-      ),
-      cancel: TextButton(
-        onPressed: Get.back,
-        child: const Text('Cancel'),
-      ),
-    );
-  }
 }

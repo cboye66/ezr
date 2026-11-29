@@ -6,6 +6,7 @@ import 'package:easyriz/features/shop/models/brands/brand_model.dart';
 import 'package:easyriz/features/shop/models/products/product_attribute_model.dart';
 import 'package:easyriz/features/shop/models/products/product_variation_model.dart';
 import 'package:easyriz/utils/constants/currencies.dart';
+import 'package:easyriz/utils/constants/enums.dart';
 import 'package:easyriz/utils/formatters/formatter.dart';
 
 class ProductModel {
@@ -27,7 +28,7 @@ class ProductModel {
   String? description;
   List<String>? images;
   int soldQuantity;
- 
+  ProductVisibility visibility;
   List<ProductAttributeModel>? productAttributes;
   List<ProductVariationModel>? productVariations;
   String currency;
@@ -51,6 +52,7 @@ class ProductModel {
     this.description,
     this.images,
     this.soldQuantity = 0,
+    this.visibility = ProductVisibility.published,
     this.productAttributes,
     this.productVariations,
     this.currency = EasyRCurrencies.defaultCurrency,
@@ -73,35 +75,11 @@ class ProductModel {
       'description': description ?? '',
       'images': images ?? [],
       'brand': brand!.toMap(),
-      'shop': shop != null ? shop!.toMap() : null,
+      'shop': shop?.toMap(),
       'soldQuantity': soldQuantity.toString(),
       'createdAt': createdAt?.toIso8601String(),
       'updatedAt': updatedAt?.toIso8601String(),
-      'productAttributes': productAttributes != null ? productAttributes!.map((e) => e.toMap()).toList() : [],
-      'productVariations': productAttributes != null ? productVariations!.map((e) => e.toMap()).toList() : [],
-      'currency': currency,
-    };
-  }
-  Map<String, dynamic> toMapWithId() {
-    return <String, dynamic> {
-      'id': id,
-      'stock': stock.toString(),
-      'sku': sku ?? '',
-      'price': price.toString(),
-      'title': title,
-      'userId': userId,
-      'salePrice': salePrice.toString(),
-      'thumbnail': thumbnail,
-      'isFeatured': isFeatured,
-      'categoryId': (categoryId ?? 0).toString(),
-      'productType': productType,
-      'description': description ?? '',
-      'images': images ?? [],
-      'brand': brand!.toMap(),
-      'shop': shop != null ? shop!.toMap() : null,
-      'soldQuantity': soldQuantity.toString(),
-      'createdAt': createdAt?.toIso8601String(),
-      'updatedAt': updatedAt?.toIso8601String(),
+      'visibility': visibility.name,
       'productAttributes': productAttributes != null ? productAttributes!.map((e) => e.toMap()).toList() : [],
       'productVariations': productAttributes != null ? productVariations!.map((e) => e.toMap()).toList() : [],
       'currency': currency,
@@ -142,6 +120,10 @@ class ProductModel {
         createdAt: data['createdAt'] != null ? DateTime.parse(data['createdAt']) : null,
         updatedAt: data['updatedAt'] != null ? DateTime.parse(data['updatedAt']) : null,
         currency: data['currency'] ?? EasyRCurrencies.defaultCurrency,
+        visibility: ProductVisibility.values.firstWhere(
+          (v) => v.name == (data['visibility'] ?? ''),
+          orElse: () => ProductVisibility.published,
+        ),
       );
 
       return product;

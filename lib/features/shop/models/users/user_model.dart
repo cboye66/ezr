@@ -106,7 +106,12 @@ class UserModel {
     );
   }
   
-  String get fullName => '$firstName $lastName';
+  String get fullName {
+    final first = (firstName ?? '').trim();
+    final last = (lastName ?? '').trim();
+    if (first.isEmpty && last.isEmpty) return username;
+    return '$first $last'.trim();
+  }
 
   String get formattedCreatedAt => EasyRFormatter.formatDate(createdAt);
   String get formattedUpdatedAt => EasyRFormatter.formatDate(updatedAt);

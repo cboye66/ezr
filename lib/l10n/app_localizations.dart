@@ -146,7 +146,7 @@ abstract class AppLocalizations {
   /// A translation for orders
   ///
   /// In en, this message translates to:
-  /// **'{value, select, 0{No orders found.} 1{Order} number{Order Number} create{Create Order} select1{Select order} select2{Select orders} new{New Order} update{Update Order} orderStatus{Order Status} orderDate{Order Date} orderTotal{Order Total} customer{Customer} items{Items} pending{Pending} processing{Processing} shipped{Shipped} delivered{Delivered} cancelled{Cancelled} other{{value}}}'**
+  /// **'{value, select, 0{No orders found.} 1{Order} number{Order Number} create{Create Order} select1{Select order} select2{Select orders} new{New Order} update{Update Order} orderStatus{Order Status} orderDate{Order Date} orderTotal{Order Total} customer{Customer} items{Items} pending{Pending} processing{Processing} shipped{Shipped} delivered{Delivered} cancelled{Cancelled} statusColumn{Status} ordersColumn{Orders} totalsColumn{Total} other{{value}}}'**
   String nOrders(String value);
 
   /// A translation for customers
@@ -158,19 +158,19 @@ abstract class AppLocalizations {
   /// A translation for products
   ///
   /// In en, this message translates to:
-  /// **'{value, select, 0{No products found.} 1{Product} name{Product Name} title{Product Title} description{Description} price{Price} salePrice{Sale Price} stock{Stock} sku{SKU} create{Create Product} select1{Select product} select2{Select products} new{New Product} update{Update Product} edit{Edit Product} image{Product Image} images{Product Images} thumbnail{Thumbnail} brand{Brand} category{Category} categories{Categories} variations{Variations} attributes{Attributes} creating{Creating Product} congratulations{Congratulations} goToProducts{Go to Products} removeVariations{Remove Variations} generateVariations{Generate Variations} generateVariationsMessage{Once the variations are created, you cannot add more attributes. In order to add more attributes, you have to delete any of the attributes.} generate{Generate} thumbnailImage{Thumbnail Image} additionalImages{Additional Images} sold{Sold} productDate{Date} actions{Actions} stockPricing{Stock & Pricing} allImages{All Product Images} basicInformation{Basic Information} productTitle{Product Title} productDescription{Product Description} addProductDescription{Add your Product Description here...} productThumbnail{Product Thumbnail} addThumbnail{Add Thumbnail} updateThumbnail{Update Thumbnail} productType{Product Type} single{Single} variable{Variable} selectCategories{Select Categories} productVariations{Product Variations} noVariations{There are no variations added for this product} visibility{Visibility} discard{Discard} saveChanges{Save Changes} other{{value}}}'**
+  /// **'{value, select, 0{No products found.} 1{Product} name{Product Name} title{Product Title} description{Description} price{Price} salePrice{Sale Price} stock{Stock} sku{SKU} create{Create Product} select1{Select product} select2{Select products} new{New Product} update{Update Product} edit{Edit Product} image{Product Image} images{Product Images} thumbnail{Thumbnail} brand{Brand} category{Category} categories{Categories} variations{Variations} attributes{Attributes} creating{Creating Product} congratulations{Congratulations} goToProducts{Go to Products} removeVariations{Remove Variations} generateVariations{Generate Variations} generateVariationsMessage{Once the variations are created, you cannot add more attributes. In order to add more attributes, you have to delete any of the attributes.} generate{Generate} thumbnailImage{Thumbnail Image} additionalImages{Additional Images} sold{Sold} productDate{Date} actions{Actions} stockPricing{Stock & Pricing} allImages{All Product Images} basicInformation{Basic Information} productTitle{Product Title} productDescription{Product Description} addProductDescription{Add your Product Description here...} productThumbnail{Product Thumbnail} addThumbnail{Add Thumbnail} updateThumbnail{Update Thumbnail} productType{Product Type} single{Single} variable{Variable} selectCategories{Select Categories} productVariations{Product Variations} noVariations{There are no variations added for this product} visibility{Visibility} discard{Discard} saveChanges{Save Changes} selectBrand{Please select a brand for this product} selectThumbnail{Please add a thumbnail image for this product} variationDataError{Please check your variation data — some fields are invalid} variationRowError{Variation #n has invalid or missing data} productDataAndVariations{Product Data, Attributes and Variations} productCategories{Product Categories} uploadingProduct{Sit tight, your product is uploading…} updatingProduct{Sit tight, your product is being updated…} productCreated{Your product has been created!} productUpdated{Your product has been updated!} unsavedAttributeWarning{You have unsaved attribute text. Please tap Add or clear the field before submitting.} selectCategory{Please select at least one category for this product} other{{value}}}'**
   String nProducts(String value);
 
   /// A translation for media
   ///
   /// In en, this message translates to:
-  /// **'{value, select, 0{No media found.} 1{Media} upload{Upload Media} selectMedia{Select Media} folder{Folder} file{File} image{Image} video{Video} document{Document} selectImages{Select Images} uploadImages{Upload Images} selectFolder{Select Folder} selectFolderMessage{Please select the folder to upload images} uploadConfirm{Are you sure you want to upload all the images?} uploading{Uploading Images} uploadingMessage{Hang on, your images are uploading...} deleteConfirm{Are you sure you want to delete this image?} uploadError{Something went wrong while uploading your images} dragDrop{Drag and Drop Images here} addImages{Add Images} loadError{Error getting images from database} deleteSuccess{Image successfully deleted from storage} deleteError{Deleting image failed} other{{value}}}'**
+  /// **'{value, select, 0{No media found.} 1{Media} upload{Upload Media} selectMedia{Select Media} folder{Folder} file{File} image{Image} video{Video} document{Document} selectImages{Select Images} uploadImages{Upload Images} selectFolder{Select Folder} selectFolderMessage{Please select the folder to upload images} uploadConfirm{Are you sure you want to upload all the images?} uploading{Uploading Images} uploadingMessage{Hang on, your images are uploading...} deleteConfirm{Are you sure you want to delete this image?} uploadError{Something went wrong while uploading your images} dragDrop{Drag and Drop Images here} addImages{Add Images} loadError{Error getting images from database} deleteSuccess{Image successfully deleted from storage} deleteError{Deleting image failed} selectImageSource{Select Image Source} takePhoto{Take Photo} fromGallery{Choose from Gallery} mediaLibrary{Media Library} other{{value}}}'**
   String nMedia(String value);
 
   /// A translation for settings
   ///
   /// In en, this message translates to:
-  /// **'{value, select, 0{No settings found} 1{Setting} all{Business settings} free{Free Shipping Threshold} tax{Tax Rate} shipping{Shipping Cost} other{{value}}}'**
+  /// **'{value, select, 0{No settings found} 1{Setting} all{Business settings} free{Free Shipping Threshold} tax{Tax Rate} shipping{Shipping Cost} shopActive{Shop Active} shopInactive{Shop Inactive} shopActiveDescription{When inactive, shop and products are hidden from customers.} other{{value}}}'**
   String nSettings(String value);
 
   /// A translation for profile
@@ -182,7 +182,7 @@ abstract class AppLocalizations {
   /// A translation for dashboard
   ///
   /// In en, this message translates to:
-  /// **'{value, select, title{Dashboard} salesTotal{Sales Total} averageSales{Average Sales} totalOrders{Total Orders} visitors{Visitors} sinceLastMonth{Since last month} other{{value}}}'**
+  /// **'{value, select, title{Dashboard} salesTotal{Sales Total} averageSales{Average Order Value} totalOrders{Total Orders} activeProducts{Active Products} visitors{Visitors} sinceLastMonth{Since last month} noData{--} other{{value}}}'**
   String nDashboard(String value);
 
   /// No description provided for @create.
@@ -251,6 +251,30 @@ abstract class AppLocalizations {
   /// **'Success'**
   String get success;
 
+  /// No description provided for @actions.
+  ///
+  /// In en, this message translates to:
+  /// **'Actions'**
+  String get actions;
+
+  /// No description provided for @date.
+  ///
+  /// In en, this message translates to:
+  /// **'Date'**
+  String get date;
+
+  /// No description provided for @role.
+  ///
+  /// In en, this message translates to:
+  /// **'Role'**
+  String get role;
+
+  /// No description provided for @registered.
+  ///
+  /// In en, this message translates to:
+  /// **'Registered'**
+  String get registered;
+
   /// No description provided for @fetchDataError.
   ///
   /// In en, this message translates to:
@@ -314,7 +338,7 @@ abstract class AppLocalizations {
   /// A translation for frontshop/customer facing screens
   ///
   /// In en, this message translates to:
-  /// **'{value, select, home{Home} store{Store} wishlist{Wishlist} profile{Profile} search{Search} cart{Cart} checkout{Checkout} checkoutAmount{CheckOut} orders{My Orders} productDetails{Product Details} reviews{Reviews} reviewsAndRatings{Review & Ratings} brands{Brands} shops{Shops} brandsAndShops{Brands and Shops} categories{Categories} popularCategories{Popular Categories} allProducts{All Products} featuredProducts{Featured Products} popularProducts{Popular Products} specialOffer{Special Offer} viewAll{View All} addToCart{Add to Cart} buyNow{Buy Now} placeOrder{Place Order} orderReview{Order Review} orderSuccess{Success! Your order has been placed} price{Price} stock{Stock} status{Status} inStock{In Stock} outOfStock{Out of Stock} description{Description} attributes{Attributes} variations{Variation} colors{Colors} size{Size} quantity{Quantity} subtotal{Subtotal} total{Total Price} shippingFee{Shipping Fee} taxFee{Tax Fee} paymentMethod{Payment Method} billingAddress{Billing Address} change{Change} close{Close} noDataFound{No data found!} youMightLike{You might like} featuredBrands{Featured Brands} apply{Apply} clear{Clear} filter{Filter} sortBy{Sort By} priceLowest{Price: Low to High} priceHighest{Price: High to Low} newest{Newest} popular{Popular} rating{Rating} ratingAndShare{Rating & Share} share{Share} writeReview{Write a Review} submitReview{Submit Review} showMore{Show more} showLess{Show less} readMore{Read more} other{{value}}}'**
+  /// **'{value, select, home{Home} store{Store} wishlist{Wishlist} profile{Profile} search{Search} cart{Cart} checkout{Checkout} checkoutAmount{CheckOut} orders{My Orders} productDetails{Product Details} reviews{Reviews} reviewsAndRatings{Review & Ratings} brands{Brands} shops{Shops} brandsAndShops{Brands and Shops} categories{Categories} popularCategories{Popular Categories} allProducts{All Products} featuredProducts{Featured Products} popularProducts{Popular Products} specialOffer{Special Offer} viewAll{View All} addToCart{Add to Cart} buyNow{Buy Now} placeOrder{Place Order} orderReview{Order Review} orderSuccess{Success! Your order has been placed} price{Price} stock{Stock} status{Status} inStock{In Stock} outOfStock{Out of Stock} description{Description} attributes{Attributes} variations{Variation} colors{Colors} size{Size} quantity{Quantity} subtotal{Subtotal} total{Total Price} shippingFee{Shipping Fee} taxFee{Tax Fee} paymentMethod{Payment Method} billingAddress{Billing Address} change{Change} close{Close} noDataFound{No data found!} youMightLike{You might like} featuredBrands{Featured Brands} apply{Apply} clear{Clear} filter{Filter} sortBy{Sort By} priceLowest{Price: Low to High} priceHighest{Price: High to Low} newest{Newest} popular{Popular} rating{Rating} ratingAndShare{Rating & Share} share{Share} writeReview{Write a Review} submitReview{Submit Review} rateYourPurchases{Rate your purchases} ratingsFromVerifiedPurchases{Ratings and reviews are from people who have purchased this product.} noReviewsYet{No reviews yet.} alreadyReviewed{You have already reviewed this product.} replyToReview{Reply to review} writeYourReply{Write your reply...} shopRating{Shop Rating} lowStock{Low stock} lowStockWarning{Only #n left in stock} showMore{Show more} showLess{Show less} readMore{Read more} other{{value}}}'**
   String nFrontshop(String value);
 
   /// A translation for the shopper profile screen

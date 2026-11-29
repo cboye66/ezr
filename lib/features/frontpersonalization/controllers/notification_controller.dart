@@ -58,7 +58,7 @@ class NotificationController extends GetxController {
         final token = await _messaging.getToken();
         if (token != null) {
           final userId = Supabase.instance.client.auth.currentUser?.id;
-          EasyRLoggerHelper.info('FCM token registered for userId=$userId');
+          EasyRLoggerHelper.info('FCM token registered for userId=$userId (token omitted)');
           if (userId != null) {
             final platform = Platform.isIOS ? 'ios' : 'android';
             await NotificationRepository.instance.saveDeviceToken(userId, token, platform);
@@ -104,6 +104,14 @@ class NotificationController extends GetxController {
     if (userId == null) return;
     await NotificationRepository.instance.markAllRead(userId);
     notifications.value = notifications.map((n) => n.copyWith(isRead: true)).toList();
+    unreadCount.value = 0;
+  }
+
+  Future<void> clearAll() async {
+    final userId = Supabase.instance.client.auth.currentUser?.id;
+    if (userId == null) return;
+    await NotificationRepository.instance.clearAll(userId);
+    notifications.clear();
     unreadCount.value = 0;
   }
 

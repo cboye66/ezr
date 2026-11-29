@@ -127,6 +127,9 @@ class AppLocalizationsEn extends AppLocalizations {
         'shipped': 'Shipped',
         'delivered': 'Delivered',
         'cancelled': 'Cancelled',
+        'statusColumn': 'Status',
+        'ordersColumn': 'Orders',
+        'totalsColumn': 'Total',
         'other': '$value',
       },
     );
@@ -217,6 +220,18 @@ class AppLocalizationsEn extends AppLocalizations {
         'visibility': 'Visibility',
         'discard': 'Discard',
         'saveChanges': 'Save Changes',
+        'selectBrand': 'Please select a brand for this product',
+        'selectThumbnail': 'Please add a thumbnail image for this product',
+        'variationDataError': 'Please check your variation data — some fields are invalid',
+        'variationRowError': 'Variation #n has invalid or missing data',
+        'productDataAndVariations': 'Product Data, Attributes and Variations',
+        'productCategories': 'Product Categories',
+        'uploadingProduct': 'Sit tight, your product is uploading…',
+        'updatingProduct': 'Sit tight, your product is being updated…',
+        'productCreated': 'Your product has been created!',
+        'productUpdated': 'Your product has been updated!',
+        'unsavedAttributeWarning': 'You have unsaved attribute text. Please tap Add or clear the field before submitting.',
+        'selectCategory': 'Please select at least one category for this product',
         'other': '$value',
       },
     );
@@ -251,6 +266,10 @@ class AppLocalizationsEn extends AppLocalizations {
         'loadError': 'Error getting images from database',
         'deleteSuccess': 'Image successfully deleted from storage',
         'deleteError': 'Deleting image failed',
+        'selectImageSource': 'Select Image Source',
+        'takePhoto': 'Take Photo',
+        'fromGallery': 'Choose from Gallery',
+        'mediaLibrary': 'Media Library',
         'other': '$value',
       },
     );
@@ -268,6 +287,9 @@ class AppLocalizationsEn extends AppLocalizations {
         'free': 'Free Shipping Threshold',
         'tax': 'Tax Rate',
         'shipping': 'Shipping Cost',
+        'shopActive': 'Shop Active',
+        'shopInactive': 'Shop Inactive',
+        'shopActiveDescription': 'When inactive, shop and products are hidden from customers.',
         'other': '$value',
       },
     );
@@ -296,10 +318,12 @@ class AppLocalizationsEn extends AppLocalizations {
       {
         'title': 'Dashboard',
         'salesTotal': 'Sales Total',
-        'averageSales': 'Average Sales',
+        'averageSales': 'Average Order Value',
         'totalOrders': 'Total Orders',
+        'activeProducts': 'Active Products',
         'visitors': 'Visitors',
         'sinceLastMonth': 'Since last month',
+        'noData': '--',
         'other': '$value',
       },
     );
@@ -338,6 +362,18 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get success => 'Success';
+
+  @override
+  String get actions => 'Actions';
+
+  @override
+  String get date => 'Date';
+
+  @override
+  String get role => 'Role';
+
+  @override
+  String get registered => 'Registered';
 
   @override
   String get fetchDataError => 'An error occurred while fetching data!';
@@ -436,6 +472,15 @@ class AppLocalizationsEn extends AppLocalizations {
         'share': 'Share',
         'writeReview': 'Write a Review',
         'submitReview': 'Submit Review',
+        'rateYourPurchases': 'Rate your purchases',
+        'ratingsFromVerifiedPurchases': 'Ratings and reviews are from people who have purchased this product.',
+        'noReviewsYet': 'No reviews yet.',
+        'alreadyReviewed': 'You have already reviewed this product.',
+        'replyToReview': 'Reply to review',
+        'writeYourReply': 'Write your reply...',
+        'shopRating': 'Shop Rating',
+        'lowStock': 'Low stock',
+        'lowStockWarning': 'Only #n left in stock',
         'showMore': 'Show more',
         'showLess': 'Show less',
         'readMore': 'Read more',

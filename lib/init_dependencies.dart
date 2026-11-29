@@ -1,4 +1,3 @@
-import 'package:easyriz/data/repositories/notification/notification_repository.dart';
 import 'package:easyriz/features/auth/domain/usecases/user_otp_verify.dart';
 import 'package:easyriz/features/authentication/controllers/onboarding_controller.dart';
 import 'package:easyriz/features/frontpersonalization/controllers/address_controller.dart';
@@ -47,6 +46,11 @@ Future<void> initDependencies () async {
   ..registerLazySingleton(() => GetStorage())
   ..registerLazySingleton(() => EasyRLocalStorage.instance())
   ..registerLazySingleton(() => AppUserCubit());
+
+  // Eagerly instantiate controllers that listen to Supabase auth state so their
+  // onAuthStateChange listeners are registered before any sign-in event fires.
+  sl.registerSingleton<ProfilesController>(ProfilesController());
+  sl.registerSingleton<SettingsController>(SettingsController());
 }
 
 void _initAuth() async {
@@ -70,10 +74,8 @@ void _initAuth() async {
 void _initUtils() async {
   sl
   ..registerLazySingleton(() => NetworkManager())
-  ..registerLazySingleton(() => ProfilesController())
   ..registerLazySingleton(() => OnboardingController())
   ..registerLazySingleton(() => AddressController())
   ..registerLazySingleton(() => CheckoutController())
-  ..registerLazySingleton(() => VariationController())
-  ..registerLazySingleton(() => SettingsController());
+  ..registerLazySingleton(() => VariationController());
 }

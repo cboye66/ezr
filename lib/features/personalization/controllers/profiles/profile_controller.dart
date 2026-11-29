@@ -48,7 +48,22 @@ class ProfilesController extends GetxController {
   @override
   void onInit() {
     fetchProfileDetails();
+    // Re-fetch whenever Supabase signs in a user so profileEmail is always
+    // populated after a login, regardless of timing with the BLoC layer.
+    supabaseClient.auth.onAuthStateChange.listen((data) {
+      if (data.event == AuthChangeEvent.signedIn) {
+        fetchProfileDetails();
+      } else if (data.event == AuthChangeEvent.signedOut) {
+        clearProfile();
+      }
+    });
     super.onInit();
+  }
+
+  void clearProfile() {
+    profiles.value = ProfilesModel(userId: '');
+    profileEmail.value = '';
+    profiles.refresh();
   }
 
   Future<ProfilesModel> fetchProfileDetails() async {

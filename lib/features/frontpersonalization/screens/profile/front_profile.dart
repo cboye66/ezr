@@ -1,5 +1,5 @@
 import 'package:easyriz/common/widgets/appbar/appbar.dart';
-import 'package:easyriz/common/widgets/images/t_circular_image.dart';
+import 'package:easyriz/common/widgets/images/image_uploader.dart';
 import 'package:easyriz/common/widgets/texts/area_section_heading.dart';
 import 'package:easyriz/features/auth/presentation/bloc/auth_bloc.dart';
 import 'package:easyriz/features/frontpersonalization/screens/profile/widgets/profile_menu.dart';
@@ -21,6 +21,10 @@ class FrontProfileScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final controller = ProfilesController.instance;
+    // Reload if email hasn't been set yet — deferred to avoid setState during build
+    if (controller.profileEmail.value.isEmpty) {
+      WidgetsBinding.instance.addPostFrameCallback((_) => controller.fetchProfileDetails());
+    }
     return Obx(() {
       // observing preferredLanguage forces a rebuild when locale changes
       final _ = controller.preferredLanguage.value;
@@ -36,14 +40,17 @@ class FrontProfileScreen extends StatelessWidget {
                   width: double.infinity,
                   child: Column(
                     children: [
-                      EasyRCircularImage(
+                      Obx(() => EasyRImageUploader(
                         imageType: controller.profiles.value.profileImage != null
                             ? ImageType.network
                             : ImageType.asset,
                         image: controller.profiles.value.profileImage ?? EasyRImages.blueAppLogo,
                         width: 80,
                         height: 80,
-                      ),
+                        circular: true,
+                        loading: controller.loading.value,
+                        onIconButtonPressed: () => controller.updateProfileImage(),
+                      )),
                     ],
                   ),
                 ),
@@ -151,7 +158,7 @@ class FrontProfileScreen extends StatelessWidget {
       textConfirm: 'Delete',
       onConfirm: () {
         context.read<AuthBloc>().add(AuthDeleteAccount());
-        Get.offAllNamed(BaseRoutes.appHome);
+        Get.offAllNamed(BaseRoutes.login);
       },
       onCancel: () => {},
     );

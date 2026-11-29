@@ -252,7 +252,7 @@ class LogoutWidget extends StatelessWidget {
         return ElevatedButton(
           onPressed: () {
             context.read<AuthBloc>().add(AuthSignOut());
-            Get.offAllNamed(BaseRoutes.appHome);
+            Get.offAllNamed(BaseRoutes.login);
           },
           style: Theme.of(context).iconButtonTheme.style,
           child: Text(l.nFrontSettings('logout')),

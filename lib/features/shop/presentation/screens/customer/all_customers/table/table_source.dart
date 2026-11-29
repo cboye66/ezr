@@ -91,8 +91,6 @@ class CustomerRows extends DataTableSource {
               arguments: customer,
               parameters: {'q': customer.id ?? ''},
             ),
-            onEditPressed: () => controller.showRoleEditor(Get.context!, customer),
-            onDeletePressed: () => controller.confirmDeleteItem(customer),
           ),
         ),
       ],

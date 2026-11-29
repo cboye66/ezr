@@ -127,6 +127,9 @@ class AppLocalizationsFr extends AppLocalizations {
         'shipped': 'Expédié',
         'delivered': 'Livré',
         'cancelled': 'Annulé',
+        'statusColumn': 'Statut',
+        'ordersColumn': 'Commandes',
+        'totalsColumn': 'Total',
         'other': '$value',
       },
     );
@@ -217,6 +220,18 @@ class AppLocalizationsFr extends AppLocalizations {
         'visibility': 'Visibilité',
         'discard': 'Annuler',
         'saveChanges': 'Enregistrer les modifications',
+        'selectBrand': 'Veuillez sélectionner une marque pour ce produit',
+        'selectThumbnail': 'Veuillez ajouter une image miniature pour ce produit',
+        'variationDataError': 'Veuillez vérifier vos données de variation — certains champs sont invalides',
+        'variationRowError': 'La variation #n contient des données invalides ou manquantes',
+        'productDataAndVariations': 'Données, attributs et variantes du produit',
+        'productCategories': 'Catégories de produit',
+        'uploadingProduct': 'Veuillez patienter, votre produit est en cours de chargement…',
+        'updatingProduct': 'Veuillez patienter, votre produit est en cours de mise à jour…',
+        'productCreated': 'Votre produit a été créé avec succès !',
+        'productUpdated': 'Votre produit a été mis à jour avec succès !',
+        'unsavedAttributeWarning': 'Vous avez du texte d\'attribut non enregistré. Veuillez appuyer sur Ajouter ou effacer le champ avant de soumettre.',
+        'selectCategory': 'Veuillez sélectionner au moins une catégorie pour ce produit',
         'other': '$value',
       },
     );
@@ -251,6 +266,10 @@ class AppLocalizationsFr extends AppLocalizations {
         'loadError': 'Erreur lors du chargement des images depuis la base de données',
         'deleteSuccess': 'Image supprimée avec succès du stockage',
         'deleteError': 'La suppression de l\'image a échoué',
+        'selectImageSource': 'Sélectionner la source',
+        'takePhoto': 'Prendre une photo',
+        'fromGallery': 'Choisir depuis la galerie',
+        'mediaLibrary': 'Bibliothèque de médias',
         'other': '$value',
       },
     );
@@ -268,6 +287,9 @@ class AppLocalizationsFr extends AppLocalizations {
         'free': 'Seuil de livraison gratuite',
         'tax': 'Taux de taxe',
         'shipping': 'Frais de livraison',
+        'shopActive': 'Boutique active',
+        'shopInactive': 'Boutique inactive',
+        'shopActiveDescription': 'Lorsque inactive, la boutique et les produits sont masqués aux clients.',
         'other': '$value',
       },
     );
@@ -296,10 +318,12 @@ class AppLocalizationsFr extends AppLocalizations {
       {
         'title': 'Tableau de Bord',
         'salesTotal': 'Total des Ventes',
-        'averageSales': 'Ventes Moyennes',
+        'averageSales': 'Valeur Moyenne des Commandes',
         'totalOrders': 'Total des Commandes',
+        'activeProducts': 'Produits Actifs',
         'visitors': 'Visiteurs',
         'sinceLastMonth': 'Depuis le mois dernier',
+        'noData': '--',
         'other': '$value',
       },
     );
@@ -338,6 +362,18 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get success => 'Succès';
+
+  @override
+  String get actions => 'Actions';
+
+  @override
+  String get date => 'Date';
+
+  @override
+  String get role => 'Rôle';
+
+  @override
+  String get registered => 'Inscrit';
 
   @override
   String get fetchDataError => 'Une erreur s\'est produite lors de la récupération des données';
@@ -436,6 +472,15 @@ class AppLocalizationsFr extends AppLocalizations {
         'share': 'Partager',
         'writeReview': 'Écrire un avis',
         'submitReview': 'Soumettre l\'avis',
+        'rateYourPurchases': 'Évaluez vos achats',
+        'ratingsFromVerifiedPurchases': 'Les avis et notes proviennent de personnes qui ont acheté ce produit.',
+        'noReviewsYet': 'Aucun avis pour le moment.',
+        'alreadyReviewed': 'Vous avez déjà évalué ce produit.',
+        'replyToReview': 'Répondre à l\'avis',
+        'writeYourReply': 'Écrivez votre réponse...',
+        'shopRating': 'Note de la boutique',
+        'lowStock': 'Stock faible',
+        'lowStockWarning': 'Seulement #n en stock',
         'showMore': 'Afficher plus',
         'showLess': 'Afficher moins',
         'readMore': 'Lire plus',

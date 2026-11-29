@@ -78,7 +78,7 @@ class _LogoutMenuItem extends StatelessWidget {
     return InkWell(
       onTap: () {
         context.read<AuthBloc>().add(AuthSignOut());
-        Get.offAllNamed(BaseRoutes.appHome);
+        Get.offAllNamed(BaseRoutes.login);
       },
       borderRadius: BorderRadius.circular(EasyRSizes.cardRadiusMd),
       child: Padding(

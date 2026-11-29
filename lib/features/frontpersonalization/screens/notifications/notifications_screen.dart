@@ -30,6 +30,30 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                   child: const Text('Mark all read'),
                 )
               : const SizedBox.shrink()),
+          Obx(() => controller.notifications.isNotEmpty
+              ? PopupMenuButton<String>(
+                  onSelected: (value) {
+                    if (value == 'clear') {
+                      showDialog<bool>(
+                        context: context,
+                        builder: (ctx) => AlertDialog(
+                          title: const Text('Clear notifications'),
+                          content: const Text('Remove all notifications? This cannot be undone.'),
+                          actions: [
+                            TextButton(onPressed: () => Navigator.pop(ctx, false), child: const Text('Cancel')),
+                            TextButton(onPressed: () => Navigator.pop(ctx, true), child: const Text('Clear all')),
+                          ],
+                        ),
+                      ).then((confirmed) {
+                        if (confirmed == true) controller.clearAll();
+                      });
+                    }
+                  },
+                  itemBuilder: (_) => const [
+                    PopupMenuItem(value: 'clear', child: Text('Clear all')),
+                  ],
+                )
+              : const SizedBox.shrink()),
         ],
       ),
       body: Obx(() {

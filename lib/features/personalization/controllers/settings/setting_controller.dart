@@ -11,6 +11,7 @@ import 'package:easyriz/utils/popups/full_screen_loader.dart';
 import 'package:easyriz/utils/popups/loaders.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 
 class SettingsController extends GetxController {
 
@@ -19,6 +20,7 @@ class SettingsController extends GetxController {
   RxBool loading = false.obs;
   Rx<SettingsModel> settings = SettingsModel(userId: '').obs;
   RxString selectedCurrency = EasyRCurrencies.defaultCurrency.obs;
+  RxBool shopIsActive = true.obs;
 
   final formKey = GlobalKey<FormState>();
   final businessNameController = TextEditingController();
@@ -28,10 +30,18 @@ class SettingsController extends GetxController {
   final freeShippingThresholdController = TextEditingController();
 
   final settingsRepository = Get.put(SettingsRepository());
+  final _supabaseClient = sl<SupabaseClient>();
 
   @override
   void onInit() {
     fetchSettingDetails();
+    _supabaseClient.auth.onAuthStateChange.listen((data) {
+      if (data.event == AuthChangeEvent.signedIn) {
+        fetchSettingDetails();
+      } else if (data.event == AuthChangeEvent.signedOut) {
+        clearSettings();
+      }
+    });
     super.onInit();
   }
 
@@ -55,6 +65,7 @@ class SettingsController extends GetxController {
       freeShippingThresholdController.text = primeSettings.freeShippingThreshold == null ? ''
         : primeSettings.freeShippingThreshold.toString();
       selectedCurrency.value = primeSettings.currency;
+      shopIsActive.value = primeSettings.isActive;
 
       loading.value = false;
       return primeSettings;
@@ -128,6 +139,26 @@ class SettingsController extends GetxController {
       loading.value = false;
       EasyRLoggerHelper.error(e.toString());
       EasyRLoaders.errorSnackBar(title: AppLocalizations.of(Get.context!)!.error, message: AppLocalizations.of(Get.context!)!.updateItemError);
+    }
+  }
+
+  /// Admin-only: toggle a retailer's shop active state.
+  Future<void> toggleShopActive(String userId, bool value) async {
+    try {
+      await settingsRepository.setShopActive(userId, value);
+      settings.value.isActive = value;
+      shopIsActive.value = value;
+      settings.refresh();
+      EasyRLoaders.successSnackBar(
+        title: AppLocalizations.of(Get.context!)!.success,
+        message: AppLocalizations.of(Get.context!)!.updateSuccess,
+      );
+    } catch (e) {
+      EasyRLoggerHelper.error(e.toString());
+      EasyRLoaders.errorSnackBar(
+        title: AppLocalizations.of(Get.context!)!.error,
+        message: AppLocalizations.of(Get.context!)!.updateItemError,
+      );
     }
   }
 

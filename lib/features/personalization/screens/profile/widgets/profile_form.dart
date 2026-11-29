@@ -13,8 +13,7 @@ class ProfileForm extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
 
-    //final controller = ProfilesController.instance;
-    final controller = Get.put(ProfilesController());
+    final controller = ProfilesController.instance;
     controller.usernameController.text = controller.profiles.value.username ?? '';
     controller.statusMessageController.text = controller.profiles.value.statusMessage ?? '';
 

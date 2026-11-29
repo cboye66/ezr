@@ -14,6 +14,7 @@ class ProductCategories extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final categoriesController = Get.put(CategoryController());
+    final createController = Get.find<CreateProductController>();
 
     if (categoriesController.allItems.isEmpty) {
       categoriesController.fetchItems();
@@ -39,12 +40,25 @@ class ProductCategories extends StatelessWidget {
                             MultiSelectItem(category, category.name))
                         .toList(),
                     onConfirm: (values) {
-                      CreateProductController.instance.selectedCategories
-                          .assignAll(values);
+                      createController.selectedCategories.assignAll(values);
+                      if (values.isNotEmpty) {
+                        createController.showCategoryError.value = false;
+                      }
                     },
                     listType: MultiSelectListType.CHIP,
                   ),
           ),
+          Obx(() => createController.showCategoryError.value
+              ? Padding(
+                  padding: const EdgeInsets.only(top: 6, left: 12),
+                  child: Text(
+                    AppLocalizations.of(context)!.nProducts('selectCategory'),
+                    style: TextStyle(
+                        color: Theme.of(context).colorScheme.error,
+                        fontSize: 12),
+                  ),
+                )
+              : const SizedBox.shrink()),
         ],
       ),
     );

@@ -18,10 +18,9 @@ class HeaderOne extends StatelessWidget implements PreferredSizeWidget {
 
   @override
   Widget build(BuildContext context) {
-    final controller = Get.put(ProfilesController());
+    final controller = ProfilesController.instance;
     return Container(
       decoration: const BoxDecoration(
-        //gradient: LinearGradient(colors: [EasyRColors.primary, EasyRColors.accent, EasyRColors.hoverPrimary]),
         color: ColorPalette.whiteColor,
         border: Border(bottom: BorderSide(color: EasyRColors.grey, width: 1)),
       ),
@@ -29,25 +28,19 @@ class HeaderOne extends StatelessWidget implements PreferredSizeWidget {
       child: AppBar(
         automaticallyImplyLeading: EasyRDeviceUtils.isDesktopScreen(context) ? false : true,
         leading: !EasyRDeviceUtils.isDesktopScreen(context) ? IconButton( onPressed: () => scaffoldKey?.currentState?.openDrawer(), icon: const Icon(Iconsax.menu)) : null,
-        title: EasyRDeviceUtils.isDesktopScreen(context) ? SizedBox( width: 400,
-              child: TextFormField ( decoration: const InputDecoration( prefixIcon:  Icon(Iconsax.search_normal), hintText: 'Search anything ...'))) : null,
         actions: [
-          if (!EasyRDeviceUtils.isDesktopScreen(context)) IconButton( onPressed: (){}, icon: const Icon(Iconsax.search_normal)),
-          IconButton(onPressed:  () {}, icon: const Icon(Iconsax.notification)),
-          const SizedBox(width: EasyRSizes.spaceBtwItems / 2),
-
           Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               Obx(
                 () => EasyRoundedImage(
-                  imageType: controller.profiles.value.profileImage != null ? ImageType.network : ImageType.asset, 
-                  image: controller.profiles.value.profileImage ?? EasyRImages.user, 
+                  imageType: controller.profiles.value.profileImage != null ? ImageType.network : ImageType.asset,
+                  image: controller.profiles.value.profileImage ?? EasyRImages.user,
                   applyImageRadius: !controller.loading.value,
                 ),
               ),
               const SizedBox(width: EasyRSizes.sm),
-              
+
               if(!EasyRDeviceUtils.isMobileScreen(context))
                 Obx(
                   () => Column(
@@ -59,7 +52,7 @@ class HeaderOne extends StatelessWidget implements PreferredSizeWidget {
                     ],
                   ),
                 )
-                
+
             ],
           )
         ]
@@ -67,8 +60,7 @@ class HeaderOne extends StatelessWidget implements PreferredSizeWidget {
 
     );
   }
-  
-  @override
 
+  @override
   Size get preferredSize => Size.fromHeight(EasyRDeviceUtils.getAppBarHeight() + 15);
 }
