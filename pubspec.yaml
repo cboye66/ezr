@@ -29,6 +29,10 @@ dependencies:
   carousel_slider: ^5.1.1
   readmore: ^3.0.0
 
+  # Auth — social + biometric
+  google_sign_in: ^6.2.2
+  local_auth: ^2.3.0
+
   # Notifications
   firebase_core: ^5.2.0
   firebase_messaging: ^17.1.0
@@ -86,6 +90,7 @@ flutter:
     - assets/images/content/
     - assets/images/animations/
     - assets/icons/payment_methods/
+    - assets/icons/
     - assets/images/banners/
     - assets/images/products/
     - assets/icons/payment_methods/

@@ -38,6 +38,13 @@ final class AuthSignIn extends AuthEvent {
   AuthSignIn({required this.email, required this.password});
 }
 
+final class AuthSignInWithGoogle extends AuthEvent {}
+
+final class AuthBiometricApproved extends AuthEvent {
+  final UserEntity user;
+  AuthBiometricApproved(this.user);
+}
+
 final class AppStarted extends AuthEvent {}
 
 final class AuthCurrentUser extends AuthEvent {}

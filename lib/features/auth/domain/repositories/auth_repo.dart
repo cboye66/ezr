@@ -11,9 +11,11 @@ abstract interface class AuthRepo {
   });
 
   Future<Either<Failure, UserEntity>> signingIn ({
-    required String email, 
+    required String email,
     required String password,
   });
+
+  Future<Either<Failure, UserEntity>> signingInWithGoogle();
 
   Future<Either<Failure, UserEntity>> otpVerifySignup ({
     required String email, 

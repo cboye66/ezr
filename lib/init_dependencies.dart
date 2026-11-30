@@ -1,4 +1,5 @@
 import 'package:easyriz/features/auth/domain/usecases/user_otp_verify.dart';
+import 'package:easyriz/features/auth/domain/usecases/user_sign_in_with_google.dart';
 import 'package:easyriz/features/authentication/controllers/onboarding_controller.dart';
 import 'package:easyriz/features/frontpersonalization/controllers/address_controller.dart';
 import 'package:easyriz/features/frontshop/controllers/checkout_controller.dart';
@@ -6,6 +7,7 @@ import 'package:easyriz/features/frontshop/controllers/variation_controller.dart
 import 'package:easyriz/features/personalization/controllers/profiles/profile_controller.dart';
 import 'package:easyriz/features/personalization/controllers/settings/setting_controller.dart';
 import 'package:easyriz/routes/auth_middleware.dart';
+import 'package:easyriz/utils/helpers/biometric_service.dart';
 import 'package:easyriz/utils/helpers/network_manager.dart';
 import 'package:easyriz/utils/local_storage/storage_utility.dart';
 import 'package:easyriz/common/core/cubits/app_user/app_user_cubit.dart';
@@ -64,10 +66,12 @@ void _initAuth() async {
   ..registerFactory(() => UserOTPVerifyForgotPassword(sl()))
   ..registerFactory(() => UserSignUp(sl()))
   ..registerFactory(() => UserSignIn(sl()))
+  ..registerFactory(() => UserSignInWithGoogle(sl()))
   ..registerFactory(() => UserSignOut(sl()))
   ..registerFactory(() => CurrentUser(sl()))
   ..registerFactory(() => AuthMiddleware())
-  ..registerLazySingleton(() => AuthBloc( userDeleteAccount: sl(), userUpdatePassword: sl(), userForgotPassword: sl(), userOTPVerifySignup: sl(), userOTPVerifyForgotPassword: sl(), userSignUp: sl(), userSignIn: sl(), currentUser: sl(), appUserCubit: sl(), userSignOut: sl()));
+  ..registerLazySingleton(() => BiometricService())
+  ..registerLazySingleton(() => AuthBloc(userDeleteAccount: sl(), userUpdatePassword: sl(), userForgotPassword: sl(), userOTPVerifySignup: sl(), userOTPVerifyForgotPassword: sl(), userSignUp: sl(), userSignIn: sl(), userSignInWithGoogle: sl(), currentUser: sl(), appUserCubit: sl(), userSignOut: sl()));
   
 }
 

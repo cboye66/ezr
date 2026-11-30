@@ -1,6 +1,7 @@
 import 'package:easyriz/features/auth/data/models/user_model.dart';
 import 'package:easyriz/utils/exceptions/server_exception.dart';
 import 'package:easyriz/utils/logging/logger.dart';
+import 'package:google_sign_in/google_sign_in.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 abstract interface class AuthRemoteDataSource {
@@ -16,6 +17,8 @@ abstract interface class AuthRemoteDataSource {
     required String email,
     required String password,
   });
+
+  Future<UserModel> signingInWithGoogle();
 
   Future<UserModel> otpVerifySignup({
     required String email,
@@ -79,6 +82,36 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
       throw ServerException(e.message);
     } catch (e) {
       EasyRLoggerHelper.error('Repo signup failed with : $e.toString()');
+      throw ServerException(e.toString());
+    }
+  }
+
+  @override
+  Future<UserModel> signingInWithGoogle() async {
+    try {
+      final googleUser = await GoogleSignIn().signIn();
+      if (googleUser == null) {
+        throw const ServerException('Google sign-in cancelled');
+      }
+      final googleAuth = await googleUser.authentication;
+      final idToken = googleAuth.idToken;
+      if (idToken == null) {
+        throw const ServerException('No ID token received from Google');
+      }
+      await supabaseClient.auth.signInWithIdToken(
+        provider: OAuthProvider.google,
+        idToken: idToken,
+        accessToken: googleAuth.accessToken,
+      );
+      final user = await getCurrentUserData();
+      if (user == null) throw const ServerException('User data not found after Google sign-in');
+      return user;
+    } on AuthException catch (e) {
+      EasyRLoggerHelper.error('Google sign-in failed with auth error: $e');
+      throw ServerException(e.message);
+    } catch (e) {
+      EasyRLoggerHelper.error('Google sign-in failed: $e');
+      if (e is ServerException) rethrow;
       throw ServerException(e.toString());
     }
   }

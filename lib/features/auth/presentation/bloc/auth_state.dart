@@ -17,3 +17,8 @@ final class AuthFailure extends AuthState {
   final String message;
   const AuthFailure(this.message);
 }
+
+final class AuthBiometricRequired extends AuthState {
+  final UserEntity user;
+  const AuthBiometricRequired(this.user);
+}

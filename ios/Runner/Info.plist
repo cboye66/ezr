@@ -12,6 +12,19 @@
 	<string>Easyriz needs camera access to let you photograph products directly.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
 	<string>Easyriz needs photo library access to let you choose product images.</string>
+	<key>NSFaceIDUsageDescription</key>
+	<string>EasyRiz uses Face ID to quickly verify your identity.</string>
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleTypeRole</key>
+			<string>Editor</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>com.googleusercontent.apps.433940626610-imq7o2ochsrt43qs7l4uvb5gtp8cv6de</string>
+			</array>
+		</dict>
+	</array>
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
 	<key>CFBundleDisplayName</key>

@@ -95,6 +95,11 @@ class AuthRepoImpl implements AuthRepo {
   }  
 
   @override
+  Future<Either<Failure, UserEntity>> signingInWithGoogle() async {
+    return _getUser(() async => await authRemoteDataSource.signingInWithGoogle());
+  }
+
+  @override
   Future<Either<Failure, UserEntity>> signingIn ({
     required String email, 
     required String password,

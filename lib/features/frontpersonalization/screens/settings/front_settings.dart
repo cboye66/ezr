@@ -7,6 +7,7 @@ import 'package:easyriz/features/auth/presentation/bloc/auth_bloc.dart';
 import 'package:easyriz/features/frontpersonalization/screens/profile/front_profile.dart';
 import 'package:easyriz/features/personalization/controllers/profiles/profile_controller.dart';
 import 'package:easyriz/features/personalization/controllers/settings/setting_controller.dart';
+import 'package:easyriz/init_dependencies.dart';
 import 'package:easyriz/l10n/app_localizations.dart';
 import 'package:easyriz/routes/base_routes.dart';
 import 'package:easyriz/utils/constants/colors.dart';
@@ -14,6 +15,7 @@ import 'package:easyriz/utils/constants/currencies.dart';
 import 'package:easyriz/utils/constants/enums.dart';
 import 'package:easyriz/utils/constants/sizes.dart';
 import 'package:easyriz/utils/device/device_utility.dart';
+import 'package:easyriz/utils/helpers/biometric_service.dart';
 import 'package:easyriz/utils/helpers/helper_functions.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
@@ -114,6 +116,12 @@ class FrontSettingsScreen extends StatelessWidget {
                               ),
                             )
                           : const SizedBox.shrink();
+                    }),
+
+                    const SizedBox(height: EasyRSizes.spaceBtwSections),
+                    Obx(() {
+                      final isLoggedIn = settingsController.settings.value.userId.isNotEmpty;
+                      return isLoggedIn ? const _BiometricToggle() : const SizedBox.shrink();
                     }),
 
                     const SizedBox(height: EasyRSizes.spaceBtwSections),
@@ -237,6 +245,60 @@ class FrontSettingsScreen extends StatelessWidget {
           ),
         ),
       ),
+    );
+  }
+}
+
+class _BiometricToggle extends StatefulWidget {
+  const _BiometricToggle();
+
+  @override
+  State<_BiometricToggle> createState() => _BiometricToggleState();
+}
+
+class _BiometricToggleState extends State<_BiometricToggle> {
+  final _service = sl<BiometricService>();
+  late bool _enabled;
+
+  @override
+  void initState() {
+    super.initState();
+    _enabled = _service.isEnabled;
+  }
+
+  Future<void> _onChanged(bool value) async {
+    if (value) {
+      final canCheck = await _service.canAuthenticate();
+      if (!mounted) return;
+      if (!canCheck) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Biometrics not available on this device')),
+        );
+        return;
+      }
+      final ok = await _service.authenticate(reason: 'Confirm to enable biometric sign-in');
+      if (!ok) return;
+    }
+    await _service.setEnabled(value);
+    if (mounted) setState(() => _enabled = value);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return FutureBuilder<bool>(
+      future: _service.canAuthenticate(),
+      builder: (context, snapshot) {
+        final available = snapshot.data ?? false;
+        if (!available) return const SizedBox.shrink();
+        return SwitchListTile(
+          value: _enabled,
+          onChanged: _onChanged,
+          secondary: const Icon(Iconsax.finger_scan),
+          title: const Text('Sign in with biometrics'),
+          subtitle: const Text('Use fingerprint or Face ID to unlock the app'),
+          tileColor: Colors.transparent,
+        );
+      },
     );
   }
 }

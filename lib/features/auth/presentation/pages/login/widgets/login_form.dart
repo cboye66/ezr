@@ -126,6 +126,24 @@ class _EasyRLoginFormState extends State<EasyRLoginForm> {
                       }
                     },
                   ),
+                  const SizedBox(height: EasyRSizes.spaceBtwItems),
+                  Row(children: [
+                    const Expanded(child: Divider()),
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 8),
+                      child: Text('or', style: Theme.of(context).textTheme.bodySmall),
+                    ),
+                    const Expanded(child: Divider()),
+                  ]),
+                  const SizedBox(height: EasyRSizes.spaceBtwItems),
+                  OutlinedButton.icon(
+                    onPressed: () => context.read<AuthBloc>().add(AuthSignInWithGoogle()),
+                    icon: Image.asset('assets/icons/google_logo.png', height: 22),
+                    label: const Text('Continue with Google'),
+                    style: OutlinedButton.styleFrom(
+                      minimumSize: const Size(double.infinity, 50),
+                    ),
+                  ),
                   const SizedBox(height:  EasyRSizes.spaceBtwSections * 2),
                   GestureDetector(
                     onTap: () {

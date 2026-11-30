@@ -1,6 +1,7 @@
-import 'package:easyriz/common/core/cubits/app_user/app_user_cubit.dart';
 import 'package:easyriz/common/widgets/design/responsive_design.dart';
 import 'package:easyriz/data/repositories/notification/notification_repository.dart';
+import 'package:easyriz/features/auth/presentation/bloc/auth_bloc.dart';
+import 'package:easyriz/features/auth/presentation/pages/biometric/biometric_prompt_screen.dart';
 import 'package:easyriz/features/auth/presentation/pages/login/login.dart';
 import 'package:easyriz/common/widgets/layouts/botton_navigation_menu.dart';
 import 'package:easyriz/features/authentication/screens/onboarding/onboarding.dart';
@@ -50,16 +51,16 @@ class App extends StatelessWidget {
       initialRoute: BaseRoutes.appHome,
       unknownRoute: GetPage(name: '/code-404', page: () => const Route404Error()),
 
-      home: BlocSelector<AppUserCubit, AppUserState, bool>(
-        selector: (state) {
-          return state is AppUserLoggedIn;
-        },
-        builder: (context, isLoggedIn) {
-          if(isLoggedIn) {
+      home: BlocBuilder<AuthBloc, AuthState>(
+        builder: (context, state) {
+          if (state is AuthSuccess) {
             return const BottomNavigationMenu();
           }
+          if (state is AuthBiometricRequired) {
+            return BiometricPromptScreen(user: state.user);
+          }
           deviceStorage.writeIfNull('ShouldShowOnboarding', true);
-          if(deviceStorage.read('ShouldShowOnboarding')) {
+          if (deviceStorage.read('ShouldShowOnboarding')) {
             deviceStorage.write('ShouldShowOnboarding', false);
             return const OnboardingScreen();
           }
