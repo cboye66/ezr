@@ -5,6 +5,13 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+- **Google Sign-In / Sign-Up** — users can sign in or register with their Google account; uses `google_sign_in` + Supabase `signInWithIdToken`; "Continue with Google" button on login screen, "Sign up with Google" on signup screen; Supabase trigger auto-creates the `profiles` row on first OAuth login (update trigger to use `coalesce(raw_user_meta_data->>'username', raw_user_meta_data->>'name', split_part(email,'@',1))` as username fallback for Google users)
+- **Biometric Sign-In** — fingerprint / Face ID unlock on subsequent app launches; enabled per-device via a toggle in Settings (only shown when the device supports biometrics); on app start, if biometric is enabled the app shows a prompt before granting access; "Sign in with password instead" fallback always available
+- `BiometricService` utility (`lib/utils/helpers/biometric_service.dart`) wrapping `local_auth`; preference persisted in `GetStorage` under key `'biometricEnabled'`
+- `AuthSignInWithGoogle` BLoC event, `AuthBiometricRequired` state, `AuthBiometricApproved` event, `BiometricPromptScreen`, `UserSignInWithGoogle` use case
+- iOS: `NSFaceIDUsageDescription` and `CFBundleURLTypes` (Google OAuth callback URL scheme) added to `Info.plist`
+- Android: `USE_BIOMETRIC` and `USE_FINGERPRINT` permissions added to `AndroidManifest.xml`
+
 ## [2.1.0+12] - 2026-11-30
 
 ### Added
