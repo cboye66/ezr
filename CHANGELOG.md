@@ -5,6 +5,37 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [2.1.0+12] - 2026-11-30
+
+### Added
+
+- **Product visibility field** — products can now be set to `Published` (visible to customers) or `Hidden` when creating a new product; visibility is stored as a `visibility` column on the `products` table (migration: `ALTER TABLE products ADD COLUMN IF NOT EXISTS "visibility" text NOT NULL DEFAULT 'published';`)
+- `ProductVisibility` enum (`published` / `hidden`) in `enums.dart`; `ProductModel` carries a `visibility` field, defaulting to `published`
+- Visibility toggle widget in the new-product form — two `RadioListTile` options wired to `CreateProductController.productVisibility`
+- Front-shopper product queries now filter by `visibility = 'published'`: `getFeaturedProducts`, `getAllFeaturedProducts`, `getProductsForBrand`, `getProductsForShop`, `getShopProductCounts`, `getFavouritesProducts`, `fetchProductById`
+
+### Changed
+
+- **Profile session handling** — `ProfilesController` and `SettingsController` are now eagerly initialised (`registerSingleton`) so their Supabase `onAuthStateChange` listeners are live before any sign-in event fires
+- Both controllers subscribe to `AuthChangeEvent.signedIn` → reload data, `AuthChangeEvent.signedOut` → clear data (`clearProfile()` / `clearSettings()`)
+- **Profile edit button** — the trailing edit icon in `UserProfileTile` is now active when a user is logged in and null (non-interactive) when not; the active/inactive condition is unified with the logout/login condition (`settingsController.settings.value.userId.isNotEmpty`)
+- **Logout navigation** — after signing out, the app navigates to the login screen (`BaseRoutes.login`) rather than the app-home route, ensuring the `BlocSelector` auth gate re-runs correctly; applied to `LogoutWidget`, admin sidebar, and the front-profile delete-account flow
+- **Admin panel header** — search `TextFormField` (desktop) and search + bell icon buttons (mobile) removed from `header_one.dart`; the header now shows only the page title and nav/menu actions
+- **Brand field focus-loss behaviour** — selecting a brand and then clicking elsewhere commits the selection; typing an exact brand name and blurring commits it; partial / unrecognised text with no prior selection clears the field; partial text when a brand was already selected restores the prior brand name
+- Brand and category widgets in the new-product form now use `Get.find<CreateProductController>()` instead of `Get.put(...)`, preventing controller re-creation (and brand reset) when categories are selected
+- Front-shopper avatar on the profile screen replaced with `EasyRImageUploader` wired to `controller.updateProfileImage()`
+- `ListTile` suggestions in the brand `TypeAheadField` and `RadioListTile` items in the visibility widget use `tileColor: Colors.transparent` to suppress ink-splash warnings inside opaque containers
+- Currency dropdown in `product_stock_pricing.dart` moved into a shared `Row` with `Expanded` children to fix a `RenderFlex` overflow
+
+### Fixed
+
+- Brand field reset when selecting categories in the new-product form (root cause: `Get.put` in child widget build methods)
+- `RenderFlex` overflow in the product stock/pricing widget on narrow screens
+- `ListTile` background colour / ink splash `assert` warning in the brand suggestion list and visibility radio tiles
+- Logout leaving stale username and avatar on the profile tile (resolved by `clearProfile()` / `clearSettings()` on `signedOut`)
+- Profile edit button remaining inactive after login (resolved by eager controller init and `onAuthStateChange` listener)
+- `DropdownButtonFormField` deprecation: `value:` → `initialValue:`
+
 ## [2.0.0+8] - 2026-11-28
 
 ### Added
