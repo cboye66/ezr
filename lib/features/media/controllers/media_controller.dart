@@ -185,55 +185,7 @@ class MediaController extends GetxController {
 
       uploadImagesLoader();
 
-      MediaCategory selectedCategory = selectedPath.value;
-
-      RxList<ImageModel> targetList;
-
-      switch (selectedCategory) {
-        case MediaCategory.banners:
-          targetList = allBannerImages;
-          break;
-        case MediaCategory.brands:
-          targetList = allBrandImages;
-          break;
-        case MediaCategory.categories:
-          targetList = allCategoryImages;
-          break;
-        case MediaCategory.products:
-          targetList = allProductImages;
-          break;
-        case MediaCategory.users:
-          targetList = allUserImages;
-          break;
-        default:
-          return;
-      }
-
-      // using reverse loop to avoid concurrent modification during iteration error
-      for (int i = selectedImagesToUpload.length - 1; i >= 0; i--) {
-        var selectedImage = selectedImagesToUpload[i];
-        //final image = selectedImage.file!;
-        final bytes = selectedImage.localImageToDisplay!;
-
-        //Upload to storage
-        final ImageModel uploadedImage =
-            await mediaRepository.uploadImageFileInStorage(
-                file8: bytes,
-                folder: getSelectedPath(),
-                imageName: selectedImage.filename,
-                file: selectedImage.file);
-
-        uploadedImage.mediaCategory = selectedCategory.name;
-
-        final id =
-            await mediaRepository.uploadImageFileInDatabase(iM: uploadedImage);
-
-        uploadedImage.id = id.toString();
-
-        selectedImagesToUpload.removeAt(i);
-
-        targetList.add(uploadedImage);
-      }
+      await _doUpload();
 
       EasyRFullScreenLoader.stopLoading();
     } catch (error) {
@@ -243,6 +195,77 @@ class MediaController extends GetxController {
       EasyRLoaders.warningSnackBar(
           title: AppLocalizations.of(Get.context!)!.error,
           message: AppLocalizations.of(Get.context!)!.nMedia('uploadError'));
+    }
+  }
+
+  Future<List<ImageModel>> uploadImagesDirectly(
+      {required List<ImageModel> images,
+      required MediaCategory category}) async {
+    selectedPath.value = category;
+    selectedImagesToUpload.assignAll(images);
+    uploadImagesLoader();
+    final List<ImageModel> results = [];
+    try {
+      await _doUpload(resultSink: results);
+    } catch (error) {
+      EasyRLoggerHelper.error(error.toString());
+      EasyRLoaders.warningSnackBar(
+          title: AppLocalizations.of(Get.context!)!.error,
+          message: AppLocalizations.of(Get.context!)!.nMedia('uploadError'));
+    } finally {
+      EasyRFullScreenLoader.stopLoading();
+    }
+    return results;
+  }
+
+  Future<void> _doUpload({List<ImageModel>? resultSink}) async {
+    MediaCategory selectedCategory = selectedPath.value;
+
+    RxList<ImageModel> targetList;
+
+    switch (selectedCategory) {
+      case MediaCategory.banners:
+        targetList = allBannerImages;
+        break;
+      case MediaCategory.brands:
+        targetList = allBrandImages;
+        break;
+      case MediaCategory.categories:
+        targetList = allCategoryImages;
+        break;
+      case MediaCategory.products:
+        targetList = allProductImages;
+        break;
+      case MediaCategory.users:
+        targetList = allUserImages;
+        break;
+      default:
+        return;
+    }
+
+    // using reverse loop to avoid concurrent modification during iteration error
+    for (int i = selectedImagesToUpload.length - 1; i >= 0; i--) {
+      var selectedImage = selectedImagesToUpload[i];
+      final bytes = selectedImage.localImageToDisplay!;
+
+      final ImageModel uploadedImage =
+          await mediaRepository.uploadImageFileInStorage(
+              file8: bytes,
+              folder: getSelectedPath(),
+              imageName: selectedImage.filename,
+              file: selectedImage.file);
+
+      uploadedImage.mediaCategory = selectedCategory.name;
+
+      final id =
+          await mediaRepository.uploadImageFileInDatabase(iM: uploadedImage);
+
+      uploadedImage.id = id.toString();
+
+      selectedImagesToUpload.removeAt(i);
+
+      targetList.add(uploadedImage);
+      resultSink?.add(uploadedImage);
     }
   }
 

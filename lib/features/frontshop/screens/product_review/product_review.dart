@@ -35,8 +35,7 @@ class EasyRProductReviewScreen extends StatelessWidget {
             return Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Text(
-                    'Ratings and reviews are from people who have purchased this product.'),
+                Text(AppLocalizations.of(context)!.nFrontshop('ratingsFromVerifiedPurchases')),
                 const SizedBox(height: EasyRSizes.spaceBtwItems),
 
                 // Overall rating
@@ -82,7 +81,7 @@ class EasyRProductReviewScreen extends StatelessWidget {
                         if (!context.mounted) return;
                         if (alreadyReviewed) {
                           ScaffoldMessenger.of(context).showSnackBar(
-                            const SnackBar(content: Text('You have already reviewed this product.')),
+                            SnackBar(content: Text(AppLocalizations.of(context)!.nFrontshop('alreadyReviewed'))),
                           );
                           return;
                         }
@@ -100,7 +99,7 @@ class EasyRProductReviewScreen extends StatelessWidget {
                 else if (reviews.isEmpty)
                   Center(
                     child: Text(
-                      'No reviews yet.',
+                      AppLocalizations.of(context)!.nFrontshop('noReviewsYet'),
                       style: Theme.of(context).textTheme.bodyLarge,
                     ),
                   )

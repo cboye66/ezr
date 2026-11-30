@@ -38,7 +38,7 @@ class ProductDetailScreen extends StatelessWidget {
                   bottom: EasyRSizes.spaceBtwSections),
               child: Column(
                 children: [
-                  const EasyRatingAndShare(),
+                  EasyRatingAndShare(productId: product.id ?? ''),
 
                   EasyRProductMetaData(product: product),
 
@@ -47,7 +47,7 @@ class ProductDetailScreen extends StatelessWidget {
                   if(product.productType == ProductType.variable.toString()) EasyRProductAttributes(product: product),
                   if(product.productType == ProductType.variable.toString()) const SizedBox(height: EasyRSizes.spaceBtwSections),
 
-                  SizedBox(width: double.infinity, child: ElevatedButton(onPressed: () => Get.toNamed(BaseRoutes.cartItem), child: const Text('Checkout')),),
+                  SizedBox(width: double.infinity, child: ElevatedButton(onPressed: () => Get.toNamed(BaseRoutes.cartItems), child: const Text('Checkout')),),
 
                   /// Description
                   EasyRProductDescription(description:  product.description ?? ''),

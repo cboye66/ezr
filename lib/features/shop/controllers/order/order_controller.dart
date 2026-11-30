@@ -57,15 +57,16 @@ class OrderController extends EasyRBaseController<OrderModel> {
     final role = UserRole.fromString(settings.userRole);
 
     // Admins see all orders; editors/retailers see only orders containing
-    // at least one item from their shop (matched by businessName).
+    // at least one item from their shop (matched by userId in shopUserIds).
     if (role == UserRole.admin) return allOrders;
 
-    final myBusinessName = settings.businessName.trim().toLowerCase();
-    if (myBusinessName.isEmpty) return [];
+    final myUserId = settings.userId.trim();
+    if (myUserId.isEmpty) return [];
 
-    return allOrders.where((order) => order.items.any((item) =>
-        (item.businessName ?? '').trim().toLowerCase() == myBusinessName
-    )).toList();
+    return allOrders.where((order) =>
+        order.shopUserIds.containsValue(myUserId) ||
+        order.items.any((item) => item.shopUserId == myUserId)
+    ).toList();
   }
 
   Future<void> updateOrderStatus(

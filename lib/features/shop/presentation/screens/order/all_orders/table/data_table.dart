@@ -46,7 +46,7 @@ class OrderTable extends StatelessWidget {
               label: Text(AppLocalizations.of(context)!.amount),
               onSort: (columnIndex, ascending) =>
                   controller.sortByAmount(columnIndex, ascending)),
-          const DataColumn2(label: Text('Actions'), fixedWidth: 110),
+          DataColumn2(label: Text(AppLocalizations.of(context)!.actions), fixedWidth: 110),
         ],
         source: OrderRows(),
       );

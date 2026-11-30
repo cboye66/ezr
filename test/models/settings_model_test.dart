@@ -67,4 +67,37 @@ void main() {
       expect(restored.shippingCost, 0.0);
     });
   });
+
+  group('SettingsModel isActive field', () {
+    test('defaults isActive to true when key absent', () {
+      final map = SettingsModel(userId: 'u2').toMap()..remove('isActive');
+      final restored = SettingsModel.fromSnapshot(map);
+      expect(restored.isActive, isTrue);
+    });
+
+    test('defaults isActive to true when value is null', () {
+      final map = SettingsModel(userId: 'u2').toMap();
+      map['isActive'] = null;
+      final restored = SettingsModel.fromSnapshot(map);
+      expect(restored.isActive, isTrue);
+    });
+
+    test('preserves isActive false', () {
+      final model = SettingsModel(userId: 'u3', isActive: false);
+      final restored = SettingsModel.fromSnapshot(model.toMap());
+      expect(restored.isActive, isFalse);
+    });
+
+    test('toMap includes isActive', () {
+      final model = SettingsModel(userId: 'u4', isActive: false);
+      expect(model.toMap().containsKey('isActive'), isTrue);
+      expect(model.toMap()['isActive'], isFalse);
+    });
+
+    test('toMapWithId includes isActive', () {
+      final model = SettingsModel(userId: 'u5', isActive: true);
+      expect(model.toMapWithId().containsKey('isActive'), isTrue);
+      expect(model.toMapWithId()['isActive'], isTrue);
+    });
+  });
 }

@@ -1,5 +1,6 @@
 import 'package:easyriz/common/widgets/breadcrumbs/breadcrumbs_with_header.dart';
 import 'package:easyriz/common/widgets/containers/rounded_container.dart';
+import 'package:easyriz/features/shop/controllers/product/edit_product_controller.dart';
 import 'package:easyriz/features/shop/controllers/product/product_images_controller.dart';
 import 'package:easyriz/features/shop/models/products/product_model.dart';
 import 'package:easyriz/features/shop/presentation/screens/product/edit_product/widgets/additional_images.dart';
@@ -26,10 +27,12 @@ class EditProductMobileScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final controller = Get.put(ProductImagesController());
+    final imagesController = Get.put(ProductImagesController());
+    final editController = Get.put(EditProductController());
     return Scaffold(
         bottomNavigationBar: ProductBottomNavigationButtons(product: product),
         body: SingleChildScrollView(
+          controller: editController.scrollController,
           child: Padding(
             padding: const EdgeInsets.all(EasyRSizes.defaultSpace),
             child: Column(
@@ -87,11 +90,11 @@ class EditProductMobileScreen extends StatelessWidget {
                       const SizedBox(height: EasyRSizes.spaceBtwItems),
                       ProductAdditionalImages(
                         additionalProductImageUrls:
-                            controller.additionalProductImageUrls,
+                            imagesController.additionalProductImageUrls,
                         onTapToAddImages: () =>
-                            controller.selectMultipleProductImages(),
+                            imagesController.selectMultipleProductImages(),
                         onTapToRemoveImage: (index) =>
-                            controller.removeImage(index),
+                            imagesController.removeImage(index),
                       ),
                     ],
                   ),

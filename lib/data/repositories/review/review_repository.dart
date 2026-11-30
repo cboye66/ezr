@@ -16,12 +16,24 @@ class ReviewRepository extends GetxController {
     try {
       final rows = await supabaseClient
           .from('reviews')
-          .select('*, profiles(username, profileImage)')
+          .select('*')
           .eq('productId', productId)
           .order('createdAt', ascending: false);
 
+      if (rows.isEmpty) return [];
+
+      // Fetch profiles for all reviewers in one query
+      final userIds = rows.map((r) => r['userId'] as String).toSet().toList();
+      final profileRows = await supabaseClient
+          .from('profiles')
+          .select('userId, username, profileImage')
+          .inFilter('userId', userIds);
+      final profileMap = {
+        for (final p in profileRows) p['userId'] as String: p,
+      };
+
       return rows.map((row) {
-        final profile = row['profiles'] as Map<String, dynamic>?;
+        final profile = profileMap[row['userId'] as String?];
         return ReviewModel.fromSnapshot({
           ...row,
           'username': profile?['username'],
@@ -149,15 +161,34 @@ class ReviewRepository extends GetxController {
   /// Fetch all reviews for products belonging to a specific shop (by businessName).
   Future<List<ReviewModel>> fetchReviewsForShop(String businessName) async {
     try {
-      // Join via products table to filter by shop
+      // Get product IDs for this shop
+      final productRows = await supabaseClient
+          .from('products')
+          .select('id')
+          .eq('shop->>businessName', businessName)
+          .eq('userDeleted', false);
+      if (productRows.isEmpty) return [];
+      final productIds = productRows.map((r) => r['id'] as String).toList();
+
       final rows = await supabaseClient
           .from('reviews')
-          .select('*, profiles(username, profileImage), products!inner(shop)')
-          .eq('products.shop->>businessName', businessName)
+          .select('*')
+          .inFilter('productId', productIds)
           .order('createdAt', ascending: false);
+      if (rows.isEmpty) return [];
+
+      // Fetch profiles for all reviewers in one query
+      final userIds = rows.map((r) => r['userId'] as String).toSet().toList();
+      final profileRows = await supabaseClient
+          .from('profiles')
+          .select('userId, username, profileImage')
+          .inFilter('userId', userIds);
+      final profileMap = {
+        for (final p in profileRows) p['userId'] as String: p,
+      };
 
       return rows.map((row) {
-        final profile = row['profiles'] as Map<String, dynamic>?;
+        final profile = profileMap[row['userId'] as String?];
         return ReviewModel.fromSnapshot({
           ...row,
           'username': profile?['username'],
@@ -167,6 +198,50 @@ class ReviewRepository extends GetxController {
     } catch (e) {
       EasyRLoggerHelper.error(e.toString());
       throw Exception('Error fetching shop reviews: $e');
+    }
+  }
+
+  /// Fetch average ratings for a list of shop user IDs in one query.
+  /// Returns a map of userId → average rating (0.0 if no reviews).
+  Future<Map<String, double>> fetchAverageRatingsForShops(List<String> userIds) async {
+    if (userIds.isEmpty) return {};
+    try {
+      // Get all product IDs for these shop owners
+      final productRows = await supabaseClient
+          .from('products')
+          .select('id, userId')
+          .inFilter('userId', userIds)
+          .eq('userDeleted', false);
+      if (productRows.isEmpty) return {};
+
+      final productIds = productRows.map((r) => r['id'] as String).toList();
+      final productOwner = {
+        for (final r in productRows) r['id'] as String: r['userId'] as String,
+      };
+
+      // Fetch ratings for all those products
+      final reviewRows = await supabaseClient
+          .from('reviews')
+          .select('productId, rating')
+          .inFilter('productId', productIds);
+
+      final Map<String, List<int>> grouped = {};
+      for (final row in reviewRows) {
+        final productId = row['productId'] as String?;
+        if (productId == null) continue;
+        final ownerId = productOwner[productId];
+        if (ownerId == null) continue;
+        grouped.putIfAbsent(ownerId, () => []);
+        grouped[ownerId]!.add((row['rating'] as num).toInt());
+      }
+
+      return {
+        for (final entry in grouped.entries)
+          entry.key: entry.value.fold<double>(0, (s, r) => s + r) / entry.value.length
+      };
+    } catch (e) {
+      EasyRLoggerHelper.error(e.toString());
+      return {};
     }
   }
 

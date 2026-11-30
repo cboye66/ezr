@@ -2,6 +2,7 @@ import 'package:easyriz/data/abstracts/base_table_controller.dart';
 import 'package:easyriz/data/repositories/product/product_repository.dart';
 import 'package:easyriz/features/shop/controllers/category/category_controller.dart';
 import 'package:easyriz/features/shop/models/products/product_model.dart';
+import 'package:easyriz/features/shop/utils/product_stock.dart';
 import 'package:easyriz/utils/constants/enums.dart';
 import 'package:get/get.dart';
 
@@ -9,8 +10,15 @@ class ProductController extends EasyRBaseController<ProductModel> {
 
   static ProductController get instance => Get.find();
 
+  static const int lowStockThreshold = kLowStockThreshold;
+
   final _productRepository = Get.put(ProductRepository());
   final categoryController = Get.put(CategoryController());
+
+  List<ProductModel> get lowStockProducts =>
+      allItems.where((p) => productIsLowStock(p)).toList();
+
+  bool isLowStock(ProductModel p) => productIsLowStock(p);
 
   // @override
   // void onInit() async {

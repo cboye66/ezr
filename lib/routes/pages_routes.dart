@@ -50,9 +50,7 @@ class PagesRoutes {
 
     GetPage(name: BaseRoutes.home, page: () => const BottomNavigationMenu()),
     GetPage(name: BaseRoutes.appHome, page: () => const BottomNavigationMenu()),
-    GetPage(name: BaseRoutes.cartItem, page: () => const CartScreen()),
-
-    GetPage(name: BaseRoutes.cartItems, page: () => const CartScreen(), middlewares: [AuthMiddleware()]),
+    GetPage(name: BaseRoutes.cartItems, page: () => const CartScreen()),
     GetPage(name: BaseRoutes.checkout, page: () => const CheckoutScreen(), middlewares: [AuthMiddleware()]),
     GetPage(name: BaseRoutes.addresses, page: () => const FrontUserAddressesScreen(), middlewares: [AuthMiddleware()]),
     GetPage(name: BaseRoutes.userOrders, page: () => const OrderScreen(), middlewares: [AuthMiddleware()]),

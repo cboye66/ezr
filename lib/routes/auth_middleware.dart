@@ -37,10 +37,11 @@ class AuthMiddleware extends GetMiddleware {
     if (authBloc.state is AuthSuccess) {
       final controller = SettingsController.instance;
 
-      // Settings not loaded yet — let the route proceed; the screen itself
-      // will re-evaluate once SettingsController.fetchSettingDetails() finishes.
+      // Settings not loaded yet — hold at splash until SettingsController
+      // completes. Silently allowing the route would let any authenticated
+      // user reach admin-only screens during the brief loading window.
       if (controller.settings.value.userId.isEmpty) {
-        return null;
+        return const RouteSettings(name: BaseRoutes.splash);
       }
 
       final role = UserRole.fromString(controller.settings.value.userRole);

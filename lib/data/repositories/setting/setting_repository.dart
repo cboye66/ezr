@@ -20,7 +20,7 @@ class SettingsRepository extends GetxController {
   Future<List<SettingsModel>> getAllFrontShops() async {
     try {
       List<SettingsModel> allShops = [];
-      final response = supabaseClient.from('settings').select('*').neq('businessName', Null).eq('userRole', 'editor').order('id', ascending: true).asStream();
+      final response = supabaseClient.from('settings').select('*').neq('businessName', Null).eq('userRole', 'editor').eq('isActive', true).order('id', ascending: true).asStream();
 
       await for (final settings in response) {
         settings.forEach((setting) => allShops.add(SettingsModel.fromSnapshot(setting)));
@@ -82,12 +82,24 @@ class SettingsRepository extends GetxController {
   Future<void> updateSettingSpecificValue(Map<String, dynamic> data) async {
     try {
       final User? user = supabaseClient.auth.currentUser;
-      // Strip fields that must only be changed server-side
-      final sanitised = Map<String, dynamic>.from(data)..remove('userRole');
+      // Strip fields that must only be changed server-side or by admin
+      final sanitised = Map<String, dynamic>.from(data)
+        ..remove('userRole')
+        ..remove('isActive');
       await supabaseClient.from('settings').update(sanitised).eq('userId', user!.id);
     } catch(error) {
       EasyRLoggerHelper.error('Repo updating settings specific value failed: $error.toString()');
       throw error.toString();
+    }
+  }
+
+  /// Admin-only: toggle a shop's active state by userId.
+  Future<void> setShopActive(String userId, bool isActive) async {
+    try {
+      await supabaseClient.from('settings').update({'isActive': isActive}).eq('userId', userId);
+    } catch (error) {
+      EasyRLoggerHelper.error('Repo setShopActive failed: $error');
+      throw Exception(error.toString());
     }
   }
 

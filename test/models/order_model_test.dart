@@ -90,8 +90,8 @@ void main() {
     test('pending', () {
       expect(_order(status: OrderStatus.pending).orderStatusText, 'Pending');
     });
-    test('cancelled falls back to Pending text', () {
-      expect(_order(status: OrderStatus.cancelled).orderStatusText, 'Pending');
+    test('cancelled returns Cancelled', () {
+      expect(_order(status: OrderStatus.cancelled).orderStatusText, 'Cancelled');
     });
   });
 

@@ -59,4 +59,15 @@ class NotificationRepository extends GetxController {
       EasyRLoggerHelper.error('markAllRead: $e');
     }
   }
+
+  Future<void> clearAll(String userId) async {
+    try {
+      await supabaseClient
+          .from('notifications')
+          .delete()
+          .eq('user_id', userId);
+    } catch (e) {
+      EasyRLoggerHelper.error('clearAll notifications: $e');
+    }
+  }
 }

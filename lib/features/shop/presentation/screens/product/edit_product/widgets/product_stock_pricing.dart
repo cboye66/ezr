@@ -86,7 +86,7 @@ class ProductStockAndPricing extends StatelessWidget {
                                 .nProducts('salePrice'),
                             hintText: 'Price with up to 2 decimals'),
                         validator: (value) => EasyRValidator.validateEmptyText(
-                            AppLocalizations.of(context)!.nProducts('price'),
+                            AppLocalizations.of(context)!.nProducts('salePrice'),
                             value),
                         keyboardType: const TextInputType.numberWithOptions(
                             decimal: true),

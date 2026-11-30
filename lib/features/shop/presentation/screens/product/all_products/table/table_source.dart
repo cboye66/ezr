@@ -2,6 +2,7 @@ import 'package:data_table_2/data_table_2.dart';
 import 'package:easyriz/common/widgets/icons/table_action_icon_buttons.dart';
 import 'package:easyriz/common/widgets/images/t_rounded_image.dart';
 import 'package:easyriz/features/shop/controllers/product/product_controller.dart';
+import 'package:easyriz/l10n/app_localizations.dart';
 import 'package:easyriz/routes/base_routes.dart';
 import 'package:easyriz/utils/constants/colors.dart';
 import 'package:easyriz/utils/constants/enums.dart';
@@ -9,6 +10,7 @@ import 'package:easyriz/utils/constants/image_strings.dart';
 import 'package:easyriz/utils/constants/sizes.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:iconsax/iconsax.dart';
 import 'package:intl/intl.dart';
 
 class ProductsRows extends DataTableSource {
@@ -44,7 +46,21 @@ class ProductsRows extends DataTableSource {
             ],
           )
         ),
-        DataCell(Text(controller.getProductStockTotal(product))),
+        DataCell(
+          Row(
+            children: [
+              Text(controller.getProductStockTotal(product)),
+              if (controller.isLowStock(product)) ...[
+                const SizedBox(width: 6),
+                Tooltip(
+                  message: AppLocalizations.of(Get.context!)!.nFrontshop('lowStockWarning')
+                      .replaceAll('#n', controller.getProductStockTotal(product)),
+                  child: const Icon(Iconsax.warning_2, size: 16, color: Colors.orange),
+                ),
+              ],
+            ],
+          ),
+        ),
         DataCell(Text(controller.getProductSoldQuantity(product))),
         DataCell(
           Row(

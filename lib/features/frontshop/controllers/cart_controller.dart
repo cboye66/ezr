@@ -1,4 +1,5 @@
 import 'package:easyriz/features/frontshop/controllers/variation_controller.dart';
+import 'package:easyriz/features/frontshop/utils/cart_totals.dart';
 import 'package:easyriz/features/shop/models/orders/cart_item_model.dart';
 import 'package:easyriz/features/shop/models/products/product_model.dart';
 import 'package:easyriz/init_dependencies.dart';
@@ -141,20 +142,9 @@ class CartController extends GetxController {
   }
 
   void updateCartTotals() {
-    double calculatedTotatPrice = 0.0;
-    int calculatedNoOfItems = 0;
-
-    // noOfCartItems.value = cartItems.fold(0, (sum, item) => sum + item.quantity);
-    // totalCartPrice.value = cartItems.fold(0.0, (sum, item) => sum + (item.price * item.quantity));
-
-
-    for (var item in cartItems) {
-      calculatedTotatPrice += item.price * item.quantity.toDouble();
-      calculatedNoOfItems += item.quantity;
-    }
-
-    noOfCartItems.value = calculatedNoOfItems;
-    totalCartPrice.value = calculatedTotatPrice;
+    final totals = computeCartTotals(cartItems);
+    noOfCartItems.value = totals.totalItems;
+    totalCartPrice.value = totals.totalPrice;
   }
 
   void saveCartItems() {

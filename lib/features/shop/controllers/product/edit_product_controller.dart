@@ -3,6 +3,7 @@ import 'package:easyriz/data/repositories/setting/setting_repository.dart';
 import 'package:easyriz/features/shop/controllers/category/category_controller.dart';
 import 'package:easyriz/features/shop/controllers/product/product_attributes_controller.dart';
 import 'package:easyriz/features/shop/controllers/product/product_controller.dart';
+import 'package:easyriz/features/shop/controllers/product/product_error_mapping.dart';
 import 'package:easyriz/features/shop/controllers/product/product_images_controller.dart';
 import 'package:easyriz/features/shop/controllers/product/product_variations_controller.dart';
 import 'package:easyriz/features/shop/models/brands/brand_model.dart';
@@ -61,6 +62,12 @@ class EditProductController extends GetxController {
   RxBool productDataUploader = false.obs;
   RxBool categoriesRelationshipUploader = false.obs;
   RxString selectedCurrency = EasyRCurrencies.defaultCurrency.obs;
+
+  final RxBool showBrandError = false.obs;
+  final RxBool showThumbnailError = false.obs;
+  final RxBool showCategoryError = false.obs;
+
+  final ScrollController scrollController = ScrollController();
 
   void toggleSelection(CategoryModel category) {
     if (selectedCategories.contains(category)) {
@@ -150,16 +157,37 @@ class EditProductController extends GetxController {
 
       if (!titleDescriptionFormKey.currentState!.validate()) {
         EasyRFullScreenLoader.stopLoading();
+        scrollController.animateTo(0, duration: const Duration(milliseconds: 400), curve: Curves.easeOut);
         return;
       }
 
       if (productType.value == ProductType.single &&
           !stockPriceFormKey.currentState!.validate()) {
         EasyRFullScreenLoader.stopLoading();
+        scrollController.animateTo(0, duration: const Duration(milliseconds: 400), curve: Curves.easeOut);
         return;
       }
 
-      if (selectedBrand.value == null) throw 'Select Brand for this product';
+      final attrController = ProductAttributeController.instance;
+      if (attrController.attributeName.text.trim().isNotEmpty ||
+          attrController.attributes.text.trim().isNotEmpty) {
+        EasyRFullScreenLoader.stopLoading();
+        EasyRLoaders.warningSnackBar(
+          title: AppLocalizations.of(Get.context!)!.error,
+          message: AppLocalizations.of(Get.context!)!.nProducts('unsavedAttributeWarning'),
+        );
+        return;
+      }
+
+      if (selectedBrand.value == null) {
+        showBrandError.value = true;
+        throw 'Select Brand for this product';
+      }
+
+      if (selectedCategories.isEmpty) {
+        showCategoryError.value = true;
+        throw 'Select Category for this product';
+      }
 
       if (productType.value == ProductType.variable &&
           ProductVariationController.instance.productVariations.isEmpty) {
@@ -167,19 +195,20 @@ class EditProductController extends GetxController {
       }
 
       if (productType.value == ProductType.variable) {
-        final variationCheckFailed = ProductVariationController
-            .instance.productVariations
-            .any((element) =>
-                element.price.isNaN ||
-                element.price < 0 ||
-                element.salePrice.isNaN ||
-                element.salePrice < 0 ||
-                element.stock.isNaN ||
-                element.stock < 0 ||
-                element.image.value.isEmpty);
-
-        if (variationCheckFailed)
-          throw 'Variation data is not accurate. Please recheck variations';
+        final variations = ProductVariationController.instance.productVariations;
+        final failingIndices = <int>[];
+        for (int i = 0; i < variations.length; i++) {
+          final v = variations[i];
+          if (v.price.isNaN || v.price < 0 ||
+              v.salePrice.isNaN || v.salePrice < 0 ||
+              v.stock.isNaN || v.stock < 0 ||
+              v.image.value.isEmpty) {
+            failingIndices.add(i + 1);
+          }
+        }
+        if (failingIndices.isNotEmpty) {
+          throw 'Variation data error:${failingIndices.join(',')}';
+        }
       }
 
       thumbnailUploader.value = true;
@@ -187,6 +216,7 @@ class EditProductController extends GetxController {
       final imagesController = ProductImagesController.instance;
       if (imagesController.selectedThumbnailImageUrl.value == null ||
           imagesController.selectedThumbnailImageUrl.value!.isEmpty) {
+        showThumbnailError.value = true;
         throw 'Upload Product Thumbnail Image';
       }
 
@@ -263,9 +293,19 @@ class EditProductController extends GetxController {
     } catch (e) {
       EasyRLoggerHelper.error(e.toString());
       EasyRFullScreenLoader.stopLoading();
-      EasyRLoaders.errorSnackBar(
-          title: AppLocalizations.of(Get.context!)!.error,
-          message: AppLocalizations.of(Get.context!)!.updateItemError);
+      final l10n = AppLocalizations.of(Get.context!)!;
+      final s = e.toString();
+      final String msg;
+      final key = mapProductErrorToKey(s, isEdit: true);
+      if (key == 'variationDataError') {
+        final indices = extractVariationRowIndices(s);
+        msg = indices.map((n) => l10n.nProducts('variationRowError').replaceAll('#n', n)).join(', ');
+      } else if (key == 'updateItemError') {
+        msg = l10n.updateItemError;
+      } else {
+        msg = l10n.nProducts(key);
+      }
+      EasyRLoaders.errorSnackBar(title: l10n.error, message: msg);
     }
   }
 
@@ -303,6 +343,9 @@ class EditProductController extends GetxController {
     additionalImagesUploader.value = false;
     productDataUploader.value = false;
     categoriesRelationshipUploader.value = false;
+    showBrandError.value = false;
+    showThumbnailError.value = false;
+    showCategoryError.value = false;
   }
 
   void showProgressDialog() {
@@ -327,12 +370,16 @@ class EditProductController extends GetxController {
                             AppLocalizations.of(Get.context!)!
                                 .nProducts('additionalImages'),
                             additionalImagesUploader),
-                        buildCheckBox('Product Data, Attributes and Variations',
+                        buildCheckBox(
+                            AppLocalizations.of(Get.context!)!
+                                .nProducts('productDataAndVariations'),
                             productDataUploader),
-                        buildCheckBox('Product Categories',
+                        buildCheckBox(
+                            AppLocalizations.of(Get.context!)!
+                                .nProducts('productCategories'),
                             categoriesRelationshipUploader),
                         const SizedBox(height: EasyRSizes.spaceBtwItems),
-                        const Text('Sit Tight, Your product is being updated'),
+                        Text(AppLocalizations.of(Get.context!)!.nProducts('updatingProduct')),
                       ],
                     )))));
   }
@@ -372,10 +419,10 @@ class EditProductController extends GetxController {
             Image.asset(EasyRImages.productsIllustration,
                 height: 200, width: 200),
             const SizedBox(height: EasyRSizes.spaceBtwItems),
-            Text('Congratulations',
+            Text(AppLocalizations.of(Get.context!)!.nProducts('congratulations'),
                 style: Theme.of(Get.context!).textTheme.headlineSmall),
             const SizedBox(height: EasyRSizes.spaceBtwItems),
-            const Text('Your Product has been updated'),
+            Text(AppLocalizations.of(Get.context!)!.nProducts('productUpdated')),
           ],
         )));
   }

@@ -31,20 +31,46 @@ class OrderRepository extends GetxController{
     }
   }
 
+  /// Returns all orders. Callers are responsible for applying role-based
+  /// filtering (admin vs retailer). Supabase RLS should enforce a server-side
+  /// policy that restricts this to authenticated admin users.
   Future<List<OrderModel>> getAllOrders() async {
     try {
-      
+
       List<OrderModel> allOrders = [];
+      final userId = supabaseClient.auth.currentUser?.id;
+      if (userId == null) return allOrders;
       final response = supabaseClient.from('orders').select('*').order('id', ascending: true).asStream();
-      
+
       await for (final orders in response) {
         orders.forEach((order) => allOrders.add(OrderModel.fromSnapshot(order)));
       }
       return allOrders;
-      //return EasyRHelperFunctions.generateOrders(36);   
     } catch (e) {
       EasyRLoggerHelper.error(e.toString());
       throw Exception('Error fetching orders: $e');
+    }
+  }
+
+  /// Returns orders that contain at least one item from the shop identified
+  /// by [shopUserId]. This filters server-side rather than fetching all orders.
+  Future<List<OrderModel>> getOrdersContainingShopUser(String shopUserId) async {
+    try {
+      List<OrderModel> allOrders = [];
+      // Filter orders where the shopUserIds JSONB contains the given userId
+      final response = supabaseClient
+          .from('orders')
+          .select('*')
+          .filter('shopUserIds', 'cs', '{"$shopUserId"}')
+          .order('id', ascending: true)
+          .asStream();
+      await for (final orders in response) {
+        orders.forEach((order) => allOrders.add(OrderModel.fromSnapshot(order)));
+      }
+      return allOrders;
+    } catch (e) {
+      EasyRLoggerHelper.error(e.toString());
+      return getAllOrders();
     }
   }
 

@@ -217,7 +217,7 @@ class ReviewController extends GetxController {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text('Reply to review',
+            Text(AppLocalizations.of(context)!.nFrontshop('replyToReview'),
                 style: Theme.of(context).textTheme.headlineSmall),
             const SizedBox(height: 8),
             Text('"${review.comment ?? ''}"',
@@ -226,9 +226,9 @@ class ReviewController extends GetxController {
             TextField(
               controller: commentController,
               maxLines: 4,
-              decoration: const InputDecoration(
-                hintText: 'Write your reply...',
-                border: OutlineInputBorder(),
+              decoration: InputDecoration(
+                hintText: AppLocalizations.of(context)!.nFrontshop('writeYourReply'),
+                border: const OutlineInputBorder(),
               ),
             ),
             const SizedBox(height: 16),

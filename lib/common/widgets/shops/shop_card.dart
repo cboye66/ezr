@@ -7,6 +7,7 @@ import 'package:easyriz/utils/constants/enums.dart';
 import 'package:easyriz/utils/constants/sizes.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:iconsax/iconsax.dart';
 
 class EasyRShopCard extends StatelessWidget {
   const EasyRShopCard({
@@ -45,10 +46,25 @@ class EasyRShopCard extends StatelessWidget {
                   EasyRShopTitleWithVerifiedIcon(title: shop.businessName, shopTextSize: TextSizes.medium),
                   Obx(() {
                     final count = shopController.shopProductCounts[shop.userId] ?? 0;
-                    return Text(
-                      '$count products',
-                      overflow: TextOverflow.ellipsis,
-                      style: Theme.of(context).textTheme.labelMedium,
+                    final avg = shopController.shopAverageRatings[shop.userId];
+                    return Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Text(
+                          '$count products',
+                          overflow: TextOverflow.ellipsis,
+                          style: Theme.of(context).textTheme.labelMedium,
+                        ),
+                        if (avg != null && avg > 0) ...[
+                          const SizedBox(width: EasyRSizes.spaceBtwItems / 2),
+                          const Icon(Iconsax.star5, color: Colors.amber, size: 14),
+                          const SizedBox(width: 2),
+                          Text(
+                            avg.toStringAsFixed(1),
+                            style: Theme.of(context).textTheme.labelMedium,
+                          ),
+                        ],
+                      ],
                     );
                   }),
                 ],

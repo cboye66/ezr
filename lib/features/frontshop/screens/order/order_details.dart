@@ -4,6 +4,7 @@ import 'package:easyriz/features/shop/presentation/screens/order/orders_detail/w
 import 'package:easyriz/features/shop/presentation/screens/order/orders_detail/widgets/order_info.dart';
 import 'package:easyriz/features/shop/presentation/screens/order/orders_detail/widgets/order_items.dart';
 import 'package:easyriz/features/shop/presentation/screens/order/orders_detail/widgets/order_transaction.dart';
+import 'package:easyriz/l10n/app_localizations.dart';
 import 'package:easyriz/utils/constants/colors.dart';
 import 'package:easyriz/utils/constants/enums.dart';
 import 'package:easyriz/utils/constants/sizes.dart';
@@ -59,7 +60,7 @@ class _ReviewItemsSection extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text('Rate your purchases',
+        Text(AppLocalizations.of(context)!.nFrontshop('rateYourPurchases'),
             style: Theme.of(context).textTheme.headlineMedium),
         const SizedBox(height: EasyRSizes.spaceBtwItems),
         ...order.items.map((item) => Padding(
@@ -89,7 +90,7 @@ class _ReviewItemsSection extends StatelessWidget {
                   if (!context.mounted) return;
                   if (alreadyReviewed) {
                     ScaffoldMessenger.of(context).showSnackBar(
-                      const SnackBar(content: Text('You have already reviewed this product.')),
+                      SnackBar(content: Text(AppLocalizations.of(context)!.nFrontshop('alreadyReviewed'))),
                     );
                     return;
                   }

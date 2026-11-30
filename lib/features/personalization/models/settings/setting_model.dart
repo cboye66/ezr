@@ -12,6 +12,7 @@ class SettingsModel {
   String deliveryLocations;
   String? businessLogo;
   String currency;
+  bool isActive;
 
   SettingsModel({
     this.id,
@@ -24,6 +25,7 @@ class SettingsModel {
     this.userRole = '',
     this.businessLogo = '',
     this.currency = EasyRCurrencies.defaultCurrency,
+    this.isActive = true,
   });
   //static SettingsModel empty() => SettingsModel(userId: '', taxRate: 0.0, shippingCost: 0.0,  businessName: '', deliveryLocations: '', businessLogo: '');
 
@@ -38,6 +40,7 @@ class SettingsModel {
       'deliveryLocations': deliveryLocations,
       'businessLogo': businessLogo,
       'currency': currency,
+      'isActive': isActive,
     };
   }
 
@@ -53,6 +56,7 @@ class SettingsModel {
       'deliveryLocations': deliveryLocations,
       'businessLogo': businessLogo,
       'currency': currency,
+      'isActive': isActive,
     };
   }
 
@@ -68,6 +72,7 @@ class SettingsModel {
       deliveryLocations: data['deliveryLocations'] ?? '',
       businessLogo: data['businessLogo'],
       currency: data['currency'] ?? EasyRCurrencies.defaultCurrency,
+      isActive: data['isActive'] as bool? ?? true,
     );
   }
 

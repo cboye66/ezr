@@ -1,4 +1,5 @@
 import 'package:easyriz/data/repositories/product/product_repository.dart';
+import 'package:easyriz/data/repositories/review/review_repository.dart';
 import 'package:easyriz/data/repositories/setting/setting_repository.dart';
 import 'package:easyriz/features/personalization/controllers/profiles/profile_controller.dart';
 import 'package:easyriz/features/personalization/models/settings/setting_model.dart';
@@ -17,10 +18,12 @@ class FrontShopController extends GetxController {
   final RxList<SettingsModel> allShops = <SettingsModel>[].obs;
   final RxList<SettingsModel> featuredShops = <SettingsModel>[].obs;
   final RxMap<String, int> shopProductCounts = <String, int>{}.obs;
+  final RxMap<String, double> shopAverageRatings = <String, double>{}.obs;
   final RxString searchQuery = ''.obs;
 
   final _shopRepository = Get.put(SettingsRepository());
   final _productRepository = Get.put(ProductRepository());
+  final _reviewRepository = Get.put(ReviewRepository());
   final searchTextController = TextEditingController();
 
   @override
@@ -42,6 +45,10 @@ class FrontShopController extends GetxController {
       final currency = ProfilesController.instance.preferredCurrency.value;
       final counts = await _productRepository.getShopProductCounts(userIds, currency: currency);
       shopProductCounts.assignAll(counts);
+
+      // batch-load average ratings — one query for all shops
+      final ratings = await _reviewRepository.fetchAverageRatingsForShops(userIds);
+      shopAverageRatings.assignAll(ratings);
 
     } catch (e) {
       EasyRLoggerHelper.error(e.toString());

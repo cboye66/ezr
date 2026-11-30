@@ -70,9 +70,11 @@ class OrderModel {
 
   static OrderModel empty() => OrderModel(userId: '', totalAmount: 0, taxCost: 0, shippingCost: 0, orderDate: DateTime.now(), status: OrderStatus.pending);
 
-  String get orderStatusText => status == OrderStatus.delivered ? 'Delivered' 
-    : status == OrderStatus.shipped ? 'Shipment on the way' 
-    : status == OrderStatus.processing ? 'Processing' : 'Pending';
+  String get orderStatusText => status == OrderStatus.delivered ? 'Delivered'
+    : status == OrderStatus.shipped ? 'Shipment on the way'
+    : status == OrderStatus.processing ? 'Processing'
+    : status == OrderStatus.cancelled ? 'Cancelled'
+    : 'Pending';
   
 
   String get formattedOrderDate => EasyRFormatter.formatDate(orderDate);

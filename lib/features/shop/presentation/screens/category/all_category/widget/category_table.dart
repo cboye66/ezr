@@ -29,8 +29,8 @@ class CategoryTable extends StatelessWidget {
           DataColumn2(
               label: Text(AppLocalizations.of(context)!.nCategories('name'))),
           DataColumn2(label: Text(AppLocalizations.of(context)!.featured)),
-          const DataColumn2(label: Text('Date')),
-          const DataColumn2(label: Text('Actions'), fixedWidth: 110),
+          DataColumn2(label: Text(AppLocalizations.of(context)!.date)),
+          DataColumn2(label: Text(AppLocalizations.of(context)!.actions), fixedWidth: 110),
         ],
         source: CategoryRows(),
       );

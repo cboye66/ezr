@@ -20,7 +20,7 @@ class EasyRCartCounterIcon extends StatelessWidget {
     return Stack(
       children: [
         IconButton(
-          onPressed: () => Get.toNamed(BaseRoutes.cartItem),
+          onPressed: () => Get.toNamed(BaseRoutes.cartItems),
           icon: Icon(Iconsax.shopping_bag, color: iconColor),
         ),
         Positioned(

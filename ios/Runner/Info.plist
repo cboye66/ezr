@@ -8,6 +8,10 @@
 	<true/>
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
+	<key>NSCameraUsageDescription</key>
+	<string>Easyriz needs camera access to let you photograph products directly.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>Easyriz needs photo library access to let you choose product images.</string>
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
 	<key>CFBundleDisplayName</key>

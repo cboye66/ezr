@@ -28,7 +28,7 @@ class BannersTable extends StatelessWidget {
             DataColumn2(label: Text(AppLocalizations.of(context)!.nBanners('title'))),
             DataColumn2(label: Text(AppLocalizations.of(context)!.nBanners('url'))),
             DataColumn2(label: Text(AppLocalizations.of(context)!.nBanners('active'))),
-            const DataColumn2(label: Text('Actions'), fixedWidth: 110),
+            DataColumn2(label: Text(AppLocalizations.of(context)!.actions), fixedWidth: 110),
           ],
           source: BannersRows(),
         );

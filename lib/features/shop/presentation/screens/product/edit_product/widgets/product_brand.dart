@@ -57,8 +57,18 @@ class ProductBrand extends StatelessWidget {
                   onSelected: (suggestion) {
                     controller.selectedBrand.value = suggestion;
                     controller.brandTextField.text = suggestion.name;
+                    controller.showBrandError.value = false;
                   }),
         ),
+        Obx(() => controller.showBrandError.value
+            ? Padding(
+                padding: const EdgeInsets.only(top: 6, left: 12),
+                child: Text(
+                  AppLocalizations.of(context)!.nProducts('selectBrand'),
+                  style: TextStyle(color: Theme.of(context).colorScheme.error, fontSize: 12),
+                ),
+              )
+            : const SizedBox.shrink()),
       ],
     ));
   }

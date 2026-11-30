@@ -13,8 +13,10 @@ class FrontProductController extends GetxController {
   static FrontProductController get instance => Get.find();
 
   RxBool isLoading = false.obs;
+  RxBool isSearching = false.obs;
   RxList<ProductModel> allProducts = <ProductModel>[].obs;
   RxList<ProductModel> featuredProducts = <ProductModel>[].obs;
+  RxList<ProductModel> searchResults = <ProductModel>[].obs;
   RxString searchQuery = ''.obs;
 
   final _productRepository = Get.put(ProductRepository());
@@ -25,7 +27,29 @@ class FrontProductController extends GetxController {
   void onInit() {
     fetchFeaturedProducts();
     ever(ProfilesController.instance.preferredCurrency, (_) => fetchFeaturedProducts());
+    // Debounce: wait 400ms after last keystroke before fetching search results
+    debounce(searchQuery, _onSearchQueryChanged, time: const Duration(milliseconds: 400));
     super.onInit();
+  }
+
+  void _onSearchQueryChanged(String query) async {
+    if (query.length <= 2) {
+      searchResults.clear();
+      return;
+    }
+    try {
+      isSearching.value = true;
+      final all = await _productRepository.getAllFeaturedProducts(currency: _currency);
+      final q = query.toLowerCase();
+      searchResults.assignAll(all.where((p) =>
+        p.title.toLowerCase().contains(q) ||
+        (p.description?.toLowerCase().contains(q) ?? false)));
+    } catch (e) {
+      EasyRLoggerHelper.error(e.toString());
+      searchResults.clear();
+    } finally {
+      isSearching.value = false;
+    }
   }
 
   String get _currency => ProfilesController.instance.preferredCurrency.value;
