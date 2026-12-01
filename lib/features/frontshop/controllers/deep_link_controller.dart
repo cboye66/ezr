@@ -51,6 +51,9 @@ class DeepLinkController extends GetxController {
       case 'product':
         Get.toNamed(BaseRoutes.productById, arguments: id);
         break;
+      case 'order':
+        Get.toNamed(BaseRoutes.userOrderDetails, arguments: id);
+        break;
       default:
         EasyRLoggerHelper.warning('Deep link: unknown type "$type"');
     }

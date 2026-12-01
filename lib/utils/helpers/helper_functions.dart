@@ -35,39 +35,150 @@ class EasyRHelperFunctions {
   }
 
   static Color? getColor(String value) {
-    /// Define your product specific colors here and it will match the attribute colors and show specific 🟠🟡🟢🔵🟣🟤
+    // Normalize: lowercase, collapse separators, strip accents
+    final step1 = value.trim().toLowerCase().replaceAll(RegExp(r'[-_\s]+'), ' ');
+    final normalized = _stripAccents(step1);
 
-    if (value == 'Green') {
-      return Colors.green;
-    } else if (value == 'Green') {
-      return Colors.green;
-    } else if (value == 'Red') {
-      return Colors.red;
-    } else if (value == 'Blue') {
-      return Colors.blue;
-    } else if (value == 'Pink') {
-      return Colors.pink;
-    } else if (value == 'Grey') {
-      return Colors.grey;
-    } else if (value == 'Purple') {
-      return Colors.purple;
-    } else if (value == 'Black') {
-      return Colors.black;
-    } else if (value == 'White') {
-      return Colors.white;
-    } else if (value == 'Yellow') {
-      return Colors.yellow;
-    } else if (value == 'Orange') {
-      return Colors.deepOrange;
-    } else if (value == 'Brown') {
-      return Colors.brown;
-    } else if (value == 'Teal') {
-      return Colors.teal;
-    } else if (value == 'Indigo') {
-      return Colors.indigo;
-    } else {
-      return null;
+    switch (normalized) {
+      // ── English ──────────────────────────────────────────────────────────
+      case 'green':         return Colors.green;
+      case 'red':           return Colors.red;
+      case 'blue':          return Colors.blue;
+      case 'pink':          return Colors.pink;
+      case 'grey':
+      case 'gray':          return Colors.grey;
+      case 'purple':        return Colors.purple;
+      case 'black':         return Colors.black;
+      case 'white':         return Colors.white;
+      case 'yellow':        return Colors.yellow;
+      case 'orange':        return Colors.deepOrange;
+      case 'brown':         return Colors.brown;
+      case 'teal':          return Colors.teal;
+      case 'indigo':        return Colors.indigo;
+      case 'dark blue':
+      case 'darkblue':
+      case 'navy':
+      case 'navy blue':
+      case 'navyblue':      return const Color(0xFF003366);
+      case 'light blue':
+      case 'lightblue':
+      case 'sky blue':
+      case 'skyblue':       return Colors.lightBlue;
+      case 'dark green':
+      case 'darkgreen':     return Colors.green.shade800;
+      case 'light green':
+      case 'lightgreen':
+      case 'lime':          return Colors.lightGreen;
+      case 'dark red':
+      case 'darkred':
+      case 'maroon':        return const Color(0xFF800000);
+      case 'dark brown':
+      case 'darkbrown':     return const Color(0xFF4A2500);
+      case 'light brown':
+      case 'lightbrown':
+      case 'tan':           return const Color(0xFFB8864E);
+      case 'gold':          return const Color(0xFFFFD700);
+      case 'silver':        return const Color(0xFFC0C0C0);
+      case 'beige':         return const Color(0xFFF5F5DC);
+      case 'cream':         return const Color(0xFFFFFDD0);
+      case 'coral':         return Colors.deepOrange.shade300;
+      case 'violet':        return Colors.deepPurple;
+      case 'cyan':          return Colors.cyan;
+      case 'magenta':       return Colors.pinkAccent;
+
+      // ── French (accents already stripped by _stripAccents) ───────────────
+      // vert / green
+      case 'vert':
+      case 'verte':         return Colors.green;
+      case 'vert fonce':
+      case 'vertfonce':     return Colors.green.shade800;
+      case 'vert clair':
+      case 'vertclair':     return Colors.lightGreen;
+
+      // rouge / red
+      case 'rouge':         return Colors.red;
+      case 'rouge fonce':
+      case 'rougefonce':    return const Color(0xFF800000);
+
+      // bleu / blue
+      case 'bleu':
+      case 'bleue':         return Colors.blue;
+      case 'bleu fonce':
+      case 'bleufonce':
+      case 'bleu marine':
+      case 'bleumarine':
+      case 'marine':        return const Color(0xFF003366);
+      case 'bleu clair':
+      case 'bleuclair':
+      case 'bleu ciel':
+      case 'bleuciel':
+      case 'ciel':          return Colors.lightBlue;
+
+      // rose / pink
+      case 'rose':          return Colors.pink;
+
+      // gris / grey
+      case 'gris':
+      case 'grise':         return Colors.grey;
+
+      // violet / purple — 'violet' already handled in English section above
+      case 'mauve':         return Colors.purple;
+      case 'lilas':         return const Color(0xFFC8A2C8);
+
+      // noir / black
+      case 'noir':
+      case 'noire':         return Colors.black;
+
+      // blanc / white
+      case 'blanc':
+      case 'blanche':       return Colors.white;
+
+      // jaune / yellow
+      case 'jaune':         return Colors.yellow;
+
+      // orange
+      case 'orange clair':
+      case 'orangeclair':   return Colors.orange.shade300;
+
+      // marron / brown
+      case 'marron':        return Colors.brown;
+      case 'marron fonce':
+      case 'marronfonce':
+      case 'chocolat':      return const Color(0xFF4A2500);
+      case 'marron clair':
+      case 'marronclair':
+      case 'caramel':
+      case 'noisette':      return const Color(0xFFB8864E);
+
+      // other French
+      case 'or':            return const Color(0xFFFFD700);
+      case 'argent':        return const Color(0xFFC0C0C0);
+      // 'beige' already handled in English section above
+      case 'creme':         return const Color(0xFFFFFDD0);
+      case 'corail':        return Colors.deepOrange.shade300;
+      case 'turquoise':     return Colors.teal;
+      // 'cyan' already handled in English section above
+      // 'magenta' already handled in English section above
+      case 'fuchsia':       return Colors.pinkAccent;
+      case 'bordeaux':      return const Color(0xFF722F37);
+      case 'kaki':
+      case 'khaki':         return const Color(0xFF8B864E);
+      case 'ecru':          return const Color(0xFFF5F0E8);
+
+      default:              return null;
     }
+  }
+
+  /// Replaces accented characters with their ASCII base equivalents.
+  static String _stripAccents(String input) {
+    const accents    = 'àáâãäåæçèéêëìíîïðñòóôõöøùúûüýþÿœ';
+    const replacements = 'aaaaaaeceeeeiiiidnoooooouuuuytyo e';
+    final buffer = StringBuffer();
+    for (final char in input.runes) {
+      final idx = accents.runes.toList().indexOf(char);
+      buffer.write(idx >= 0 ? replacements[idx] : String.fromCharCode(char));
+    }
+    return buffer.toString();
   }
 
   static void showSnackBar(String message) {

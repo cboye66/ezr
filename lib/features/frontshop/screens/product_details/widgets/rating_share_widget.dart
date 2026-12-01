@@ -2,6 +2,7 @@ import 'package:easyriz/features/frontshop/controllers/review_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:iconsax/iconsax.dart';
+import 'package:share_plus/share_plus.dart';
 
 import '../../../../../utils/constants/sizes.dart';
 
@@ -40,7 +41,10 @@ class EasyRatingAndShare extends StatelessWidget {
           ],
         ),
         IconButton(
-          onPressed: () {},
+          onPressed: () => Share.share(
+            'Check out this product on EasyRiz!\nhttps://easyriz.com/product/$productId',
+            subject: 'EasyRiz Product',
+          ),
           icon: const Icon(Iconsax.share, size: EasyRSizes.iconMd),
         ),
       ],

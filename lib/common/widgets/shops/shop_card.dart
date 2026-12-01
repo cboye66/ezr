@@ -18,6 +18,26 @@ class EasyRShopCard extends StatelessWidget {
   final bool showBorder;
   final void Function()? onTap;
 
+  void _showLogoDialog(BuildContext context, String? logoUrl) {
+    if (logoUrl == null || logoUrl.isEmpty) return;
+    showDialog(
+      context: context,
+      builder: (_) => Dialog(
+        backgroundColor: Colors.transparent,
+        insetPadding: const EdgeInsets.all(EasyRSizes.md),
+        child: GestureDetector(
+          onTap: () => Navigator.of(context).pop(),
+          child: InteractiveViewer(
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(EasyRSizes.borderRadiusLg),
+              child: Image.network(logoUrl, fit: BoxFit.contain),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final shopController = FrontShopController.instance;
@@ -31,11 +51,14 @@ class EasyRShopCard extends StatelessWidget {
         child: Row(
           children: [
             Flexible(
-              child: EasyRCircularImage(
-                image: shop.businessLogo,
-                imageType: ImageType.network,
-                backgroundColor: Colors.transparent,
-                overlayColor: null,
+              child: GestureDetector(
+                onTap: () => _showLogoDialog(context, shop.businessLogo),
+                child: EasyRCircularImage(
+                  image: shop.businessLogo,
+                  imageType: ImageType.network,
+                  backgroundColor: Colors.transparent,
+                  overlayColor: null,
+                ),
               ),
             ),
             const SizedBox(width: EasyRSizes.spaceBtwItems / 4),

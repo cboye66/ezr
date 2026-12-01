@@ -1,4 +1,5 @@
 import 'package:easyriz/features/frontshop/controllers/review_controller.dart';
+import 'package:easyriz/features/frontshop/screens/order/widgets/order_timeline.dart';
 import 'package:easyriz/features/shop/models/orders/order_model.dart';
 import 'package:easyriz/features/shop/presentation/screens/order/orders_detail/widgets/customer_info.dart';
 import 'package:easyriz/features/shop/presentation/screens/order/orders_detail/widgets/order_info.dart';
@@ -31,6 +32,8 @@ class FrontOrderDetails extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               OrderInfo(order: order, orderStatusChangeable: false),
+              const SizedBox(height: EasyRSizes.spaceBtwItems),
+              EasyROrderTimeline(status: order.status),
               const SizedBox(height: EasyRSizes.spaceBtwSections * 0.7),
               OrderItems(order: order, groupByShop: true),
               const SizedBox(height: EasyRSizes.spaceBtwSections * 0.7),

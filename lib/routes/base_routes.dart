@@ -2,6 +2,7 @@ class BaseRoutes {
   static const home = '/';
   static const splash = '/splash';
   // Boundary pages
+  static const preferences = '/preferences';
   static const login = '/login';
   static const policy = '/policy';
   static const logout = '/logout';
@@ -50,6 +51,10 @@ class BaseRoutes {
 
   static const reviews = '/reviews';
 
+  static const coupons = '/coupons';
+  static const createCoupon = '/create-coupon';
+  static const editCoupon = '/edit-coupon';
+
   static const settings = '/settings';
   static const profile = '/profile';
 
@@ -64,6 +69,7 @@ class BaseRoutes {
     products,
     brands,
     orders,
-    customers
+    customers,
+    coupons,
   ];
 }

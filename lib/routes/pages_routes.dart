@@ -30,14 +30,19 @@ import 'package:easyriz/features/shop/presentation/screens/product/all_products/
 import 'package:easyriz/features/shop/presentation/screens/product/create_product/create_product.dart';
 import 'package:easyriz/features/shop/presentation/screens/product/edit_product/edit_product.dart';
 import 'package:easyriz/features/shop/presentation/screens/reviews/admin_reviews_screen.dart';
+import 'package:easyriz/features/shop/presentation/screens/coupon/all_coupons/coupons.dart';
+import 'package:easyriz/features/shop/presentation/screens/coupon/create_coupon/create_coupon.dart';
+import 'package:easyriz/features/shop/presentation/screens/coupon/edit_coupon/edit_coupon.dart';
 import 'package:get/get.dart';
 import 'package:easyriz/routes/base_routes.dart';
 import 'package:easyriz/routes/auth_middleware.dart';
 import 'package:easyriz/features/auth/presentation/pages/login/login.dart';
+import 'package:easyriz/features/authentication/screens/preferences/preferences_screen.dart';
 
 class PagesRoutes {
   static List<GetPage> pages = [
     GetPage(name: BaseRoutes.splash, page: () => const SplashScreen()),
+    GetPage(name: BaseRoutes.preferences, page: () => const PreferencesScreen()),
     GetPage(name: BaseRoutes.login, page: () => const LoginScreen()),
     GetPage(name: BaseRoutes.signIn, page: () => const LoginScreen()),
     GetPage(name: BaseRoutes.policy, page: () => const UserPolicyScreen()),
@@ -94,6 +99,20 @@ class PagesRoutes {
     GetPage(
         name: BaseRoutes.editCategory,
         page: () => const EditCategoryScreen(),
+        middlewares: [AuthMiddleware()]),
+
+    // Coupon Routes
+    GetPage(
+        name: BaseRoutes.coupons,
+        page: () => const CouponsScreen(),
+        middlewares: [AuthMiddleware()]),
+    GetPage(
+        name: BaseRoutes.createCoupon,
+        page: () => const CreateCouponScreen(),
+        middlewares: [AuthMiddleware()]),
+    GetPage(
+        name: BaseRoutes.editCoupon,
+        page: () => const EditCouponScreen(),
         middlewares: [AuthMiddleware()]),
 
     // Banner Routes

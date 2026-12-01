@@ -18,6 +18,7 @@ class FrontProductController extends GetxController {
   RxList<ProductModel> featuredProducts = <ProductModel>[].obs;
   RxList<ProductModel> searchResults = <ProductModel>[].obs;
   RxString searchQuery = ''.obs;
+  String? _lastSearchQuery;
 
   final _productRepository = Get.put(ProductRepository());
   final searchTextController = TextEditingController();
@@ -34,9 +35,12 @@ class FrontProductController extends GetxController {
 
   void _onSearchQueryChanged(String query) async {
     if (query.length <= 2) {
+      _lastSearchQuery = null;
       searchResults.clear();
       return;
     }
+    if (query == _lastSearchQuery) return;
+    _lastSearchQuery = query;
     try {
       isSearching.value = true;
       final all = await _productRepository.getAllFeaturedProducts(currency: _currency);
@@ -102,7 +106,7 @@ class FrontProductController extends GetxController {
       if(smallestPrice.isEqual(largestPrice)) {
         return largestPrice.toString();
       } else {
-        return '$smallestPrice - ${product.currency} $largestPrice';
+        return '$smallestPrice - $largestPrice';
       }
     }
   }

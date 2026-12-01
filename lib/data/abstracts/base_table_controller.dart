@@ -43,15 +43,13 @@ abstract class EasyRBaseController<T> extends GetxController {
       }
       allItems.assignAll(fetchedItems);
       filteredItems.assignAll(allItems);
-
       selectedRows.assignAll(List.generate(allItems.length, (_) => false));
-      if (allItems.isNotEmpty) {
-        isLoading.value = false;
-      }
     } catch (e) {
       EasyRLoggerHelper.error(e.toString());
       EasyRLoaders.errorSnackBar(title: AppLocalizations.of(Get.context!)!.error, message: AppLocalizations.of(Get.context!)!.fetchDataError);
-    } 
+    } finally {
+      isLoading.value = false;
+    }
   }
 
   searchQuery(String query) {

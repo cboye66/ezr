@@ -1,19 +1,6 @@
 # EasyRiz
 
-A new Flutter project.
-
-## Getting Started
-
-This project is a starting point for a Flutter application.
-
-A few resources to get you started if this is your first Flutter project:
-
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
-
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+A flutter based ecommerce solution.
 
 ## Run on simulator
  - flutter run
@@ -31,8 +18,8 @@ https://www.youtube.com/watch?v=itY1VXp9pkc
 Deep Links
 https://medium.com/@muhammad.fathy/deep-linking-in-flutter-a-comprehensive-guide-android-315360905a80 
 
-# Rootkeys
-/Users/I505797/easyriz-keystore.jks
+# Keystore
+Somewhere ~/easyriz-keystore.jks
 
 # Build App bundle release for Playstore
 - In pubspec.yaml increase version and version code e.g 1.0.0+1 to 1.0.1+2

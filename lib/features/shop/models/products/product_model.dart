@@ -32,6 +32,8 @@ class ProductModel {
   List<ProductAttributeModel>? productAttributes;
   List<ProductVariationModel>? productVariations;
   String currency;
+  double averageRating;
+  int reviewCount;
 
   ProductModel({
     this.id,
@@ -56,6 +58,8 @@ class ProductModel {
     this.productAttributes,
     this.productVariations,
     this.currency = EasyRCurrencies.defaultCurrency,
+    this.averageRating = 0.0,
+    this.reviewCount = 0,
   });
 
   static ProductModel empty() => ProductModel(stock: 0, price: 0.0, title: '', userId: '', thumbnail: '', productType: '');
@@ -83,6 +87,8 @@ class ProductModel {
       'productAttributes': productAttributes != null ? productAttributes!.map((e) => e.toMap()).toList() : [],
       'productVariations': productAttributes != null ? productVariations!.map((e) => e.toMap()).toList() : [],
       'currency': currency,
+      'averageRating': averageRating,
+      'reviewCount': reviewCount,
     };
   }
 
@@ -120,6 +126,8 @@ class ProductModel {
         createdAt: data['createdAt'] != null ? DateTime.parse(data['createdAt']) : null,
         updatedAt: data['updatedAt'] != null ? DateTime.parse(data['updatedAt']) : null,
         currency: data['currency'] ?? EasyRCurrencies.defaultCurrency,
+        averageRating: double.tryParse((data['averageRating'] ?? 0).toString()) ?? 0.0,
+        reviewCount: int.tryParse((data['reviewCount'] ?? 0).toString()) ?? 0,
         visibility: ProductVisibility.values.firstWhere(
           (v) => v.name == (data['visibility'] ?? ''),
           orElse: () => ProductVisibility.published,

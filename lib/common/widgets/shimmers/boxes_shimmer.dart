@@ -7,17 +7,16 @@ class EasyRBoxesShimmer extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const Column(
+    return Column(
       children: [
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            EasyRShimmerEffect(width: 107, height: 100),
-            SizedBox(width: EasyRSizes.spaceBtwItems),
-            EasyRShimmerEffect(width: 107, height: 100),
-            SizedBox(width: EasyRSizes.spaceBtwItems),
-            EasyRShimmerEffect(width: 107, height: 100),
-            
+            Expanded(child: EasyRShimmerEffect(width: double.infinity, height: 100)),
+            const SizedBox(width: EasyRSizes.spaceBtwItems),
+            Expanded(child: EasyRShimmerEffect(width: double.infinity, height: 100)),
+            const SizedBox(width: EasyRSizes.spaceBtwItems),
+            Expanded(child: EasyRShimmerEffect(width: double.infinity, height: 100)),
           ],
         ),
       ],

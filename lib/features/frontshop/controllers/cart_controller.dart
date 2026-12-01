@@ -130,6 +130,7 @@ class CartController extends GetxController {
       businessName: product.shop != null ? product.shop!.businessName : '',
       brandName: product.brand != null ? product.brand!.name : '',
       shopUserId: product.shop?.userId,
+      categoryId: product.categoryId,
       selectedVariation: isVariation ? variation.attributeValues : null,
       currency: product.currency,
     );

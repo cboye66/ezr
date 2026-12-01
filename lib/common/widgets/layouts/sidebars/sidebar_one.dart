@@ -49,6 +49,7 @@ class SidebarOne extends StatelessWidget {
                     MenuItemOne(icon: Iconsax.forward_item, route: BaseRoutes.products, itemName: AppLocalizations.of(context)!.nSideBarItems('products')),
                     MenuItemOne(icon: Iconsax.shopping_cart, route: BaseRoutes.orders, itemName: AppLocalizations.of(context)!.nSideBarItems('orders')),
                     MenuItemOne(icon: Iconsax.star, route: BaseRoutes.reviews, itemName: 'Reviews'),
+                    MenuItemOne(icon: Iconsax.discount_shape, route: BaseRoutes.coupons, itemName: 'Coupons'),
                     if (UserRole.fromString(controller.settings.value.userRole) == UserRole.admin) ...[
                       MenuItemOne(icon: Iconsax.dcube, route: BaseRoutes.brands, itemName: AppLocalizations.of(context)!.nSideBarItems('brands')),
                       MenuItemOne(icon: Iconsax.people, route: BaseRoutes.customers, itemName: AppLocalizations.of(context)!.nSideBarItems('customers')),

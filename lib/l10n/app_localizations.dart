@@ -376,6 +376,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Language'**
   String get language;
+
+  /// Greeting subtitle in home screen app bar
+  ///
+  /// In en, this message translates to:
+  /// **'Good day for shopping?'**
+  String get homeAppbarTitle;
+
+  /// Tagline headline in home screen app bar
+  ///
+  /// In en, this message translates to:
+  /// **'Window shopping is harmless'**
+  String get homeAppbarSubTitle;
+
+  /// Placeholder text in home search bar
+  ///
+  /// In en, this message translates to:
+  /// **'Search products ...'**
+  String get searchProducts;
+
+  /// Placeholder text in brands search bar
+  ///
+  /// In en, this message translates to:
+  /// **'Search brands ...'**
+  String get searchBrands;
+
+  /// Section heading on shops listing screen
+  ///
+  /// In en, this message translates to:
+  /// **'Check products by shop'**
+  String get checkProductsByShop;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

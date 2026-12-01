@@ -30,7 +30,8 @@ class ProductsRows extends DataTableSource {
               EasyRoundedImage(
                 width: 50,
                 height: 50,
-                padding: EasyRSizes.xs,
+                padding: EasyRSizes.xs / 2,
+                fit: BoxFit.cover,
                 image: product.thumbnail.isNotEmpty ? product.thumbnail : EasyRImages.defaultImage,
                 imageType: product.thumbnail.isNotEmpty ? ImageType.network : ImageType.asset,
                 borderRadius: EasyRSizes.borderRadiusMd,
@@ -68,7 +69,8 @@ class ProductsRows extends DataTableSource {
               EasyRoundedImage(
                 width: 35,
                 height: 35,
-                padding: EasyRSizes.xs,
+                padding: EasyRSizes.xs / 2,
+                fit: BoxFit.cover,
                 image: product.brand != null ? product.brand!.image : EasyRImages.defaultImage,
                 imageType: product.brand != null ? ImageType.network : ImageType.asset,
                 borderRadius: EasyRSizes.borderRadiusMd,

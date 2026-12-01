@@ -7,12 +7,13 @@ import 'package:easyriz/features/frontshop/controllers/product_controller.dart';
 import 'package:easyriz/features/shop/models/products/product_model.dart';
 import 'package:easyriz/utils/constants/colors.dart';
 import 'package:easyriz/utils/constants/enums.dart';
+import 'package:easyriz/utils/constants/sizes.dart';
 import 'package:easyriz/utils/helpers/helper_functions.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:iconsax/iconsax.dart';
 
 import '../../../../features/frontshop/screens/product_details/product_detail.dart';
-import '../../../../utils/constants/sizes.dart';
 import '../../../styles/shadows.dart';
 
 class EasyRProductCardVertical extends StatelessWidget {
@@ -123,7 +124,23 @@ class EasyRProductCardVertical extends StatelessWidget {
                           color: EasyRColors.primary, size: EasyRSizes.iconXs),
                     ],
                   ),
-                  //Spacer(),
+
+                  /// Rating row — only shown when at least one review exists
+                  if (product.averageRating > 0)
+                    Padding(
+                      padding: const EdgeInsets.only(left: EasyRSizes.xs, top: 2),
+                      child: Row(
+                        children: [
+                          const Icon(Iconsax.star5, color: Colors.amber, size: 12),
+                          const SizedBox(width: 2),
+                          Text(
+                            '${product.averageRating.toStringAsFixed(1)} (${product.reviewCount})',
+                            style: Theme.of(context).textTheme.labelSmall,
+                          ),
+                        ],
+                      ),
+                    ),
+
                   const SizedBox(height: EasyRSizes.xs * 0.3),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -136,15 +153,17 @@ class EasyRProductCardVertical extends StatelessWidget {
                               Padding(
                                 padding: const EdgeInsets.only(left: EasyRSizes.sm),
                                 child: Text(
-                                  product.price.toString(),
+                                  '${product.currency} ${product.price}',
                                   style: Theme.of(context).textTheme.labelMedium!.apply(decoration: TextDecoration.lineThrough),
                                 )
-                                //child: EasyRProductPriceText(price: controller.getProductPrice(product)),
                               ),
-                            
+
                             Padding(
                               padding: const EdgeInsets.only(left: EasyRSizes.sm),
-                              child: EasyRProductPriceText(price: controller.getProductPrice(product)),
+                              child: EasyRProductPriceText(
+                                currencySign: '${product.currency} ',
+                                price: controller.getProductPrice(product),
+                              ),
                             ),
                           ],
                         ),

@@ -48,12 +48,15 @@ class EasyRBrandShowCase extends StatelessWidget {
                 height: 100, 
                 backgroundColor: EasyRHelperFunctions.isDarkMode(context) ? EasyRColors.darkGrey : EasyRColors.light,
                 margin: const EdgeInsets.only(right: EasyRSizes.sm),
-                padding: const EdgeInsets.all(EasyRSizes.md),
-                child: CachedNetworkImage(
-                  fit: BoxFit.contain,
-                  imageUrl: image,
-                  progressIndicatorBuilder: (context, url, downloadProgress) =>  const EasyRShimmerEffect(width: 100, height: 100),
-                  errorWidget: (context, url, error) =>  const Icon(Icons.error, color: EasyRColors.error,),
+                padding: const EdgeInsets.all(EasyRSizes.xs),
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(EasyRSizes.cardRadiusLg),
+                  child: CachedNetworkImage(
+                    fit: BoxFit.contain,
+                    imageUrl: image,
+                    progressIndicatorBuilder: (context, url, downloadProgress) =>  const EasyRShimmerEffect(width: 100, height: 100),
+                    errorWidget: (context, url, error) =>  const Icon(Icons.error, color: EasyRColors.error,),
+                  ),
                 ),
                 //child: Image(fit: BoxFit.contain, image: AssetImage(image))
               ),

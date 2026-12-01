@@ -67,6 +67,7 @@ class EasyRProductAttributes extends StatelessWidget {
 
                               /// Sale Price
                               EasyRProductPriceText(
+                                  currencySign: '${product.currency} ',
                                   price: controller.getVariationPrice(), isLarge: true,),
                             ],
                           ),
@@ -125,6 +126,7 @@ class EasyRProductAttributes extends StatelessWidget {
 
                               return EasyRChoiceChip(
                                   text: attributeValue,
+                                  attributeName: attribute.name ?? '',
                                   selected: isSelected,
                                   onSelected: available
                                       ? (selected) {
@@ -182,16 +184,25 @@ class EasyRChoiceChip extends StatelessWidget {
     super.key,
     required this.text,
     required this.selected,
+    this.attributeName = '',
     this.onSelected,
   });
 
   final String text;
   final bool selected;
+  final String attributeName;
   final void Function(bool)? onSelected;
+
+  static const _colorAttributeNames = {
+    'color', 'colour', 'couleur', 'farbe', 'kleur', 'colore',
+  };
+
+  bool get _isColorAttribute =>
+      _colorAttributeNames.contains(attributeName.trim().toLowerCase());
 
   @override
   Widget build(BuildContext context) {
-    final isColor = EasyRHelperFunctions.getColor(text) != null;
+    final isColor = _isColorAttribute && EasyRHelperFunctions.getColor(text) != null;
     return Theme(
       data: Theme.of(context).copyWith(canvasColor: Colors.transparent),
       child: ChoiceChip(

@@ -18,6 +18,26 @@ class EasyRBrandCard extends StatelessWidget {
   final bool showBorder;
   final void Function()? onTap;
 
+  void _showLogoDialog(BuildContext context, String? logoUrl) {
+    if (logoUrl == null || logoUrl.isEmpty) return;
+    showDialog(
+      context: context,
+      builder: (_) => Dialog(
+        backgroundColor: Colors.transparent,
+        insetPadding: const EdgeInsets.all(EasyRSizes.md),
+        child: GestureDetector(
+          onTap: () => Navigator.of(context).pop(),
+          child: InteractiveViewer(
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(EasyRSizes.borderRadiusLg),
+              child: Image.network(logoUrl, fit: BoxFit.contain),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final brandController =  FrontBrandController.instance;
@@ -32,11 +52,16 @@ class EasyRBrandCard extends StatelessWidget {
         child: Row(
           children: [
             Flexible(
-              child: EasyRCircularImage(
-                image: brand.image,
-                imageType: ImageType.network,
-                backgroundColor: Colors.transparent,
-                overlayColor: null, //EasyRHelperFunctions.isDarkMode(context) ? EasyRColors.white : EasyRColors.black,
+              child: GestureDetector(
+                onTap: () => _showLogoDialog(context, brand.image),
+                child: EasyRCircularImage(
+                  image: brand.image,
+                  imageType: ImageType.network,
+                  backgroundColor: Colors.transparent,
+                  overlayColor: null,
+                  padding: EasyRSizes.xs / 2,
+                  fit: BoxFit.contain,
+                ),
               ),
             ),
             const SizedBox(width: EasyRSizes.spaceBtwItems / 2),

@@ -25,6 +25,8 @@ class OrderModel {
   Map<String, OrderStatus> shopStatuses;
   // key = businessName, value = shopUserId — used to route FCM notifications to retailers
   Map<String, String> shopUserIds;
+  final String? couponCode;
+  final double discountAmount;
 
   OrderModel({
     this.id = '',
@@ -44,6 +46,8 @@ class OrderModel {
     this.currency = EasyRCurrencies.defaultCurrency,
     Map<String, OrderStatus>? shopStatuses,
     Map<String, String>? shopUserIds,
+    this.couponCode,
+    this.discountAmount = 0.0,
   }) : shopStatuses = shopStatuses ?? {},
        shopUserIds = shopUserIds ?? {};
 
@@ -65,6 +69,8 @@ class OrderModel {
       'currency': currency,
       'shopStatuses': shopStatuses.map((k, v) => MapEntry(k, v.toString())),
       'shopUserIds': shopUserIds,
+      'couponCode': couponCode,
+      'discountAmount': discountAmount,
     };
   }
 
@@ -118,6 +124,8 @@ class OrderModel {
       currency: data['currency'] ?? EasyRCurrencies.defaultCurrency,
       shopStatuses: shopStatuses,
       shopUserIds: shopUserIds,
+      couponCode: data['couponCode'] as String?,
+      discountAmount: double.tryParse((data['discountAmount'] ?? 0).toString()) ?? 0.0,
     );
   }
 

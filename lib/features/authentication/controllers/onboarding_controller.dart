@@ -42,18 +42,7 @@ class OnboardingController extends GetxController {
 
   void skipOnboarding() {
     currentPageIndex.value = 2;
-    Get.toNamed(BaseRoutes.dashboard);
-    // BlocSelector<AppUserCubit, AppUserState, bool>(
-    //   selector: (state) {
-    //     return state is AppUserLoggedIn;
-    //   },
-    //   builder: (context, isLoggedIn) {
-    //     if(isLoggedIn) {
-    //       return const DashboardScreen(); 
-    //     }
-    //     return const LoginScreen();
-    //   },
-    // ); 
+    Get.offNamed(BaseRoutes.preferences);
   }
 
 }

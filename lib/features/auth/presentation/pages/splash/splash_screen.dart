@@ -7,8 +7,27 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:get/get.dart';
 
-class SplashScreen extends StatelessWidget {
+class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
+
+  @override
+  State<SplashScreen> createState() => _SplashScreenState();
+}
+
+class _SplashScreenState extends State<SplashScreen> {
+  @override
+  void initState() {
+    super.initState();
+    // If we're already authenticated when splash opens (e.g. middleware redirect
+    // during a brief settings-reload window), navigate immediately without
+    // waiting for a state-change event.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final authBloc = context.read<AuthBloc>();
+      if (authBloc.state is AuthSuccess) {
+        Get.offAllNamed(BaseRoutes.dashboard);
+      }
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -54,3 +73,4 @@ class SplashScreen extends StatelessWidget {
     );
   }
 }
+

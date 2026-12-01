@@ -1,9 +1,9 @@
 import 'package:easyriz/common/widgets/appbar/appbar.dart';
 import 'package:easyriz/common/widgets/products/cart/cart_menu_icon.dart';
 import 'package:easyriz/features/frontpersonalization/controllers/notification_controller.dart';
+import 'package:easyriz/l10n/app_localizations.dart';
 import 'package:easyriz/routes/base_routes.dart';
 import 'package:easyriz/utils/constants/colors.dart';
-import 'package:easyriz/utils/constants/text_strings.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -18,8 +18,8 @@ class EasyRHomeAppBar extends StatelessWidget {
       title: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(EasyRTexts.homeAppbarTitle, style: Theme.of(context).textTheme.labelMedium!.apply(color: EasyRColors.grey)),
-          Text(EasyRTexts.homeAppbarSubTitle, style: Theme.of(context).textTheme.headlineSmall!.apply(color: EasyRColors.white))
+          Text(AppLocalizations.of(context)!.homeAppbarTitle, style: Theme.of(context).textTheme.labelMedium!.apply(color: EasyRColors.grey)),
+          Text(AppLocalizations.of(context)!.homeAppbarSubTitle, style: Theme.of(context).textTheme.headlineSmall!.apply(color: EasyRColors.white))
         ],
       ),
       actions: [

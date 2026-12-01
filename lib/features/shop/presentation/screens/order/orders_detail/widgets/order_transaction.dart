@@ -70,6 +70,23 @@ class OrderTransaction extends StatelessWidget {
           //     Text(order.transactionId ?? 'N/A', style: Theme.of(context).textTheme.bodyLarge),
           //   ],
           // ),
+
+          if (order.discountAmount > 0) ...[
+            const SizedBox(height: EasyRSizes.spaceBtwItems),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text(
+                  'Coupon${order.couponCode != null ? ' (${order.couponCode})' : ''}',
+                  style: Theme.of(context).textTheme.labelMedium,
+                ),
+                Text(
+                  '- ${order.currency} ${order.discountAmount.toStringAsFixed(0)}',
+                  style: Theme.of(context).textTheme.bodyLarge!.copyWith(color: Colors.green),
+                ),
+              ],
+            ),
+          ],
         ]
       ),
     );

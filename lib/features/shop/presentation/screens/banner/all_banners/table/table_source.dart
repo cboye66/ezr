@@ -27,7 +27,8 @@ class BannersRows extends DataTableSource {
         DataCell(EasyRoundedImage(
           width: 100,
           height: 50,
-          padding: EasyRSizes.sm,
+          padding: EasyRSizes.xs / 2,
+          fit: BoxFit.cover,
           image: banner.imageUrl,
           imageType: ImageType.network,
           borderRadius: EasyRSizes.borderRadiusMd,

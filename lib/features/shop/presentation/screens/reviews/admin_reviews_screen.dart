@@ -1,7 +1,9 @@
-import 'package:easyriz/common/widgets/appbar/appbar.dart';
+import 'package:easyriz/common/widgets/breadcrumbs/breadcrumbs_with_header.dart';
+import 'package:easyriz/common/widgets/design/responsive_design.dart';
 import 'package:easyriz/features/frontshop/controllers/review_controller.dart';
 import 'package:easyriz/features/frontshop/models/review_model.dart';
 import 'package:easyriz/features/personalization/controllers/settings/setting_controller.dart';
+
 import 'package:easyriz/utils/constants/colors.dart';
 import 'package:easyriz/utils/constants/sizes.dart';
 import 'package:easyriz/utils/formatters/formatter.dart';
@@ -15,38 +17,71 @@ class AdminReviewsScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    return const EResponsiveTemplate2(
+      desktop: _ReviewsDesktop(),
+    );
+  }
+}
+
+class _ReviewsDesktop extends StatelessWidget {
+  const _ReviewsDesktop();
+
+  @override
+  Widget build(BuildContext context) {
     final reviewController = Get.put(ReviewController());
     final settings = SettingsController.instance.settings.value;
     final businessName = settings.businessName.trim();
 
-    // Load all reviews for this shop on first build
     WidgetsBinding.instance.addPostFrameCallback((_) {
+      reviewController.reviews.clear();
       reviewController.loadShopReviews(businessName);
     });
 
     return Scaffold(
-      appBar: EasyRAppBar(
-        title: const Text('Reviews'),
-        showBackArrow: true,
-      ),
-      body: Obx(() {
-        if (reviewController.isLoading.value) {
-          return const Center(child: CircularProgressIndicator());
-        }
-        final reviews = reviewController.reviews;
-        if (reviews.isEmpty) {
-          return const Center(child: Text('No reviews yet.'));
-        }
-        return ListView.separated(
+      body: SingleChildScrollView(
+        child: Padding(
           padding: const EdgeInsets.all(EasyRSizes.defaultSpace),
-          itemCount: reviews.length,
-          separatorBuilder: (_, __) => const Divider(),
-          itemBuilder: (_, i) => _AdminReviewTile(
-            review: reviews[i],
-            businessName: businessName,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const EasyRBreadcrumbsWithHeader(
+                heading: 'Reviews',
+                breadcrumbItems: ['reviews'],
+              ),
+              const SizedBox(height: EasyRSizes.spaceBtwSections),
+              Obx(() {
+                if (reviewController.isLoading.value) {
+                  return const Center(
+                    child: Padding(
+                      padding: EdgeInsets.all(EasyRSizes.defaultSpace * 2),
+                      child: CircularProgressIndicator(),
+                    ),
+                  );
+                }
+                final reviews = reviewController.reviews;
+                if (reviews.isEmpty) {
+                  return const Center(
+                    child: Padding(
+                      padding: EdgeInsets.all(EasyRSizes.defaultSpace * 2),
+                      child: Text('No reviews yet.'),
+                    ),
+                  );
+                }
+                return ListView.separated(
+                  shrinkWrap: true,
+                  physics: const NeverScrollableScrollPhysics(),
+                  itemCount: reviews.length,
+                  separatorBuilder: (_, __) => const Divider(),
+                  itemBuilder: (_, i) => _AdminReviewTile(
+                    review: reviews[i],
+                    businessName: businessName,
+                  ),
+                );
+              }),
+            ],
           ),
-        );
-      }),
+        ),
+      ),
     );
   }
 }
@@ -89,7 +124,6 @@ class _AdminReviewTile extends StatelessWidget {
                 ],
               ),
             ),
-            // Star rating
             Row(
               children: List.generate(5, (i) => Icon(
                 Iconsax.star,
@@ -111,7 +145,6 @@ class _AdminReviewTile extends StatelessWidget {
             lessStyle: const TextStyle(fontSize: 13, fontWeight: FontWeight.bold, color: EasyRColors.primary),
           ),
 
-        // Existing reply
         if (review.replyText != null && review.replyText!.isNotEmpty) ...[
           const SizedBox(height: EasyRSizes.spaceBtwItems / 2),
           Container(
@@ -142,7 +175,6 @@ class _AdminReviewTile extends StatelessWidget {
           ),
         ],
 
-        // Reply / Edit reply button
         Align(
           alignment: Alignment.centerRight,
           child: TextButton.icon(

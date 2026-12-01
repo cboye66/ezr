@@ -28,11 +28,11 @@ class EasyRVerticalImageText extends StatelessWidget {
           children: [
             EasyRCircularImage(
               image: image,
-              fit: BoxFit.fitWidth,
-              padding: EasyRSizes.sm * 1.4,
+              fit: BoxFit.cover,
+              padding: EasyRSizes.xs / 2,
               imageType:  isNetworkImage ? ImageType.network : ImageType.asset,
               backgroundColor: backgroundColor,
-              overlayColor: null, // EasyRHelperFunctions.isDarkMode(context) ? EasyRColors.light : EasyRColors.dark,
+              overlayColor: null,
             ),
             // Container(
             //   width: 71,
@@ -52,12 +52,13 @@ class EasyRVerticalImageText extends StatelessWidget {
             // ),
             const SizedBox(height: EasyRSizes.spaceBtwItems / 4,),
             SizedBox(
-              width: 70, 
+              width: 70,
               child: Text(
                 title,
                 style: Theme.of(context).textTheme.labelMedium!.apply(color: textColor ?? (dark ? EasyRColors.black : EasyRColors.white)),
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
+                textAlign: TextAlign.center,
               ),
             ),
             

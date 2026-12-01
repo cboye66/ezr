@@ -193,6 +193,27 @@
   "language": "Langue",
   "@language": {
     "description": "Étiquette pour la ligne de paramètre de langue dans le profil"
+  },
+
+  "homeAppbarTitle": "Bonne journée pour faire du shopping ?",
+  "@homeAppbarTitle": {
+    "description": "Sous-titre de salutation dans la barre d'application de l'écran d'accueil"
+  },
+  "homeAppbarSubTitle": "Le lèche-vitrine est inoffensif",
+  "@homeAppbarSubTitle": {
+    "description": "Accroche principale dans la barre d'application de l'écran d'accueil"
+  },
+  "searchProducts": "Rechercher des produits ...",
+  "@searchProducts": {
+    "description": "Texte de remplacement dans la barre de recherche d'accueil"
+  },
+  "searchBrands": "Rechercher des marques ...",
+  "@searchBrands": {
+    "description": "Texte de remplacement dans la barre de recherche de marques"
+  },
+  "checkProductsByShop": "Consulter les produits par boutique",
+  "@checkProductsByShop": {
+    "description": "Titre de section sur l'écran de liste des boutiques"
   }
 
 }

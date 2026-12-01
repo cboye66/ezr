@@ -556,4 +556,19 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get language => 'Language';
+
+  @override
+  String get homeAppbarTitle => 'Good day for shopping?';
+
+  @override
+  String get homeAppbarSubTitle => 'Window shopping is harmless';
+
+  @override
+  String get searchProducts => 'Search products ...';
+
+  @override
+  String get searchBrands => 'Search brands ...';
+
+  @override
+  String get checkProductsByShop => 'Check products by shop';
 }

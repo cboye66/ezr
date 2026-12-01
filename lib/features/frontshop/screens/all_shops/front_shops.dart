@@ -44,8 +44,8 @@ class AllFrontShopsScreen extends StatelessWidget {
                 searchOnChanged: (value) => shopController.searchQuery.value = value,
               ),
               const SizedBox(height: EasyRSizes.spaceBtwItems),
-              const EasyRAreaSectionHeading(
-                  title: 'Check products by shop',
+              EasyRAreaSectionHeading(
+                  title: AppLocalizations.of(context)!.checkProductsByShop,
                   showActionButton: false),
               const SizedBox(height: EasyRSizes.spaceBtwItems),
 

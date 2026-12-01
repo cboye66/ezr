@@ -197,6 +197,27 @@
   "language": "Language",
   "@language": {
     "description": "Label for the language setting row in profile"
+  },
+
+  "homeAppbarTitle": "Good day for shopping?",
+  "@homeAppbarTitle": {
+    "description": "Greeting subtitle in home screen app bar"
+  },
+  "homeAppbarSubTitle": "Window shopping is harmless",
+  "@homeAppbarSubTitle": {
+    "description": "Tagline headline in home screen app bar"
+  },
+  "searchProducts": "Search products ...",
+  "@searchProducts": {
+    "description": "Placeholder text in home search bar"
+  },
+  "searchBrands": "Search brands ...",
+  "@searchBrands": {
+    "description": "Placeholder text in brands search bar"
+  },
+  "checkProductsByShop": "Check products by shop",
+  "@checkProductsByShop": {
+    "description": "Section heading on shops listing screen"
   }
 
 }

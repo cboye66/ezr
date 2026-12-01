@@ -168,7 +168,7 @@ class ReviewRepository extends GetxController {
           .eq('shop->>businessName', businessName)
           .eq('userDeleted', false);
       if (productRows.isEmpty) return [];
-      final productIds = productRows.map((r) => r['id'] as String).toList();
+      final productIds = productRows.map((r) => r['id'].toString()).toList();
 
       final rows = await supabaseClient
           .from('reviews')
@@ -214,9 +214,9 @@ class ReviewRepository extends GetxController {
           .eq('userDeleted', false);
       if (productRows.isEmpty) return {};
 
-      final productIds = productRows.map((r) => r['id'] as String).toList();
+      final productIds = productRows.map((r) => r['id'].toString()).toList();
       final productOwner = {
-        for (final r in productRows) r['id'] as String: r['userId'] as String,
+        for (final r in productRows) r['id'].toString(): r['userId'] as String,
       };
 
       // Fetch ratings for all those products

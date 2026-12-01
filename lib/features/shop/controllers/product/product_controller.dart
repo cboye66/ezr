@@ -84,7 +84,7 @@ class ProductController extends EasyRBaseController<ProductModel> {
       if(smallestPrice.isEqual(largestPrice)) {
         return largestPrice.toString();
       } else {
-        return '$smallestPrice - ${product.currency} $largestPrice';
+        return '$smallestPrice - $largestPrice';
       }
     }
   }

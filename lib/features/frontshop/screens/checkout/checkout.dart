@@ -27,8 +27,7 @@ class CheckoutScreen extends StatelessWidget {
     final cartController = CartController.instance;
     final subTotal = cartController.totalCartPrice.value;
     final orderController = Get.put(FrontOrderController());
-    final totalAmount = EasyRPricingCalculator.calculateTotalPrice(subTotal, 'US');
-    
+    final checkoutController = CheckoutController.instance;
     final dark = EasyRHelperFunctions.isDarkMode(context);
 
     return Scaffold(
@@ -83,21 +82,27 @@ class CheckoutScreen extends StatelessWidget {
           // )),
           onPressed: () {
             if(subTotal > 0) {
-              if(CheckoutController.instance.selectedPaymentMethod.value.name.isNotEmpty && AddressController.instance.selectedAddress.value.name != '' ) {
+              if(checkoutController.selectedPaymentMethod.value.name.isNotEmpty && AddressController.instance.selectedAddress.value.name != '' ) {
+                final discount = checkoutController.discountAmount.value;
+                final totalAmount = EasyRPricingCalculator.calculateTotalPrice(subTotal, 'US') - discount;
                 orderController.processOrder(totalAmount);
               } else {
-                EasyRLoaders.warningSnackBar(title: 'Incomplete Details', message: 'Update the delivery address and/or payment method.'); 
+                EasyRLoaders.warningSnackBar(title: 'Incomplete Details', message: 'Update the delivery address and/or payment method.');
               }
             } else {
                EasyRLoaders.warningSnackBar(title: 'Empty Cart', message: 'Add items in the cart before proceeding');
             }
           },
 
-          // onPressed: subTotal > 0 ? 
-          //     CheckoutController.instance.selectedPaymentMethod.value.name.isNotEmpty && AddressController.instance.selectedAddress.value.name != '' ? 
+          // onPressed: subTotal > 0 ?
+          //     CheckoutController.instance.selectedPaymentMethod.value.name.isNotEmpty && AddressController.instance.selectedAddress.value.name != '' ?
           //     () => orderController.processOrder(totalAmount) : () => EasyRLoaders.warningSnackBar(title: 'Incomplete Details', message: 'Update the delivery address and/or payment method.')
           //   : () => EasyRLoaders.warningSnackBar(title: 'Empty Cart', message: 'Add items in the cart before proceeding'),
-          child: Text('${AppLocalizations.of(context)!.nFrontshop('placeOrder')} $totalAmount' ),
+          child: Obx(() {
+            final discount = checkoutController.discountAmount.value;
+            final totalAmount = EasyRPricingCalculator.calculateTotalPrice(subTotal, 'US') - discount;
+            return Text('${AppLocalizations.of(context)!.nFrontshop('placeOrder')} $totalAmount');
+          }),
         ),
       ),
     );

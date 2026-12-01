@@ -26,7 +26,8 @@ class EasyRCartItem extends StatelessWidget {
           image: cartItem.image ?? '',
           width: 60,
           height: 60,
-          padding: EasyRSizes.sm,
+          padding: EasyRSizes.xs / 2,
+          fit: BoxFit.cover,
           backgroundColor: EasyRHelperFunctions.isDarkMode(context)
               ? EasyRColors.light
               : EasyRColors.darkGrey,

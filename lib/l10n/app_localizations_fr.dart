@@ -556,4 +556,19 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get language => 'Langue';
+
+  @override
+  String get homeAppbarTitle => 'Bonne journée pour faire du shopping ?';
+
+  @override
+  String get homeAppbarSubTitle => 'Le lèche-vitrine est inoffensif';
+
+  @override
+  String get searchProducts => 'Rechercher des produits ...';
+
+  @override
+  String get searchBrands => 'Rechercher des marques ...';
+
+  @override
+  String get checkProductsByShop => 'Consulter les produits par boutique';
 }

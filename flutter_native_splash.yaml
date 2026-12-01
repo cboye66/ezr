@@ -1,0 +1,13 @@
+flutter_native_splash:
+  color: "#FFFFFF"
+  image: assets/logos/easyriz-splash-screen.png
+  color_dark: "#FFFFFF"
+  image_dark: assets/logos/easyriz-splash-screen.png
+
+  android_12:
+    color: "#FFFFFF"
+    image: assets/logos/easyriz-splash-screen.png
+    color_dark: "#FFFFFF"
+    image_dark: assets/logos/easyriz-splash-screen.png
+
+  web: false

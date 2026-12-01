@@ -5,12 +5,29 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
-- **Google Sign-In / Sign-Up** — users can sign in or register with their Google account; uses `google_sign_in` + Supabase `signInWithIdToken`; "Continue with Google" button on login screen, "Sign up with Google" on signup screen; Supabase trigger auto-creates the `profiles` row on first OAuth login (update trigger to use `coalesce(raw_user_meta_data->>'username', raw_user_meta_data->>'name', split_part(email,'@',1))` as username fallback for Google users)
-- **Biometric Sign-In** — fingerprint / Face ID unlock on subsequent app launches; enabled per-device via a toggle in Settings (only shown when the device supports biometrics); on app start, if biometric is enabled the app shows a prompt before granting access; "Sign in with password instead" fallback always available
-- `BiometricService` utility (`lib/utils/helpers/biometric_service.dart`) wrapping `local_auth`; preference persisted in `GetStorage` under key `'biometricEnabled'`
-- `AuthSignInWithGoogle` BLoC event, `AuthBiometricRequired` state, `AuthBiometricApproved` event, `BiometricPromptScreen`, `UserSignInWithGoogle` use case
-- iOS: `NSFaceIDUsageDescription` and `CFBundleURLTypes` (Google OAuth callback URL scheme) added to `Info.plist`
-- Android: `USE_BIOMETRIC` and `USE_FINGERPRINT` permissions added to `AndroidManifest.xml`
+## [2.2.1+13] - 2026-12-01
+
+### Added
+
+- **Native splash screen** — `flutter_native_splash` configured with the EasyRiz logo on a white background; generates Android drawables (all densities + dark mode + Android 12 `values-v31`), iOS `LaunchScreen.storyboard`, and replaces the 1×1 placeholder `LaunchImage` assets
+- **First-install preferences screen** — new `PreferencesScreen` shown once after onboarding; lets users pick their preferred currency (from the 5 supported: FCFA, EUR, USD, CAD, CHF) and language (English / French) before reaching login; choices written to `GetStorage` using the same keys `ProfilesController` reads on `onInit`; a `ShouldPickPreferences` flag in `GetStorage` ensures it only appears once
+- **Coupon management** (admin panel) — full CRUD: `CouponsScreen`, `CreateCouponScreen`, `EditCouponScreen`; `CouponController`, `CreateCouponController`, `EditCouponController`; `CouponModel` with fields for discount type, value, expiry, usage limits, per-user limit, percentage cap, shop/product/category restrictions; `CouponRepository`; routes `/coupons`, `/create-coupon`, `/edit-coupon` wired with `AuthMiddleware`; sidebar entry under admin navigation
+- **Admin reviews screen** — `AdminReviewsScreen` refactored to use `EResponsiveTemplate2` with sidebar layout; shop owner can view all reviews for their products and reply or edit replies inline
+- **Localization** — 5 previously hardcoded strings now translated (EN + FR): "Good day for shopping?", "Window shopping is harmless", "Search products ...", "Search brands ...", "Check products by shop"; `EasyRAreaSectionHeading.buttonTitle` now nullable and falls back to the localized `viewAll` key so all call sites get the correct language automatically
+
+### Fixed
+
+- **Reviews sidebar link** — clicking Reviews in the admin sidebar no longer opened an empty page; root cause was `AdminReviewsScreen` being a bare `Scaffold` instead of using `EResponsiveTemplate2`, rendering outside the admin shell
+- **Admin table images** — product thumbnail, brand image, category image, and banner image in admin data tables now use `BoxFit.cover` and `padding: EasyRSizes.xs / 2` so images fill their cells instead of letterboxing
+- **Coupon sidebar redirect** — clicking Coupons in the sidebar was redirecting to the home page; fixed by adding a null/empty `userRole` guard in `AuthMiddleware` (redirects to splash instead of `appHome`) and converting `SplashScreen` to `StatefulWidget` with an `initState` check that immediately navigates to dashboard if `AuthBloc` is already in `AuthSuccess`
+- **Coupon unbounded height** — `RenderCustomMultiChildLayoutBox` exception caused by a `Scaffold` nested inside the admin layout's `SingleChildScrollView`; removed the extra `Scaffold` wrapper from all three coupon desktop screens
+- **Create/edit coupon navigation** — saving a new coupon now navigates to the Coupons table; previously `CouponController.instance` threw if not yet registered, silently swallowing the exception; guarded with `Get.isRegistered<CouponController>()` and replaced `Get.back()` with `Get.toNamed(BaseRoutes.coupons)`
+- **Coupon breadcrumbs** — breadcrumb items were passed as display strings instead of route constants; fixed to pass `BaseRoutes.coupons` so tapping navigates correctly
+- **Duplicate GlobalKey** — `CouponTableSource` was recreated on every `Obx` rebuild; `CouponTable` converted to `StatefulWidget` with a stable `_source` instance in `initState`
+- **`ListTile` invisible ink warning** — expiry `ListTile` and active `SwitchListTile` in coupon forms wrapped in `Material(color: Colors.transparent)`
+- **Coupon discount type/value layout** — discount type dropdown and value field now rendered on separate rows in both create and edit coupon forms (previously side-by-side in a `Row`)
+- **`isLoading` stuck at true** — `EasyRBaseController.fetchData()` only reset `isLoading` when items were non-empty; now always resets in a `finally` block
+- **Onboarding skip** — `skipOnboarding()` previously navigated to dashboard directly, bypassing the new preferences screen; now routes to `BaseRoutes.preferences`
 
 ## [2.1.0+12] - 2026-11-30
 

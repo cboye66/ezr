@@ -44,7 +44,15 @@ class AuthMiddleware extends GetMiddleware {
         return const RouteSettings(name: BaseRoutes.splash);
       }
 
-      final role = UserRole.fromString(controller.settings.value.userRole);
+      final userRole = controller.settings.value.userRole;
+
+      // Settings loaded but role is empty/null — treat same as not-loaded;
+      // go to splash rather than wrongly redirecting to shopper home.
+      if (userRole == null || userRole.isEmpty) {
+        return const RouteSettings(name: BaseRoutes.splash);
+      }
+
+      final role = UserRole.fromString(userRole);
 
       if (role.canAccessDashboard) {
         return null;

@@ -56,6 +56,7 @@ class EasyRProductMetaData extends StatelessWidget {
                 product.salePrice > 0)
               const SizedBox(width: EasyRSizes.spaceBtwItems),
             EasyRProductPriceText(
+              currencySign: '${product.currency} ',
               price: controller.getProductPrice(product),
               isLarge: true,
             ),
@@ -78,13 +79,36 @@ class EasyRProductMetaData extends StatelessWidget {
         const SizedBox(height: EasyRSizes.spaceBtwItems / 1.5),
         Row(
           children: [
-            EasyRCircularImage(
-              image: product.shop != null ? product.shop!.businessLogo : product.brand != null ? product.brand!.image : '',
-              width: 42,
-              height: 42,
-              imageType: ImageType.network,
-              overlayColor:
-                  null, //(dark ? EasyRColors.white : EasyRColors.black).withAlpha(10),
+            GestureDetector(
+              onTap: () {
+                final logoUrl = (product.shop != null
+                    ? product.shop!.businessLogo
+                    : product.brand?.image) ?? '';
+                if (logoUrl.isEmpty) return;
+                showDialog(
+                  context: context,
+                  builder: (_) => Dialog(
+                    backgroundColor: Colors.transparent,
+                    insetPadding: const EdgeInsets.all(EasyRSizes.md),
+                    child: GestureDetector(
+                      onTap: () => Navigator.of(context).pop(),
+                      child: InteractiveViewer(
+                        child: ClipRRect(
+                          borderRadius: BorderRadius.circular(EasyRSizes.borderRadiusLg),
+                          child: Image.network(logoUrl, fit: BoxFit.contain),
+                        ),
+                      ),
+                    ),
+                  ),
+                );
+              },
+              child: EasyRCircularImage(
+                image: product.shop != null ? product.shop!.businessLogo : product.brand != null ? product.brand!.image : '',
+                width: 42,
+                height: 42,
+                imageType: ImageType.network,
+                overlayColor: null,
+              ),
             ),
             product.shop != null
                 ? EasyRShopTitleWithVerifiedIcon(title: product.shop!.businessName)

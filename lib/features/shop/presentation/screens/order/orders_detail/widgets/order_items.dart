@@ -152,6 +152,10 @@ class _ItemList extends StatelessWidget {
                     backgroundColor: EasyRColors.primaryBackground,
                     imageType: item.image != null ? ImageType.network : ImageType.asset,
                     image: item.image ?? EasyRImages.defaultImage,
+                    width: 60,
+                    height: 60,
+                    padding: EasyRSizes.xs / 2,
+                    fit: BoxFit.cover,
                   ),
                   const SizedBox(width: EasyRSizes.spaceBtwItems),
                   Expanded(

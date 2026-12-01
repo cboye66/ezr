@@ -1,3 +1,4 @@
+import 'package:easyriz/data/repositories/product/product_repository.dart';
 import 'package:easyriz/data/repositories/review/review_repository.dart';
 import 'package:easyriz/features/frontshop/models/review_model.dart';
 import 'package:easyriz/l10n/app_localizations.dart';
@@ -9,6 +10,7 @@ class ReviewController extends GetxController {
   static ReviewController get instance => Get.find();
 
   final _repo = Get.put(ReviewRepository());
+  final _productRepo = Get.put(ProductRepository());
 
   RxList<ReviewModel> reviews = <ReviewModel>[].obs;
   RxBool isLoading = false.obs;
@@ -82,6 +84,12 @@ class ReviewController extends GetxController {
       );
       await _repo.submitReview(review);
       await loadReviews(productId);
+      final newCount = reviews.length;
+      final newAvg = averageRating;
+      await _productRepo.updateProductSpecificValue(productId, {
+        'averageRating': newAvg,
+        'reviewCount': newCount,
+      });
       EasyRLoaders.successSnackBar(
         title: l10n.success,
         message: l10n.createSuccess,

@@ -81,7 +81,8 @@ class EasyRProductImageSlider extends StatelessWidget {
                         backgroundColor:
                             dark ? EasyRColors.dark : EasyRColors.white,
                         border: Border.all(color: imageSelected ? EasyRColors.primary : Colors.transparent),
-                        padding: EasyRSizes.sm,
+                        padding: EasyRSizes.xs / 2,
+                        fit: BoxFit.cover,
                         image: images[index],
                         imageType: ImageType.network,
                       );

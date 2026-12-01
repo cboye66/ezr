@@ -1,3 +1,4 @@
+import 'package:easyriz/features/authentication/screens/preferences/preferences_screen.dart';
 import 'package:easyriz/common/widgets/design/responsive_design.dart';
 import 'package:easyriz/data/repositories/notification/notification_repository.dart';
 import 'package:easyriz/features/auth/presentation/bloc/auth_bloc.dart';
@@ -34,8 +35,9 @@ class App extends StatelessWidget {
   Widget build(BuildContext context) {
     final GetStorage deviceStorage = sl();
 
-    // Initialize onboarding preference
+    // Initialize first-install flags
     deviceStorage.writeIfNull('ShouldShowOnboarding', true);
+    deviceStorage.writeIfNull('ShouldPickPreferences', true);
 
     return GetMaterialApp(
       localizationsDelegates: AppLocalizations.localizationsDelegates,
@@ -60,9 +62,14 @@ class App extends StatelessWidget {
             return BiometricPromptScreen(user: state.user);
           }
           deviceStorage.writeIfNull('ShouldShowOnboarding', true);
+          deviceStorage.writeIfNull('ShouldPickPreferences', true);
           if (deviceStorage.read('ShouldShowOnboarding')) {
             deviceStorage.write('ShouldShowOnboarding', false);
             return const OnboardingScreen();
+          }
+          if (deviceStorage.read('ShouldPickPreferences')) {
+            deviceStorage.write('ShouldPickPreferences', false);
+            return const PreferencesScreen();
           }
           return const LoginScreen();
         }

@@ -2,6 +2,7 @@ import 'dart:math';
 
 import 'package:easyriz/common/widgets/layouts/botton_navigation_menu.dart';
 import 'package:easyriz/common/widgets/success_screen/success_screen.dart';
+import 'package:easyriz/data/repositories/coupon/coupon_repository.dart';
 import 'package:easyriz/data/repositories/order/order_repository.dart';
 import 'package:easyriz/features/frontpersonalization/controllers/address_controller.dart';
 import 'package:easyriz/features/frontshop/controllers/cart_controller.dart';
@@ -78,10 +79,20 @@ class FrontOrderController extends GetxController {
         currency: cartController.cartItems.isNotEmpty ? cartController.cartItems.first.currency : EasyRCurrencies.defaultCurrency,
         shopStatuses: shopStatuses,
         shopUserIds: shopUserIds,
+        couponCode: checkoutController.appliedCoupon.value?.code,
+        discountAmount: checkoutController.discountAmount.value,
       );
       await orderRepository.createOrder(order);
 
+      // Record coupon redemption so per-user limits are enforced
+      final appliedCoupon = checkoutController.appliedCoupon.value;
+      if (appliedCoupon != null && appliedCoupon.maxUsesPerUser != null) {
+        final couponRepo = Get.put(CouponRepository());
+        await couponRepo.recordRedemption(appliedCoupon.id, userId);
+      }
+
       cartController.clearCart();
+      checkoutController.removeCoupon();
 
       Get.off(
         () => SuccessScreen(

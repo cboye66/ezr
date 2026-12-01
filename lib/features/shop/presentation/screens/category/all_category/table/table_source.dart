@@ -27,6 +27,8 @@ class CategoryRows extends DataTableSource {
           EasyRoundedImage(
             width: 50,
             height: 50,
+            padding: EasyRSizes.xs / 2,
+            fit: BoxFit.cover,
             image:  category.image.isNotEmpty ? category.image : EasyRImages.defaultImage,
             imageType: category.image.isNotEmpty ? ImageType.network : ImageType.asset,
             borderRadius: EasyRSizes.borderRadiusMd,

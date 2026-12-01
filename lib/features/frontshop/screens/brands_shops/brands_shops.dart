@@ -47,7 +47,7 @@ class AllBrandsShopsScreen extends StatelessWidget {
                   showActionButton: false),
               const SizedBox(height: EasyRSizes.spaceBtwItems),
               EasyRSearchContainer(
-                text: 'Search brands ...',
+                text: AppLocalizations.of(context)!.searchBrands,
                 useFormField: true,
                 padding: EdgeInsets.zero,
                 searchTextController: brandController.searchTextController,
