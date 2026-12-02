@@ -52,6 +52,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
     on<AuthSignIn>(_onAuthSignIn);
     on<AuthSignInWithGoogle>(_onAuthSignInWithGoogle);
     on<AuthBiometricApproved>(_onAuthBiometricApproved);
+    on<AuthBiometricSignIn>(_onAuthBiometricSignIn);
     on<AuthSignOut>(_onAuthSignOut);
     on<AuthCurrentUser>(_onAuthCurrentUser);
     on<AuthDeleteAccount>(_onAuthDeleteAccount);
@@ -86,6 +87,23 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
 
   void _onAuthBiometricApproved(AuthBiometricApproved event, Emitter<AuthState> emit) {
     _emitAuthSuccess(event.user, emit);
+  }
+
+  void _onAuthBiometricSignIn(AuthBiometricSignIn event, Emitter<AuthState> emit) async {
+    emit(AuthLoading());
+    final res = await _currentUser(NoParams());
+    await res.fold(
+      (l) async => emit(AuthFailure('No saved session. Please sign in with your password.')),
+      (user) async {
+        final biometricService = sl<BiometricService>();
+        final ok = await biometricService.authenticate(reason: 'Sign in to EasyRiz');
+        if (ok) {
+          _emitAuthSuccess(user, emit);
+        } else {
+          emit(AuthFailure('Biometric authentication failed.'));
+        }
+      },
+    );
   }
 
   void _onAuthSignUp(AuthSignUp event, Emitter<AuthState> emit) async {

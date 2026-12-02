@@ -20,7 +20,7 @@ class VariationController extends GetxController {
     selectedAttributes[attributeName] = attributeValue;
     this.selectedAttributes[attributeName] = attributeValue;
 
-    final selectedVariation = product.productVariations!.firstWhere(
+    final selectedVariation = (product.productVariations ?? []).firstWhere(
         (variation) => _isSameAttributeValues(variation.attributeValues, selectedAttributes), 
         orElse: () => ProductVariationModel.empty());
 

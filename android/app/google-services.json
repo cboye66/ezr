@@ -12,7 +12,28 @@
           "package_name": "com.boyebuilds.easyriz"
         }
       },
-      "oauth_client": [],
+      "oauth_client": [
+        {
+          "client_id": "433940626610-8iceiotqapsghknphc4tblmtdpf78nqb.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.boyebuilds.easyriz",
+            "certificate_hash": "3781de5623aeb55d432b6c5754640f4174f99bcd"
+          }
+        },
+        {
+          "client_id": "433940626610-9odqr01f0fj7crcl30di45lpnc6knfji.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.boyebuilds.easyriz",
+            "certificate_hash": "ca81af4e2c7fac36395702fb82162e584dc703c4"
+          }
+        },
+        {
+          "client_id": "433940626610-j1n2q0kn4v9pm92rlq9hgdh9q7cbcikn.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
       "api_key": [
         {
           "current_key": "AIzaSyAq1ctLWq89gagrXxBEIkXkxUNukLe7aTU"
@@ -20,7 +41,20 @@
       ],
       "services": {
         "appinvite_service": {
-          "other_platform_oauth_client": []
+          "other_platform_oauth_client": [
+            {
+              "client_id": "433940626610-j1n2q0kn4v9pm92rlq9hgdh9q7cbcikn.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "433940626610-imq7o2ochsrt43qs7l4uvb5gtp8cv6de.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.boyebuilds.easyriz",
+                "app_store_id": "6761837937"
+              }
+            }
+          ]
         }
       }
     }

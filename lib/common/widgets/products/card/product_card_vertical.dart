@@ -27,7 +27,9 @@ class EasyRProductCardVertical extends StatelessWidget {
     final salePercentage = controller.calculateSalePercentage(product.price, product.salePrice);
     final dark = EasyRHelperFunctions.isDarkMode(context);
 
-    return GestureDetector(
+    return MouseRegion(
+      cursor: SystemMouseCursors.click,
+      child: GestureDetector(
       //onTap: () => Get.to(const ProductDetailScreen()),
       onTap: () => Get.to(ProductDetailScreen(product: product), transition: Transition.zoom, duration: const Duration(milliseconds: 300)),
       child: Container(
@@ -179,7 +181,8 @@ class EasyRProductCardVertical extends StatelessWidget {
           ],
         ),
       ),
-    );
+    ), // GestureDetector
+    );  // MouseRegion
   }
 }
 

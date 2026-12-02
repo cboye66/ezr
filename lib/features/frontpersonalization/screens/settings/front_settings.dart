@@ -1,5 +1,7 @@
+import 'package:easyriz/common/core/cubits/app_user/app_user_cubit.dart';
 import 'package:easyriz/common/widgets/appbar/appbar.dart';
 import 'package:easyriz/common/widgets/containers/primary_header_container.dart';
+import 'package:easyriz/common/widgets/layouts/wide_screen_wrapper.dart';
 import 'package:easyriz/common/widgets/list_tiles/settings_menu_tile.dart';
 import 'package:easyriz/common/widgets/list_tiles/user_profile_tile.dart';
 import 'package:easyriz/common/widgets/texts/area_section_heading.dart';
@@ -37,7 +39,9 @@ class FrontSettingsScreen extends StatelessWidget {
       final _ = ProfilesController.instance.preferredLanguage.value;
       final l = AppLocalizations.of(context)!;
       return Scaffold(
-        body: SingleChildScrollView(
+        body: EasyRWideScreenWrapper(
+          maxWidth: 900,
+          child: SingleChildScrollView(
           child: Column(
             children: [
               EasyRPrimaryHeaderContainer(
@@ -94,14 +98,18 @@ class FrontSettingsScreen extends StatelessWidget {
                           EasyRSettingsMenuTile(
                             icon: Iconsax.language_circle,
                             title: l.nFrontProfile('language'),
-                            subTitle: profilesController.preferredLanguage.value == 'fr'
-                                ? l.nFrontProfile('french')
-                                : l.nFrontProfile('english'),
+                            subTitle: l.nFrontProfile(profilesController.preferredLanguage.value),
                             onTap: () => _showLanguagePicker(context, profilesController, l),
                           ),
                         ],
                       );
                     }),
+
+                    const SizedBox(height: EasyRSizes.spaceBtwSections),
+                    BlocBuilder<AppUserCubit, AppUserState>(
+                      builder: (context, state) =>
+                          state is AppUserLoggedIn ? const _BiometricToggle() : const SizedBox.shrink(),
+                    ),
 
                     const SizedBox(height: EasyRSizes.spaceBtwSections),
                     Obx(() {
@@ -116,12 +124,6 @@ class FrontSettingsScreen extends StatelessWidget {
                               ),
                             )
                           : const SizedBox.shrink();
-                    }),
-
-                    const SizedBox(height: EasyRSizes.spaceBtwSections),
-                    Obx(() {
-                      final isLoggedIn = settingsController.settings.value.userId.isNotEmpty;
-                      return isLoggedIn ? const _BiometricToggle() : const SizedBox.shrink();
                     }),
 
                     const SizedBox(height: EasyRSizes.spaceBtwSections),
@@ -180,7 +182,8 @@ class FrontSettingsScreen extends StatelessWidget {
             ],
           ),
         ),
-      );
+      ),
+    );
     });
   }
 
@@ -218,6 +221,20 @@ class FrontSettingsScreen extends StatelessWidget {
     final languages = [
       {'code': 'en', 'label': l.nFrontProfile('english')},
       {'code': 'fr', 'label': l.nFrontProfile('french')},
+      {'code': 'af', 'label': l.nFrontProfile('af')},
+      {'code': 'sw', 'label': l.nFrontProfile('sw')},
+      {'code': 'es', 'label': l.nFrontProfile('es')},
+      {'code': 'de', 'label': l.nFrontProfile('de')},
+      {'code': 'ha', 'label': l.nFrontProfile('ha')},
+      {'code': 'ig', 'label': l.nFrontProfile('ig')},
+      {'code': 'yo', 'label': l.nFrontProfile('yo')},
+      {'code': 'zu', 'label': l.nFrontProfile('zu')},
+      {'code': 'xh', 'label': l.nFrontProfile('xh')},
+      {'code': 'sn', 'label': l.nFrontProfile('sn')},
+      {'code': 'so', 'label': l.nFrontProfile('so')},
+      {'code': 'rw', 'label': l.nFrontProfile('rw')},
+      {'code': 'ln', 'label': l.nFrontProfile('ln')},
+      {'code': 'lns', 'label': l.nFrontProfile('lns')},
     ];
     Get.bottomSheet(
       Material(
@@ -259,24 +276,24 @@ class _BiometricToggle extends StatefulWidget {
 class _BiometricToggleState extends State<_BiometricToggle> {
   final _service = sl<BiometricService>();
   late bool _enabled;
+  bool _available = false;
 
   @override
   void initState() {
     super.initState();
     _enabled = _service.isEnabled;
+    _service.canAuthenticate().then((v) {
+      if (mounted) setState(() => _available = v);
+    });
   }
 
   Future<void> _onChanged(bool value) async {
     if (value) {
-      final canCheck = await _service.canAuthenticate();
-      if (!mounted) return;
-      if (!canCheck) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Biometrics not available on this device')),
-        );
-        return;
-      }
-      final ok = await _service.authenticate(reason: 'Confirm to enable biometric sign-in');
+      final ctx = Get.context;
+      final reason = ctx != null
+          ? AppLocalizations.of(ctx)!.nFrontSettings('biometricConfirmEnable')
+          : 'Confirm to enable biometric sign-in';
+      final ok = await _service.authenticate(reason: reason);
       if (!ok) return;
     }
     await _service.setEnabled(value);
@@ -285,20 +302,15 @@ class _BiometricToggleState extends State<_BiometricToggle> {
 
   @override
   Widget build(BuildContext context) {
-    return FutureBuilder<bool>(
-      future: _service.canAuthenticate(),
-      builder: (context, snapshot) {
-        final available = snapshot.data ?? false;
-        if (!available) return const SizedBox.shrink();
-        return SwitchListTile(
-          value: _enabled,
-          onChanged: _onChanged,
-          secondary: const Icon(Iconsax.finger_scan),
-          title: const Text('Sign in with biometrics'),
-          subtitle: const Text('Use fingerprint or Face ID to unlock the app'),
-          tileColor: Colors.transparent,
-        );
-      },
+    if (!_available) return const SizedBox.shrink();
+    final l = AppLocalizations.of(context)!;
+    return SwitchListTile(
+      value: _enabled,
+      onChanged: _onChanged,
+      secondary: const Icon(Iconsax.finger_scan),
+      title: Text(l.nFrontSettings('biometricSignIn')),
+      subtitle: Text(l.nFrontSettings('biometricSignInSub')),
+      tileColor: Colors.transparent,
     );
   }
 }

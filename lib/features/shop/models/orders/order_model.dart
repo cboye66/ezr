@@ -88,7 +88,10 @@ class OrderModel {
 
   factory OrderModel.fromSnapshot(Map<String, dynamic> data) {
     List<CartItemModel> orderItems = [];
-    data['items'].forEach((item) => orderItems.add(CartItemModel.fromSnapshot(json.decode(item))));
+    data['items'].forEach((item) {
+      final map = item is String ? json.decode(item) as Map<String, dynamic> : Map<String, dynamic>.from(item as Map);
+      orderItems.add(CartItemModel.fromSnapshot(map));
+    });
 
     OrderStatus status = _parseStatus(data['status'] as String?);
 

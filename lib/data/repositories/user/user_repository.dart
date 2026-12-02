@@ -10,7 +10,7 @@ class UserRepository extends GetxController{
   // Repository methods here
   static UserRepository get instance => Get.find();
 
-  final SupabaseClient supabaseClient = sl();
+  SupabaseClient get supabaseClient => sl();
 
   Future<List<UserModel>> getAllUsers() async {
     try {
@@ -98,6 +98,10 @@ class UserRepository extends GetxController{
 
   Future<void> updateUserRole(String userId, UserRole role) async {
     try {
+      final callerRole = UserRole.fromString(
+        (await supabaseClient.from('settings').select('userRole').eq('userId', supabaseClient.auth.currentUser?.id ?? '').maybeSingle())?['userRole'] as String? ?? '',
+      );
+      if (!callerRole.canAccessDashboard) throw Exception('Forbidden');
       await supabaseClient
           .from('settings')
           .update({'userRole': role.name})

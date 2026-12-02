@@ -1,4 +1,5 @@
 import 'package:easyriz/common/widgets/containers/rounded_container.dart';
+import 'package:easyriz/common/widgets/layouts/wide_screen_wrapper.dart';
 import 'package:easyriz/features/frontpersonalization/controllers/address_controller.dart';
 import 'package:easyriz/features/frontshop/controllers/cart_controller.dart';
 import 'package:easyriz/features/frontshop/controllers/checkout_controller.dart';
@@ -25,7 +26,6 @@ class CheckoutScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final cartController = CartController.instance;
-    final subTotal = cartController.totalCartPrice.value;
     final orderController = Get.put(FrontOrderController());
     final checkoutController = CheckoutController.instance;
     final dark = EasyRHelperFunctions.isDarkMode(context);
@@ -36,40 +36,42 @@ class CheckoutScreen extends StatelessWidget {
             style: Theme.of(context).textTheme.headlineSmall),
         showBackArrow: true,
       ),
-      body: SingleChildScrollView(
-        child: Padding(
-          padding: const EdgeInsets.all(EasyRSizes.defaultSpace),
-          child: Column(
-            children: [
-              const EasyRCartItems(showAddRemoveButton: false),
-              const SizedBox(height: EasyRSizes.spaceBtwSections),
+      body: EasyRWideScreenWrapper(
+        child: SingleChildScrollView(
+          child: Padding(
+            padding: const EdgeInsets.all(EasyRSizes.defaultSpace),
+            child: Column(
+              children: [
+                const EasyRCartItems(showAddRemoveButton: false),
+                const SizedBox(height: EasyRSizes.spaceBtwSections),
 
-              /// Coupon Code Widget
-              const EasyRCouponCode(),
-              const SizedBox(height: EasyRSizes.spaceBtwSections),
+                /// Coupon Code Widget
+                const EasyRCouponCode(),
+                const SizedBox(height: EasyRSizes.spaceBtwSections),
 
-              /// Billing section
-              EasyRoundedContainer(
-                showBorder: true,
-                backgroundColor: dark ? EasyRColors.dark : EasyRColors.light,
-                child: const Column(
-                  children: [
-                    /// pricig
-                    EasyRBillingAmountSection(),
-                    SizedBox(height: EasyRSizes.spaceBtwItems),
+                /// Billing section
+                EasyRoundedContainer(
+                  showBorder: true,
+                  backgroundColor: dark ? EasyRColors.dark : EasyRColors.light,
+                  child: const Column(
+                    children: [
+                      /// pricig
+                      EasyRBillingAmountSection(),
+                      SizedBox(height: EasyRSizes.spaceBtwItems),
 
-                    /// divider
-                    Divider(),
-                    SizedBox(height: EasyRSizes.spaceBtwItems),
+                      /// divider
+                      Divider(),
+                      SizedBox(height: EasyRSizes.spaceBtwItems),
 
-                    /// address
-                    EasyRBillingPaymentSection(),
+                      /// address
+                      EasyRBillingPaymentSection(),
 
-                    EasyRBillingAddressSection(),
-                  ],
-                ),
-              )
-            ],
+                      EasyRBillingAddressSection(),
+                    ],
+                  ),
+                )
+              ],
+            ),
           ),
         ),
       ),
@@ -81,6 +83,7 @@ class CheckoutScreen extends StatelessWidget {
           //   onPressed: () => Get.to(const HomeScreen()),
           // )),
           onPressed: () {
+            final subTotal = cartController.totalCartPrice.value;
             if(subTotal > 0) {
               if(checkoutController.selectedPaymentMethod.value.name.isNotEmpty && AddressController.instance.selectedAddress.value.name != '' ) {
                 final discount = checkoutController.discountAmount.value;
@@ -99,6 +102,7 @@ class CheckoutScreen extends StatelessWidget {
           //     () => orderController.processOrder(totalAmount) : () => EasyRLoaders.warningSnackBar(title: 'Incomplete Details', message: 'Update the delivery address and/or payment method.')
           //   : () => EasyRLoaders.warningSnackBar(title: 'Empty Cart', message: 'Add items in the cart before proceeding'),
           child: Obx(() {
+            final subTotal = cartController.totalCartPrice.value;
             final discount = checkoutController.discountAmount.value;
             final totalAmount = EasyRPricingCalculator.calculateTotalPrice(subTotal, 'US') - discount;
             return Text('${AppLocalizations.of(context)!.nFrontshop('placeOrder')} $totalAmount');

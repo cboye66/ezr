@@ -5,6 +5,20 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [2.3.0+14] - 2026-12-02
+
+### Added
+
+- **Mock-based unit tests** — 7 new test files covering `AuthRemoteDataSourceImpl`, `UserRepository`, `OrderRepository`, `ProductRepository`, `CouponRepository`, `SettingsRepository`, and `ProfilesRepository`; 417 tests total now pass; uses `FakeFilterBuilder`/`FakeTransformBuilder` Fake classes to reliably stub the postgrest fluent-builder chain without mocktail type-parameter mismatches
+- **CI test workflow** — `.github/workflows/tests.yml` runs unit & widget tests on every push/PR; integration test jobs (Chrome headless + Android emulator) run on `main` pushes without real Supabase credentials
+- **Local development setup** — README "Local development setup" section documents `--dart-define` flags for `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `SUPABASE_PUBLISHABLE_KEY`, with shell alias (`flutter-run`, `flutter-run-web`, `flutter-build`), VS Code `launch.json`, and Android Studio run-configuration examples
+
+### Fixed
+
+- **Auth `userId` vs `id` column mismatch** — `AuthRemoteDataSourceImpl.getCurrentUserData` was filtering `profiles` by `.eq("id", ...)` (the bigint PK) instead of `.eq("userId", ...)` (the Auth UUID); caused a Postgres `22P02 invalid input syntax for type bigint` error on every app start and after Google sign-in
+- **`UserModel.fromJson` wrong field** — `fromJson` read `map['id']` (bigint PK string `"1"`) instead of `map['userId']` (Auth UUID); `AppUserCubit` was receiving the wrong identity; fixed to `map['userId'] ?? map['id'] ?? ''`
+- **Repository `supabaseClient` testability** — changed `final SupabaseClient supabaseClient = sl()` to a getter `SupabaseClient get supabaseClient => sl()` in `UserRepository`, `OrderRepository`, `ProductRepository`, `CouponRepository`, `SettingsRepository`, and `ProfilesRepository` so test subclasses can inject a mock client
+
 ## [2.2.1+13] - 2026-12-01
 
 ### Added

@@ -1,0 +1,245 @@
+{
+    "helloWorld": "Sannu Duniya!",
+    "amount": "Adadin Kudi",
+    "code404"  : "Ina za mu je daga nan",
+    "code404b" : "Yaya muka shiga gini marar kammala",
+  
+    "nSideBarItems": "{value, select, media{Kafofin watsa labarai} categories{Rukunoni} banners{Allunan Talla} products{Kayayyaki} orders{Umarni} brands{Alamu} customers{Masu amfani} settings{Saitunan} profile{Bayani na sirri} logout{Fita} other{{value}}}",
+    "@nSideBarItems": {
+      "placeholders": {
+        "value": {
+          "type": "String"
+        }
+      }
+    },
+  
+    "nBrands": "{value, select, 0{Ba a samu alamu ba.} 1{Alama} name{Sunan Alama} create{Ƙirƙiri Alama} select1{Zaɓi alama} select2{Zaɓi alamu} new{Sabuwar Alama} update{Sabunta Alama} other{{value}}}",
+    "@nBrands": {
+      "description": "A translation for brands",
+      "placeholders": {
+        "value": {
+          "type": "String"
+        }
+      }
+    },
+  
+    "nBanners": "{value, select, 0{Ba a samu allunan talla ba.} 1{Alluna na Talla} name{Sunan Alluna na Talla} title{Taken Alluna na Talla} create{Ƙirƙiri Alluna na Talla} select1{Zaɓi alluna na talla} select2{Zaɓi allunan talla} new{Sabuwar Alluna na Talla} update{Sabunta Alluna na Talla} image{Hoton Alluna na Talla} url{URL ɗin Manufa} active{Aiki} startDate{Ranar Farawa} endDate{Ranar Ƙarewa} other{{value}}}",
+    "@nBanners": {
+      "description": "A translation for banners",
+      "placeholders": {
+        "value": {
+          "type": "String"
+        }
+      }
+    },
+  
+    "nCategories": "{value, select, 0{Ba a samu rukunoni ba.} 1{Rukuni} name{Sunan Rukuni} create{Ƙirƙiri Rukuni} select1{Zaɓi rukuni} select2{Zaɓi rukunoni} new{Sabon Rukuni} update{Sabunta Rukuni} other{{value}}}",
+    "@nCategories": {
+      "description": "A translation for categories",
+      "placeholders": {
+        "value": {
+          "type": "String"
+        }
+      }
+    },
+  
+    "nOrders": "{value, select, 0{Ba a samu umarni ba.} 1{Umurni} number{Lambar Umurni} create{Ƙirƙiri Umurni} select1{Zaɓi umurni} select2{Zaɓi umarni} new{Sabon Umurni} update{Sabunta Umurni} orderStatus{Matsayin Umurni} orderDate{Ranar Umurni} orderTotal{Jimlar Umurni} customer{Abokin ciniki} items{Kayayyaki} pending{Ana jira} processing{Ana sarrafa} shipped{An aika} delivered{An kai} cancelled{An soke} statusColumn{Matsayi} ordersColumn{Umarni} totalsColumn{Jimla} other{{value}}}",
+    "@nOrders": {
+      "description": "A translation for orders",
+      "placeholders": {
+        "value": {
+          "type": "String"
+        }
+      }
+    },
+  
+    "nCustomers": "{value, select, 0{Ba a samu abokan ciniki ba.} 1{Abokin ciniki} name{Sunan Abokin ciniki} email{Imel} phone{Wayar tarho} address{Adireshi} create{Ƙirƙiri Abokin ciniki} select1{Zaɓi abokin ciniki} select2{Zaɓi abokan ciniki} new{Sabon Abokin ciniki} update{Sabunta Abokin ciniki} details{Bayanan Abokin ciniki} contact{Bayanan Tuntuɓa} shipping{Adreshin Jigilar kaya} billing{Adreshin Biyan kuɗi} other{{value}}}",
+    "@nCustomers": {
+      "description": "A translation for customers",
+      "placeholders": {
+        "value": {
+          "type": "String"
+        }
+      }
+    },
+  
+    "nProducts": "{value, select, 0{Ba a samu kayayyaki ba.} 1{Kaya} name{Sunan Kaya} title{Taken Kaya} description{Bayanai} price{Farashi} salePrice{Farashin Tallace-tallace} stock{Ajiya} sku{SKU} create{Ƙirƙiri Kaya} select1{Zaɓi kaya} select2{Zaɓi kayayyaki} new{Sabon Kaya} update{Sabunta Kaya} edit{Gyara Kaya} image{Hoton Kaya} images{Hotuna na Kaya} thumbnail{Thumbnail} brand{Alama} category{Rukuni} categories{Rukunoni} variations{Bambance-bambance} attributes{Halaye} creating{Ana ƙirƙirar Kaya} congratulations{Taya murna} goToProducts{Je zuwa Kayayyaki} removeVariations{Cire Bambance-bambance} generateVariations{Samar da Bambance-bambance} generateVariationsMessage{Da zarar an ƙirƙiri bambance-bambance, ba za ku iya ƙara ƙarin halaye ba. Don ƙara ƙarin halaye, dole ne ku share wani daga cikin halaye.} generate{Samar} thumbnailImage{Hoton Thumbnail} additionalImages{Ƙarin Hotuna} sold{An sayar} productDate{Kwanan wata} actions{Ayyuka} stockPricing{Ajiya & Farashi} allImages{Dukkan Hotuna na Kaya} basicInformation{Bayanan Asali} productTitle{Taken Kaya} productDescription{Bayanin Kaya} addProductDescription{Ƙara bayanin kayan naka a nan...} productThumbnail{Thumbnail na Kaya} addThumbnail{Ƙara Thumbnail} updateThumbnail{Sabunta Thumbnail} productType{Nau'in Kaya} single{Ɗaya} variable{Mai bambanci} selectCategories{Zaɓi Rukunoni} productVariations{Bambance-bambancen Kaya} noVariations{Babu bambance-bambance da aka ƙara wa wannan kayan} visibility{Bayyanawa} discard{Watsar da shi} saveChanges{Ajiye Canje-canje} selectBrand{Da fatan za a zaɓi alama don wannan kayan} selectThumbnail{Da fatan za a ƙara hoton thumbnail don wannan kayan} variationDataError{Da fatan za a duba bayanan bambanci — wasu filayen ba su dace ba} variationRowError{Bambanci #n yana da bayanan da ba su dace ba ko kuma ba su cika ba} productDataAndVariations{Bayanan Kaya, Halaye da Bambance-bambance} productCategories{Rukunonin Kaya} uploadingProduct{Jira kaɗan, ana loda kayan naka…} updatingProduct{Jira kaɗan, ana sabunta kayan naka…} productCreated{An ƙirƙiri kayan naka!} productUpdated{An sabunta kayan naka!} unsavedAttributeWarning{Kuna da rubutun hali da ba a adana ba. Da fatan za a danna Ƙara ko share filin kafin a ƙaddamar.} selectCategory{Da fatan za a zaɓi aƙalla rukuni ɗaya don wannan kayan} other{{value}}}",
+    "@nProducts": {
+      "description": "A translation for products",
+      "placeholders": {
+        "value": {
+          "type": "String"
+        }
+      }
+    },
+  
+    "nMedia": "{value, select, 0{Ba a samu kafofin watsa labarai ba.} 1{Kafofin watsa labarai} upload{Loda Kafofin watsa labarai} selectMedia{Zaɓi Kafofin watsa labarai} folder{Fayil ɗin} file{Fayil} image{Hoto} video{Bidiyo} document{Takarda} selectImages{Zaɓi Hotuna} uploadImages{Loda Hotuna} selectFolder{Zaɓi Fayil ɗin} selectFolderMessage{Da fatan za a zaɓi fayil ɗin don loda hotuna} uploadConfirm{Shin kuna tabbata kuna son loda dukkan hotuna?} uploading{Ana loda Hotuna} uploadingMessage{Jira kaɗan, ana loda hotunanku...} deleteConfirm{Shin kuna tabbata kuna son share wannan hoto?} uploadError{Wani abu ya yi kuskure yayin loda hotunanku} dragDrop{Ja da sako Hotuna a nan} addImages{Ƙara Hotuna} loadError{Kuskure wajen samun hotuna daga bayanan bayanai} deleteSuccess{An share hoto daga ajiya cikin nasara} deleteError{Sharewa na hoto ya kasa} selectImageSource{Zaɓi Tushen Hoto} takePhoto{Ɗauki Hoto} fromGallery{Zaɓi daga Gallery} mediaLibrary{Dakin Ajiya na Kafofin watsa labarai} other{{value}}}",
+    "@nMedia": {
+      "description": "A translation for media",
+      "placeholders": {
+        "value": {
+          "type": "String"
+        }
+      }
+    },
+  
+    "nSettings": "{value, select, 0{Ba a samu saitunan ba} 1{Saituna} all{Saitunan Kasuwanci} free{Iyakar Jigilar kaya kyauta} tax{Ƙimar Haraji} shipping{Kuɗin Jigilar kaya} shopActive{Shago Yana aiki} shopInactive{Shago Ba ya aiki} shopActiveDescription{Lokacin da ba ya aiki, an ɓoye shago da kayayyaki daga abokan ciniki.} other{{value}}}",
+    "@nSettings": {
+      "description": "A translation for settings",
+      "placeholders": {
+        "value": {
+          "type": "String"
+        }
+      }
+    },
+  
+    "nProfiles": "{value, select, 0{Ba a samu bayani na sirri ba} 1{Bayani na sirri} uname{Sunan mai amfani} status{Matsayi} other{{value}}}",
+    "@nProfiles": {
+      "description": "A translation for profile",
+      "placeholders": {
+        "value": {
+          "type": "String"
+        }
+      }
+    },
+  
+    "nDashboard": "{value, select, title{Dashboard} salesTotal{Jimlar Tallace-tallace} averageSales{Matsakaicin Darajar Umurni} totalOrders{Jimlar Umarni} activeProducts{Kayayyaki masu aiki} visitors{Baƙi} sinceLastMonth{Tun watan da ya wuce} noData{--} other{{value}}}",
+    "@nDashboard": {
+      "description": "A translation for dashboard",
+      "placeholders": {
+        "value": {
+          "type": "String"
+        }
+      }
+    },
+  
+    "create": "Ƙirƙira",
+    "cancel": "Soke",
+    "confirm": "Tabbatar",
+    "save": "Ajiye",
+    "update": "Sabunta",
+    "featured": "Shahararru",
+    "name": "Suna",
+    "bizname": "Sunan Kasuwanci",
+    "searchHere": "Nema a nan",
+    "error": "Kuskure",
+    "success": "Nasara",
+    "actions": "Ayyuka",
+    "date": "Kwanan wata",
+    "role": "Rawa",
+    "registered": "An yi rajista",
+    "fetchDataError": "Kuskure ya faru yayin neman bayanan!",
+    "deleteItemError": "Kuskure ya faru yayin share abin!",
+    "updateItemError": "Kuskure ya faru yayin sabunta abin!",
+    "createItemError": "Kuskure ya faru yayin ƙirƙirar abin!",
+    "deleteItem": "Share Abu",
+    "deleteAsk": "Shin kuna tabbata kuna son share wannan abu?",
+    "itemDeleted": "An share abu",
+    "deleteSuccess": "An share abin cikin nasara",
+    "updateSuccess": "An sabunta abin cikin nasara",
+    "createSuccess": "An ƙirƙiri abin cikin nasara",
+  
+    "nFrontshop": "{value, select, home{Gida} store{Shago} wishlist{Jerin Sha'awa} profile{Bayani na sirri} search{Nema} cart{Kwandon siye} checkout{Biya} checkoutAmount{Biyan kuɗi} orders{Umarni na} productDetails{Bayanan Kaya} reviews{Kulewa} reviewsAndRatings{Kulewa & Kimantawa} brands{Alamu} shops{Shaguna} brandsAndShops{Alamu da Shaguna} categories{Rukunoni} popularCategories{Shahararrun Rukunoni} allProducts{Dukkan Kayayyaki} featuredProducts{Shahararrun Kayayyaki} popularProducts{Shahararrun Kayayyaki} specialOffer{Tayin Musamman} viewAll{Duba Duka} addToCart{Ƙara zuwa Kwandon siye} buyNow{Saya Yanzu} placeOrder{Yi Umurni} orderReview{Duba Umurni} orderSuccess{Nasara! An ɗauki umurnin ku} price{Farashi} stock{Ajiya} status{Matsayi} inStock{Yana cikin ajiya} outOfStock{Ba ya cikin ajiya} description{Bayanai} attributes{Halaye} variations{Bambanci} colors{Launuka} size{Girma} quantity{Yawa} subtotal{Jimillar farashi} total{Jimlar Farashi} shippingFee{Kuɗin Jigilar kaya} taxFee{Kuɗin Haraji} paymentMethod{Hanyar Biyan kuɗi} billingAddress{Adreshin Biyan kuɗi} change{Canza} close{Rufe} noDataFound{Ba a samu bayanai ba!} youMightLike{Kuna iya son wannan} featuredBrands{Shahararrun Alamu} apply{Yi amfani} clear{Share} filter{Tace} sortBy{Tsara ta} priceLowest{Farashi: Daga ƙasa zuwa sama} priceHighest{Farashi: Daga sama zuwa ƙasa} newest{Sabon} popular{Shahararru} rating{Kimantawa} ratingAndShare{Kimantawa & Raba} share{Raba} writeReview{Rubuta Kulewa} submitReview{Ƙaddamar da Kulewa} rateYourPurchases{Kimanta siyan ku} ratingsFromVerifiedPurchases{Kimantawa da kulewa daga mutanen da suka saya wannan kaya.} noReviewsYet{Babu kulewa tukuna.} alreadyReviewed{Kun riga kun yi kulewa ga wannan kayan.} replyToReview{Amsa kulewa} writeYourReply{Rubuta amsarku...} shopRating{Kimantawar Shago} lowStock{Ajiya kaɗan} lowStockWarning{Kashi #n ne kawai ya rage a ajiya} showMore{Nuna ƙari} showLess{Nuna ƙasa} readMore{Karanta ƙari} other{{value}}}",
+    "@nFrontshop": {
+      "description": "A translation for frontshop/customer facing screens",
+      "placeholders": {
+        "value": {
+          "type": "String"
+        }
+      }
+    },
+    "nFrontProfile": "{value, select, title{Bayani na sirri} accountDetails{Bayanan Asusun} username{Sunan mai amfani} email{Imel} currency{Kuɗi} language{Harshe} deleteAccount{Share Asusun} editUsername{Gyara Sunan mai amfani} save{Ajiye} usernameEmpty{Sunan mai amfani ba zai iya zama komai ba} selectCurrency{Zaɓi Kuɗi} selectLanguage{Zaɓi Harshe} english{English} french{Français} ha{Hausa} other{{value}}}",
+    "@nFrontProfile": {
+      "description": "A translation for the shopper profile screen",
+      "placeholders": {
+        "value": {
+          "type": "String"
+        }
+      }
+    },
+    "nFrontSettings": "{value, select, account{Asusun} myEasyriz{Easyriz na} myAddresses{Adireshi na} myAddressesSub{Saita adreshin isar da kaya} myCart{Kwandon siye na} myCartSub{Sarrafa kayayyaki a cikin kwandon siye} myOrders{Umarni na} myOrdersSub{Bi diddigin matsayin umurni da tarihi} goToShop{Je zuwa shago na} signIn{Shiga} signUp{Yi rajista} logout{Fita} appVersion{Sigar App} build{Gini} preferences{Zaɓuɓɓuka} biometricSignIn{Shiga da alamomin jiki} biometricSignInSub{Yi amfani da yatsa ko Face ID don buɗe app} biometricConfirmEnable{Tabbatar da kunna shigan ta alamomin jiki} biometricUnlock{Buɗe da alamomin jiki} biometricUnlockPrompt{Yi amfani da alamomin jiki don buɗe EasyRiz} biometricFailed{Tantancewar alamomin jiki ta kasa} signInWithPassword{Yi amfani da kalmar sirri} welcomeBack{Maraba da dawowa} other{{value}}}",
+    "@nFrontSettings": {
+      "description": "A translation for the shopper settings/account screen",
+      "placeholders": {
+        "value": {
+          "type": "String"
+        }
+      }
+    },
+    "noCurrencyProducts": "Babu kayayyaki da ake samu a cikin {currency}. Canza kuɗin ku a saitunan bayani na sirri.",
+    "@noCurrencyProducts": {
+      "description": "Empty state message shown when no products match the user's preferred currency",
+      "placeholders": {
+        "currency": {
+          "type": "String"
+        }
+      }
+    },
+    "noCurrencyProductsIn": "Babu kayayyaki a cikin {context} a {currency}.",
+    "@noCurrencyProductsIn": {
+      "description": "Context-specific empty state: no products for this category/brand/shop in the selected currency",
+      "placeholders": {
+        "context": {
+          "type": "String"
+        },
+        "currency": {
+          "type": "String"
+        }
+      }
+    },
+    "selectLanguage": "Zaɓi Harshe",
+    "@selectLanguage": {
+      "description": "Title for the language picker bottom sheet"
+    },
+    "language": "Harshe",
+    "@language": {
+      "description": "Label for the language setting row in profile"
+    },
+  
+    "homeAppbarTitle": "Yau rana ce mai kyau don siye?",
+    "@homeAppbarTitle": {
+      "description": "Greeting subtitle in home screen app bar"
+    },
+    "homeAppbarSubTitle": "Duba shago ba zai cutar ba",
+    "@homeAppbarSubTitle": {
+      "description": "Tagline headline in home screen app bar"
+    },
+    "searchProducts": "Nemi kayayyaki ...",
+    "@searchProducts": {
+      "description": "Placeholder text in home search bar"
+    },
+    "searchBrands": "Nemi alamu ...",
+    "@searchBrands": {
+      "description": "Placeholder text in brands search bar"
+    },
+    "checkProductsByShop": "Duba kayayyaki ta shago",
+    "@checkProductsByShop": {
+      "description": "Section heading on shops listing screen"
+    },
+  
+    "orDivider": "ko",
+    "@orDivider": {
+      "description": "Divider label between sign-in options on the login screen"
+    },
+  
+    "continueWithGoogle": "Ci gaba da Google",
+    "@continueWithGoogle": {
+      "description": "Google sign-in button label"
+    },
+  
+    "noAccount": "Ba ku da asusun? ",
+    "@noAccount": {
+      "description": "Prompt text before the Sign Up link on login screen"
+    },
+  
+    "goToAppMenu": "Menu na App",
+    "@goToAppMenu": {
+      "description": "Link label to navigate to the app home/menu from the login screen"
+    },
+  
+    "goToAppMenuPrefix": "Je zuwa ",
+    "@goToAppMenuPrefix": {
+      "description": "Prefix text before the App Menu link on the login screen"
+    }
+  
+  }

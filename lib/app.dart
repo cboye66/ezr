@@ -15,6 +15,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
 import 'l10n/app_localizations.dart';
+import 'utils/localization/lns_localizations.dart';
 import 'package:easyriz/routes/pages_routes.dart';
 import 'utils/constants/text_strings.dart';
 import 'utils/theme/theme.dart';
@@ -35,13 +36,19 @@ class App extends StatelessWidget {
   Widget build(BuildContext context) {
     final GetStorage deviceStorage = sl();
 
-    // Initialize first-install flags
+    // Initialize first-install flags once at startup, outside the builder.
     deviceStorage.writeIfNull('ShouldShowOnboarding', true);
     deviceStorage.writeIfNull('ShouldPickPreferences', true);
 
     return GetMaterialApp(
-      localizationsDelegates: AppLocalizations.localizationsDelegates,
-      supportedLocales: AppLocalizations.supportedLocales,
+      localizationsDelegates: [
+        LnsLocalizationsDelegate.delegate,
+        ...AppLocalizations.localizationsDelegates,
+      ],
+      supportedLocales: [
+        const Locale('lns'),
+        ...AppLocalizations.supportedLocales,
+      ],
       title: EasyRTexts.appName,
       themeMode: ThemeMode.light,
       locale: Get.deviceLocale,
@@ -61,13 +68,15 @@ class App extends StatelessWidget {
           if (state is AuthBiometricRequired) {
             return BiometricPromptScreen(user: state.user);
           }
-          deviceStorage.writeIfNull('ShouldShowOnboarding', true);
-          deviceStorage.writeIfNull('ShouldPickPreferences', true);
-          if (deviceStorage.read('ShouldShowOnboarding')) {
+          if (state is AuthLoading) {
+            return const Scaffold(body: Center(child: CircularProgressIndicator()));
+          }
+          // AuthInitial / AuthFailure — show onboarding or login.
+          if (deviceStorage.read('ShouldShowOnboarding') == true) {
             deviceStorage.write('ShouldShowOnboarding', false);
             return const OnboardingScreen();
           }
-          if (deviceStorage.read('ShouldPickPreferences')) {
+          if (deviceStorage.read('ShouldPickPreferences') == true) {
             deviceStorage.write('ShouldPickPreferences', false);
             return const PreferencesScreen();
           }

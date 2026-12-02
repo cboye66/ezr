@@ -1,7 +1,7 @@
 name: easyriz
 description: "An E-commerce platform focused on providing a seamless shopping experience."
 publish_to: 'none'
-version: 2.2.1+13
+version: 2.3.0+14
 
 environment:
   sdk: '>=3.3.0 <4.0.0'
@@ -32,6 +32,8 @@ dependencies:
   # Auth — social + biometric
   google_sign_in: ^7.0.0
   local_auth: ^2.3.0
+  flutter_secure_storage: ^11.2.0
+  uuid: ^4.5.1
 
   # Notifications
   firebase_core: ^5.2.0
@@ -75,7 +77,9 @@ dependencies:
 dev_dependencies:
   flutter_test:
     sdk: flutter
-
+  integration_test:
+    sdk: flutter
+  mocktail: ^1.0.4
   flutter_lints: ^6.0.0
 
 
@@ -86,6 +90,7 @@ flutter:
 
   #--------------- LOCAL ASSETS ------------------#
   assets:
+    - assets/l10n/
     - assets/logos/
     - assets/images/content/
     - assets/images/animations/

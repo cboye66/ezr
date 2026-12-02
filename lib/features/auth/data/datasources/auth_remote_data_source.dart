@@ -304,7 +304,7 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
   Future<UserModel?> getCurrentUserData() async {
     try {
       if(currentUserSession != null) {
-        final userData = await supabaseClient.from("profiles").select().eq("id", currentUserSession!.user.id);
+        final userData = await supabaseClient.from("profiles").select().eq("userId", currentUserSession!.user.id);
         return UserModel.fromJson(userData.first).copyWith(email: currentUserSession!.user.email);
       }
       return null;

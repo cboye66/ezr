@@ -1,5 +1,3 @@
-import 'dart:math';
-
 import 'package:easyriz/common/widgets/layouts/botton_navigation_menu.dart';
 import 'package:easyriz/common/widgets/success_screen/success_screen.dart';
 import 'package:easyriz/data/repositories/coupon/coupon_repository.dart';
@@ -18,6 +16,7 @@ import 'package:easyriz/utils/popups/full_screen_loader.dart';
 import 'package:easyriz/utils/popups/loaders.dart';
 import 'package:get/get.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
+import 'package:uuid/uuid.dart';
 
 class FrontOrderController extends GetxController {
   static FrontOrderController get instance => Get.find();
@@ -28,6 +27,7 @@ class FrontOrderController extends GetxController {
   final orderRepository = Get.put(OrderRepository());
 
   final SupabaseClient supabaseClient = sl();
+  static const _uuid = Uuid();
 
 
   Future<List<OrderModel>> fetchUserOrders() async {
@@ -46,9 +46,12 @@ class FrontOrderController extends GetxController {
   void processOrder(double totalAmount) async {
     try {
       EasyRFullScreenLoader.openLoadingDialog('Processing your order', EasyRImages.loadingJuggleAnimation);
-      final userId = supabaseClient.auth.currentUser!.id;
-
-      if(userId.isEmpty) return;
+      final userId = supabaseClient.auth.currentUser?.id;
+      if (userId == null || userId.isEmpty) {
+        EasyRFullScreenLoader.stopLoading();
+        EasyRLoaders.warningSnackBar(title: 'Session expired', message: 'Please sign in again to place your order.');
+        return;
+      }
 
       // Build per-shop maps from cart items for retailer notifications.
       final Map<String, OrderStatus> shopStatuses = {};
@@ -62,14 +65,17 @@ class FrontOrderController extends GetxController {
         }
       }
 
-      var rng = Random();
-      var oDate = DateTime.now();
+      // SECURITY TODO (#6): totalAmount and discountAmount are computed client-side.
+      // A Supabase Edge Function or database trigger should recompute these on INSERT
+      // using the coupon code and cart item prices to prevent manipulation.
+      // SECURITY TODO (#13): Stock is not re-validated server-side at order time.
+      // A trigger should decrement stock atomically and reject the order if insufficient.
       final order = OrderModel(
         userId: userId,
-        docId: "ER${oDate.day}${oDate.month}${oDate.weekday}${oDate.year - 2000}-0${rng.nextInt(1000)}-${oDate.hour}${oDate.minute}${oDate.second}-${oDate.millisecond}",
+        docId: 'ER-${_uuid.v4()}',
         status: OrderStatus.pending,
         totalAmount: totalAmount,
-        orderDate: oDate,
+        orderDate: DateTime.now(),
         paymentMethod: checkoutController.selectedPaymentMethod.value.name,
         deliveryAddress: addressController.selectedAddress.value,
         items: cartController.cartItems.toList(),
@@ -84,9 +90,9 @@ class FrontOrderController extends GetxController {
       );
       await orderRepository.createOrder(order);
 
-      // Record coupon redemption so per-user limits are enforced
+      // Record coupon redemption to enforce both global and per-user limits.
       final appliedCoupon = checkoutController.appliedCoupon.value;
-      if (appliedCoupon != null && appliedCoupon.maxUsesPerUser != null) {
+      if (appliedCoupon != null) {
         final couponRepo = Get.put(CouponRepository());
         await couponRepo.recordRedemption(appliedCoupon.id, userId);
       }

@@ -7,7 +7,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 class ProfilesRepository extends GetxController {
   static ProfilesRepository get instance => Get.find();
 
-  final SupabaseClient supabaseClient = sl();
+  SupabaseClient get supabaseClient => sl();
   
 
   // Future<void> registerProfiles(ProfilesModel profile ) async {

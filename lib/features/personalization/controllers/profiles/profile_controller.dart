@@ -75,7 +75,8 @@ class ProfilesController extends GetxController {
         // Anonymous — read from local storage, fall back to device locale for language
         final currency = _storage.read<String>(_kCurrencyKey) ?? EasyRCurrencies.defaultCurrency;
         final deviceLang = Get.deviceLocale?.languageCode ?? 'en';
-        final supportedLang = ['en', 'fr'].contains(deviceLang) ? deviceLang : 'en';
+        const supportedLangCodes = ['en', 'fr', 'af', 'sw', 'es', 'de', 'ha', 'ig', 'yo', 'zu', 'xh', 'sn', 'so', 'rw', 'ln', 'lns'];
+        final supportedLang = supportedLangCodes.contains(deviceLang) ? deviceLang : 'en';
         final language = _storage.read<String>(_kLanguageKey) ?? supportedLang;
         preferredCurrency.value = currency;
         preferredLanguage.value = language;
@@ -99,13 +100,17 @@ class ProfilesController extends GetxController {
       loading.value = false;
       return profiles;
     } catch (e) {
+      loading.value = false;
       EasyRLoggerHelper.error(e.toString());
-      EasyRLoaders.errorSnackBar(title: AppLocalizations.of(Get.context!)!.error, message: AppLocalizations.of(Get.context!)!.fetchDataError);
+      final ctx = Get.context;
+      if (ctx != null) {
+        EasyRLoaders.errorSnackBar(title: AppLocalizations.of(ctx)!.error, message: AppLocalizations.of(ctx)!.fetchDataError);
+      }
       return ProfilesModel(userId: '');
     }
   }
 
-  Future<void> updatePreferredCurrency(String currency) async {
+  Future<void> updatePreferredCurrency(String currency, {bool silent = false}) async {
     preferredCurrency.value = currency;
     _storage.write(_kCurrencyKey, currency);
     try {
@@ -113,14 +118,16 @@ class ProfilesController extends GetxController {
         await profilesRepository.updateProfileSpecificValue({'preferredCurrency': currency});
         profiles.value.preferredCurrency = currency;
       }
-      EasyRLoaders.successSnackBar(title: AppLocalizations.of(Get.context!)!.success, message: AppLocalizations.of(Get.context!)!.updateSuccess);
+      if (!silent) {
+        EasyRLoaders.successSnackBar(title: AppLocalizations.of(Get.context!)!.success, message: AppLocalizations.of(Get.context!)!.updateSuccess);
+      }
     } catch (e) {
       EasyRLoggerHelper.error(e.toString());
       EasyRLoaders.errorSnackBar(title: AppLocalizations.of(Get.context!)!.error, message: AppLocalizations.of(Get.context!)!.updateItemError);
     }
   }
 
-  Future<void> updatePreferredLanguage(String languageCode) async {
+  Future<void> updatePreferredLanguage(String languageCode, {bool silent = false}) async {
     preferredLanguage.value = languageCode;
     _storage.write(_kLanguageKey, languageCode);
     _applyLocale(languageCode);
@@ -129,7 +136,9 @@ class ProfilesController extends GetxController {
         await profilesRepository.updateProfileSpecificValue({'preferredLanguage': languageCode});
         profiles.value.preferredLanguage = languageCode;
       }
-      EasyRLoaders.successSnackBar(title: AppLocalizations.of(Get.context!)!.success, message: AppLocalizations.of(Get.context!)!.updateSuccess);
+      if (!silent) {
+        EasyRLoaders.successSnackBar(title: AppLocalizations.of(Get.context!)!.success, message: AppLocalizations.of(Get.context!)!.updateSuccess);
+      }
     } catch (e) {
       EasyRLoggerHelper.error(e.toString());
       EasyRLoaders.errorSnackBar(title: AppLocalizations.of(Get.context!)!.error, message: AppLocalizations.of(Get.context!)!.updateItemError);

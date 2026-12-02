@@ -138,8 +138,14 @@ class AddressController extends GetxController {
         return;
       }
 
+      final currentUserId = supabaseClient.auth.currentUser?.id;
+      if (currentUserId == null) {
+        EasyRFullScreenLoader.stopLoading();
+        return;
+      }
+
       final newRecord = AddressModel(
-        userId: supabaseClient.auth.currentUser!.id,
+        userId: currentUserId,
         name: name.text.trim(),
         street: street.text.trim(),
         city: city.text.trim(),

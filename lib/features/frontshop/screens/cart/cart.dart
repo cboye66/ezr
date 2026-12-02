@@ -1,5 +1,6 @@
 import 'package:easyriz/common/widgets/appbar/appbar.dart';
 import 'package:easyriz/common/widgets/layouts/botton_navigation_menu.dart';
+import 'package:easyriz/common/widgets/layouts/wide_screen_wrapper.dart';
 import 'package:easyriz/common/widgets/loaders/animation_loader.dart';
 import 'package:easyriz/features/frontshop/controllers/cart_controller.dart';
 import 'package:easyriz/features/frontshop/screens/cart/widgets/cart_items.dart';
@@ -26,29 +27,31 @@ class CartScreen extends StatelessWidget {
       body: Obx(
         () {
           final emptyWidget = EasyRAnimationLoaderWidget(
-            text: 'Cart is Empty', 
-            animation: EasyRImages.loadingJuggleAnimation, 
-            showAction: true, actionText: 'Start Shopping', 
-            onActionPressed: () => Get.off(() => const BottomNavigationMenu())
+            text: 'Cart is Empty',
+            animation: EasyRImages.loadingJuggleAnimation,
+            showAction: true, actionText: 'Start Shopping',
+            onActionPressed: () => Get.off(() => const BottomNavigationMenu()),
           );
-          return cartController.cartItems.isEmpty ? emptyWidget : const SingleChildScrollView(
-            child: Padding(
-              padding: EdgeInsets.all(EasyRSizes.defaultSpace),
-              child: EasyRCartItems(),
+          if (cartController.cartItems.isEmpty) return emptyWidget;
+          return EasyRWideScreenWrapper(
+            child: SingleChildScrollView(
+              child: Padding(
+                padding: const EdgeInsets.all(EasyRSizes.defaultSpace),
+                child: EasyRCartItems(),
+              ),
             ),
           );
-        }
+        },
       ),
       bottomNavigationBar: cartController.cartItems.isEmpty ? const SizedBox() : Padding(
         padding: const EdgeInsets.all(EasyRSizes.defaultSpace),
         child: ElevatedButton(
-          //onPressed: () => Get.to(const CheckoutScreen()),
           onPressed: () => Get.toNamed(BaseRoutes.checkout),
           child: Obx(
             () => Text(
               '${AppLocalizations.of(context)!.nFrontshop('checkoutAmount')} (${cartController.totalCartPrice.toStringAsFixed(0)}) ${cartController.cartItems.isNotEmpty ? cartController.cartItems.first.currency : ''}'
             ),
-          )
+          ),
         ),
       ),
     );

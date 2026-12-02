@@ -1,5 +1,7 @@
+import 'package:easyriz/features/personalization/controllers/settings/setting_controller.dart';
 import 'package:easyriz/features/personalization/models/settings/setting_model.dart';
 import 'package:easyriz/init_dependencies.dart';
+import 'package:easyriz/utils/constants/enums.dart';
 import 'package:easyriz/utils/logging/logger.dart';
 import 'package:get/get.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -7,7 +9,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 class SettingsRepository extends GetxController {
   static SettingsRepository get instance => Get.find();
 
-  final SupabaseClient supabaseClient = sl();
+  SupabaseClient get supabaseClient => sl();
 
   // Future<void> registerSettings(SettingsModel setting ) async {
   //   try {
@@ -96,6 +98,8 @@ class SettingsRepository extends GetxController {
   /// Admin-only: toggle a shop's active state by userId.
   Future<void> setShopActive(String userId, bool isActive) async {
     try {
+      final callerRole = UserRole.fromString(SettingsController.instance.settings.value.userRole);
+      if (!callerRole.canAccessDashboard) throw Exception('Forbidden');
       await supabaseClient.from('settings').update({'isActive': isActive}).eq('userId', userId);
     } catch (error) {
       EasyRLoggerHelper.error('Repo setShopActive failed: $error');

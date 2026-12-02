@@ -8,7 +8,7 @@ class OrderRepository extends GetxController{
   // Repository methods here
   static OrderRepository get instance => Get.find();
 
-  final SupabaseClient supabaseClient = sl();
+  SupabaseClient get supabaseClient => sl();
 
   Future<List<OrderModel>> fetchUserOrders() async {
     try {
@@ -32,8 +32,9 @@ class OrderRepository extends GetxController{
   }
 
   /// Returns all orders. Callers are responsible for applying role-based
-  /// filtering (admin vs retailer). Supabase RLS should enforce a server-side
-  /// policy that restricts this to authenticated admin users.
+  /// filtering (admin vs retailer).
+  /// RLS REQUIRED: orders table must have a policy that restricts this to
+  /// authenticated admin users — USING (auth.uid() = "userId") OR an admin role check.
   Future<List<OrderModel>> getAllOrders() async {
     try {
 
@@ -70,13 +71,16 @@ class OrderRepository extends GetxController{
       return allOrders;
     } catch (e) {
       EasyRLoggerHelper.error(e.toString());
-      return getAllOrders();
+      throw Exception('Error fetching shop orders: $e');
     }
   }
 
   Future<void> deleteOrder(String? orderId) async {
     try {
-      await supabaseClient.from('orders').delete().eq('id', orderId ?? '');    
+      if (orderId == null || orderId.isEmpty) throw Exception('Invalid order ID');
+      final userId = supabaseClient.auth.currentUser?.id;
+      if (userId == null) throw Exception('Not authenticated');
+      await supabaseClient.from('orders').delete().eq('id', orderId).eq('userId', userId);
     } catch (e) {
       EasyRLoggerHelper.error(e.toString());
       throw Exception('Error deleting orders: $e');
@@ -97,7 +101,9 @@ class OrderRepository extends GetxController{
 
   Future<void> updateOrder(OrderModel order) async {
     try {
-      await supabaseClient.from('orders').update(order.toMap()).eq('id', order.id ?? '');
+      final userId = supabaseClient.auth.currentUser?.id;
+      if (userId == null) throw 'Not authenticated';
+      await supabaseClient.from('orders').update(order.toMap()).eq('id', order.id ?? '').eq('userId', userId);
     } catch(error) {
       EasyRLoggerHelper.error(error.toString());
       throw error.toString();
@@ -106,7 +112,9 @@ class OrderRepository extends GetxController{
 
   Future<void> updateOrderSpecificValue(String orderId, Map<String, dynamic> data) async {
     try {
-      await supabaseClient.from('orders').update(data).eq('id', orderId);
+      final userId = supabaseClient.auth.currentUser?.id;
+      if (userId == null) throw 'Not authenticated';
+      await supabaseClient.from('orders').update(data).eq('id', orderId).eq('userId', userId);
     } catch(error) {
       EasyRLoggerHelper.error(error.toString());
       throw error.toString();

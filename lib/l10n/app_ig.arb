@@ -1,0 +1,245 @@
+{
+    "helloWorld": "Nnọọ n'ụwa!",
+    "amount": "Ọnụ ego",
+    "code404"  : "Ebe ka anyị ga-aga site ebe a",
+    "code404b" : "Kedu ka anyị si banye n'ụlọ a na-adịghị emechi",
+  
+    "nSideBarItems": "{value, select, media{Mgbasa ozi} categories{Ụdị} banners{Akara} products{Ngwongwo} orders{Iwu} brands{Akara ngosi} customers{Ndị ọrụ} settings{Ntọala} profile{Profaịlụ} logout{Pụọ} other{{value}}}",
+    "@nSideBarItems": {
+      "placeholders": {
+        "value": {
+          "type": "String"
+        }
+      }
+    },  
+  
+    "nBrands": "{value, select, 0{Ahụghị akara ngosi ọ bụla.} 1{Akara ngosi} name{Aha akara ngosi} create{Mepụta akara ngosi} select1{Họọrọ akara ngosi} select2{Họọrọ akara ngosi} new{Akara ngosi ọhụrụ} update{Melite akara ngosi} other{{value}}}",
+    "@nBrands": {
+      "description": "A translation for brands",
+      "placeholders": {
+        "value": {
+          "type": "String"
+        }
+      }
+    },
+  
+    "nBanners": "{value, select, 0{Ahụghị akara ọ bụla.} 1{Akara} name{Aha akara} title{Isi okwu akara} create{Mepụta akara} select1{Họọrọ akara} select2{Họọrọ akara} new{Akara ọhụrụ} update{Melite akara} image{Onyonyo akara} url{URL nọọ} active{Na-arụ ọrụ} startDate{Ụbọchị mmalite} endDate{Ụbọchị njedebe} other{{value}}}",
+    "@nBanners": {
+      "description": "A translation for banners",
+      "placeholders": {
+        "value": {
+          "type": "String"
+        }
+      }
+    },
+  
+    "nCategories": "{value, select, 0{Ahụghị ụdị ọ bụla.} 1{Ụdị} name{Aha ụdị} create{Mepụta ụdị} select1{Họọrọ ụdị} select2{Họọrọ ụdị} new{Ụdị ọhụrụ} update{Melite ụdị} other{{value}}}",
+    "@nCategories": {
+      "description": "A translation for categories",
+      "placeholders": {
+        "value": {
+          "type": "String"
+        }
+      }
+    },
+  
+    "nOrders": "{value, select, 0{Ahụghị iwu ọ bụla.} 1{Iwu} number{Nọmba iwu} create{Mepụta iwu} select1{Họọrọ iwu} select2{Họọrọ iwu} new{Iwu ọhụrụ} update{Melite iwu} orderStatus{Ọnọdụ iwu} orderDate{Ụbọchị iwu} orderTotal{Ngụkọta iwu} customer{Onye ahịa} items{Ihe ndị ọ bụla} pending{Na-atọ ụtọ} processing{Na-arụ ọrụ} shipped{Ezigara} delivered{Eweretara} cancelled{Kagbuo} statusColumn{Ọnọdụ} ordersColumn{Iwu} totalsColumn{Ngụkọta} other{{value}}}",
+    "@nOrders": {
+      "description": "A translation for orders",
+      "placeholders": {
+        "value": {
+          "type": "String"
+        }
+      }
+    },
+  
+    "nCustomers": "{value, select, 0{Ahụghị onye ahịa ọ bụla.} 1{Onye ahịa} name{Aha onye ahịa} email{Ozi-email} phone{Ekwe} address{Adreesị} create{Mepụta onye ahịa} select1{Họọrọ onye ahịa} select2{Họọrọ ndị ahịa} new{Onye ahịa ọhụrụ} update{Melite onye ahịa} details{Nkọwa onye ahịa} contact{Nkọwa kọntakti} shipping{Adreesị ihekata} billing{Adreesị ụgwọ} other{{value}}}",
+    "@nCustomers": {
+      "description": "A translation for customers",
+      "placeholders": {
+        "value": {
+          "type": "String"
+        }
+      }
+    },
+  
+    "nProducts": "{value, select, 0{Ahụghị ngwongwo ọ bụla.} 1{Ngwongwo} name{Aha ngwongwo} title{Isi okwu ngwongwo} description{Nkọwa} price{Ọnụ ahịa} salePrice{Ọnụ ahịa ire} stock{Stock} sku{SKU} create{Mepụta ngwongwo} select1{Họọrọ ngwongwo} select2{Họọrọ ngwongwo} new{Ngwongwo ọhụrụ} update{Melite ngwongwo} edit{Dezie ngwongwo} image{Onyonyo ngwongwo} images{Onyonyo ngwongwo} thumbnail{Thumbnail} brand{Akara ngosi} category{Ụdị} categories{Ụdị} variations{Ụdịdị} attributes{Àgwà} creating{Na-emepụta ngwongwo} congratulations{Ọ dị mma!} goToProducts{Gaa ngwongwo} removeVariations{Hichapụ ụdịdị} generateVariations{Mepụta ụdịdị} generateVariationsMessage{Ọ bụrụ na ụdịdị ejiri mepụta, ị gaghị enwe ike ịgbakwunye àgwà ọzọ. Iji gbakwunye àgwà ọzọ, ị ga-ehichapụ ụdịdị àgwà ọ bụla.} generate{Mepụta} thumbnailImage{Onyonyo thumbnail} additionalImages{Onyonyo ndị ọzọ} sold{Ire} productDate{Ụbọchị} actions{Mmemme} stockPricing{Stock & Ọnụ ahịa} allImages{Onyonyo ngwongwo niile} basicInformation{Ozi bụ isi} productTitle{Isi okwu ngwongwo} productDescription{Nkọwa ngwongwo} addProductDescription{Tinye nkọwa ngwongwo gị ebe a...} productThumbnail{Thumbnail ngwongwo} addThumbnail{Tinye thumbnail} updateThumbnail{Melite thumbnail} productType{Ụdị ngwongwo} single{Otu} variable{Dị iche iche} selectCategories{Họọrọ ụdị} productVariations{Ụdịdị ngwongwo} noVariations{Enweghị ụdịdị etinye maka ngwongwo a} visibility{Ọhịa} discard{Ahapụ} saveChanges{Chekwa mgbanwe} selectBrand{Biko họọrọ akara ngosi maka ngwongwo a} selectThumbnail{Biko tinye onyonyo thumbnail maka ngwongwo a} variationDataError{Biko lelee data ụdịdị gị — ụfọdụ mpaghara adịghị mma} variationRowError{Ụdịdị #n nwere data adịghị mma ma ọ bụ na-enweghị data} productDataAndVariations{Data ngwongwo, Àgwà na Ụdịdị} productCategories{Ụdị ngwongwo} uploadingProduct{Nọrọ ebe a, e ji na-ebugo ngwongwo gị…} updatingProduct{Nọrọ ebe a, a na-emelitezie ngwongwo gị…} productCreated{Emepụtara ngwongwo gị!} productUpdated{Emelitere ngwongwo gị!} unsavedAttributeWarning{Ị nwere ederede àgwà a chekwaghị. Biko pịa Tinye ma ọ bụ hichapụ ubi tupu ị nyefee.} selectCategory{Biko họọrọ ụdị otu ma ọ bụ karịa maka ngwongwo a} other{{value}}}",
+    "@nProducts": {
+      "description": "A translation for products",
+      "placeholders": {
+        "value": {
+          "type": "String"
+        }
+      }
+    },
+  
+    "nMedia": "{value, select, 0{Ahụghị mgbasa ozi ọ bụla.} 1{Mgbasa ozi} upload{Bulite mgbasa ozi} selectMedia{Họọrọ mgbasa ozi} folder{Folda} file{Faịlụ} image{Onyonyo} video{Vidiyo} document{Akwụkwọ} selectImages{Họọrọ onyonyo} uploadImages{Bulite onyonyo} selectFolder{Họọrọ folda} selectFolderMessage{Biko họọrọ folda iji bulite onyonyo} uploadConfirm{Ị n'eche na-ebulite onyonyo niile?} uploading{Na-ebugo onyonyo} uploadingMessage{Chere, a na-ebugo onyonyo gị...} deleteConfirm{Ị n'eche na-ehichapụ onyonyo a?} uploadError{Ihe mere mgbe a na-ebugo onyonyo gị} dragDrop{Dọkpụrụ ma ọ bụ dobe onyonyo ebe a} addImages{Tinye onyonyo} loadError{Njehie n'enweta onyonyo site na ntanetị} deleteSuccess{Ehichapụrụ onyonyo site na nchekwa} deleteError{Ọ dajọrọ n'ehichapụ onyonyo} selectImageSource{Họọrọ ebe onyonyo} takePhoto{Chụpụ foto} fromGallery{Họọrọ site na galọri} mediaLibrary{Nchekwa mgbasa ozi} other{{value}}}",
+    "@nMedia": {
+      "description": "A translation for media",
+      "placeholders": {
+        "value": {
+          "type": "String"
+        }
+      }
+    },
+  
+    "nSettings": "{value, select, 0{Ahụghị ntọala ọ bụla} 1{Ntọala} all{Ntọala azụmahịa} free{Ọ dị mma maka ihekata n'efu} tax{Ọnụego ụtụ isi} shipping{Ọnụ ego ihekata} shopActive{Ahịa na-arụ ọrụ} shopInactive{Ahịa anaghị arụ ọrụ} shopActiveDescription{Mgbe anaghị arụ ọrụ, a na-ezochi ahịa na ngwongwo n'anya ndị ahịa.} other{{value}}}",
+    "@nSettings": {
+      "description": "A translation for settings",
+      "placeholders": {
+        "value": {
+          "type": "String"
+        }
+      }
+    },
+  
+    "nProfiles": "{value, select, 0{Ahụghị profaịlụ ọ bụla} 1{Profaịlụ} uname{Aha ndị ọrụ} status{Ọnọdụ} other{{value}}}",
+    "@nProfiles": {
+      "description": "A translation for profile",
+      "placeholders": {
+        "value": {
+          "type": "String"
+        }
+      }
+    },
+  
+    "nDashboard": "{value, select, title{Dassboodu} salesTotal{Ngụkọta ire} averageSales{Ọnụ iwu n'etiti} totalOrders{Ngụkọta iwu} activeProducts{Ngwongwo na-arụ ọrụ} visitors{Ndị ọbịa} sinceLastMonth{Kemgbe ọnwa gara aga} noData{--} other{{value}}}",
+    "@nDashboard": {
+      "description": "A translation for dashboard",
+      "placeholders": {
+        "value": {
+          "type": "String"
+        }
+      }
+    },
+  
+    "create": "Mepụta",
+    "cancel": "Kagbuo",
+    "confirm": "Kwenye",
+    "save": "Chekwa",
+    "update": "Melite",
+    "featured": "A họpụtara",
+    "name": "Aha",
+    "bizname": "Aha azụmahịa",
+    "searchHere": "Chọọ ebe a",
+    "error": "Njehie",
+    "success": "Ọ dị mma",
+    "actions": "Mmemme",
+    "date": "Ụbọchị",
+    "role": "Ọrụ",
+    "registered": "Dedenye",
+    "fetchDataError": "Njehie mere mgbe a na-enweta data!",
+    "deleteItemError": "Njehie mere mgbe a na-ehichapụ ihe a!",
+    "updateItemError": "Njehie mere mgbe a na-emelite ihe a!",
+    "createItemError": "Njehie mere mgbe a na-emepụta ihe a!",   
+    "deleteItem": "Hichapụ ihe",
+    "deleteAsk": "Ị n'eche na-ehichapụ ihe a?",
+    "itemDeleted": "Ehichapụrụ ihe",
+    "deleteSuccess": "Ehichapụrụ ihe n'ụzọ ọma",
+    "updateSuccess": "Emelitere ihe n'ụzọ ọma",
+    "createSuccess": "Emepụtara ihe n'ụzọ ọma",
+  
+    "nFrontshop": "{value, select, home{Ụlọ} store{Ahịa} wishlist{Ndepụta ihe achọrọ} profile{Profaịlụ} search{Chọọ} cart{Baskit} checkout{Kwụọ ụgwọ} checkoutAmount{Kwụọ ụgwọ} orders{Iwu m} productDetails{Nkọwa ngwongwo} reviews{Nyocha} reviewsAndRatings{Nyocha & Ntinye ọnụ} brands{Akara ngosi} shops{Ahịa} brandsAndShops{Akara ngosi na ahịa} categories{Ụdị} popularCategories{Ụdị ndị a ma ama} allProducts{Ngwongwo niile} featuredProducts{Ngwongwo a họpụtara} popularProducts{Ngwongwo ndị a ma ama} specialOffer{Ntụle pụrụ iche} viewAll{Hụ niile} addToCart{Tinye n'ọkpọ} buyNow{Zụta ugbu a} placeOrder{Tinye iwu} orderReview{Nyocha iwu} orderSuccess{Ọ dị mma! Etinyela iwu gị} price{Ọnụ ahịa} stock{Stock} status{Ọnọdụ} inStock{Dị n'ọchịchọ} outOfStock{Apịtaala} description{Nkọwa} attributes{Àgwà} variations{Ụdịdị} colors{Àgwà} size{Nnukwu} quantity{Ọnụọgụ} subtotal{Ngụkọta obere} total{Ngụkọta ọnụ ahịa} shippingFee{Ọnụ ego ihekata} taxFee{Ọnụ ego ụtụ isi} paymentMethod{Ụzọ ụgwọ} billingAddress{Adreesị ụgwọ} change{Gbanwee} close{Mechie} noDataFound{Ahụghị data ọ bụla!} youMightLike{Ị nwere ike ịhụn'anya} featuredBrands{Akara ngosi a họpụtara} apply{Tinye} clear{Hichapụ} filter{Lọchaa} sortBy{Hazịe site na} priceLowest{Ọnụ ahịa: Ala ruo Elu} priceHighest{Ọnụ ahịa: Elu ruo Ala} newest{Ọhụrụ karịa} popular{A ma ama} rating{Ntinye ọnụ} ratingAndShare{Ntinye ọnụ & Kekọrịta} share{Kekọrịta} writeReview{Dee nyocha} submitReview{Nyefee nyocha} rateYourPurchases{Tinye ọnụ n'azụmahịa gị} ratingsFromVerifiedPurchases{Ntinye ọnụ na nyocha si ndị zụtara ngwongwo a.} noReviewsYet{Enweghị nyocha ka.} alreadyReviewed{Ị enyochaala ngwongwo a.} replyToReview{Zaghachi nyocha} writeYourReply{Dee zaghachi gị...} shopRating{Ntinye ọnụ ahịa} lowStock{Stock dị ntakịrị} lowStockWarning{Naanị #n fọdụrụ n'ọchịchọ} showMore{Zipụta ọzọ} showLess{Zipụta ntakịrị} readMore{Gụọ ọzọ} other{{value}}}",
+    "@nFrontshop": {
+      "description": "A translation for frontshop/customer facing screens",
+      "placeholders": {
+        "value": {
+          "type": "String"
+        }
+      }
+    },
+    "nFrontProfile": "{value, select, title{Profaịlụ} accountDetails{Nkọwa akaụntụ} username{Aha ndị ọrụ} email{Ozi-email} currency{Ego} language{Asụsụ} deleteAccount{Hichapụ akaụntụ} editUsername{Dezie aha ndị ọrụ} save{Chekwa} usernameEmpty{Aha ndị ọrụ enweghị ike ịbụ ofe} selectCurrency{Họọrọ ego} selectLanguage{Họọrọ asụsụ} english{English} french{Français} ig{Igbo} other{{value}}}",
+    "@nFrontProfile": {
+      "description": "A translation for the shopper profile screen",
+      "placeholders": {
+        "value": {
+          "type": "String"
+        }
+      }
+    },
+    "nFrontSettings": "{value, select, account{Akaụntụ} myEasyriz{Easyriz m} myAddresses{Adreesị m} myAddressesSub{Tọọ adreesị nnyefe} myCart{Baskit m} myCartSub{Jikwa ihe ndị dị n'ọkpọ} myOrders{Iwu m} myOrdersSub{Soro ọnọdụ na akụkọ iwu gị} goToShop{Gaa ahịa m} signIn{Banye} signUp{Dedenye} logout{Pụọ} appVersion{Ụdị app} build{Mepụta} preferences{Mmasị} biometricSignIn{Banye site na biometric} biometricSignInSub{Jiri mkpịsị aka ma ọ bụ ihu ID iji meghee app} biometricConfirmEnable{Kwenye iji kpọ banye biometric} biometricUnlock{Meghee site na biometric} biometricUnlockPrompt{Jiri biometric gị iji meghee EasyRiz} biometricFailed{Nleba biometric dajọrọ} signInWithPassword{Banye site na okwuntughe kama} welcomeBack{Nnọọ ọzọ} other{{value}}}",
+    "@nFrontSettings": {
+      "description": "A translation for the shopper settings/account screen",
+      "placeholders": {
+        "value": {
+          "type": "String"
+        }
+      }
+    },
+    "noCurrencyProducts": "Enweghị ngwongwo dị maka {currency}. Gbanwee ego gị n'ntọala profaịlụ.",
+    "@noCurrencyProducts": {
+      "description": "Empty state message shown when no products match the user's preferred currency",
+      "placeholders": {
+        "currency": {
+          "type": "String"
+        }
+      }
+    },
+    "noCurrencyProductsIn": "Enweghị ngwongwo dị na {context} maka {currency}.",
+    "@noCurrencyProductsIn": {
+      "description": "Context-specific empty state: no products for this category/brand/shop in the selected currency",
+      "placeholders": {
+        "context": {
+          "type": "String"
+        },
+        "currency": {
+          "type": "String"
+        }
+      }
+    },
+    "selectLanguage": "Họọrọ asụsụ",
+    "@selectLanguage": {
+      "description": "Title for the language picker bottom sheet"
+    },
+    "language": "Asụsụ",
+    "@language": {
+      "description": "Label for the language setting row in profile"
+    },
+  
+    "homeAppbarTitle": "Ụbọchị ọma maka ịzụ ahịa?",
+    "@homeAppbarTitle": {
+      "description": "Greeting subtitle in home screen app bar"
+    },
+    "homeAppbarSubTitle": "Ịlele ahịa na-emerụ ihe",
+    "@homeAppbarSubTitle": {
+      "description": "Tagline headline in home screen app bar"
+    },
+    "searchProducts": "Chọọ ngwongwo ...",
+    "@searchProducts": {
+      "description": "Placeholder text in home search bar"
+    },
+    "searchBrands": "Chọọ akara ngosi ...",
+    "@searchBrands": {
+      "description": "Placeholder text in brands search bar"
+    },
+    "checkProductsByShop": "Lelee ngwongwo site na ahịa",
+    "@checkProductsByShop": {
+      "description": "Section heading on shops listing screen"
+    },
+  
+    "orDivider": "ma ọ bụ",
+    "@orDivider": {
+      "description": "Divider label between sign-in options on the login screen"
+    },
+  
+    "continueWithGoogle": "Gaa n'ihu na Google",
+    "@continueWithGoogle": {
+      "description": "Google sign-in button label"
+    },
+  
+    "noAccount": "Enweghị akaụntụ? ",
+    "@noAccount": {
+      "description": "Prompt text before the Sign Up link on login screen"
+    },
+  
+    "goToAppMenu": "Menu app",
+    "@goToAppMenu": {
+      "description": "Link label to navigate to the app home/menu from the login screen"
+    },
+  
+    "goToAppMenuPrefix": "Gaa na ",
+    "@goToAppMenuPrefix": {
+      "description": "Prefix text before the App Menu link on the login screen"
+    }
+  
+  }

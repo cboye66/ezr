@@ -1,9 +1,11 @@
-/* -- LIST OF Constants used in APIs -- */
+// Credentials are injected at build time via --dart-define.
+// Never hardcode values here — see AGENTS.md for the build flag approach.
+// Example: flutter build appbundle \
+//   --dart-define=SUPABASE_URL=https://your-project.supabase.co \
+//   --dart-define=SUPABASE_ANON_KEY=eyJ... \
+//   --dart-define=SUPABASE_PUBLISHABLE_KEY=sb_publishable_...
 class AppSecrets {
-  static const supabaseUrl = "https://fuswoyaoezxlupxeayjc.supabase.co";
-  static const supabaseAnon =
-      "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZ1c3dveWFvZXp4bHVweGVheWpjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjM4NDUyMTksImV4cCI6MjA3OTQyMTIxOX0.p4hwJk5sjLQSjaOj05dmA-UQvjR69SpuEUPNU2nHsuE";
-  static const supabasePublishableKey = "sb_publishable_AEQQwPNWrT0wLRcBF0-gJA_cHxy27bW";
+  static const supabaseUrl = String.fromEnvironment('SUPABASE_URL');
+  static const supabaseAnon = String.fromEnvironment('SUPABASE_ANON_KEY');
+  static const supabasePublishableKey = String.fromEnvironment('SUPABASE_PUBLISHABLE_KEY');
 }
-// // Example
-// const String tSecretAPIKey = "cwt_live_b2da6ds3df3e785v8ddc59198f7615ba";

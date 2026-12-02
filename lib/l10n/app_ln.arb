@@ -1,0 +1,247 @@
+{
+  "helloWorld": "Mbote Mokili!",
+  "@helloWorld": {
+    "description": "The conventional newborn programmer greeting"
+  },
+  "amount": "Montant",
+  "code404": "Tokende wapi sikoyo",
+  "code404b": "Ndenge nini tokotika ndako oyo esukisami te",
+
+  "nSideBarItems": "{value, select, media{Média} categories{Bitúká} banners{Banikele} products{Biloko} orders{Bikomande} brands{Bamarke} customers{Bato} settings{Misakoli} profile{Profili} logout{Kobima} other{{value}}}",
+  "@nSideBarItems": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+
+  "nBrands": "{value, select, 0{Bamarke ezwamaki te.} 1{Marke} name{Nkombo ya Marke} create{Sálá Marke} select1{Pona marke} select2{Pona bamarke} new{Marke ya sika} update{Longola Marke} other{{value}}}",
+  "@nBrands": {
+    "description": "A translation for brands",
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+
+  "nBanners": "{value, select, 0{Banikele ezwamaki te.} 1{Nikele} name{Nkombo ya Nikele} title{Motó ya Nikele} create{Sálá Nikele} select1{Pona nikele} select2{Pona banikele} new{Nikele ya sika} update{Longola Nikele} image{Elilingi ya Nikele} url{URL ya Destinasyon} active{Efungwami} startDate{Lombu ya Kobanda} endDate{Lombu ya Koleka} other{{value}}}",
+  "@nBanners": {
+    "description": "A translation for banners",
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+
+  "nCategories": "{value, select, 0{Bitúká ezwamaki te.} 1{Kategori} name{Nkombo ya Kategori} create{Sálá Kategori} select1{Pona kategori} select2{Pona bitúká} new{Kategori ya sika} update{Longola Kategori} other{{value}}}",
+  "@nCategories": {
+    "description": "A translation for categories",
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+
+  "nOrders": "{value, select, 0{Bikomande ezwamaki te.} 1{Komande} number{Nambá ya Komande} create{Sálá Komande} select1{Pona komande} select2{Pona bikomande} new{Komande ya sika} update{Longola Komande} orderStatus{Situasyon ya Komande} orderDate{Lombu ya Komande} orderTotal{Palakani ya Komande} customer{Mopɛsi} items{Biloko} pending{Ozali kosilisa} processing{Ezali kosalema} shipped{Etindamaki} delivered{Ekómaki} cancelled{Ekómisámaki te} statusColumn{Situasyon} ordersColumn{Bikomande} totalsColumn{Palakani} other{{value}}}",
+  "@nOrders": {
+    "description": "A translation for orders",
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+
+  "nCustomers": "{value, select, 0{Bapɛsi ezwamaki te.} 1{Mopɛsi} name{Nkombo ya Mopɛsi} email{Email} phone{Telefone} address{Adiresi} create{Sálá Mopɛsi} select1{Pona mopɛsi} select2{Pona bapɛsi} new{Mopɛsi ya sika} update{Longola Mopɛsi} details{Makambo ya Mopɛsi} contact{Makambo ya Boyokani} shipping{Adiresi ya Kotinda} billing{Adiresi ya Kobiya} other{{value}}}",
+  "@nCustomers": {
+    "description": "A translation for customers",
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+
+  "nProducts": "{value, select, 0{Biloko ezwamaki te.} 1{Eloko} name{Nkombo ya Eloko} title{Motó ya Eloko} description{Kotalela} price{Ntalo} salePrice{Ntalo ya Kobɛta} stock{Stoke} sku{SKU} create{Sálá Eloko} select1{Pona eloko} select2{Pona biloko} new{Eloko ya sika} update{Longola Eloko} edit{Bengi Eloko} image{Elilingi ya Eloko} images{Baelilingi ya Eloko} thumbnail{Elilingi ya moke} brand{Marke} category{Kategori} categories{Bitúká} variations{Bavaryasyon} attributes{Bilendisi} creating{Kozala kosala Eloko} congratulations{Bondimi} goToProducts{Kende na Biloko} removeVariations{Longola Bavaryasyon} generateVariations{Sálá Bavaryasyon} generateVariationsMessage{Sima ya kosala bavaryasyon, okoki kolakisa bilendisi mingi lisusu te. Mpo na kolakisa bilendisi mingi, osengeli koboma moko ya bilendisi.} generate{Sálá} thumbnailImage{Elilingi ya moke} additionalImages{Baelilingi ya Kolakisa} sold{Kotekama} productDate{Lombu} actions{Misala} stockPricing{Stoke & Ntalo} allImages{Baelilingi nyonso ya Eloko} basicInformation{Boyebi ya Liboso} productTitle{Motó ya Eloko} productDescription{Kotalela ya Eloko} addProductDescription{Yaka kolakisa Kotalela ya Eloko awa...} productThumbnail{Elilingi ya moke ya Eloko} addThumbnail{Yaka kolakisa Elilingi ya moke} updateThumbnail{Longola Elilingi ya moke} productType{Ndenge ya Eloko} single{Moko} variable{Ya kobongola} selectCategories{Pona Bitúká} productVariations{Bavaryasyon ya Eloko} noVariations{Bavaryasyon ezwami te mpo na eloko oyo} visibility{Kolakisama} discard{Bikisa} saveChanges{Bomba Michange} selectBrand{Yaka kopona marke mpo na eloko oyo} selectThumbnail{Yaka kolakisa elilingi ya moke mpo na eloko oyo} variationDataError{Talá data ya bavaryasyon — bibende mosusu ezali malamu te} variationRowError{Varyasyon #n ezali na data ya malamu te to ekómi} productDataAndVariations{Data ya Eloko, Bilendisi mpe Bavaryasyon} productCategories{Bitúká ya Eloko} uploadingProduct{Kóma pɛ, eloko na yo ezali kotindama…} updatingProduct{Kóma pɛ, eloko na yo ezali kolongolama…} productCreated{Eloko na yo esalamaki!} productUpdated{Eloko na yo elongolami!} unsavedAttributeWarning{Ozali na mongongo ya bilendisi ebombamaki te. Yaka kobeta Kolakisa to penza lopango liboso ya kotinda.} selectCategory{Yaka kopona kategori moko pe mpo na eloko oyo} other{{value}}}",
+  "@nProducts": {
+    "description": "A translation for products",
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+
+  "nMedia": "{value, select, 0{Média ezwamaki te.} 1{Média} upload{Tinda Média} selectMedia{Pona Média} folder{Dossier} file{Failo} image{Elilingi} video{Vidéo} document{Dokumɛnti} selectImages{Pona Baelilingi} uploadImages{Tinda Baelilingi} selectFolder{Pona Dossier} selectFolderMessage{Yaka kopona dossier mpo na kotinda baelilingi} uploadConfirm{Ozali solo ya lolenge baelilingi nyonso?} uploading{Kotinda Baelilingi} uploadingMessage{Kóma pɛ, baelilingi na yo ezali kotindama...} deleteConfirm{Ozali solo ya kolongola elilingi oyo?} uploadError{Likambo mosusu ekómi tango ya kotinda baelilingi na yo} dragDrop{Kɛnga mpe Pɛmbɛ Baelilingi awa} addImages{Kolakisa Baelilingi} loadError{Nkosa ya kozwa baelilingi na base ya data} deleteSuccess{Elilingi elongolami malamu na stockage} deleteError{Kolongola elilingi ekómi te} selectImageSource{Pona Esika ya Elilingi} takePhoto{Kanga Foto} fromGallery{Pona na Galerie} mediaLibrary{Libalale ya Média} other{{value}}}",
+  "@nMedia": {
+    "description": "A translation for media",
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+
+  "nSettings": "{value, select, 0{Misakoli ezwamaki te} 1{Misakoli} all{Misakoli ya Bizinesi} free{Ntalo ya Kotinda ya Ofele} tax{Taux ya Taxe} shipping{Ntalo ya Kotinda} shopActive{Boutique Efungwami} shopInactive{Boutique Efungwami te} shopActiveDescription{Tango efungwami te, boutique mpe biloko ebombami na bapɛsi.} other{{value}}}",
+  "@nSettings": {
+    "description": "A translation for settings",
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+
+  "nProfiles": "{value, select, 0{Profili ezwamaki te} 1{Profili} uname{Nkombo ya mosaleli} status{Situasyon} other{{value}}}",
+  "@nProfiles": {
+    "description": "A translation for profile",
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+
+  "nDashboard": "{value, select, title{Tableau de Bord} salesTotal{Palakani ya Bitɛki} averageSales{Ntalo ya Mopanzi ya Komande} totalOrders{Bikomande Nyonso} activeProducts{Biloko Efungwami} visitors{Bayekoli} sinceLastMonth{Banda sanza eleki} noData{--} other{{value}}}",
+  "@nDashboard": {
+    "description": "A translation for dashboard",
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+
+  "create": "Sálá",
+  "cancel": "Sɛmbola",
+  "confirm": "Nzela",
+  "save": "Bomba",
+  "update": "Longola",
+  "featured": "Eloko ya liboso",
+  "name": "Nkombo",
+  "bizname": "Nkombo ya Bizinesi",
+  "searchHere": "Sala bilɔngi awa",
+  "error": "Nkosa",
+  "success": "Elonga",
+  "actions": "Misala",
+  "date": "Lombu",
+  "role": "Mosala",
+  "registered": "Enregistré",
+  "fetchDataError": "Nkosa ekómi tango ya kozwa data!",
+  "deleteItemError": "Nkosa ekómi tango ya kolongola eloko!",
+  "updateItemError": "Nkosa ekómi tango ya kolongola eloko!",
+  "createItemError": "Nkosa ekómi tango ya kosala eloko!",
+  "deleteItem": "Longola Eloko",
+  "deleteAsk": "Ozali solo ya kolongola eloko oyo?",
+  "itemDeleted": "Eloko elongolami",
+  "deleteSuccess": "Eloko elongolami malamu",
+  "updateSuccess": "Eloko elongolami malamu",
+  "createSuccess": "Eloko esalamaki malamu",
+
+  "nFrontshop": "{value, select, home{Ndako} store{Boutique} wishlist{Biloko nakipemi} profile{Profili} search{Koluka} cart{Panier} checkout{Kolɛmba} checkoutAmount{Kolɛmba} orders{Bikomande na ngai} productDetails{Makambo ya Eloko} reviews{Batatoli} reviewsAndRatings{Batatoli & Maboto} brands{Bamarke} shops{Maboutique} brandsAndShops{Bamarke mpe Maboutique} categories{Bitúká} popularCategories{Bitúká ya Kotumba} allProducts{Biloko Nyonso} featuredProducts{Biloko ya Liboso} popularProducts{Biloko ya Kotumba} specialOffer{Ofre ya Kokamwa} viewAll{Talá Nyonso} addToCart{Yaka na Panier} buyNow{Sombá Sikoyo} placeOrder{Posa Komande} orderReview{Kotalela Komande} orderSuccess{Elonga! Komande na yo esimbi} price{Ntalo} stock{Stoke} status{Situasyon} inStock{Ezali na Stoke} outOfStock{Ezali na Stoke te} description{Kotalela} attributes{Bilendisi} variations{Varyasyon} colors{Balangi} size{Bonene} quantity{Moteyi} subtotal{Soupalakani} total{Palakani ya Ntalo} shippingFee{Ntalo ya Kotinda} taxFee{Ntalo ya Taxe} paymentMethod{Ndenge ya Kobiya} billingAddress{Adiresi ya Kobiya} change{Bongola} close{Fungola te} noDataFound{Makambo ezwamaki te!} youMightLike{Okolinga ekoki} featuredBrands{Bamarke ya Liboso} apply{Yaka} clear{Pɛnja} filter{Filtri} sortBy{Tánga na} priceLowest{Ntalo: ya moke na ya monene} priceHighest{Ntalo: ya monene na ya moke} newest{Ya sika} popular{Ya Kotumba} rating{Maboto} ratingAndShare{Maboto & Kokabola} share{Kokabola} writeReview{Koloba Tatolelo} submitReview{Tinda Tatolelo} rateYourPurchases{Bóta maboto na bisomba na yo} ratingsFromVerifiedPurchases{Maboto mpe batatoli ezwami na bato oyo basombi eloko oyo.} noReviewsYet{Batatoli ezali naino te.} alreadyReviewed{Otatoli kola eloko oyo.} replyToReview{Yamba tatolelo} writeYourReply{Koma eyamba na yo...} shopRating{Maboto ya Boutique} lowStock{Stoke ya moke} lowStockWarning{#n kaka ezali na stoke} showMore{Lakisa mingi} showLess{Lakisa moke} readMore{Tángo lisusu} other{{value}}}",
+  "@nFrontshop": {
+    "description": "A translation for frontshop/customer facing screens",
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "nFrontProfile": "{value, select, title{Profili} accountDetails{Makambo ya Compte} username{Nkombo ya mosaleli} email{Email} currency{Monnaie} language{Lokota} deleteAccount{Longola Compte} editUsername{Bengi Nkombo ya mosaleli} save{Bomba} usernameEmpty{Nkombo ya mosaleli ekoki kóma pamba te} selectCurrency{Pona Monnaie} selectLanguage{Pona Lokota} english{English} french{Français} ln{Lingála} other{{value}}}",
+  "@nFrontProfile": {
+    "description": "A translation for the shopper profile screen",
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "nFrontSettings": "{value, select, account{Compte} myEasyriz{EasyRiz na ngai} myAddresses{Boadiresi na ngai} myAddressesSub{Pona adiresi ya kotinda} myCart{Panier na ngai} myCartSub{Tánga biloko na panier} myOrders{Bikomande na ngai} myOrdersSub{Talá situasyon mpe mbano ya bikomande na yo} goToShop{Kende na boutique na ngai} signIn{Kɔtá} signUp{Kóma} logout{Kobima} appVersion{Version ya Application} build{Build} preferences{Bilíki} biometricSignIn{Kɔtá na biometrie} biometricSignInSub{Sala empreinte ya mosapi to Face ID mpo na kofungola application} biometricConfirmEnable{Nzela ya kosakola biometrie ya kɔtá} biometricUnlock{Fungola na biometrie} biometricUnlockPrompt{Sala biometrie na yo mpo na kofungola EasyRiz} biometricFailed{Vérification ya biometrie ekómi te} signInWithPassword{Kɔtá na mot de passe} welcomeBack{Boyei malamu} other{{value}}}",
+  "@nFrontSettings": {
+    "description": "A translation for the shopper settings/account screen",
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "noCurrencyProducts": "Biloko ezali te na {currency}. Bongola monnaie na yo na misakoli ya profili.",
+  "@noCurrencyProducts": {
+    "description": "Empty state message shown when no products match the user's preferred currency",
+    "placeholders": {
+      "currency": {
+        "type": "String"
+      }
+    }
+  },
+  "noCurrencyProductsIn": "Biloko ezali te na {context} na {currency}.",
+  "@noCurrencyProductsIn": {
+    "description": "Context-specific empty state: no products for this category/brand/shop in the selected currency",
+    "placeholders": {
+      "context": {
+        "type": "String"
+      },
+      "currency": {
+        "type": "String"
+      }
+    }
+  },
+  "selectLanguage": "Pona Lokota",
+  "@selectLanguage": {
+    "description": "Title for the language picker bottom sheet"
+  },
+  "language": "Lokota",
+  "@language": {
+    "description": "Label for the language setting row in profile"
+  },
+
+  "homeAppbarTitle": "Mokolo mya kitoko mpo na kosomba?",
+  "@homeAppbarTitle": {
+    "description": "Greeting subtitle in home screen app bar"
+  },
+  "homeAppbarSubTitle": "Kotala biloko te ezali na bobe",
+  "@homeAppbarSubTitle": {
+    "description": "Tagline headline in home screen app bar"
+  },
+  "searchProducts": "Luka biloko ...",
+  "@searchProducts": {
+    "description": "Placeholder text in home search bar"
+  },
+  "searchBrands": "Luka bamarke ...",
+  "@searchBrands": {
+    "description": "Placeholder text in brands search bar"
+  },
+  "checkProductsByShop": "Talá biloko na boutique",
+  "@checkProductsByShop": {
+    "description": "Section heading on shops listing screen"
+  },
+
+  "orDivider": "to",
+  "@orDivider": {
+    "description": "Divider label between sign-in options on the login screen"
+  },
+
+  "continueWithGoogle": "Kóma na Google",
+  "@continueWithGoogle": {
+    "description": "Google sign-in button label"
+  },
+
+  "noAccount": "Ozali na compte te? ",
+  "@noAccount": {
+    "description": "Prompt text before the Sign Up link on login screen"
+  },
+
+  "goToAppMenu": "Menu ya Application",
+  "@goToAppMenu": {
+    "description": "Link label to navigate to the app home/menu from the login screen"
+  },
+
+  "goToAppMenuPrefix": "Kende na ",
+  "@goToAppMenuPrefix": {
+    "description": "Prefix text before the App Menu link on the login screen"
+  }
+}

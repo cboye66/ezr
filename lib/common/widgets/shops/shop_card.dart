@@ -42,8 +42,10 @@ class EasyRShopCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final shopController = FrontShopController.instance;
 
-    return GestureDetector(
-      onTap: onTap,
+    return MouseRegion(
+      cursor: SystemMouseCursors.click,
+      child: GestureDetector(
+        onTap: onTap,
       child: EasyRoundedContainer(
         padding: const EdgeInsets.all(EasyRSizes.sm),
         showBorder: showBorder,
@@ -96,6 +98,7 @@ class EasyRShopCard extends StatelessWidget {
           ],
         ),
       ),
-    );
+    ), // GestureDetector
+    );  // MouseRegion
   }
 }

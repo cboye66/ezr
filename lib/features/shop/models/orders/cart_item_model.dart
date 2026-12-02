@@ -57,7 +57,7 @@ class CartItemModel {
       image: data['image'],
       quantity: data['quantity'] ?? 0,
       price: double.parse((data['price'] ?? 0.0).toString()),
-      variationId: data['variationId'],
+      variationId: data['variationId'] as String? ?? '',
       selectedVariation: data['selectedVariation'] != null ? Map<String, String>.from(data['selectedVariation']) : null,
       brandName: data['brandName'],
       businessName: data['businessName'],

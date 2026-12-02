@@ -70,6 +70,7 @@ class SettingsController extends GetxController {
       loading.value = false;
       return primeSettings;
     } catch (e) {
+      loading.value = false;
       EasyRLoggerHelper.error(e.toString());
       EasyRLoaders.errorSnackBar(title: AppLocalizations.of(Get.context!)!.error, message: AppLocalizations.of(Get.context!)!.fetchDataError);
       return SettingsModel(userId: '');

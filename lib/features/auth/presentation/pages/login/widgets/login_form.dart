@@ -1,7 +1,10 @@
 
+import 'package:easyriz/init_dependencies.dart';
 import 'package:easyriz/l10n/app_localizations.dart';
 import 'package:easyriz/utils/constants/colors.dart';
+import 'package:easyriz/utils/helpers/biometric_service.dart';
 import 'package:easyriz/utils/popups/loaders.dart';
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:get/get.dart' as gt;
 import 'package:get_storage/get_storage.dart';
 import 'package:flutter/material.dart';
@@ -28,19 +31,29 @@ class _EasyRLoginFormState extends State<EasyRLoginForm> {
   static const _kRememberMeKey = 'login_rememberMe';
   static const _kSavedEmailKey = 'login_savedEmail';
 
-  final _storage = GetStorage();
+  // Email (PII) stored in platform secure storage (Keystore/Keychain).
+  // Preference flag (bool, not PII) stays in GetStorage.
+  final _secureStorage = const FlutterSecureStorage();
+  final _prefStorage = GetStorage();
   final formKey = GlobalKey<FormState>();
   final emailController = TextEditingController();
   final passwordController = TextEditingController();
   bool _rememberMe = false;
+  bool _biometricAvailable = false;
 
   @override
   void initState() {
     super.initState();
-    _rememberMe = _storage.read<bool>(_kRememberMeKey) ?? false;
-    if (_rememberMe) {
-      emailController.text = _storage.read<String>(_kSavedEmailKey) ?? '';
-    }
+    _rememberMe = _prefStorage.read<bool>(_kRememberMeKey) ?? false;
+    if (_rememberMe) _loadSavedEmail();
+    sl<BiometricService>().canAuthenticate().then((v) {
+      if (mounted && v) setState(() => _biometricAvailable = true);
+    });
+  }
+
+  Future<void> _loadSavedEmail() async {
+    final saved = await _secureStorage.read(key: _kSavedEmailKey);
+    if (saved != null && mounted) emailController.text = saved;
   }
 
   @override
@@ -52,11 +65,11 @@ class _EasyRLoginFormState extends State<EasyRLoginForm> {
 
   void _onLoginSuccess() {
     if (_rememberMe) {
-      _storage.write(_kRememberMeKey, true);
-      _storage.write(_kSavedEmailKey, emailController.text.trim().toLowerCase());
+      _prefStorage.write(_kRememberMeKey, true);
+      _secureStorage.write(key: _kSavedEmailKey, value: emailController.text.trim().toLowerCase());
     } else {
-      _storage.remove(_kRememberMeKey);
-      _storage.remove(_kSavedEmailKey);
+      _prefStorage.remove(_kRememberMeKey);
+      _secureStorage.delete(key: _kSavedEmailKey);
     }
   }
 
@@ -131,7 +144,7 @@ class _EasyRLoginFormState extends State<EasyRLoginForm> {
                     const Expanded(child: Divider()),
                     Padding(
                       padding: const EdgeInsets.symmetric(horizontal: 8),
-                      child: Text('or', style: Theme.of(context).textTheme.bodySmall),
+                      child: Text(AppLocalizations.of(context)!.orDivider, style: Theme.of(context).textTheme.bodySmall),
                     ),
                     const Expanded(child: Divider()),
                   ]),
@@ -139,11 +152,22 @@ class _EasyRLoginFormState extends State<EasyRLoginForm> {
                   OutlinedButton.icon(
                     onPressed: () => context.read<AuthBloc>().add(AuthSignInWithGoogle()),
                     icon: Image.asset('assets/icons/google_logo.png', height: 22),
-                    label: const Text('Continue with Google'),
+                    label: Text(AppLocalizations.of(context)!.continueWithGoogle),
                     style: OutlinedButton.styleFrom(
                       minimumSize: const Size(double.infinity, 50),
                     ),
                   ),
+                  if (_biometricAvailable) ...[
+                    const SizedBox(height: EasyRSizes.spaceBtwItems),
+                    OutlinedButton.icon(
+                      onPressed: () => context.read<AuthBloc>().add(AuthBiometricSignIn()),
+                      icon: const Icon(Iconsax.finger_scan),
+                      label: Text(AppLocalizations.of(context)!.nFrontSettings('biometricSignIn')),
+                      style: OutlinedButton.styleFrom(
+                        minimumSize: const Size(double.infinity, 50),
+                      ),
+                    ),
+                  ],
                   const SizedBox(height:  EasyRSizes.spaceBtwSections * 2),
                   GestureDetector(
                     onTap: () {
@@ -151,11 +175,11 @@ class _EasyRLoginFormState extends State<EasyRLoginForm> {
                     },
                     child: RichText(
                       text: TextSpan(
-                          text: "Don't have an account? ",
+                          text: AppLocalizations.of(context)!.noAccount,
                           style: Theme.of(context).textTheme.titleMedium,
                           children: [
                             TextSpan(
-                              text: "Sign Up",
+                              text: AppLocalizations.of(context)!.nFrontSettings('signUp'),
                               style: Theme.of(context)
                                   .textTheme
                                   .titleMedium
@@ -174,11 +198,11 @@ class _EasyRLoginFormState extends State<EasyRLoginForm> {
                     },
                     child: RichText(
                       text: TextSpan(
-                          text: "Go to ",
+                          text: AppLocalizations.of(context)!.goToAppMenuPrefix,
                           style: Theme.of(context).textTheme.titleMedium,
                           children: [
                             TextSpan(
-                              text: "App Menu",
+                              text: AppLocalizations.of(context)!.goToAppMenu,
                               style: Theme.of(context).textTheme.titleMedium?.copyWith(
                                 color: EasyRColors.primary,
                                 fontWeight: FontWeight.bold,

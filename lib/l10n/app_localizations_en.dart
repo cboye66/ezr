@@ -509,6 +509,20 @@ class AppLocalizationsEn extends AppLocalizations {
         'selectLanguage': 'Select Language',
         'english': 'English',
         'french': 'Français',
+        'af': 'Afrikaans',
+        'sw': 'Kiswahili',
+        'es': 'Español',
+        'de': 'Deutsch',
+        'ha': 'Hausa',
+        'ig': 'Igbo',
+        'yo': 'Yorùbá',
+        'zu': 'isiZulu',
+        'xh': 'isiXhosa',
+        'sn': 'chiShona',
+        'so': 'Soomaali',
+        'rw': 'Kinyarwanda',
+        'ln': 'Lingála',
+        'lns': 'Lamnso\'',
         'other': '$value',
       },
     );
@@ -535,6 +549,14 @@ class AppLocalizationsEn extends AppLocalizations {
         'appVersion': 'App Version',
         'build': 'Build',
         'preferences': 'Preferences',
+        'biometricSignIn': 'Sign in with biometrics',
+        'biometricSignInSub': 'Use fingerprint or Face ID to unlock the app',
+        'biometricConfirmEnable': 'Confirm to enable biometric sign-in',
+        'biometricUnlock': 'Unlock with biometric',
+        'biometricUnlockPrompt': 'Use your biometric to unlock EasyRiz',
+        'biometricFailed': 'Biometric authentication failed',
+        'signInWithPassword': 'Sign in with password instead',
+        'welcomeBack': 'Welcome back',
         'other': '$value',
       },
     );
@@ -571,4 +593,19 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get checkProductsByShop => 'Check products by shop';
+
+  @override
+  String get orDivider => 'or';
+
+  @override
+  String get continueWithGoogle => 'Continue with Google';
+
+  @override
+  String get noAccount => 'Don\'t have an account? ';
+
+  @override
+  String get goToAppMenu => 'App Menu';
+
+  @override
+  String get goToAppMenuPrefix => 'Go to ';
 }

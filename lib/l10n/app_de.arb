@@ -1,0 +1,245 @@
+{
+    "helloWorld": "Hallo Welt!",
+    "amount": "Betrag",
+    "code404"  : "Wo gehen wir von hier aus hin",
+    "code404b" : "Wie sind wir in ein unfertiges Gebäude gezogen",
+  
+    "nSideBarItems": "{value, select, media{Medien} categories{Kategorien} banners{Banner} products{Produkte} orders{Bestellungen} brands{Marken} customers{Benutzer} settings{Einstellungen} profile{Profil} logout{Abmelden} other{{value}}}",
+    "@nSideBarItems": {
+      "placeholders": {
+        "value": {
+          "type": "String"
+        }
+      }
+    },  
+  
+    "nBrands": "{value, select, 0{Keine Marken gefunden.} 1{Marke} name{Markenname} create{Marke erstellen} select1{Marke auswählen} select2{Marken auswählen} new{Neue Marke} update{Marke aktualisieren} other{{value}}}",
+    "@nBrands": {
+      "description": "A translation for brands",
+      "placeholders": {
+        "value": {
+          "type": "String"
+        }
+      }
+    },
+  
+    "nBanners": "{value, select, 0{Keine Banner gefunden.} 1{Banner} name{Bannername} title{Bannertitel} create{Banner erstellen} select1{Banner auswählen} select2{Banner auswählen} new{Neuer Banner} update{Banner aktualisieren} image{Bannerbild} url{Ziel-URL} active{Aktiv} startDate{Startdatum} endDate{Enddatum} other{{value}}}",
+    "@nBanners": {
+      "description": "A translation for banners",
+      "placeholders": {
+        "value": {
+          "type": "String"
+        }
+      }
+    },
+  
+    "nCategories": "{value, select, 0{Keine Kategorien gefunden.} 1{Kategorie} name{Kategoriename} create{Kategorie erstellen} select1{Kategorie auswählen} select2{Kategorien auswählen} new{Neue Kategorie} update{Kategorie aktualisieren} other{{value}}}",
+    "@nCategories": {
+      "description": "A translation for categories",
+      "placeholders": {
+        "value": {
+          "type": "String"
+        }
+      }
+    },
+  
+    "nOrders": "{value, select, 0{Keine Bestellungen gefunden.} 1{Bestellung} number{Bestellnummer} create{Bestellung erstellen} select1{Bestellung auswählen} select2{Bestellungen auswählen} new{Neue Bestellung} update{Bestellung aktualisieren} orderStatus{Bestellstatus} orderDate{Bestelldatum} orderTotal{Bestellsumme} customer{Kunde} items{Artikel} pending{Ausstehend} processing{In Bearbeitung} shipped{Versandt} delivered{Geliefert} cancelled{Storniert} statusColumn{Status} ordersColumn{Bestellungen} totalsColumn{Gesamt} other{{value}}}",
+    "@nOrders": {
+      "description": "A translation for orders",
+      "placeholders": {
+        "value": {
+          "type": "String"
+        }
+      }
+    },
+  
+    "nCustomers": "{value, select, 0{Keine Kunden gefunden.} 1{Kunde} name{Kundenname} email{E-Mail} phone{Telefon} address{Adresse} create{Kunde erstellen} select1{Kunde auswählen} select2{Kunden auswählen} new{Neuer Kunde} update{Kunde aktualisieren} details{Kundendetails} contact{Kontaktdaten} shipping{Lieferadresse} billing{Rechnungsadresse} other{{value}}}",
+    "@nCustomers": {
+      "description": "A translation for customers",
+      "placeholders": {
+        "value": {
+          "type": "String"
+        }
+      }
+    },
+  
+    "nProducts": "{value, select, 0{Keine Produkte gefunden.} 1{Produkt} name{Produktname} title{Produkttitel} description{Beschreibung} price{Preis} salePrice{Verkaufspreis} stock{Bestand} sku{SKU} create{Produkt erstellen} select1{Produkt auswählen} select2{Produkte auswählen} new{Neues Produkt} update{Produkt aktualisieren} edit{Produkt bearbeiten} image{Produktbild} images{Produktbilder} thumbnail{Vorschaubild} brand{Marke} category{Kategorie} categories{Kategorien} variations{Variationen} attributes{Attribute} creating{Produkt wird erstellt} congratulations{Glückwunsch} goToProducts{Zu den Produkten} removeVariations{Variationen entfernen} generateVariations{Variationen generieren} generateVariationsMessage{Sobald die Variationen erstellt wurden, können keine weiteren Attribute hinzugefügt werden. Um weitere Attribute hinzuzufügen, müssen Sie eines der Attribute löschen.} generate{Generieren} thumbnailImage{Vorschaubild} additionalImages{Zusätzliche Bilder} sold{Verkauft} productDate{Datum} actions{Aktionen} stockPricing{Bestand & Preise} allImages{Alle Produktbilder} basicInformation{Grundlegende Informationen} productTitle{Produkttitel} productDescription{Produktbeschreibung} addProductDescription{Fügen Sie hier Ihre Produktbeschreibung hinzu...} productThumbnail{Produkt-Vorschaubild} addThumbnail{Vorschaubild hinzufügen} updateThumbnail{Vorschaubild aktualisieren} productType{Produkttyp} single{Einfach} variable{Variabel} selectCategories{Kategorien auswählen} productVariations{Produktvariationen} noVariations{Für dieses Produkt wurden keine Variationen hinzugefügt} visibility{Sichtbarkeit} discard{Verwerfen} saveChanges{Änderungen speichern} selectBrand{Bitte wählen Sie eine Marke für dieses Produkt} selectThumbnail{Bitte fügen Sie ein Vorschaubild für dieses Produkt hinzu} variationDataError{Bitte überprüfen Sie Ihre Variationsdaten — einige Felder sind ungültig} variationRowError{Variation #n hat ungültige oder fehlende Daten} productDataAndVariations{Produktdaten, Attribute und Variationen} productCategories{Produktkategorien} uploadingProduct{Bitte warten, Ihr Produkt wird hochgeladen…} updatingProduct{Bitte warten, Ihr Produkt wird aktualisiert…} productCreated{Ihr Produkt wurde erstellt!} productUpdated{Ihr Produkt wurde aktualisiert!} unsavedAttributeWarning{Sie haben ungespeicherten Attributtext. Bitte tippen Sie auf Hinzufügen oder leeren Sie das Feld, bevor Sie absenden.} selectCategory{Bitte wählen Sie mindestens eine Kategorie für dieses Produkt} other{{value}}}",
+    "@nProducts": {
+      "description": "A translation for products",
+      "placeholders": {
+        "value": {
+          "type": "String"
+        }
+      }
+    },
+  
+    "nMedia": "{value, select, 0{Keine Medien gefunden.} 1{Medium} upload{Medien hochladen} selectMedia{Medien auswählen} folder{Ordner} file{Datei} image{Bild} video{Video} document{Dokument} selectImages{Bilder auswählen} uploadImages{Bilder hochladen} selectFolder{Ordner auswählen} selectFolderMessage{Bitte wählen Sie den Ordner aus, in den die Bilder hochgeladen werden sollen} uploadConfirm{Sind Sie sicher, dass Sie alle Bilder hochladen möchten?} uploading{Bilder werden hochgeladen} uploadingMessage{Bitte warten, Ihre Bilder werden hochgeladen...} deleteConfirm{Sind Sie sicher, dass Sie dieses Bild löschen möchten?} uploadError{Beim Hochladen Ihrer Bilder ist ein Fehler aufgetreten} dragDrop{Bilder hier hineinziehen und ablegen} addImages{Bilder hinzufügen} loadError{Fehler beim Abrufen von Bildern aus der Datenbank} deleteSuccess{Bild erfolgreich aus dem Speicher gelöscht} deleteError{Löschen des Bildes fehlgeschlagen} selectImageSource{Bildquelle auswählen} takePhoto{Foto aufnehmen} fromGallery{Aus Galerie auswählen} mediaLibrary{Medienbibliothek} other{{value}}}",
+    "@nMedia": {
+      "description": "A translation for media",
+      "placeholders": {
+        "value": {
+          "type": "String"
+        }
+      }
+    },
+  
+    "nSettings": "{value, select, 0{Keine Einstellungen gefunden} 1{Einstellung} all{Geschäftseinstellungen} free{Schwelle für kostenlosen Versand} tax{Steuersatz} shipping{Versandkosten} shopActive{Shop aktiv} shopInactive{Shop inaktiv} shopActiveDescription{Wenn inaktiv, sind Shop und Produkte für Kunden nicht sichtbar.} other{{value}}}",
+    "@nSettings": {
+      "description": "A translation for settings",
+      "placeholders": {
+        "value": {
+          "type": "String"
+        }
+      }
+    },
+  
+    "nProfiles": "{value, select, 0{Kein Profil gefunden} 1{Profil} uname{Benutzername} status{Status} other{{value}}}",
+    "@nProfiles": {
+      "description": "A translation for profile",
+      "placeholders": {
+        "value": {
+          "type": "String"
+        }
+      }
+    },
+  
+    "nDashboard": "{value, select, title{Dashboard} salesTotal{Gesamtumsatz} averageSales{Durchschnittlicher Bestellwert} totalOrders{Gesamtbestellungen} activeProducts{Aktive Produkte} visitors{Besucher} sinceLastMonth{Seit letztem Monat} noData{--} other{{value}}}",
+    "@nDashboard": {
+      "description": "A translation for dashboard",
+      "placeholders": {
+        "value": {
+          "type": "String"
+        }
+      }
+    },
+  
+    "create": "Erstellen",
+    "cancel": "Abbrechen",
+    "confirm": "Bestätigen",
+    "save": "Speichern",
+    "update": "Aktualisieren",
+    "featured": "Empfohlen",
+    "name": "Name",
+    "bizname": "Firmenname",
+    "searchHere": "Hier suchen",
+    "error": "Fehler",
+    "success": "Erfolg",
+    "actions": "Aktionen",
+    "date": "Datum",
+    "role": "Rolle",
+    "registered": "Registriert",
+    "fetchDataError": "Beim Abrufen der Daten ist ein Fehler aufgetreten!",
+    "deleteItemError": "Beim Löschen des Elements ist ein Fehler aufgetreten!",
+    "updateItemError": "Beim Aktualisieren des Elements ist ein Fehler aufgetreten!",
+    "createItemError": "Beim Erstellen des Elements ist ein Fehler aufgetreten!",
+    "deleteItem": "Element löschen",
+    "deleteAsk": "Sind Sie sicher, dass Sie dieses Element löschen möchten?",
+    "itemDeleted": "Element gelöscht",
+    "deleteSuccess": "Das Element wurde erfolgreich gelöscht",
+    "updateSuccess": "Das Element wurde erfolgreich aktualisiert",
+    "createSuccess": "Das Element wurde erfolgreich erstellt",
+  
+    "nFrontshop": "{value, select, home{Startseite} store{Shop} wishlist{Wunschliste} profile{Profil} search{Suche} cart{Warenkorb} checkout{Kasse} checkoutAmount{Zur Kasse} orders{Meine Bestellungen} productDetails{Produktdetails} reviews{Bewertungen} reviewsAndRatings{Bewertungen & Rezensionen} brands{Marken} shops{Shops} brandsAndShops{Marken und Shops} categories{Kategorien} popularCategories{Beliebte Kategorien} allProducts{Alle Produkte} featuredProducts{Empfohlene Produkte} popularProducts{Beliebte Produkte} specialOffer{Sonderangebot} viewAll{Alle anzeigen} addToCart{In den Warenkorb} buyNow{Jetzt kaufen} placeOrder{Bestellung aufgeben} orderReview{Bestellübersicht} orderSuccess{Erfolg! Ihre Bestellung wurde aufgegeben} price{Preis} stock{Bestand} status{Status} inStock{Auf Lager} outOfStock{Nicht auf Lager} description{Beschreibung} attributes{Attribute} variations{Variation} colors{Farben} size{Größe} quantity{Menge} subtotal{Zwischensumme} total{Gesamtpreis} shippingFee{Versandkosten} taxFee{Steuergebühr} paymentMethod{Zahlungsmethode} billingAddress{Rechnungsadresse} change{Ändern} close{Schließen} noDataFound{Keine Daten gefunden!} youMightLike{Das könnte Ihnen gefallen} featuredBrands{Empfohlene Marken} apply{Anwenden} clear{Löschen} filter{Filter} sortBy{Sortieren nach} priceLowest{Preis: Aufsteigend} priceHighest{Preis: Absteigend} newest{Neueste} popular{Beliebt} rating{Bewertung} ratingAndShare{Bewertung & Teilen} share{Teilen} writeReview{Bewertung schreiben} submitReview{Bewertung absenden} rateYourPurchases{Bewerten Sie Ihre Käufe} ratingsFromVerifiedPurchases{Bewertungen und Rezensionen stammen von Personen, die dieses Produkt gekauft haben.} noReviewsYet{Noch keine Bewertungen.} alreadyReviewed{Sie haben dieses Produkt bereits bewertet.} replyToReview{Auf Bewertung antworten} writeYourReply{Schreiben Sie Ihre Antwort...} shopRating{Shop-Bewertung} lowStock{Geringer Bestand} lowStockWarning{Nur noch #n auf Lager} showMore{Mehr anzeigen} showLess{Weniger anzeigen} readMore{Mehr lesen} other{{value}}}",
+    "@nFrontshop": {
+      "description": "A translation for frontshop/customer facing screens",
+      "placeholders": {
+        "value": {
+          "type": "String"
+        }
+      }
+    },
+    "nFrontProfile": "{value, select, title{Profil} accountDetails{Kontodetails} username{Benutzername} email{E-Mail} currency{Währung} language{Sprache} deleteAccount{Konto löschen} editUsername{Benutzername bearbeiten} save{Speichern} usernameEmpty{Benutzername darf nicht leer sein} selectCurrency{Währung auswählen} selectLanguage{Sprache auswählen} english{English} french{Français} de{Deutsch} other{{value}}}",
+    "@nFrontProfile": {
+      "description": "A translation for the shopper profile screen",
+      "placeholders": {
+        "value": {
+          "type": "String"
+        }
+      }
+    },
+    "nFrontSettings": "{value, select, account{Konto} myEasyriz{Mein Easyriz} myAddresses{Meine Adressen} myAddressesSub{Lieferadresse festlegen} myCart{Mein Warenkorb} myCartSub{Artikel im Warenkorb verwalten} myOrders{Meine Bestellungen} myOrdersSub{Bestellstatus und -verlauf verfolgen} goToShop{Zu meinem Shop} signIn{Anmelden} signUp{Registrieren} logout{Abmelden} appVersion{App-Version} build{Build} preferences{Einstellungen} biometricSignIn{Mit Biometrie anmelden} biometricSignInSub{Fingerabdruck oder Face ID verwenden, um die App zu entsperren} biometricConfirmEnable{Bestätigen, um biometrische Anmeldung zu aktivieren} biometricUnlock{Mit Biometrie entsperren} biometricUnlockPrompt{Verwenden Sie Ihre Biometrie, um EasyRiz zu entsperren} biometricFailed{Biometrische Authentifizierung fehlgeschlagen} signInWithPassword{Stattdessen mit Passwort anmelden} welcomeBack{Willkommen zurück} other{{value}}}",
+    "@nFrontSettings": {
+      "description": "A translation for the shopper settings/account screen",
+      "placeholders": {
+        "value": {
+          "type": "String"
+        }
+      }
+    },
+    "noCurrencyProducts": "Keine Produkte in {currency} verfügbar. Ändern Sie Ihre Währung in den Profileinstellungen.",
+    "@noCurrencyProducts": {
+      "description": "Empty state message shown when no products match the user's preferred currency",
+      "placeholders": {
+        "currency": {
+          "type": "String"
+        }
+      }
+    },
+    "noCurrencyProductsIn": "Keine Produkte in {context} in {currency}.",
+    "@noCurrencyProductsIn": {
+      "description": "Context-specific empty state: no products for this category/brand/shop in the selected currency",
+      "placeholders": {
+        "context": {
+          "type": "String"
+        },
+        "currency": {
+          "type": "String"
+        }
+      }
+    },
+    "selectLanguage": "Sprache auswählen",
+    "@selectLanguage": {
+      "description": "Title for the language picker bottom sheet"
+    },
+    "language": "Sprache",
+    "@language": {
+      "description": "Label for the language setting row in profile"
+    },
+  
+    "homeAppbarTitle": "Guter Tag zum Einkaufen?",
+    "@homeAppbarTitle": {
+      "description": "Greeting subtitle in home screen app bar"
+    },
+    "homeAppbarSubTitle": "Schaufensterbummel ist harmlos",
+    "@homeAppbarSubTitle": {
+      "description": "Tagline headline in home screen app bar"
+    },
+    "searchProducts": "Produkte suchen ...",
+    "@searchProducts": {
+      "description": "Placeholder text in home search bar"
+    },
+    "searchBrands": "Marken suchen ...",
+    "@searchBrands": {
+      "description": "Placeholder text in brands search bar"
+    },
+    "checkProductsByShop": "Produkte nach Shop anzeigen",
+    "@checkProductsByShop": {
+      "description": "Section heading on shops listing screen"
+    },
+  
+    "orDivider": "oder",
+    "@orDivider": {
+      "description": "Divider label between sign-in options on the login screen"
+    },
+  
+    "continueWithGoogle": "Mit Google fortfahren",
+    "@continueWithGoogle": {
+      "description": "Google sign-in button label"
+    },
+  
+    "noAccount": "Noch kein Konto? ",
+    "@noAccount": {
+      "description": "Prompt text before the Sign Up link on login screen"
+    },
+  
+    "goToAppMenu": "App-Menü",
+    "@goToAppMenu": {
+      "description": "Link label to navigate to the app home/menu from the login screen"
+    },
+  
+    "goToAppMenuPrefix": "Gehe zu ",
+    "@goToAppMenuPrefix": {
+      "description": "Prefix text before the App Menu link on the login screen"
+    }
+  
+  }

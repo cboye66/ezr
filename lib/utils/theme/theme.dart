@@ -28,6 +28,11 @@ class EasyRAppTheme {
     elevatedButtonTheme: EasyRElevatedButtonTheme.lightElevatedButtonTheme,
     outlinedButtonTheme: EasyROutlinedButtonTheme.lightOutlinedButtonTheme,
     inputDecorationTheme: EasyRTextFormFieldTheme.lightInputDecorationTheme,
+    scrollbarTheme: const ScrollbarThemeData(
+      thumbVisibility: WidgetStatePropertyAll(true),
+      thickness: WidgetStatePropertyAll(6),
+      radius: Radius.circular(3),
+    ),
   );
 
   static ThemeData darkTheme = ThemeData(
@@ -45,5 +50,10 @@ class EasyRAppTheme {
     elevatedButtonTheme: EasyRElevatedButtonTheme.darkElevatedButtonTheme,
     outlinedButtonTheme: EasyROutlinedButtonTheme.darkOutlinedButtonTheme,
     inputDecorationTheme: EasyRTextFormFieldTheme.darkInputDecorationTheme,
+    scrollbarTheme: const ScrollbarThemeData(
+      thumbVisibility: WidgetStatePropertyAll(true),
+      thickness: WidgetStatePropertyAll(6),
+      radius: Radius.circular(3),
+    ),
   );
 }

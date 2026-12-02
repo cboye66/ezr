@@ -20,6 +20,7 @@ class FavouritesController extends GetxController {
   @override
   void onInit() {
     super.onInit();
+    loadFavourites();
   }
 
   Future<void> loadFavourites() async {

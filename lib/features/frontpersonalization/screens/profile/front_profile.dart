@@ -1,5 +1,6 @@
 import 'package:easyriz/common/widgets/appbar/appbar.dart';
 import 'package:easyriz/common/widgets/images/image_uploader.dart';
+import 'package:easyriz/common/widgets/layouts/wide_screen_wrapper.dart';
 import 'package:easyriz/common/widgets/texts/area_section_heading.dart';
 import 'package:easyriz/features/auth/presentation/bloc/auth_bloc.dart';
 import 'package:easyriz/features/frontpersonalization/screens/profile/widgets/profile_menu.dart';
@@ -31,33 +32,34 @@ class FrontProfileScreen extends StatelessWidget {
       final l = AppLocalizations.of(context)!;
       return Scaffold(
         appBar: EasyRAppBar(showBackArrow: true, title: Text(l.nFrontProfile('title'))),
-        body: SingleChildScrollView(
-          child: Padding(
-            padding: const EdgeInsets.all(EasyRSizes.defaultSpace),
-            child: Column(
-              children: [
-                SizedBox(
-                  width: double.infinity,
-                  child: Column(
-                    children: [
-                      Obx(() => EasyRImageUploader(
-                        imageType: controller.profiles.value.profileImage != null
-                            ? ImageType.network
-                            : ImageType.asset,
-                        image: controller.profiles.value.profileImage ?? EasyRImages.blueAppLogo,
-                        width: 80,
-                        height: 80,
-                        circular: true,
-                        loading: controller.loading.value,
-                        onIconButtonPressed: () => controller.updateProfileImage(),
-                      )),
-                    ],
+        body: EasyRWideScreenWrapper(
+          child: SingleChildScrollView(
+            child: Padding(
+              padding: const EdgeInsets.all(EasyRSizes.defaultSpace),
+              child: Column(
+                children: [
+                  SizedBox(
+                    width: double.infinity,
+                    child: Column(
+                      children: [
+                        Obx(() => EasyRImageUploader(
+                          imageType: controller.profiles.value.profileImage != null
+                              ? ImageType.network
+                              : ImageType.asset,
+                          image: controller.profiles.value.profileImage ?? EasyRImages.blueAppLogo,
+                          width: 80,
+                          height: 80,
+                          circular: true,
+                          loading: controller.loading.value,
+                          onIconButtonPressed: () => controller.updateProfileImage(),
+                        )),
+                      ],
+                    ),
                   ),
-                ),
 
-                const SizedBox(height: EasyRSizes.spaceBtwItems),
-                const Divider(),
-                const SizedBox(height: EasyRSizes.spaceBtwItems),
+                  const SizedBox(height: EasyRSizes.spaceBtwItems),
+                  const Divider(),
+                  const SizedBox(height: EasyRSizes.spaceBtwItems),
                 EasyRAreaSectionHeading(title: l.nFrontProfile('accountDetails'), showActionButton: false),
                 const SizedBox(height: EasyRSizes.spaceBtwItems),
 
@@ -92,7 +94,8 @@ class FrontProfileScreen extends StatelessWidget {
             ),
           ),
         ),
-      );
+      ),
+    );
     });
   }
 

@@ -5,8 +5,21 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:intl/intl.dart' as intl;
 
+import 'app_localizations_af.dart';
+import 'app_localizations_de.dart';
 import 'app_localizations_en.dart';
+import 'app_localizations_es.dart';
 import 'app_localizations_fr.dart';
+import 'app_localizations_ha.dart';
+import 'app_localizations_ig.dart';
+import 'app_localizations_ln.dart';
+import 'app_localizations_rw.dart';
+import 'app_localizations_sn.dart';
+import 'app_localizations_so.dart';
+import 'app_localizations_sw.dart';
+import 'app_localizations_xh.dart';
+import 'app_localizations_yo.dart';
+import 'app_localizations_zu.dart';
 
 // ignore_for_file: type=lint
 
@@ -91,8 +104,21 @@ abstract class AppLocalizations {
 
   /// A list of this localizations delegate's supported locales.
   static const List<Locale> supportedLocales = <Locale>[
+    Locale('af'),
+    Locale('de'),
     Locale('en'),
-    Locale('fr')
+    Locale('es'),
+    Locale('fr'),
+    Locale('ha'),
+    Locale('ig'),
+    Locale('ln'),
+    Locale('rw'),
+    Locale('sn'),
+    Locale('so'),
+    Locale('sw'),
+    Locale('xh'),
+    Locale('yo'),
+    Locale('zu')
   ];
 
   /// The conventional newborn programmer greeting
@@ -344,13 +370,13 @@ abstract class AppLocalizations {
   /// A translation for the shopper profile screen
   ///
   /// In en, this message translates to:
-  /// **'{value, select, title{Profile} accountDetails{Account Details} username{Username} email{Email} currency{Currency} language{Language} deleteAccount{Delete Account} editUsername{Edit Username} save{Save} usernameEmpty{Username cannot be empty} selectCurrency{Select Currency} selectLanguage{Select Language} english{English} french{Français} other{{value}}}'**
+  /// **'{value, select, title{Profile} accountDetails{Account Details} username{Username} email{Email} currency{Currency} language{Language} deleteAccount{Delete Account} editUsername{Edit Username} save{Save} usernameEmpty{Username cannot be empty} selectCurrency{Select Currency} selectLanguage{Select Language} english{English} french{Français} af{Afrikaans} sw{Kiswahili} es{Español} de{Deutsch} ha{Hausa} ig{Igbo} yo{Yorùbá} zu{isiZulu} xh{isiXhosa} sn{chiShona} so{Soomaali} rw{Kinyarwanda} ln{Lingála} lns{Lamnso\'} other{{value}}}'**
   String nFrontProfile(String value);
 
   /// A translation for the shopper settings/account screen
   ///
   /// In en, this message translates to:
-  /// **'{value, select, account{Account} myEasyriz{My Easyriz} myAddresses{My Addresses} myAddressesSub{Set delivery address} myCart{My Cart} myCartSub{Manage items in cart} myOrders{My Orders} myOrdersSub{Track your order status and history} goToShop{Go to my shop} signIn{Sign In} signUp{Sign Up} logout{Logout} appVersion{App Version} build{Build} preferences{Preferences} other{{value}}}'**
+  /// **'{value, select, account{Account} myEasyriz{My Easyriz} myAddresses{My Addresses} myAddressesSub{Set delivery address} myCart{My Cart} myCartSub{Manage items in cart} myOrders{My Orders} myOrdersSub{Track your order status and history} goToShop{Go to my shop} signIn{Sign In} signUp{Sign Up} logout{Logout} appVersion{App Version} build{Build} preferences{Preferences} biometricSignIn{Sign in with biometrics} biometricSignInSub{Use fingerprint or Face ID to unlock the app} biometricConfirmEnable{Confirm to enable biometric sign-in} biometricUnlock{Unlock with biometric} biometricUnlockPrompt{Use your biometric to unlock EasyRiz} biometricFailed{Biometric authentication failed} signInWithPassword{Sign in with password instead} welcomeBack{Welcome back} other{{value}}}'**
   String nFrontSettings(String value);
 
   /// Empty state message shown when no products match the user's preferred currency
@@ -406,6 +432,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Check products by shop'**
   String get checkProductsByShop;
+
+  /// Divider label between sign-in options on the login screen
+  ///
+  /// In en, this message translates to:
+  /// **'or'**
+  String get orDivider;
+
+  /// Google sign-in button label
+  ///
+  /// In en, this message translates to:
+  /// **'Continue with Google'**
+  String get continueWithGoogle;
+
+  /// Prompt text before the Sign Up link on login screen
+  ///
+  /// In en, this message translates to:
+  /// **'Don\'t have an account? '**
+  String get noAccount;
+
+  /// Link label to navigate to the app home/menu from the login screen
+  ///
+  /// In en, this message translates to:
+  /// **'App Menu'**
+  String get goToAppMenu;
+
+  /// Prefix text before the App Menu link on the login screen
+  ///
+  /// In en, this message translates to:
+  /// **'Go to '**
+  String get goToAppMenuPrefix;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {
@@ -417,7 +473,7 @@ class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> 
   }
 
   @override
-  bool isSupported(Locale locale) => <String>['en', 'fr'].contains(locale.languageCode);
+  bool isSupported(Locale locale) => <String>['af', 'de', 'en', 'es', 'fr', 'ha', 'ig', 'ln', 'rw', 'sn', 'so', 'sw', 'xh', 'yo', 'zu'].contains(locale.languageCode);
 
   @override
   bool shouldReload(_AppLocalizationsDelegate old) => false;
@@ -428,8 +484,21 @@ AppLocalizations lookupAppLocalizations(Locale locale) {
 
   // Lookup logic when only language code is specified.
   switch (locale.languageCode) {
+    case 'af': return AppLocalizationsAf();
+    case 'de': return AppLocalizationsDe();
     case 'en': return AppLocalizationsEn();
+    case 'es': return AppLocalizationsEs();
     case 'fr': return AppLocalizationsFr();
+    case 'ha': return AppLocalizationsHa();
+    case 'ig': return AppLocalizationsIg();
+    case 'ln': return AppLocalizationsLn();
+    case 'rw': return AppLocalizationsRw();
+    case 'sn': return AppLocalizationsSn();
+    case 'so': return AppLocalizationsSo();
+    case 'sw': return AppLocalizationsSw();
+    case 'xh': return AppLocalizationsXh();
+    case 'yo': return AppLocalizationsYo();
+    case 'zu': return AppLocalizationsZu();
   }
 
   throw FlutterError(

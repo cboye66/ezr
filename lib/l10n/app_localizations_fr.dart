@@ -509,6 +509,20 @@ class AppLocalizationsFr extends AppLocalizations {
         'selectLanguage': 'Sélectionner la langue',
         'english': 'English',
         'french': 'Français',
+        'af': 'Afrikaans',
+        'sw': 'Kiswahili',
+        'es': 'Español',
+        'de': 'Deutsch',
+        'ha': 'Hausa',
+        'ig': 'Igbo',
+        'yo': 'Yorùbá',
+        'zu': 'isiZulu',
+        'xh': 'isiXhosa',
+        'sn': 'chiShona',
+        'so': 'Soomaali',
+        'rw': 'Kinyarwanda',
+        'ln': 'Lingála',
+        'lns': 'Lamnso\'',
         'other': '$value',
       },
     );
@@ -535,6 +549,14 @@ class AppLocalizationsFr extends AppLocalizations {
         'appVersion': 'Version de l\'app',
         'build': 'Build',
         'preferences': 'Préférences',
+        'biometricSignIn': 'Se connecter avec la biométrie',
+        'biometricSignInSub': 'Utiliser l\'empreinte digitale ou Face ID pour déverrouiller l\'application',
+        'biometricConfirmEnable': 'Confirmer pour activer la connexion biométrique',
+        'biometricUnlock': 'Déverrouiller avec la biométrie',
+        'biometricUnlockPrompt': 'Utilisez votre biométrie pour déverrouiller EasyRiz',
+        'biometricFailed': 'Échec de l\'authentification biométrique',
+        'signInWithPassword': 'Se connecter avec le mot de passe',
+        'welcomeBack': 'Bon retour',
         'other': '$value',
       },
     );
@@ -571,4 +593,19 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get checkProductsByShop => 'Consulter les produits par boutique';
+
+  @override
+  String get orDivider => 'ou';
+
+  @override
+  String get continueWithGoogle => 'Continuer avec Google';
+
+  @override
+  String get noAccount => 'Pas de compte ? ';
+
+  @override
+  String get goToAppMenu => 'Menu de l\'app';
+
+  @override
+  String get goToAppMenuPrefix => 'Aller au ';
 }

@@ -1,5 +1,6 @@
 import 'package:easyriz/common/widgets/containers/primary_header_container.dart';
 import 'package:easyriz/common/widgets/containers/search_container.dart';
+import 'package:easyriz/common/widgets/layouts/wide_screen_wrapper.dart';
 import 'package:easyriz/common/widgets/products/card/product_card_vertical.dart';
 import 'package:easyriz/common/widgets/shimmers/vertical_product_shimmer.dart';
 import 'package:easyriz/common/widgets/texts/area_section_heading.dart';
@@ -24,7 +25,9 @@ class HomeScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final controller = Get.put(FrontProductController());
     return Scaffold(
-      body: Column(
+      body: EasyRWideScreenWrapper(
+        maxWidth: 1400,
+        child: Column(
         children: [
           EasyRPrimaryHeaderContainer(
             child: Column(
@@ -127,6 +130,7 @@ class HomeScreen extends StatelessWidget {
           ),
         ],
       ),
+    ), // EasyRWideScreenWrapper
     );
   }
 }

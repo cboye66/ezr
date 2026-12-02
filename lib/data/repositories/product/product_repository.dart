@@ -9,7 +9,7 @@ class ProductRepository extends GetxController{
   // Repository methods here
   static ProductRepository get instance => Get.find();
 
-  final SupabaseClient supabaseClient = sl();
+  SupabaseClient get supabaseClient => sl();
 
   /// Returns user IDs of shops that are currently active.
   Future<List<String>> _activeShopUserIds() async {
@@ -152,8 +152,10 @@ class ProductRepository extends GetxController{
   }
 
   Future<void> deleteProduct(String? productId) async {    try {
+      final userId = supabaseClient.auth.currentUser?.id;
+      if (userId == null) throw Exception('Not authenticated');
       await deleteProductCategories(productId);
-      await supabaseClient.from('products').delete().eq('id', productId ?? '');    
+      await supabaseClient.from('products').delete().eq('id', productId ?? '').eq('userId', userId);
     } catch (e) {
       EasyRLoggerHelper.error(e.toString());
       throw Exception('Error deleting products: $e');
@@ -226,13 +228,15 @@ class ProductRepository extends GetxController{
     }
   }
 
-  Future<void> updateProductSpecificValue(id, Map<String, dynamic> data) async {
+  Future<void> updateProductSpecificValue(String id, Map<String, dynamic> data) async {
     try {
-      await supabaseClient.from('products').update(data).eq('id', id );
+      final userId = supabaseClient.auth.currentUser?.id;
+      if (userId == null) throw 'Not authenticated';
+      await supabaseClient.from('products').update(data).eq('id', id).eq('userId', userId);
     } catch(error) {
       EasyRLoggerHelper.error(error.toString());
       throw error.toString();
-    }    
+    }
   }
 
   Future<List<ProductModel>> getProductsForBrand({required String brandName, String? currency, int limit = -1}) async {

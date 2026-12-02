@@ -6,7 +6,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 class CouponRepository extends GetxController {
   static CouponRepository get instance => Get.find();
 
-  final SupabaseClient supabaseClient = sl();
+  SupabaseClient get supabaseClient => sl();
 
   // ── Shopper-side ──────────────────────────────────────────────────────────
 
@@ -39,15 +39,13 @@ class CouponRepository extends GetxController {
 
   // ── Admin-side ────────────────────────────────────────────────────────────
 
-  /// Fetches all coupons. Pass [createdBy] to scope to a retailer's own coupons.
+  /// Fetches coupons. Pass [createdBy] to scope to a retailer's own coupons.
+  /// The filter is applied server-side so other retailers' coupon data never reaches the device.
   Future<List<CouponModel>> getAllCoupons({String? createdBy}) async {
-    var query = supabaseClient.from('coupons').select().order('created_at', ascending: false);
-    final rows = await query;
-    final all = rows.map((r) => CouponModel.fromMap(r)).toList();
-    if (createdBy != null) {
-      return all.where((c) => c.createdBy == createdBy).toList();
-    }
-    return all;
+    var query = supabaseClient.from('coupons').select();
+    if (createdBy != null) query = query.eq('created_by', createdBy);
+    final rows = await query.order('created_at', ascending: false);
+    return rows.map((r) => CouponModel.fromMap(r)).toList();
   }
 
   Future<CouponModel> createCoupon(CouponModel coupon) async {

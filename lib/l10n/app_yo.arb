@@ -1,0 +1,245 @@
+{
+    "helloWorld": "Báwo ni Ayé!",
+    "amount": "Iye Owó",
+    "code404"  : "Ní bo ni a máa lọ láti ibí",
+    "code404b" : "Báwo ni a ṣe wọ inú ilé tí a kò parí",
+  
+    "nSideBarItems": "{value, select, media{Àwọn Fídíò} categories{Àwọn Ẹ̀ka} banners{Àwọn Àkọlé} products{Àwọn Ọjà} orders{Àwọn Àṣẹ} brands{Àwọn Àmì Ọjà} customers{Àwọn Olùmúlò} settings{Ètò} profile{Profáìlì} logout{Jáde} other{{value}}}",
+    "@nSideBarItems": {
+      "placeholders": {
+        "value": {
+          "type": "String"
+        }
+      }
+    },  
+  
+    "nBrands": "{value, select, 0{A kò rí àmì ọjà kankan.} 1{Àmì Ọjà} name{Orúkọ Àmì Ọjà} create{Ṣẹ̀dá Àmì Ọjà} select1{Yan àmì ọjà} select2{Yan àwọn àmì ọjà} new{Àmì Ọjà Tuntun} update{Ṣe Àtúnṣe Àmì Ọjà} other{{value}}}",
+    "@nBrands": {
+      "description": "A translation for brands",
+      "placeholders": {
+        "value": {
+          "type": "String"
+        }
+      }
+    },
+  
+    "nBanners": "{value, select, 0{A kò rí àkọlé kankan.} 1{Àkọlé} name{Orúkọ Àkọlé} title{Àkọlé Ìpolongo} create{Ṣẹ̀dá Àkọlé} select1{Yan àkọlé} select2{Yan àwọn àkọlé} new{Àkọlé Tuntun} update{Ṣe Àtúnṣe Àkọlé} image{Àwòrán Àkọlé} url{URL Afojúsí} active{Ní Ìṣiṣẹ̀} startDate{Ọjọ́ Ìbẹ̀rẹ̀} endDate{Ọjọ́ Òpin} other{{value}}}",
+    "@nBanners": {
+      "description": "A translation for banners",
+      "placeholders": {
+        "value": {
+          "type": "String"
+        }
+      }
+    },
+  
+    "nCategories": "{value, select, 0{A kò rí ẹ̀ka kankan.} 1{Ẹ̀ka} name{Orúkọ Ẹ̀ka} create{Ṣẹ̀dá Ẹ̀ka} select1{Yan ẹ̀ka} select2{Yan àwọn ẹ̀ka} new{Ẹ̀ka Tuntun} update{Ṣe Àtúnṣe Ẹ̀ka} other{{value}}}",
+    "@nCategories": {
+      "description": "A translation for categories",
+      "placeholders": {
+        "value": {
+          "type": "String"
+        }
+      }
+    },
+  
+    "nOrders": "{value, select, 0{A kò rí àṣẹ kankan.} 1{Àṣẹ} number{Nọ́mbà Àṣẹ} create{Ṣẹ̀dá Àṣẹ} select1{Yan àṣẹ} select2{Yan àwọn àṣẹ} new{Àṣẹ Tuntun} update{Ṣe Àtúnṣe Àṣẹ} orderStatus{Ipò Àṣẹ} orderDate{Ọjọ́ Àṣẹ} orderTotal{Àpapọ̀ Àṣẹ} customer{Oníbàárà} items{Àwọn Ohun} pending{Dúró Títí} processing{Ń Ṣe Iṣẹ̀} shipped{Ti Ránṣẹ́} delivered{Ti Dé} cancelled{Ti Fagilé} statusColumn{Ipò} ordersColumn{Àwọn Àṣẹ} totalsColumn{Àpapọ̀} other{{value}}}",
+    "@nOrders": {
+      "description": "A translation for orders",
+      "placeholders": {
+        "value": {
+          "type": "String"
+        }
+      }
+    },
+  
+    "nCustomers": "{value, select, 0{A kò rí oníbàárà kankan.} 1{Oníbàárà} name{Orúkọ Oníbàárà} email{Ímeèlì} phone{Fóònù} address{Àdírẹ́sì} create{Ṣẹ̀dá Oníbàárà} select1{Yan oníbàárà} select2{Yan àwọn oníbàárà} new{Oníbàárà Tuntun} update{Ṣe Àtúnṣe Oníbàárà} details{Àwọn Àlàyé Oníbàárà} contact{Àwọn Àlàyé Ìbánisọ̀rọ̀} shipping{Àdírẹ́sì Ìránsẹ́} billing{Àdírẹ́sì Ìsan Owó} other{{value}}}",
+    "@nCustomers": {
+      "description": "A translation for customers",
+      "placeholders": {
+        "value": {
+          "type": "String"
+        }
+      }
+    },
+  
+    "nProducts": "{value, select, 0{A kò rí ọjà kankan.} 1{Ọjà} name{Orúkọ Ọjà} title{Àkọlé Ọjà} description{Àpèjúwe} price{Iye Owó} salePrice{Iye Owó Tìtà} stock{Àpamọ̀} sku{SKU} create{Ṣẹ̀dá Ọjà} select1{Yan ọjà} select2{Yan àwọn ọjà} new{Ọjà Tuntun} update{Ṣe Àtúnṣe Ọjà} edit{Ṣàtúnṣe Ọjà} image{Àwòrán Ọjà} images{Àwọn Àwòrán Ọjà} thumbnail{Àwòrán Kékeré} brand{Àmì Ọjà} category{Ẹ̀ka} categories{Àwọn Ẹ̀ka} variations{Àwọn Ìyípadà} attributes{Àwọn Àpẹẹrẹ} creating{Ń Ṣẹ̀dá Ọjà} congratulations{Ìkíni} goToProducts{Lọ sí Àwọn Ọjà} removeVariations{Yọ Àwọn Ìyípadà Kúrò} generateVariations{Ṣẹ̀dá Àwọn Ìyípadà} generateVariationsMessage{Nígbà tí a bá ti ṣẹ̀dá àwọn ìyípadà, ìwọ kò lè ṣàfikún àwọn àpẹẹrẹ síi. Láti ṣàfikún àwọn àpẹẹrẹ síi, ìwọ ní láti pa èyíkèyí nínú àwọn àpẹẹrẹ run.} generate{Ṣẹ̀dá} thumbnailImage{Àwòrán Kékeré} additionalImages{Àwọn Àwòrán Àfikún} sold{Tà} productDate{Ọjọ́} actions{Àwọn Ìgbésẹ̀} stockPricing{Àpamọ̀ & Iye Owó} allImages{Gbogbo Àwọn Àwòrán Ọjà} basicInformation{Àlàyé Àsà} productTitle{Àkọlé Ọjà} productDescription{Àpèjúwe Ọjà} addProductDescription{Ṣàfikún Àpèjúwe Ọjà rẹ níbí...} productThumbnail{Àwòrán Kékeré Ọjà} addThumbnail{Ṣàfikún Àwòrán Kékeré} updateThumbnail{Ṣe Àtúnṣe Àwòrán Kékeré} productType{Irú Ọjà} single{Kan Ṣoṣo} variable{Oríṣiríṣi} selectCategories{Yan Àwọn Ẹ̀ka} productVariations{Àwọn Ìyípadà Ọjà} noVariations{A kò ṣàfikún ìyípadà kankan fún ọjà yìí} visibility{Ìfarahàn} discard{Jọ Silẹ̀} saveChanges{Pamọ̀ Àwọn Ìyípadà} selectBrand{Jọ̀wọ́ yan àmì ọjà fún ọjà yìí} selectThumbnail{Jọ̀wọ́ ṣàfikún àwòrán kékeré fún ọjà yìí} variationDataError{Jọ̀wọ́ ṣàyẹ̀wò dátà ìyípadà rẹ — àwọn ìpamọ̀ kan kò wulo} variationRowError{Ìyípadà #n ní dátà tó kò tọ̀ tàbí tó kò tó} productDataAndVariations{Dátà Ọjà, Àwọn Àpẹẹrẹ àti Àwọn Ìyípadà} productCategories{Àwọn Ẹ̀ka Ọjà} uploadingProduct{Dúró díẹ̀, a ń gbé ọjà rẹ sókè…} updatingProduct{Dúró díẹ̀, a ń ṣe àtúnṣe ọjà rẹ…} productCreated{A ti ṣẹ̀dá ọjà rẹ!} productUpdated{A ti ṣe àtúnṣe ọjà rẹ!} unsavedAttributeWarning{Ìwọ ní ọ̀rọ̀ àpẹẹrẹ tí a kò tíì pamọ̀. Jọ̀wọ́ tẹ Ṣàfikún tàbí pa ìpamọ̀ kúrò ṣáájú fífilé.} selectCategory{Jọ̀wọ́ yan ẹ̀ka kan tó kéré tán fún ọjà yìí} other{{value}}}",
+    "@nProducts": {
+      "description": "A translation for products",
+      "placeholders": {
+        "value": {
+          "type": "String"
+        }
+      }
+    },
+  
+    "nMedia": "{value, select, 0{A kò rí ìwé kankan.} 1{Ìwé} upload{Gbé Ìwé Sókè} selectMedia{Yan Ìwé} folder{Àpò Ìwé} file{Fáìlì} image{Àwòrán} video{Fídíò} document{Ìwé Àṣẹ} selectImages{Yan Àwọn Àwòrán} uploadImages{Gbé Àwọn Àwòrán Sókè} selectFolder{Yan Àpò Ìwé} selectFolderMessage{Jọ̀wọ́ yan àpò ìwé láti gbé àwọn àwòrán sókè} uploadConfirm{Ṣé o dájú pé o fẹ́ gbé gbogbo àwọn àwòrán sókè?} uploading{Ń Gbé Àwọn Àwòrán Sókè} uploadingMessage{Dúró díẹ̀, a ń gbé àwọn àwòrán rẹ sókè...} deleteConfirm{Ṣé o dájú pé o fẹ́ pa àwòrán yìí run?} uploadError{Nnkan kan ṣẹlẹ̀ nígbà tí a ń gbé àwọn àwòrán rẹ sókè} dragDrop{Fà Àwọn Àwòrán Wọlé níbí} addImages{Ṣàfikún Àwọn Àwòrán} loadError{Àṣìṣe nínú gbígba àwọn àwòrán láti ìpamọ̀ dátà} deleteSuccess{A ti pa àwòrán kúrò nínú ìpamọ̀ dátà} deleteError{Ìpárẹ́ àwòrán kùnà} selectImageSource{Yan Orísun Àwòrán} takePhoto{Ya Fọ́tò} fromGallery{Yan Láti Gáléri} mediaLibrary{Ibi Ìpamọ̀ Ìwé} other{{value}}}",
+    "@nMedia": {
+      "description": "A translation for media",
+      "placeholders": {
+        "value": {
+          "type": "String"
+        }
+      }
+    },
+  
+    "nSettings": "{value, select, 0{A kò rí ètò kankan} 1{Ètò} all{Àwọn Ètò Òwò} free{Ìdí Ìránṣẹ́ Ọ̀fẹ́} tax{Ìpele Owó-ori} shipping{Owó Ìránṣẹ́} shopActive{Ilé Ìtajà Ní Ìṣiṣẹ̀} shopInactive{Ilé Ìtajà Kò Ní Ìṣiṣẹ̀} shopActiveDescription{Nígbà tó kò ní ìṣiṣẹ̀, ilé ìtajà àti àwọn ọjà yóò farasin fún àwọn oníbàárà.} other{{value}}}",
+    "@nSettings": {
+      "description": "A translation for settings",
+      "placeholders": {
+        "value": {
+          "type": "String"
+        }
+      }
+    },
+  
+    "nProfiles": "{value, select, 0{A kò rí profáìlì kankan} 1{Profáìlì} uname{Orúkọ Olùmúlò} status{Ipò} other{{value}}}",
+    "@nProfiles": {
+      "description": "A translation for profile",
+      "placeholders": {
+        "value": {
+          "type": "String"
+        }
+      }
+    },
+  
+    "nDashboard": "{value, select, title{Pátápátá} salesTotal{Àpapọ̀ Tìtà} averageSales{Iye Àṣẹ Àárín} totalOrders{Àpapọ̀ Àwọn Àṣẹ} activeProducts{Àwọn Ọjà Tí Ń Ṣiṣẹ̀} visitors{Àwọn Àlejò} sinceLastMonth{Láti Oṣù Tó Kọjá} noData{--} other{{value}}}",
+    "@nDashboard": {
+      "description": "A translation for dashboard",
+      "placeholders": {
+        "value": {
+          "type": "String"
+        }
+      }
+    },
+  
+    "create": "Ṣẹ̀dá",
+    "cancel": "Fagilé",
+    "confirm": "Jẹ́rìísí",
+    "save": "Pamọ̀",
+    "update": "Ṣe Àtúnṣe",
+    "featured": "Tó Gbajúmọ̀",
+    "name": "Orúkọ",
+    "bizname": "Orúkọ Òwò",
+    "searchHere": "Wá níbí",
+    "error": "Àṣìṣe",
+    "success": "Àṣeyọrí",
+    "actions": "Àwọn Ìgbésẹ̀",
+    "date": "Ọjọ́",
+    "role": "Ipò Iṣẹ̀",
+    "registered": "Ti Forúkọsílẹ̀",
+    "fetchDataError": "Àṣìṣe kan ṣẹlẹ̀ nígbà tí a ń gbà dátà!",
+    "deleteItemError": "Àṣìṣe kan ṣẹlẹ̀ nígbà tí a ń pa ohun kan run!",
+    "updateItemError": "Àṣìṣe kan ṣẹlẹ̀ nígbà tí a ń ṣe àtúnṣe ohun kan!",
+    "createItemError": "Àṣìṣe kan ṣẹlẹ̀ nígbà tí a ń ṣẹ̀dá ohun kan!",
+    "deleteItem": "Pa Ohun Kan Run",
+    "deleteAsk": "Ṣé o dájú pé o fẹ́ pa ohun yìí run?",
+    "itemDeleted": "A ti pa ohun kan run",
+    "deleteSuccess": "A ti pa ohun kan run ní àṣeyọrí",
+    "updateSuccess": "A ti ṣe àtúnṣe ohun kan ní àṣeyọrí",
+    "createSuccess": "A ti ṣẹ̀dá ohun kan ní àṣeyọrí",
+  
+    "nFrontshop": "{value, select, home{Ilé} store{Ilé Ìtajà} wishlist{Àtòjọ Àfẹ́} profile{Profáìlì} search{Wá} cart{Agbọ̀n} checkout{Sanwó} checkoutAmount{Sanwó} orders{Àwọn Àṣẹ Mi} productDetails{Àwọn Àlàyé Ọjà} reviews{Àwọn Àtunyẹ̀wò} reviewsAndRatings{Àtunyẹ̀wò & Àṣeyọrí} brands{Àwọn Àmì Ọjà} shops{Àwọn Ilé Ìtajà} brandsAndShops{Àwọn Àmì Ọjà àti Àwọn Ilé Ìtajà} categories{Àwọn Ẹ̀ka} popularCategories{Àwọn Ẹ̀ka Tó Gbajúmọ̀} allProducts{Gbogbo Àwọn Ọjà} featuredProducts{Àwọn Ọjà Tó Gbajúmọ̀} popularProducts{Àwọn Ọjà Tó Fẹ́rẹ̀} specialOffer{Ìfunni Pàtàkì} viewAll{Wo Gbogbo} addToCart{Ṣàfikún Sí Agbọ̀n} buyNow{Ra Ní Ísinsìnyí} placeOrder{Fi Àṣẹ Sí Ibẹ̀} orderReview{Àtunyẹ̀wò Àṣẹ} orderSuccess{Àṣeyọrí! A ti fi àṣẹ rẹ sí ibẹ̀} price{Iye Owó} stock{Àpamọ̀} status{Ipò} inStock{Wà Ní Àpamọ̀} outOfStock{Kò Wà Ní Àpamọ̀} description{Àpèjúwe} attributes{Àwọn Àpẹẹrẹ} variations{Ìyípadà} colors{Àwọn Àwọ̀} size{Ìwọ̀n} quantity{Iye} subtotal{Àpapọ̀ Kékeré} total{Iye Owó Àpapọ̀} shippingFee{Owó Ìránṣẹ́} taxFee{Owó-ori} paymentMethod{Ọ̀nà Ìsan Owó} billingAddress{Àdírẹ́sì Ìsan Owó} change{Yí Padà} close{Pa} noDataFound{A kò rí dátà kankan!} youMightLike{O lè fẹ́} featuredBrands{Àwọn Àmì Ọjà Tó Gbajúmọ̀} apply{Lò} clear{Pa Kúrò} filter{Àyẹ̀wò} sortBy{Ṣeto Ní Ìtọ́sọ́nà} priceLowest{Iye Owó: Kékeré Sí Àgbà} priceHighest{Iye Owó: Àgbà Sí Kékeré} newest{Tuntun Jùlọ} popular{Gbajúmọ̀} rating{Àṣeyọrí} ratingAndShare{Àṣeyọrí & Pín} share{Pín} writeReview{Kọ Àtunyẹ̀wò} submitReview{Firanṣẹ́ Àtunyẹ̀wò} rateYourPurchases{Ṣe Ìfẹ̀wọ́n fún àwọn rírà rẹ} ratingsFromVerifiedPurchases{Àwọn ìfẹ̀wọ́n àti àtunyẹ̀wò wá láti ọ̀dọ̀ àwọn ènìyàn tí wọ́n ti ra ọjà yìí.} noReviewsYet{Kò sí àtunyẹ̀wò kankan títí dòní.} alreadyReviewed{Ìwọ ti ṣe àtunyẹ̀wò tẹ̀lẹ̀ fún ọjà yìí.} replyToReview{Dáhùn sí àtunyẹ̀wò} writeYourReply{Kọ ìdáhùn rẹ...} shopRating{Àṣeyọrí Ilé Ìtajà} lowStock{Àpamọ̀ Díẹ̀} lowStockWarning{#n péré ni ó kù nínú àpamọ̀} showMore{Fi Síi Hàn} showLess{Fi Díẹ̀ Hàn} readMore{Ka Síi} other{{value}}}",
+    "@nFrontshop": {
+      "description": "A translation for frontshop/customer facing screens",
+      "placeholders": {
+        "value": {
+          "type": "String"
+        }
+      }
+    },
+    "nFrontProfile": "{value, select, title{Profáìlì} accountDetails{Àwọn Àlàyé Àkántì} username{Orúkọ Olùmúlò} email{Ímeèlì} currency{Owó Orílẹ̀-èdè} language{Èdè} deleteAccount{Pa Àkántì Run} editUsername{Ṣàtúnṣe Orúkọ Olùmúlò} save{Pamọ̀} usernameEmpty{Orúkọ Olùmúlò kò lè ṣófo} selectCurrency{Yan Owó Orílẹ̀-èdè} selectLanguage{Yan Èdè} english{English} french{Français} yo{Yorùbá} other{{value}}}",
+    "@nFrontProfile": {
+      "description": "A translation for the shopper profile screen",
+      "placeholders": {
+        "value": {
+          "type": "String"
+        }
+      }
+    },
+    "nFrontSettings": "{value, select, account{Àkántì} myEasyriz{Easyriz Mi} myAddresses{Àwọn Àdírẹ́sì Mi} myAddressesSub{Ṣètò àdírẹ́sì ìránṣẹ́} myCart{Agbọ̀n Mi} myCartSub{Ṣàkóso àwọn ohun nínú agbọ̀n} myOrders{Àwọn Àṣẹ Mi} myOrdersSub{Tọpasẹ ipò àti ìtàn àṣẹ rẹ} goToShop{Lọ sí ilé ìtajà mi} signIn{Wọlé} signUp{Forúkọsílẹ̀} logout{Jáde} appVersion{Ìtúnjẹ Ètò} build{Ilé} preferences{Àwọn Ìfẹ́} biometricSignIn{Wọlé pẹ̀lú Biometric} biometricSignInSub{Lo ìtẹ̀wọ́n ọwọ́ tàbí Face ID láti ṣí ètò} biometricConfirmEnable{Jẹ́rìísí láti mú Wíwọlé Biometric ṣiṣẹ̀} biometricUnlock{Ṣí pẹ̀lú Biometric} biometricUnlockPrompt{Lo biometric rẹ láti ṣí EasyRiz} biometricFailed{Ìjẹ́rìísí Biometric kùnà} signInWithPassword{Wọlé pẹ̀lú Ọ̀rọ̀ Aṣínà dípò} welcomeBack{E káàbọ̀ padà} other{{value}}}",
+    "@nFrontSettings": {
+      "description": "A translation for the shopper settings/account screen",
+      "placeholders": {
+        "value": {
+          "type": "String"
+        }
+      }
+    },
+    "noCurrencyProducts": "Kò sí ọjà tó wà ní {currency}. Yí owó orílẹ̀-èdè rẹ padà nínú ètò profáìlì.",
+    "@noCurrencyProducts": {
+      "description": "Empty state message shown when no products match the user's preferred currency",
+      "placeholders": {
+        "currency": {
+          "type": "String"
+        }
+      }
+    },
+    "noCurrencyProductsIn": "Kò sí ọjà nínú {context} ní {currency}.",
+    "@noCurrencyProductsIn": {
+      "description": "Context-specific empty state: no products for this category/brand/shop in the selected currency",
+      "placeholders": {
+        "context": {
+          "type": "String"
+        },
+        "currency": {
+          "type": "String"
+        }
+      }
+    },
+    "selectLanguage": "Yan Èdè",
+    "@selectLanguage": {
+      "description": "Title for the language picker bottom sheet"
+    },
+    "language": "Èdè",
+    "@language": {
+      "description": "Label for the language setting row in profile"
+    },
+  
+    "homeAppbarTitle": "Ọjọ́ rere fún ìrà?",
+    "@homeAppbarTitle": {
+      "description": "Greeting subtitle in home screen app bar"
+    },
+    "homeAppbarSubTitle": "Wíwo nìkan kò léwu",
+    "@homeAppbarSubTitle": {
+      "description": "Tagline headline in home screen app bar"
+    },
+    "searchProducts": "Wá àwọn ọjà ...",
+    "@searchProducts": {
+      "description": "Placeholder text in home search bar"
+    },
+    "searchBrands": "Wá àwọn àmì ọjà ...",
+    "@searchBrands": {
+      "description": "Placeholder text in brands search bar"
+    },
+    "checkProductsByShop": "Ṣàyẹ̀wò àwọn ọjà ní ìlà ilé ìtajà",
+    "@checkProductsByShop": {
+      "description": "Section heading on shops listing screen"
+    },
+  
+    "orDivider": "tàbí",
+    "@orDivider": {
+      "description": "Divider label between sign-in options on the login screen"
+    },
+  
+    "continueWithGoogle": "Tẹ̀síwájú Pẹ̀lú Google",
+    "@continueWithGoogle": {
+      "description": "Google sign-in button label"
+    },
+  
+    "noAccount": "Kò sí àkántì? ",
+    "@noAccount": {
+      "description": "Prompt text before the Sign Up link on login screen"
+    },
+  
+    "goToAppMenu": "Àkójọ Ètò",
+    "@goToAppMenu": {
+      "description": "Link label to navigate to the app home/menu from the login screen"
+    },
+  
+    "goToAppMenuPrefix": "Lọ sí ",
+    "@goToAppMenuPrefix": {
+      "description": "Prefix text before the App Menu link on the login screen"
+    }
+  
+  }

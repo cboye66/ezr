@@ -1,6 +1,7 @@
 import 'package:easyriz/common/core/entities/user_entity.dart';
 import 'package:easyriz/features/auth/presentation/bloc/auth_bloc.dart';
 import 'package:easyriz/init_dependencies.dart';
+import 'package:easyriz/l10n/app_localizations.dart';
 import 'package:easyriz/utils/constants/colors.dart';
 import 'package:easyriz/utils/helpers/biometric_service.dart';
 import 'package:easyriz/utils/popups/loaders.dart';
@@ -14,6 +15,7 @@ class BiometricPromptScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context)!;
     return Scaffold(
       body: SafeArea(
         child: Center(
@@ -25,12 +27,12 @@ class BiometricPromptScreen extends StatelessWidget {
                 const Icon(Iconsax.lock, size: 72, color: EasyRColors.primary),
                 const SizedBox(height: 24),
                 Text(
-                  'Welcome back',
+                  l.nFrontSettings('welcomeBack'),
                   style: Theme.of(context).textTheme.headlineMedium,
                 ),
                 const SizedBox(height: 8),
                 Text(
-                  'Use your biometric to unlock EasyRiz',
+                  l.nFrontSettings('biometricUnlockPrompt'),
                   style: Theme.of(context).textTheme.bodyMedium,
                   textAlign: TextAlign.center,
                 ),
@@ -38,7 +40,7 @@ class BiometricPromptScreen extends StatelessWidget {
                 ElevatedButton.icon(
                   onPressed: () => _authenticate(context),
                   icon: const Icon(Iconsax.finger_scan),
-                  label: const Text('Unlock with biometric'),
+                  label: Text(l.nFrontSettings('biometricUnlock')),
                   style: ElevatedButton.styleFrom(
                     minimumSize: const Size(double.infinity, 52),
                     backgroundColor: EasyRColors.primary,
@@ -48,7 +50,7 @@ class BiometricPromptScreen extends StatelessWidget {
                 const SizedBox(height: 16),
                 TextButton(
                   onPressed: () => context.read<AuthBloc>().add(AuthSignOut()),
-                  child: const Text('Sign in with password instead'),
+                  child: Text(l.nFrontSettings('signInWithPassword')),
                 ),
               ],
             ),
@@ -59,13 +61,17 @@ class BiometricPromptScreen extends StatelessWidget {
   }
 
   Future<void> _authenticate(BuildContext context) async {
+    final l = AppLocalizations.of(context)!;
     try {
       final ok = await sl<BiometricService>().authenticate();
       if (ok && context.mounted) {
         context.read<AuthBloc>().add(AuthBiometricApproved(user));
       }
     } catch (e) {
-      EasyRLoaders.errorSnackBar(title: 'Error', message: 'Biometric authentication failed');
+      EasyRLoaders.errorSnackBar(
+        title: 'Error',
+        message: l.nFrontSettings('biometricFailed'),
+      );
     }
   }
 }

@@ -147,7 +147,7 @@
       }
     }
   },
-  "nFrontProfile": "{value, select, title{Profil} accountDetails{Détails du compte} username{Nom d'utilisateur} email{Email} currency{Devise} language{Langue} deleteAccount{Supprimer le compte} editUsername{Modifier le nom} save{Enregistrer} usernameEmpty{Le nom d'utilisateur ne peut pas être vide} selectCurrency{Sélectionner la devise} selectLanguage{Sélectionner la langue} english{English} french{Français} other{{value}}}",
+  "nFrontProfile": "{value, select, title{Profil} accountDetails{Détails du compte} username{Nom d'utilisateur} email{Email} currency{Devise} language{Langue} deleteAccount{Supprimer le compte} editUsername{Modifier le nom} save{Enregistrer} usernameEmpty{Le nom d'utilisateur ne peut pas être vide} selectCurrency{Sélectionner la devise} selectLanguage{Sélectionner la langue} english{English} french{Français} af{Afrikaans} sw{Kiswahili} es{Español} de{Deutsch} ha{Hausa} ig{Igbo} yo{Yorùbá} zu{isiZulu} xh{isiXhosa} sn{chiShona} so{Soomaali} rw{Kinyarwanda} ln{Lingála} lns{Lamnso'} other{{value}}}",
   "@nFrontProfile": {
     "description": "Traduction pour l'écran de profil client",
     "placeholders": {
@@ -156,7 +156,7 @@
       }
     }
   },
-  "nFrontSettings": "{value, select, account{Compte} myEasyriz{Mon Easyriz} myAddresses{Mes adresses} myAddressesSub{Définir l'adresse de livraison} myCart{Mon panier} myCartSub{Gérer les articles dans le panier} myOrders{Mes commandes} myOrdersSub{Suivre vos commandes} goToShop{Aller à ma boutique} signIn{Se connecter} signUp{S'inscrire} logout{Se déconnecter} appVersion{Version de l'app} build{Build} preferences{Préférences} other{{value}}}",
+  "nFrontSettings": "{value, select, account{Compte} myEasyriz{Mon Easyriz} myAddresses{Mes adresses} myAddressesSub{Définir l'adresse de livraison} myCart{Mon panier} myCartSub{Gérer les articles dans le panier} myOrders{Mes commandes} myOrdersSub{Suivre vos commandes} goToShop{Aller à ma boutique} signIn{Se connecter} signUp{S'inscrire} logout{Se déconnecter} appVersion{Version de l'app} build{Build} preferences{Préférences} biometricSignIn{Se connecter avec la biométrie} biometricSignInSub{Utiliser l'empreinte digitale ou Face ID pour déverrouiller l'application} biometricConfirmEnable{Confirmer pour activer la connexion biométrique} biometricUnlock{Déverrouiller avec la biométrie} biometricUnlockPrompt{Utilisez votre biométrie pour déverrouiller EasyRiz} biometricFailed{Échec de l'authentification biométrique} signInWithPassword{Se connecter avec le mot de passe} welcomeBack{Bon retour} other{{value}}}",
   "@nFrontSettings": {
     "description": "Traduction pour l'écran paramètres/compte client",
     "placeholders": {
@@ -214,6 +214,31 @@
   "checkProductsByShop": "Consulter les produits par boutique",
   "@checkProductsByShop": {
     "description": "Titre de section sur l'écran de liste des boutiques"
+  },
+
+  "orDivider": "ou",
+  "@orDivider": {
+    "description": "Texte séparateur entre les options de connexion"
+  },
+
+  "continueWithGoogle": "Continuer avec Google",
+  "@continueWithGoogle": {
+    "description": "Libellé du bouton de connexion Google"
+  },
+
+  "noAccount": "Pas de compte ? ",
+  "@noAccount": {
+    "description": "Texte avant le lien d'inscription sur l'écran de connexion"
+  },
+
+  "goToAppMenu": "Menu de l'app",
+  "@goToAppMenu": {
+    "description": "Libellé du lien vers l'accueil depuis l'écran de connexion"
+  },
+
+  "goToAppMenuPrefix": "Aller au ",
+  "@goToAppMenuPrefix": {
+    "description": "Préfixe avant le lien Menu de l'app sur l'écran de connexion"
   }
 
 }

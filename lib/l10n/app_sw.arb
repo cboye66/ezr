@@ -1,0 +1,254 @@
+{
+  "helloWorld": "Habari Dunia!",
+  "amount": "Kiasi",
+  "code404"  : "Tunaenda wapi kutoka hapa",
+  "code404b" : "Tuliingiaje kwenye jengo lisilokamilika",
+
+  "nSideBarItems": "{value, select, media{Midia} categories{Kategoria} banners{Mabango} products{Bidhaa} orders{Maagizo} brands{Alama} customers{Watumiaji} settings{Mipangilio} profile{Wasifu} logout{Toka} other{{value}}}",
+  "@nSideBarItems": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+
+  "nBrands": "{value, select, 0{Hakuna alama zilizopatikana.} 1{Alama} name{Jina la Alama} create{Unda Alama} select1{Chagua alama} select2{Chagua alama} new{Alama Mpya} update{Sasisha Alama} other{{value}}}",
+  "@nBrands": {
+    "description": "A translation for brands",
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+
+  "nBanners": "{value, select, 0{Hakuna mabango yaliyopatikana.} 1{Bango} name{Jina la Bango} title{Kichwa cha Bango} create{Unda Bango} select1{Chagua bango} select2{Chagua mabango} new{Bango Jipya} update{Sasisha Bango} image{Picha ya Bango} url{URL ya Lengo} active{Amilifu} startDate{Tarehe ya Kuanza} endDate{Tarehe ya Kumalizika} other{{value}}}",
+  "@nBanners": {
+    "description": "A translation for banners",
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+
+  "nCategories": "{value, select, 0{Hakuna kategoria zilizopatikana.} 1{Kategoria} name{Jina la Kategoria} create{Unda Kategoria} select1{Chagua kategoria} select2{Chagua kategoria} new{Kategoria Mpya} update{Sasisha Kategoria} other{{value}}}",
+  "@nCategories": {
+    "description": "A translation for categories",
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+
+  "nOrders": "{value, select, 0{Hakuna maagizo yaliyopatikana.} 1{Agizo} number{Nambari ya Agizo} create{Unda Agizo} select1{Chagua agizo} select2{Chagua maagizo} new{Agizo Jipya} update{Sasisha Agizo} orderStatus{Hali ya Agizo} orderDate{Tarehe ya Agizo} orderTotal{Jumla ya Agizo} customer{Mteja} items{Vitu} pending{Inasubiri} processing{Inashughulikiwa} shipped{Imetumwa} delivered{Imewasilishwa} cancelled{Imefutwa} statusColumn{Hali} ordersColumn{Maagizo} totalsColumn{Jumla} other{{value}}}",
+  "@nOrders": {
+    "description": "A translation for orders",
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+
+  "nCustomers": "{value, select, 0{Hakuna wateja walioopatikana.} 1{Mteja} name{Jina la Mteja} email{Barua pepe} phone{Simu} address{Anwani} create{Unda Mteja} select1{Chagua mteja} select2{Chagua wateja} new{Mteja Mpya} update{Sasisha Mteja} details{Maelezo ya Mteja} contact{Maelezo ya Mawasiliano} shipping{Anwani ya Usafirishaji} billing{Anwani ya Malipo} other{{value}}}",
+  "@nCustomers": {
+    "description": "A translation for customers",
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+
+  "nProducts": "{value, select, 0{Hakuna bidhaa zilizopatikana.} 1{Bidhaa} name{Jina la Bidhaa} title{Kichwa cha Bidhaa} description{Maelezo} price{Bei} salePrice{Bei ya Uuzaji} stock{Hifadhi} sku{SKU} create{Unda Bidhaa} select1{Chagua bidhaa} select2{Chagua bidhaa} new{Bidhaa Mpya} update{Sasisha Bidhaa} edit{Hariri Bidhaa} image{Picha ya Bidhaa} images{Picha za Bidhaa} thumbnail{Kidude} brand{Alama} category{Kategoria} categories{Kategoria} variations{Tofauti} attributes{Sifa} creating{Inaunda Bidhaa} congratulations{Hongera} goToProducts{Nenda kwa Bidhaa} removeVariations{Ondoa Tofauti} generateVariations{Tengeneza Tofauti} generateVariationsMessage{Mara tofauti zikiundwa, huwezi kuongeza sifa zaidi. Ili kuongeza sifa zaidi, lazima ufute mojawapo ya sifa.} generate{Tengeneza} thumbnailImage{Picha ya Kidude} additionalImages{Picha za Ziada} sold{Imeuzwa} productDate{Tarehe} actions{Vitendo} stockPricing{Hifadhi na Bei} allImages{Picha Zote za Bidhaa} basicInformation{Taarifa za Msingi} productTitle{Kichwa cha Bidhaa} productDescription{Maelezo ya Bidhaa} addProductDescription{Ongeza Maelezo ya Bidhaa hapa...} productThumbnail{Kidude cha Bidhaa} addThumbnail{Ongeza Kidude} updateThumbnail{Sasisha Kidude} productType{Aina ya Bidhaa} single{Moja} variable{Inayobadilika} selectCategories{Chagua Kategoria} productVariations{Tofauti za Bidhaa} noVariations{Hakuna tofauti zilizoongezwa kwa bidhaa hii} visibility{Mwonekano} discard{Tupa} saveChanges{Hifadhi Mabadiliko} selectBrand{Tafadhali chagua alama kwa bidhaa hii} selectThumbnail{Tafadhali ongeza picha ya kidude kwa bidhaa hii} variationDataError{Tafadhali angalia data ya tofauti zako — baadhi ya sehemu hazifai} variationRowError{Tofauti #n ina data batili au inakosekana} productDataAndVariations{Data ya Bidhaa, Sifa na Tofauti} productCategories{Kategoria za Bidhaa} uploadingProduct{Subiri kidogo, bidhaa yako inapakiwa…} updatingProduct{Subiri kidogo, bidhaa yako inasasishwa…} productCreated{Bidhaa yako imeundwa!} productUpdated{Bidhaa yako imesasishwa!} unsavedAttributeWarning{Una maandishi ya sifa ambayo hayajahifadhiwa. Tafadhali gonga Ongeza au futa sehemu kabla ya kuwasilisha.} selectCategory{Tafadhali chagua angalau kategoria moja kwa bidhaa hii} other{{value}}}",
+  "@nProducts": {
+    "description": "A translation for products",
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+
+  "nMedia": "{value, select, 0{Hakuna midia iliyopatikana.} 1{Midia} upload{Pakia Midia} selectMedia{Chagua Midia} folder{Folda} file{Faili} image{Picha} video{Video} document{Hati} selectImages{Chagua Picha} uploadImages{Pakia Picha} selectFolder{Chagua Folda} selectFolderMessage{Tafadhali chagua folda ya kupakia picha} uploadConfirm{Je, una uhakika unataka kupakia picha zote?} uploading{Inapakia Picha} uploadingMessage{Subiri, picha zako zinapakiwa...} deleteConfirm{Je, una uhakika unataka kufuta picha hii?} uploadError{Hitilafu ilitokea wakati wa kupakia picha zako} dragDrop{Buruta na Acha Picha hapa} addImages{Ongeza Picha} loadError{Hitilafu kupata picha kutoka kwa hifadhidata} deleteSuccess{Picha imefutwa kwa mafanikio kutoka kwa hifadhi} deleteError{Kufuta picha kumeshindwa} selectImageSource{Chagua Chanzo cha Picha} takePhoto{Piga Picha} fromGallery{Chagua kutoka Galeria} mediaLibrary{Maktaba ya Midia} other{{value}}}",
+  "@nMedia": {
+    "description": "A translation for media",
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+
+  "nSettings": "{value, select, 0{Hakuna mipangilio iliyopatikana} 1{Mpangilio} all{Mipangilio ya Biashara} free{Kiwango cha Usafirishaji Bure} tax{Kiwango cha Kodi} shipping{Gharama ya Usafirishaji} shopActive{Duka Liko Wazi} shopInactive{Duka Limefungwa} shopActiveDescription{Linapofungwa, duka na bidhaa vinafichwa kutoka kwa wateja.} other{{value}}}",
+  "@nSettings": {
+    "description": "A translation for settings",
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+
+  "nProfiles": "{value, select, 0{Hakuna wasifu uliopatikana} 1{Wasifu} uname{Jina la Mtumiaji} status{Hali} other{{value}}}",
+  "@nProfiles": {
+    "description": "A translation for profile",
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+
+  "nDashboard": "{value, select, title{Dashibodi} salesTotal{Jumla ya Mauzo} averageSales{Thamani ya Wastani ya Agizo} totalOrders{Jumla ya Maagizo} activeProducts{Bidhaa Amilifu} visitors{Wageni} sinceLastMonth{Tangu mwezi uliopita} noData{--} other{{value}}}",
+  "@nDashboard": {
+    "description": "A translation for dashboard",
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+
+  "create": "Unda",
+  "cancel": "Ghairi",
+  "confirm": "Thibitisha",
+  "save": "Hifadhi",
+  "update": "Sasisha",
+  "featured": "Iliyoangaziwa",
+  "name": "Jina",
+  "bizname": "Jina la Biashara",
+  "searchHere": "Tafuta hapa",
+  "error": "Hitilafu",
+  "success": "Mafanikio",
+  "actions": "Vitendo",
+  "date": "Tarehe",
+  "role": "Jukumu",
+  "registered": "Imesajiliwa",
+  "fetchDataError": "Hitilafu ilitokea wakati wa kupata data!",
+  "deleteItemError": "Hitilafu ilitokea wakati wa kufuta kipengele!",
+  "updateItemError": "Hitilafu ilitokea wakati wa kusasisha kipengele!",
+  "createItemError": "Hitilafu ilitokea wakati wa kuunda kipengele!",
+  "deleteItem": "Futa Kipengele",
+  "deleteAsk": "Je, una uhakika unataka kufuta kipengele hiki?",
+  "itemDeleted": "Kipengele kimefutwa",
+  "deleteSuccess": "Kipengele kimefutwa kwa mafanikio",
+  "updateSuccess": "Kipengele kimesasishwa kwa mafanikio",
+  "createSuccess": "Kipengele kimeundwa kwa mafanikio",
+
+  "nFrontshop": "{value, select, home{Nyumbani} store{Duka} wishlist{Orodha ya Matakwa} profile{Wasifu} search{Tafuta} cart{Kikapu} checkout{Malipo} checkoutAmount{Malipo} orders{Maagizo Yangu} productDetails{Maelezo ya Bidhaa} reviews{Maoni} reviewsAndRatings{Maoni na Viwango} brands{Alama} shops{Maduka} brandsAndShops{Alama na Maduka} categories{Kategoria} popularCategories{Kategoria Maarufu} allProducts{Bidhaa Zote} featuredProducts{Bidhaa Zilizoangaziwa} popularProducts{Bidhaa Maarufu} specialOffer{Ofa Maalum} viewAll{Angalia Zote} addToCart{Ongeza kwenye Kikapu} buyNow{Nunua Sasa} placeOrder{Weka Agizo} orderReview{Mapitio ya Agizo} orderSuccess{Mafanikio! Agizo lako limewekwa} price{Bei} stock{Hifadhi} status{Hali} inStock{Ipo Stokuni} outOfStock{Haipatikani} description{Maelezo} attributes{Sifa} variations{Tofauti} colors{Rangi} size{Ukubwa} quantity{Idadi} subtotal{Jumla Ndogo} total{Jumla ya Bei} shippingFee{Ada ya Usafirishaji} taxFee{Ada ya Kodi} paymentMethod{Njia ya Malipo} billingAddress{Anwani ya Malipo} change{Badilisha} close{Funga} noDataFound{Hakuna data iliyopatikana!} youMightLike{Unaweza kupenda} featuredBrands{Alama Zilizoangaziwa} apply{Tumia} clear{Futa} filter{Chuja} sortBy{Panga Kwa} priceLowest{Bei: Chini hadi Juu} priceHighest{Bei: Juu hadi Chini} newest{Mpya Zaidi} popular{Maarufu} rating{Kiwango} ratingAndShare{Kiwango na Shiriki} share{Shiriki} writeReview{Andika Maoni} submitReview{Wasilisha Maoni} rateYourPurchases{Kadiria manunuzi yako} ratingsFromVerifiedPurchases{Viwango na maoni vinatoka kwa watu ambao wamenunua bidhaa hii.} noReviewsYet{Hakuna maoni bado.} alreadyReviewed{Tayari umeweka maoni kwa bidhaa hii.} replyToReview{Jibu maoni} writeYourReply{Andika jibu lako...} shopRating{Kiwango cha Duka} lowStock{Hifadhi ndogo} lowStockWarning{#n tu zimebaki stokuni} showMore{Onyesha zaidi} showLess{Onyesha kidogo} readMore{Soma zaidi} other{{value}}}",
+  "@nFrontshop": {
+    "description": "A translation for frontshop/customer facing screens",
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+
+  "nFrontProfile": "{value, select, title{Wasifu} accountDetails{Maelezo ya Akaunti} username{Jina la Mtumiaji} email{Barua pepe} currency{Sarafu} language{Lugha} deleteAccount{Futa Akaunti} editUsername{Hariri Jina la Mtumiaji} save{Hifadhi} usernameEmpty{Jina la mtumiaji haliwezi kuwa tupu} selectCurrency{Chagua Sarafu} selectLanguage{Chagua Lugha} english{English} french{Français} sw{Kiswahili} other{{value}}}",
+  "@nFrontProfile": {
+    "description": "A translation for the shopper profile screen",
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+
+  "nFrontSettings": "{value, select, account{Akaunti} myEasyriz{Easyriz Yangu} myAddresses{Anwani Zangu} myAddressesSub{Weka anwani ya utoaji} myCart{Kikapu Changu} myCartSub{Simamia vitu kwenye kikapu} myOrders{Maagizo Yangu} myOrdersSub{Fuatilia hali na historia ya agizo lako} goToShop{Nenda kwenye duka langu} signIn{Ingia} signUp{Jisajili} logout{Toka} appVersion{Toleo la Programu} build{Muundo} preferences{Mapendeleo} biometricSignIn{Ingia kwa biometriki} biometricSignInSub{Tumia alama ya kidole au Kitambulisho cha Uso kufungua programu} biometricConfirmEnable{Thibitisha kuwezesha kuingia kwa biometriki} biometricUnlock{Fungua kwa biometriki} biometricUnlockPrompt{Tumia biometriki yako kufungua EasyRiz} biometricFailed{Uthibitisho wa biometriki umeshindwa} signInWithPassword{Ingia kwa nenosiri badala yake} welcomeBack{Karibu tena} other{{value}}}",
+  "@nFrontSettings": {
+    "description": "A translation for the shopper settings/account screen",
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+
+  "noCurrencyProducts": "Hakuna bidhaa zinazopatikana katika {currency}. Badilisha sarafu yako katika mipangilio ya wasifu.",
+  "@noCurrencyProducts": {
+    "description": "Empty state message shown when no products match the user's preferred currency",
+    "placeholders": {
+      "currency": {
+        "type": "String"
+      }
+    }
+  },
+
+  "noCurrencyProductsIn": "Hakuna bidhaa katika {context} katika {currency}.",
+  "@noCurrencyProductsIn": {
+    "description": "Context-specific empty state: no products for this category/brand/shop in the selected currency",
+    "placeholders": {
+      "context": {
+        "type": "String"
+      },
+      "currency": {
+        "type": "String"
+      }
+    }
+  },
+
+  "selectLanguage": "Chagua Lugha",
+  "@selectLanguage": {
+    "description": "Title for the language picker bottom sheet"
+  },
+
+  "language": "Lugha",
+  "@language": {
+    "description": "Label for the language setting row in profile"
+  },
+
+  "homeAppbarTitle": "Siku nzuri ya kununua?",
+  "@homeAppbarTitle": {
+    "description": "Greeting subtitle in home screen app bar"
+  },
+
+  "homeAppbarSubTitle": "Kuangalia madirisha si hatari",
+  "@homeAppbarSubTitle": {
+    "description": "Tagline headline in home screen app bar"
+  },
+
+  "searchProducts": "Tafuta bidhaa ...",
+  "@searchProducts": {
+    "description": "Placeholder text in home search bar"
+  },
+
+  "searchBrands": "Tafuta alama ...",
+  "@searchBrands": {
+    "description": "Placeholder text in brands search bar"
+  },
+
+  "checkProductsByShop": "Angalia bidhaa kwa duka",
+  "@checkProductsByShop": {
+    "description": "Section heading on shops listing screen"
+  },
+
+  "orDivider": "au",
+  "@orDivider": {
+    "description": "Divider label between sign-in options on the login screen"
+  },
+
+  "continueWithGoogle": "Endelea na Google",
+  "@continueWithGoogle": {
+    "description": "Google sign-in button label"
+  },
+
+  "noAccount": "Huna akaunti? ",
+  "@noAccount": {
+    "description": "Prompt text before the Sign Up link on login screen"
+  },
+
+  "goToAppMenu": "Menyu ya Programu",
+  "@goToAppMenu": {
+    "description": "Link label to navigate to the app home/menu from the login screen"
+  },
+
+  "goToAppMenuPrefix": "Nenda kwa ",
+  "@goToAppMenuPrefix": {
+    "description": "Prefix text before the App Menu link on the login screen"
+  }
+}

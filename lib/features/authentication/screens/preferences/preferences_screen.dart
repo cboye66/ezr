@@ -56,7 +56,7 @@ class PreferencesScreen extends StatelessWidget {
                 children: EasyRCurrencies.supported.map((currency) => _OptionTile(
                   label: currency,
                   selected: controller.preferredCurrency.value == currency,
-                  onTap: () => controller.updatePreferredCurrency(currency),
+                  onTap: () => controller.updatePreferredCurrency(currency, silent: true),
                 )).toList(),
               )),
               const SizedBox(height: EasyRSizes.spaceBtwSections),
@@ -69,7 +69,7 @@ class PreferencesScreen extends StatelessWidget {
                 children: languages.map((lang) => _OptionTile(
                   label: lang['label']!,
                   selected: controller.preferredLanguage.value == lang['code'],
-                  onTap: () => controller.updatePreferredLanguage(lang['code']!),
+                  onTap: () => controller.updatePreferredLanguage(lang['code']!, silent: true),
                 )).toList(),
               )),
               const SizedBox(height: EasyRSizes.spaceBtwSections * 2),

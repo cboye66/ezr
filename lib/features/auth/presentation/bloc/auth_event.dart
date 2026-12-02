@@ -45,6 +45,11 @@ final class AuthBiometricApproved extends AuthEvent {
   AuthBiometricApproved(this.user);
 }
 
+/// Dispatched from the login screen biometric button.
+/// Verifies an existing Supabase session exists, then challenges the user
+/// biometrically before granting access — prevents silent session restore.
+final class AuthBiometricSignIn extends AuthEvent {}
+
 final class AppStarted extends AuthEvent {}
 
 final class AuthCurrentUser extends AuthEvent {}
