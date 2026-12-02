@@ -1,18 +1,16 @@
 // Integration test: checkout flow.
 //
-// Verifies the cart and checkout screens render correctly, cart badge updates,
-// and the place-order button enforces address/payment guards — all without
-// touching Supabase.
-//
-// app.main() is called once in setUpAll — calling it per-test re-initializes
-// the URL strategy and throws "Cannot set URL strategy a second time".
+// Seeds the cart directly and verifies UI state — no Supabase calls needed.
+import 'package:easyriz/common/core/cubits/app_user/app_user_cubit.dart';
 import 'package:easyriz/features/frontshop/controllers/cart_controller.dart';
 import 'package:easyriz/features/frontshop/screens/checkout/checkout.dart';
 import 'package:easyriz/features/shop/models/orders/cart_item_model.dart';
-import 'package:easyriz/main.dart' as app;
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:get/get.dart';
+import 'package:get_it/get_it.dart';
+import 'package:get_storage/get_storage.dart';
 import 'package:integration_test/integration_test.dart';
 
 CartItemModel _cartItem({
@@ -36,26 +34,34 @@ CartItemModel _cartItem({
       businessName: businessName,
     );
 
+Future<void> _bootStub(WidgetTester tester, Widget home) async {
+  GetIt.instance.reset();
+  Get.reset();
+  await GetStorage.init();
+  GetIt.instance.registerLazySingleton(() => AppUserCubit());
+
+  await tester.pumpWidget(
+    MultiBlocProvider(
+      providers: [
+        BlocProvider(create: (_) => GetIt.instance<AppUserCubit>()),
+      ],
+      child: GetMaterialApp(home: home),
+    ),
+  );
+  await tester.pumpAndSettle(const Duration(seconds: 2));
+}
+
 void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();
-
-  setUpAll(() {
-    app.main();
-  });
 
   group('Checkout flow', () {
     testWidgets('place-order button warns when no address is selected',
         (tester) async {
-      await tester.pumpAndSettle(const Duration(seconds: 5));
-
-      if (!Get.isRegistered<CartController>()) return;
-      final cart = CartController.instance;
+      final cart = Get.put(CartController());
       cart.cartItems.add(_cartItem(price: 5000, quantity: 1));
       cart.updateCartTotals();
 
-      await tester.pumpAndSettle();
-      Get.to(() => const CheckoutScreen());
-      await tester.pumpAndSettle();
+      await _bootStub(tester, const CheckoutScreen());
 
       expect(find.byType(CheckoutScreen), findsOneWidget);
 
@@ -73,15 +79,12 @@ void main() {
     });
 
     testWidgets('cart badge reflects item count', (tester) async {
-      await tester.pumpAndSettle(const Duration(seconds: 3));
-
-      if (!Get.isRegistered<CartController>()) return;
-      final cart = CartController.instance;
+      final cart = Get.put(CartController());
       cart.clearCart();
       cart.cartItems.add(_cartItem(quantity: 3));
       cart.updateCartTotals();
 
-      await tester.pumpAndSettle();
+      await _bootStub(tester, const CheckoutScreen());
 
       expect(cart.noOfCartItems.value, 3);
     });
