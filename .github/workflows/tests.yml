@@ -68,7 +68,10 @@ jobs:
             --driver=test_driver/integration_test.dart \
             --target=integration_test/integration_test.dart \
             -d web-server \
-            --browser-name=chrome
+            --browser-name=chrome \
+            --dart-define=SUPABASE_URL=${{ secrets.SUPABASE_URL }} \
+            --dart-define=SUPABASE_ANON_KEY=${{ secrets.SUPABASE_ANON_KEY }} \
+            --dart-define=SUPABASE_PUBLISHABLE_KEY=${{ secrets.SUPABASE_PUBLISHABLE_KEY }}
 
   integration-android:
     name: Integration Tests (Android Emulator)
@@ -104,4 +107,6 @@ jobs:
           profile: Nexus 6
           script: >
             flutter test integration_test/integration_test.dart
-            --reporter=expanded
+            --dart-define=SUPABASE_URL=${{ secrets.SUPABASE_URL }}
+            --dart-define=SUPABASE_ANON_KEY=${{ secrets.SUPABASE_ANON_KEY }}
+            --dart-define=SUPABASE_PUBLISHABLE_KEY=${{ secrets.SUPABASE_PUBLISHABLE_KEY }}
