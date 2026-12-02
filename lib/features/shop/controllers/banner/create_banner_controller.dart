@@ -11,7 +11,7 @@ import 'package:easyriz/utils/popups/loaders.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:easyriz/routes/app_screens.dart';
-import 'package:easyriz/features/shop/models/banners/banner_model.dart';
+import 'package:easyriz/features/shop/models/Banners/banner_model.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 class CreateBannerController extends GetxController {

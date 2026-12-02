@@ -10,7 +10,7 @@ import 'package:get/get.dart';
 
 import '../../../../../../../l10n/app_localizations.dart';
 import '../../../../../../../utils/constants/image_strings.dart';
-import '../../../../../models/banners/banner_model.dart';
+import '../../../../../models/Banners/banner_model.dart';
 
 class EditBannerForm extends StatelessWidget {
   const EditBannerForm({super.key, required this.banner});

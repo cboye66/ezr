@@ -4,7 +4,7 @@ import 'package:easyriz/utils/constants/sizes.dart';
 import 'package:flutter/material.dart';
 
 import '../../../../../../../routes/base_routes.dart';
-import '../../../../../models/banners/banner_model.dart';
+import '../../../../../models/Banners/banner_model.dart';
 
 class EditBannerTabletScreen extends StatelessWidget {
   const EditBannerTabletScreen({super.key, required this.banner});

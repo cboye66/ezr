@@ -11,7 +11,7 @@ import 'package:easyriz/utils/popups/loaders.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
-import '../../models/banners/banner_model.dart';
+import '../../models/Banners/banner_model.dart';
 
 class EditBannerController extends GetxController {
   static EditBannerController get instance => Get.find();

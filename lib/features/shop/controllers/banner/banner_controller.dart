@@ -1,7 +1,7 @@
 import 'package:get/get.dart';
 
 import '../../../../data/abstracts/base_table_controller.dart';
-import '../../models/banners/banner_model.dart';
+import '../../models/Banners/banner_model.dart';
 import '../../../../data/repositories/banners/banners_repository.dart';
 
 class BannerController extends EasyRBaseController<BannerModel> {

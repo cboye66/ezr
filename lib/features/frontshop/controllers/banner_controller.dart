@@ -1,6 +1,6 @@
 
 import 'package:easyriz/data/repositories/banners/banners_repository.dart';
-import 'package:easyriz/features/shop/models/banners/banner_model.dart';
+import 'package:easyriz/features/shop/models/Banners/banner_model.dart';
 import 'package:easyriz/l10n/app_localizations.dart';
 import 'package:easyriz/utils/logging/logger.dart';
 import 'package:easyriz/utils/popups/loaders.dart';
