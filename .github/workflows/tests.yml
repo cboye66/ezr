@@ -47,35 +47,6 @@ jobs:
           files: coverage/lcov.info
           flags: unit-widget
 
-  integration-web:
-    name: Integration Tests (Chrome)
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-
-      - uses: subosito/flutter-action@v2
-        with:
-          channel: stable
-          cache: true
-
-      - name: Install dependencies
-        run: flutter pub get
-
-      - name: Generate localizations
-        run: flutter gen-l10n
-
-      - name: Install ChromeDriver
-        uses: nanasess/setup-chromedriver@v2
-
-      - name: Run integration tests (headless Chrome)
-        run: |
-          chromedriver --port=4444 &
-          flutter drive \
-            --driver=test_driver/integration_test.dart \
-            --target=integration_test/integration_test.dart \
-            -d web-server \
-            --browser-name=chrome
-
   integration-android:
     name: Integration Tests (Android Emulator)
     runs-on: ubuntu-latest
