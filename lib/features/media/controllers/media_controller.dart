@@ -20,7 +20,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_dropzone/flutter_dropzone.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:image_size_getter/image_size_getter.dart';
+
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 class MediaController extends GetxController {

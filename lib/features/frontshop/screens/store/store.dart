@@ -1,7 +1,7 @@
 import 'package:easyriz/common/widgets/appbar/appbar.dart';
 import 'package:easyriz/common/widgets/appbar/tabbar.dart';
 import 'package:easyriz/common/widgets/brands/brand_card.dart';
-import 'package:easyriz/common/widgets/containers/search_container.dart';
+
 import 'package:easyriz/common/widgets/layouts/grid_layout.dart';
 import 'package:easyriz/common/widgets/products/cart/cart_menu_icon.dart';
 import 'package:easyriz/common/widgets/shimmers/brand_shimmer.dart';

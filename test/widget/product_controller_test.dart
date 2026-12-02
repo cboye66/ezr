@@ -10,7 +10,9 @@ import '../helpers/test_fixtures.dart';
 // Minimal subclass that skips onInit network calls so we only test pure logic.
 class _TestProductController extends FrontProductController {
   @override
-  void onInit() {}
+  void onInit() {
+    super.onInit();
+  }
 }
 
 void main() {

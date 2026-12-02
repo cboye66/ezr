@@ -1,6 +1,6 @@
 import 'package:easyriz/common/widgets/shimmers/shimmer.dart';
 import 'package:easyriz/utils/constants/sizes.dart';
-import 'package:easyriz/utils/helpers/helper_functions.dart';
+
 import 'package:flutter/material.dart';
 
 

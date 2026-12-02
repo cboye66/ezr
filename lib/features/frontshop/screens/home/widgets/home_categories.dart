@@ -2,7 +2,7 @@ import 'package:easyriz/common/widgets/image_texts/vertical_image_text.dart';
 import 'package:easyriz/common/widgets/shimmers/category_shimmer.dart';
 import 'package:easyriz/features/frontshop/controllers/category_controller.dart';
 import 'package:easyriz/features/frontshop/screens/sub_category/sub_categories.dart';
-import 'package:easyriz/l10n/app_localizations.dart';
+
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 

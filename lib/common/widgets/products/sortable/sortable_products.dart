@@ -1,7 +1,7 @@
 import 'package:easyriz/common/widgets/layouts/grid_layout.dart';
 import 'package:easyriz/common/widgets/products/card/product_card_vertical.dart';
 import 'package:easyriz/features/frontshop/controllers/all_product_controller.dart';
-import 'package:easyriz/features/frontshop/screens/all_products/all_products.dart';
+
 import 'package:easyriz/features/shop/models/products/product_model.dart';
 import 'package:easyriz/utils/constants/colors.dart';
 import 'package:easyriz/utils/constants/sizes.dart';

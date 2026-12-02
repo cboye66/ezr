@@ -152,13 +152,9 @@ class FakeFilterBuilder
 // ---------------------------------------------------------------------------
 class FakeTransformBuilder
     implements PostgrestTransformBuilder<Map<String, dynamic>?> {
-  final Map<String, dynamic>? _row;
-  final Object? _throwOn;
   late final Future<Map<String, dynamic>?> _future;
 
-  FakeTransformBuilder({Map<String, dynamic>? row, Object? throwOn})
-      : _row = row,
-        _throwOn = throwOn {
+  FakeTransformBuilder({Map<String, dynamic>? row, Object? throwOn}) {
     _future = throwOn != null ? Future.error(throwOn) : Future.value(row);
   }
 

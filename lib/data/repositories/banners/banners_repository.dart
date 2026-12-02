@@ -71,11 +71,10 @@ class BannerRepository extends GetxController {
 
   Future<void> updateBanner(BannerModel banner) async {
     try {
-      final result = await supabaseClient
+      await supabaseClient
           .from('banners')
           .update(banner.toMapForUpdate())
           .eq('id', int.parse(banner.id ?? '0'));
-
     } catch (e) {
       EasyRLoggerHelper.error(e.toString());
       throw Exception('Error updating banner: $e');

@@ -39,8 +39,6 @@ class DashboardWeeklySalesGraph2 extends StatelessWidget {
           Obx(
             
             () { 
-              final catweek = controller.weeklySales.length;
-              final catload = controller.isLoadingD.value.toString();
               return !controller.isLoadingD.value ? SizedBox(
               height: 220,
               child: BarChart(

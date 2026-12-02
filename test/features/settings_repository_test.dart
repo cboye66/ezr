@@ -1,5 +1,5 @@
 import 'package:easyriz/data/repositories/setting/setting_repository.dart';
-import 'package:easyriz/features/personalization/models/settings/setting_model.dart';
+
 import 'package:easyriz/init_dependencies.dart';
 import 'package:easyriz/utils/constants/enums.dart';
 import 'package:flutter_test/flutter_test.dart';

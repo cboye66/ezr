@@ -25,7 +25,7 @@ class ProfilesRepository extends GetxController {
       if(user == null) {
         return ProfilesModel(userId: '');
       }      
-      final response = await supabaseClient.from('profiles').select('*').eq('userId', user!.id).asStream().first;
+      final response = await supabaseClient.from('profiles').select('*').eq('userId', user.id).asStream().first;
       
       //final l = (await response.first).length;
       if(response.isNotEmpty) {

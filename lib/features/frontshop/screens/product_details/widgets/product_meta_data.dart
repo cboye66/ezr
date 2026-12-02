@@ -5,7 +5,7 @@ import 'package:easyriz/features/shop/controllers/product/product_controller.dar
 import 'package:easyriz/l10n/app_localizations.dart';
 import 'package:easyriz/features/shop/models/products/product_model.dart';
 import 'package:easyriz/utils/constants/enums.dart';
-import 'package:easyriz/utils/helpers/helper_functions.dart';
+
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -25,7 +25,6 @@ class EasyRProductMetaData extends StatelessWidget {
         Get.put(ProductController()); // ProductController.instance;
     final salePercentage =
         controller.calculateSalePercentage(product.price, product.salePrice);
-    final dark = EasyRHelperFunctions.isDarkMode(context);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
