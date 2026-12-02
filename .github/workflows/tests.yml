@@ -5,6 +5,12 @@ on:
     branches: [main]
   pull_request:
     types: [opened, synchronize, reopened]
+  workflow_dispatch:
+    inputs:
+      run_android:
+        description: 'Run Android emulator tests'
+        type: boolean
+        default: true
 
 concurrency:
   group: tests-${{ github.ref }}
@@ -73,8 +79,9 @@ jobs:
   integration-android:
     name: Integration Tests (Android Emulator)
     runs-on: ubuntu-latest
-    # This job is slower — only run on pushes to main, not on every PR.
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    # Runs on pushes to main, or when manually triggered via workflow_dispatch.
+    # To verify Android before merging a PR: Actions tab → Tests → Run workflow → select the PR branch.
+    if: (github.event_name == 'push' && github.ref == 'refs/heads/main') || github.event_name == 'workflow_dispatch'
     steps:
       - uses: actions/checkout@v4
 
