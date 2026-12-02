@@ -31,8 +31,21 @@ final sl = GetIt.instance; // sl = service locator
 Future<void> initDependencies () async {
   _initAuth();
   _initUtils();
+  await GetStorage.init();
+  await EasyRLocalStorage.init('easyriz_storage');
+
+  sl
+  ..registerLazySingleton(() => GetStorage())
+  ..registerLazySingleton(() => EasyRLocalStorage.instance())
+  ..registerLazySingleton(() => AppUserCubit());
+
+  // Skip Supabase + Firebase when no credentials are provided (e.g. integration
+  // tests in CI). The app boots in a no-backend mode: auth calls will fail but
+  // UI rendering and navigation tests work without real credentials.
+  if (AppSecrets.supabaseUrl.isEmpty) return;
+
   final supabase = await Supabase.initialize(
-    url: AppSecrets.supabaseUrl ,
+    url: AppSecrets.supabaseUrl,
     publishableKey: AppSecrets.supabasePublishableKey,
   );
 
@@ -40,14 +53,9 @@ Future<void> initDependencies () async {
   if (!kIsWeb) {
     await Firebase.initializeApp();
   }
-  await GetStorage.init();
-  await EasyRLocalStorage.init('easyriz_storage');
 
   sl
-  ..registerLazySingleton(() => supabase.client)
-  ..registerLazySingleton(() => GetStorage())
-  ..registerLazySingleton(() => EasyRLocalStorage.instance())
-  ..registerLazySingleton(() => AppUserCubit());
+  ..registerLazySingleton(() => supabase.client);
 
   // Eagerly instantiate controllers that listen to Supabase auth state so their
   // onAuthStateChange listeners are registered before any sign-in event fires.
