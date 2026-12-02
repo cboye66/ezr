@@ -68,8 +68,7 @@ jobs:
             --driver=test_driver/integration_test.dart \
             --target=integration_test/integration_test.dart \
             -d web-server \
-            --browser-name=chrome \
-            --reporter=expanded
+            --browser-name=chrome
 
   integration-android:
     name: Integration Tests (Android Emulator)
