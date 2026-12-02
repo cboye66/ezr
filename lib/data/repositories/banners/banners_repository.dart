@@ -1,4 +1,4 @@
-import 'package:easyriz/features/shop/models/banners/banner_model.dart';
+import 'package:easyriz/features/shop/models/Banners/banner_model.dart';
 import 'package:easyriz/init_dependencies.dart';
 import 'package:easyriz/utils/logging/logger.dart';
 import 'package:get/get.dart';
