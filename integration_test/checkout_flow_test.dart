@@ -5,12 +5,32 @@
 // touching Supabase.
 import 'package:easyriz/features/frontshop/controllers/cart_controller.dart';
 import 'package:easyriz/features/frontshop/screens/checkout/checkout.dart';
+import 'package:easyriz/features/shop/models/orders/cart_item_model.dart';
 import 'package:easyriz/main.dart' as app;
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:get/get.dart';
 
-import '../test/helpers/test_fixtures.dart';
+CartItemModel _cartItem({
+  String productId = 'prod-1',
+  String title = 'Test Product',
+  double price = 5000,
+  int quantity = 1,
+  String currency = 'FCFA',
+  String? shopUserId = 'shop-user-1',
+  String? categoryId = 'cat-1',
+  String? businessName = 'Test Shop',
+}) =>
+    CartItemModel(
+      productId: productId,
+      title: title,
+      price: price,
+      quantity: quantity,
+      currency: currency,
+      shopUserId: shopUserId,
+      categoryId: categoryId,
+      businessName: businessName,
+    );
 
 void main() {
   group('Checkout flow', () {
@@ -22,7 +42,7 @@ void main() {
       // Seed the cart directly — bypasses the product detail screen.
       if (!Get.isRegistered<CartController>()) return;
       final cart = CartController.instance;
-      cart.cartItems.add(TestFixtures.cartItem(price: 5000, quantity: 1));
+      cart.cartItems.add(_cartItem(price: 5000, quantity: 1));
       cart.updateCartTotals();
 
       // Navigate to checkout.
@@ -53,7 +73,7 @@ void main() {
       if (!Get.isRegistered<CartController>()) return;
       final cart = CartController.instance;
       cart.clearCart();
-      cart.cartItems.add(TestFixtures.cartItem(quantity: 3));
+      cart.cartItems.add(_cartItem(quantity: 3));
       cart.updateCartTotals();
 
       await tester.pumpAndSettle();
