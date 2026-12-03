@@ -1,6 +1,9 @@
+import 'dart:async';
+
 import 'package:easyriz/features/auth/data/models/user_model.dart';
 import 'package:easyriz/utils/exceptions/server_exception.dart';
 import 'package:easyriz/utils/logging/logger.dart';
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
@@ -88,6 +91,13 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
 
   @override
   Future<UserModel> signingInWithGoogle() async {
+    if (kIsWeb) {
+      // On web, use Supabase OAuth redirect — the browser navigates away
+      // immediately so this future never resolves. The app restarts after
+      // the callback URL and re-establishes the session via onAuthStateChange.
+      await supabaseClient.auth.signInWithOAuth(OAuthProvider.google);
+      return Completer<UserModel>().future; // never reached
+    }
     try {
       final googleUser = await GoogleSignIn.instance.authenticate();
       final googleAuth = googleUser.authentication;

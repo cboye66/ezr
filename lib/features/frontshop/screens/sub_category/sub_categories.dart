@@ -1,5 +1,6 @@
 import 'package:easyriz/common/widgets/appbar/appbar.dart';
 import 'package:easyriz/common/widgets/images/t_rounded_image.dart';
+import 'package:easyriz/common/widgets/layouts/wide_screen_wrapper.dart';
 import 'package:easyriz/common/widgets/products/card/product_card_horizontal.dart';
 import 'package:easyriz/common/widgets/shimmers/vertical_product_shimmer.dart';
 import 'package:easyriz/common/widgets/texts/area_section_heading.dart';
@@ -31,88 +32,90 @@ class SubCategoriesScreen extends StatelessWidget {
         title: Text(category.name, style: Theme.of(context).textTheme.headlineLarge),
         showBackArrow: true,
       ),
-      body: SingleChildScrollView(
-        child: Padding(
-          padding: const EdgeInsets.all(EasyRSizes.defaultSpace),
-          child: Column(
-            children: [
-              EasyRoundedImage(
-                width: double.infinity,
-                height: 250,
-                applyImageRadius: true,
-                imageType: ImageType.network,
-                image: category.image,
-              ),
-              const SizedBox(height: EasyRSizes.spaceBtwSections),
+      body: EasyRWideScreenWrapper(
+        child: SingleChildScrollView(
+          child: Padding(
+            padding: const EdgeInsets.all(EasyRSizes.defaultSpace),
+            child: Column(
+              children: [
+                EasyRoundedImage(
+                  width: double.infinity,
+                  height: 250,
+                  applyImageRadius: true,
+                  imageType: ImageType.network,
+                  image: category.image,
+                ),
+                const SizedBox(height: EasyRSizes.spaceBtwSections),
 
-              FutureBuilder(
-                future: categoryController.getSubCategories(category.id!),
-                builder: (context, asyncSnapshot) {
-                  const loader = EasyRVerticalProductShimmer();
-                  final widget = EasyRCloudHelperFunctions.checkMultiRecordState(snapshot: asyncSnapshot, loader: loader);
-                  if (widget != null) return widget;
+                FutureBuilder(
+                  future: categoryController.getSubCategories(category.id!),
+                  builder: (context, asyncSnapshot) {
+                    const loader = EasyRVerticalProductShimmer();
+                    final widget = EasyRCloudHelperFunctions.checkMultiRecordState(snapshot: asyncSnapshot, loader: loader);
+                    if (widget != null) return widget;
 
-                  final subCategories = asyncSnapshot.data!;
+                    final subCategories = asyncSnapshot.data!;
 
-                  return ListView.builder(
-                    shrinkWrap: true,
-                    itemCount: subCategories.length,
-                    physics: const NeverScrollableScrollPhysics(),
-                    itemBuilder: (context, index) {
-                      final subCategory = subCategories[index];
-                      return FutureBuilder(
-                        future: categoryController.getCategoryProducts(categoryId: subCategory.id!),
-                        builder: (context, asyncSnapshot) {
-                          if (asyncSnapshot.connectionState == ConnectionState.waiting) {
-                            return const EasyRVerticalProductShimmer();
-                          }
+                    return ListView.builder(
+                      shrinkWrap: true,
+                      itemCount: subCategories.length,
+                      physics: const NeverScrollableScrollPhysics(),
+                      itemBuilder: (context, index) {
+                        final subCategory = subCategories[index];
+                        return FutureBuilder(
+                          future: categoryController.getCategoryProducts(categoryId: subCategory.id!),
+                          builder: (context, asyncSnapshot) {
+                            if (asyncSnapshot.connectionState == ConnectionState.waiting) {
+                              return const EasyRVerticalProductShimmer();
+                            }
 
-                          final products = asyncSnapshot.data ?? [];
+                            final products = asyncSnapshot.data ?? [];
 
-                          if (products.isEmpty) {
-                            return Padding(
-                              padding: const EdgeInsets.symmetric(vertical: EasyRSizes.spaceBtwItems),
-                              child: Text(
-                                l.noCurrencyProductsIn(subCategory.name, currency),
-                                textAlign: TextAlign.center,
-                                style: Theme.of(context).textTheme.bodyMedium,
-                              ),
-                            );
-                          }
+                            if (products.isEmpty) {
+                              return Padding(
+                                padding: const EdgeInsets.symmetric(vertical: EasyRSizes.spaceBtwItems),
+                                child: Text(
+                                  l.noCurrencyProductsIn(subCategory.name, currency),
+                                  textAlign: TextAlign.center,
+                                  style: Theme.of(context).textTheme.bodyMedium,
+                                ),
+                              );
+                            }
 
-                          return Column(
-                            children: [
-                              EasyRAreaSectionHeading(
-                                title: subCategory.name,
-                                onPressed: () => Get.to(
-                                  () => AllProductsScreen(
-                                    title: subCategory.name,
-                                    futureMethod: categoryController.getCategoryProducts(categoryId: subCategory.id!, limit: -1),
+                            return Column(
+                              children: [
+                                EasyRAreaSectionHeading(
+                                  title: subCategory.name,
+                                  onPressed: () => Get.to(
+                                    () => AllProductsScreen(
+                                      title: subCategory.name,
+                                      futureMethod: categoryController.getCategoryProducts(categoryId: subCategory.id!, limit: -1),
+                                    ),
+                                    transition: Transition.zoom,
+                                    duration: const Duration(milliseconds: 300),
                                   ),
-                                  transition: Transition.zoom,
-                                  duration: const Duration(milliseconds: 300),
                                 ),
-                              ),
-                              const SizedBox(height: EasyRSizes.spaceBtwItems / 2),
-                              SizedBox(
-                                height: 120,
-                                child: ListView.separated(
-                                  itemCount: products.length,
-                                  scrollDirection: Axis.horizontal,
-                                  separatorBuilder: (context, index) => const SizedBox(width: EasyRSizes.spaceBtwItems),
-                                  itemBuilder: (context, index) => EasyRProductCardHorizontal(product: products[index]),
+                                const SizedBox(height: EasyRSizes.spaceBtwItems / 2),
+                                SizedBox(
+                                  height: 120,
+                                  child: ListView.separated(
+                                    itemCount: products.length,
+                                    scrollDirection: Axis.horizontal,
+                                    separatorBuilder: (context, index) => const SizedBox(width: EasyRSizes.spaceBtwItems),
+                                    itemBuilder: (context, index) => EasyRProductCardHorizontal(product: products[index]),
+                                  ),
                                 ),
-                              ),
-                              const SizedBox(height: EasyRSizes.spaceBtwSections),
-                            ],
-                          );
-                        },
-                      );
-                    },
-                  );
-                },
-              ),
-            ],
+                                const SizedBox(height: EasyRSizes.spaceBtwSections),
+                              ],
+                            );
+                          },
+                        );
+                      },
+                    );
+                  },
+                ),
+              ],
+            ),
           ),
         ),
       ),

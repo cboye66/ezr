@@ -29,6 +29,34 @@ class CheckoutScreen extends StatelessWidget {
     final orderController = Get.put(FrontOrderController());
     final checkoutController = CheckoutController.instance;
     final dark = EasyRHelperFunctions.isDarkMode(context);
+    final isDesktop = MediaQuery.of(context).size.width >= EasyRSizes.desktopScreenSize;
+
+    final placeOrderButton = Obx(() {
+      final subTotal = cartController.totalCartPrice.value;
+      final discount = checkoutController.discountAmount.value;
+      final totalAmount = EasyRPricingCalculator.calculateTotalPrice(subTotal, 'US') - discount;
+      return SizedBox(
+        width: double.infinity,
+        child: ElevatedButton(
+          onPressed: () {
+            final sub = cartController.totalCartPrice.value;
+            if (sub > 0) {
+              if (checkoutController.selectedPaymentMethod.value.name.isNotEmpty &&
+                  AddressController.instance.selectedAddress.value.name != '') {
+                final disc = checkoutController.discountAmount.value;
+                final total = EasyRPricingCalculator.calculateTotalPrice(sub, 'US') - disc;
+                orderController.processOrder(total);
+              } else {
+                EasyRLoaders.warningSnackBar(title: 'Incomplete Details', message: 'Update the delivery address and/or payment method.');
+              }
+            } else {
+              EasyRLoaders.warningSnackBar(title: 'Empty Cart', message: 'Add items in the cart before proceeding');
+            }
+          },
+          child: Text('${AppLocalizations.of(context)!.nFrontshop('placeOrder')} $totalAmount'),
+        ),
+      );
+    });
 
     return Scaffold(
       appBar: EasyRAppBar(
@@ -45,70 +73,39 @@ class CheckoutScreen extends StatelessWidget {
                 const EasyRCartItems(showAddRemoveButton: false),
                 const SizedBox(height: EasyRSizes.spaceBtwSections),
 
-                /// Coupon Code Widget
                 const EasyRCouponCode(),
                 const SizedBox(height: EasyRSizes.spaceBtwSections),
 
-                /// Billing section
                 EasyRoundedContainer(
                   showBorder: true,
                   backgroundColor: dark ? EasyRColors.dark : EasyRColors.light,
                   child: const Column(
                     children: [
-                      /// pricig
                       EasyRBillingAmountSection(),
                       SizedBox(height: EasyRSizes.spaceBtwItems),
-
-                      /// divider
                       Divider(),
                       SizedBox(height: EasyRSizes.spaceBtwItems),
-
-                      /// address
                       EasyRBillingPaymentSection(),
-
                       EasyRBillingAddressSection(),
                     ],
                   ),
-                )
+                ),
+
+                if (isDesktop) ...[
+                  const SizedBox(height: EasyRSizes.spaceBtwSections),
+                  placeOrderButton,
+                ],
               ],
             ),
           ),
         ),
       ),
-      bottomNavigationBar: Padding(
-        padding: const EdgeInsets.all(EasyRSizes.defaultSpace),
-        child: ElevatedButton(
-          // onPressed: () => Get.to(SuccessScreen(
-          //   title: AppLocalizations.of(context)!.nFrontshop('orderSuccess'),
-          //   onPressed: () => Get.to(const HomeScreen()),
-          // )),
-          onPressed: () {
-            final subTotal = cartController.totalCartPrice.value;
-            if(subTotal > 0) {
-              if(checkoutController.selectedPaymentMethod.value.name.isNotEmpty && AddressController.instance.selectedAddress.value.name != '' ) {
-                final discount = checkoutController.discountAmount.value;
-                final totalAmount = EasyRPricingCalculator.calculateTotalPrice(subTotal, 'US') - discount;
-                orderController.processOrder(totalAmount);
-              } else {
-                EasyRLoaders.warningSnackBar(title: 'Incomplete Details', message: 'Update the delivery address and/or payment method.');
-              }
-            } else {
-               EasyRLoaders.warningSnackBar(title: 'Empty Cart', message: 'Add items in the cart before proceeding');
-            }
-          },
-
-          // onPressed: subTotal > 0 ?
-          //     CheckoutController.instance.selectedPaymentMethod.value.name.isNotEmpty && AddressController.instance.selectedAddress.value.name != '' ?
-          //     () => orderController.processOrder(totalAmount) : () => EasyRLoaders.warningSnackBar(title: 'Incomplete Details', message: 'Update the delivery address and/or payment method.')
-          //   : () => EasyRLoaders.warningSnackBar(title: 'Empty Cart', message: 'Add items in the cart before proceeding'),
-          child: Obx(() {
-            final subTotal = cartController.totalCartPrice.value;
-            final discount = checkoutController.discountAmount.value;
-            final totalAmount = EasyRPricingCalculator.calculateTotalPrice(subTotal, 'US') - discount;
-            return Text('${AppLocalizations.of(context)!.nFrontshop('placeOrder')} $totalAmount');
-          }),
-        ),
-      ),
+      bottomNavigationBar: isDesktop
+          ? null
+          : Padding(
+              padding: const EdgeInsets.all(EasyRSizes.defaultSpace),
+              child: placeOrderButton,
+            ),
     );
   }
 }

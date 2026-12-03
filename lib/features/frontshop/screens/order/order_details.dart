@@ -24,6 +24,21 @@ class FrontOrderDetails extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isDesktop = MediaQuery.of(context).size.width >= EasyRSizes.desktopScreenSize;
+    if (isDesktop) {
+      return _DesktopOrderDetails(order: order, canReview: _canReview);
+    }
+    return _MobileOrderDetails(order: order, canReview: _canReview);
+  }
+}
+
+class _MobileOrderDetails extends StatelessWidget {
+  const _MobileOrderDetails({required this.order, required this.canReview});
+  final OrderModel order;
+  final bool canReview;
+
+  @override
+  Widget build(BuildContext context) {
     return Scaffold(
       body: SingleChildScrollView(
         child: Padding(
@@ -37,7 +52,7 @@ class FrontOrderDetails extends StatelessWidget {
               const SizedBox(height: EasyRSizes.spaceBtwSections * 0.7),
               OrderItems(order: order, groupByShop: true),
               const SizedBox(height: EasyRSizes.spaceBtwSections * 0.7),
-              if (_canReview) _ReviewItemsSection(order: order),
+              if (canReview) _ReviewItemsSection(order: order),
               OrderTransaction(order: order),
               const SizedBox(height: EasyRSizes.spaceBtwSections * 0.7),
               CustomerInfo(order: order),
@@ -45,6 +60,55 @@ class FrontOrderDetails extends StatelessWidget {
             ],
           ),
         ),
+      ),
+    );
+  }
+}
+
+class _DesktopOrderDetails extends StatelessWidget {
+  const _DesktopOrderDetails({required this.order, required this.canReview});
+  final OrderModel order;
+  final bool canReview;
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Expanded(
+            flex: 4,
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.all(EasyRSizes.defaultSpace),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  OrderInfo(order: order, orderStatusChangeable: false),
+                  const SizedBox(height: EasyRSizes.spaceBtwItems),
+                  EasyROrderTimeline(status: order.status),
+                ],
+              ),
+            ),
+          ),
+          const VerticalDivider(width: 1),
+          Expanded(
+            flex: 6,
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.all(EasyRSizes.defaultSpace),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  OrderItems(order: order, groupByShop: true),
+                  const SizedBox(height: EasyRSizes.spaceBtwSections * 0.7),
+                  if (canReview) _ReviewItemsSection(order: order),
+                  OrderTransaction(order: order),
+                  const SizedBox(height: EasyRSizes.spaceBtwSections * 0.7),
+                  CustomerInfo(order: order),
+                ],
+              ),
+            ),
+          ),
+        ],
       ),
     );
   }

@@ -25,24 +25,92 @@ class StoreScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final brandController = Get.put(FrontBrandController());
     final categories = FrontCategoryController.instance.featuredCategories;
+    final isDesktop = MediaQuery.of(context).size.width >= EasyRSizes.desktopScreenSize;
+
+    if (isDesktop) {
+      return _DesktopStoreLayout(
+        brandController: brandController,
+        categories: categories,
+      );
+    }
+
+    return _MobileStoreLayout(
+      brandController: brandController,
+      categories: categories,
+    );
+  }
+}
+
+class _BrandsSidebar extends StatelessWidget {
+  const _BrandsSidebar({required this.brandController});
+  final FrontBrandController brandController;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        EasyRAreaSectionHeading(
+          title: AppLocalizations.of(context)!.nFrontshop('featuredBrands'),
+          onPressed: () => Get.to(
+            () => const AllBrandsShopsScreen(showBackArrow: true),
+            transition: Transition.zoom,
+            duration: const Duration(milliseconds: 300),
+          ),
+        ),
+        const SizedBox(height: EasyRSizes.spaceBtwItems / 1.5),
+        Obx(() {
+          if (brandController.isLoading.value) return const EasyRBrandsShimmer();
+          if (brandController.featuredBrands.isEmpty) return const SizedBox.shrink();
+          return EasyRGridLayout(
+            itemCount: brandController.featuredBrands.length,
+            mainAxisExtent: 80,
+            itemBuilder: (_, index) {
+              final brand = brandController.featuredBrands[index];
+              return EasyRBrandCard(
+                showBorder: true,
+                brand: brand,
+                onTap: () => Get.to(
+                  () => BrandsShopsProducts(brand: brand),
+                  transition: Transition.zoom,
+                  duration: const Duration(milliseconds: 300),
+                ),
+              );
+            },
+          );
+        }),
+      ],
+    );
+  }
+}
+
+class _MobileStoreLayout extends StatelessWidget {
+  const _MobileStoreLayout({required this.brandController, required this.categories});
+  final FrontBrandController brandController;
+  final List categories;
+
+  @override
+  Widget build(BuildContext context) {
     return DefaultTabController(
       length: categories.length,
       child: Scaffold(
         appBar: EasyRAppBar(
-          title: Text(AppLocalizations.of(context)!.nFrontshop('store'), style: Theme.of(context).textTheme.headlineMedium ),
-          actions: [
-            EasyRCartCounterIcon(iconColor: EasyRColors.black)
-          ],
+          title: Text(
+            AppLocalizations.of(context)!.nFrontshop('store'),
+            style: Theme.of(context).textTheme.headlineMedium,
+          ),
+          actions: [EasyRCartCounterIcon(iconColor: EasyRColors.black)],
         ),
         body: NestedScrollView(
           headerSliverBuilder: (_, innerBoxIsScrolled) {
-            return [ 
+            return [
               SliverAppBar(
                 pinned: true,
                 floating: true,
-                backgroundColor: EasyRHelperFunctions.isDarkMode(context) ? EasyRColors.black : EasyRColors.white,
+                backgroundColor: EasyRHelperFunctions.isDarkMode(context)
+                    ? EasyRColors.black
+                    : EasyRColors.white,
                 expandedHeight: 430,
-      
                 flexibleSpace: Padding(
                   padding: const EdgeInsets.all(EasyRSizes.defaultSpace),
                   child: ListView(
@@ -50,51 +118,71 @@ class StoreScreen extends StatelessWidget {
                     physics: const NeverScrollableScrollPhysics(),
                     children: [
                       const SizedBox(height: EasyRSizes.spaceBtwItems),
-                      // const EasyRSearchContainer(text: '', showBackground: false, padding: EdgeInsets.zero),
-                      // const SizedBox(height: EasyRSizes.spaceBtwSections),
-      
-                      // EasyRAreaSectionHeading(title: AppLocalizations.of(context)!.nFrontshop('featuredBrands'), onPressed: () => Get.to(() => const AllBrandsShopsScreen(showBackArrow: true))),
-                      EasyRAreaSectionHeading(title: AppLocalizations.of(context)!.nFrontshop('featuredBrands'), onPressed: () => Get.to(() => const AllBrandsShopsScreen(showBackArrow: true), transition: Transition.zoom, duration: const Duration(milliseconds: 300))),
-                      const SizedBox(height: EasyRSizes.spaceBtwItems / 1.5),
-      
-      
-                      Obx(
-                        (){
-                          if(brandController.isLoading.value) return const EasyRBrandsShimmer();
-
-                          if(brandController.featuredBrands.isEmpty) {
-                            return const SizedBox.shrink();
-                          }
-                          
-                          return EasyRGridLayout(
-                            itemCount: brandController.featuredBrands.length,
-                            mainAxisExtent: 80,
-                            itemBuilder: (_, index){
-                              final brand = brandController.featuredBrands[index];
-                              // return EasyRBrandCard(showBorder: true, brand: brand, onTap: () => Get.to(() => BrandsShopsProducts(brand: brand)));
-                              return EasyRBrandCard(
-                                showBorder: true, 
-                                brand: brand,
-                                 
-                                onTap: () => Get.to(() => BrandsShopsProducts(brand: brand), transition: Transition.zoom, duration: const Duration(milliseconds: 300))  ,);
-                            }
-                          );
-                        }
-                      ),
-                    ]
-                  )
+                      _BrandsSidebar(brandController: brandController),
+                    ],
+                  ),
                 ),
-      
                 bottom: EasyRTabBar(
-                  tabs: categories.map((element) => Tab(child: Text(element.name))).toList()
-                )
-              )
+                  tabs: categories.map((element) => Tab(child: Text(element.name))).toList(),
+                ),
+              ),
             ];
-          },    
+          },
           body: TabBarView(
-            children: categories.map((category) => EasyRCategoryTab(category: category)).toList()
-          )
-        )
+            children: categories.map((category) => EasyRCategoryTab(category: category)).toList(),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _DesktopStoreLayout extends StatelessWidget {
+  const _DesktopStoreLayout({required this.brandController, required this.categories});
+  final FrontBrandController brandController;
+  final List categories;
+
+  @override
+  Widget build(BuildContext context) {
+    return DefaultTabController(
+      length: categories.length,
+      child: Scaffold(
+        appBar: EasyRAppBar(
+          title: Text(
+            AppLocalizations.of(context)!.nFrontshop('store'),
+            style: Theme.of(context).textTheme.headlineMedium,
+          ),
+          actions: [EasyRCartCounterIcon(iconColor: EasyRColors.black)],
+        ),
+        body: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            SizedBox(
+              width: 280,
+              child: SingleChildScrollView(
+                padding: const EdgeInsets.all(EasyRSizes.defaultSpace),
+                child: _BrandsSidebar(brandController: brandController),
+              ),
+            ),
+            const VerticalDivider(width: 1),
+            Expanded(
+              child: Column(
+                children: [
+                  EasyRTabBar(
+                    tabs: categories.map((element) => Tab(child: Text(element.name))).toList(),
+                  ),
+                  Expanded(
+                    child: TabBarView(
+                      children: categories
+                          .map((category) => EasyRCategoryTab(category: category))
+                          .toList(),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }

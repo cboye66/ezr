@@ -1,4 +1,5 @@
 import 'package:easyriz/common/widgets/appbar/appbar.dart';
+import 'package:easyriz/common/widgets/layouts/wide_screen_wrapper.dart';
 import 'package:easyriz/common/widgets/products/sortable/sortable_products.dart';
 import 'package:easyriz/common/widgets/shimmers/vertical_product_shimmer.dart';
 import 'package:easyriz/features/frontshop/controllers/all_product_controller.dart';
@@ -22,30 +23,32 @@ class AllProductsScreen extends StatelessWidget {
     final controller = Get.put(AllProductsController());
     return Scaffold(
       appBar: EasyRAppBar(title: Text(title, style: Theme.of(context).textTheme.headlineMedium,), showBackArrow: true),
-      body: SingleChildScrollView(
-        child: Padding(
-          padding: const EdgeInsets.all(EasyRSizes.defaultSpace),
-          child: FutureBuilder(
-            future: futureMethod ?? controller.getAllProductsByQuery(query ?? ''),
-            builder: (context, snapshot) {
-              const loader = EasyRVerticalProductShimmer();
-              final currency = ProfilesController.instance.preferredCurrency.value;
-              final nothingFound = Center(
-                child: Padding(
-                  padding: const EdgeInsets.all(EasyRSizes.defaultSpace),
-                  child: Text(
-                    AppLocalizations.of(context)!.noCurrencyProducts(currency),
-                    textAlign: TextAlign.center,
-                    style: Theme.of(context).textTheme.bodyMedium,
+      body: EasyRWideScreenWrapper(
+        child: SingleChildScrollView(
+          child: Padding(
+            padding: const EdgeInsets.all(EasyRSizes.defaultSpace),
+            child: FutureBuilder(
+              future: futureMethod ?? controller.getAllProductsByQuery(query ?? ''),
+              builder: (context, snapshot) {
+                const loader = EasyRVerticalProductShimmer();
+                final currency = ProfilesController.instance.preferredCurrency.value;
+                final nothingFound = Center(
+                  child: Padding(
+                    padding: const EdgeInsets.all(EasyRSizes.defaultSpace),
+                    child: Text(
+                      AppLocalizations.of(context)!.noCurrencyProducts(currency),
+                      textAlign: TextAlign.center,
+                      style: Theme.of(context).textTheme.bodyMedium,
+                    ),
                   ),
-                ),
-              );
-              final widget = EasyRCloudHelperFunctions.checkMultiRecordState(snapshot: snapshot, loader: loader, nothingFound: nothingFound);
+                );
+                final widget = EasyRCloudHelperFunctions.checkMultiRecordState(snapshot: snapshot, loader: loader, nothingFound: nothingFound);
 
-              if(widget != null) return widget;
-              
-              return EasyRSortableProducts(products: snapshot.data!); 
-            }
+                if(widget != null) return widget;
+
+                return EasyRSortableProducts(products: snapshot.data!);
+              }
+            ),
           ),
         ),
       )
