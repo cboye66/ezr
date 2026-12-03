@@ -24,6 +24,7 @@ import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:get_it/get_it.dart';
 import 'package:get_storage/get_storage.dart';
+import 'package:google_sign_in/google_sign_in.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 final sl = GetIt.instance; // sl = service locator
@@ -52,10 +53,15 @@ Future<void> initDependencies () async {
   // Firebase (FCM) is mobile-only — web uses Supabase auth directly.
   if (!kIsWeb) {
     await Firebase.initializeApp();
+    // google_sign_in v7 requires initialize() to be called exactly once.
+    // serverClientId (the web OAuth client) is required so Google issues an
+    // ID token that Supabase can verify via signInWithIdToken.
+    await GoogleSignIn.instance.initialize(
+      serverClientId: AppSecrets.googleServerClientId,
+    );
   }
 
-  sl
-  ..registerLazySingleton(() => supabase.client);
+  sl.registerLazySingleton(() => supabase.client);
 
   // Eagerly instantiate controllers that listen to Supabase auth state so their
   // onAuthStateChange listeners are registered before any sign-in event fires.
