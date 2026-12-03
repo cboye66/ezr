@@ -73,7 +73,7 @@ class ProductAdditionalImages extends StatelessWidget {
     return additionalProductImageUrls.isNotEmpty ? _uploadedImages() : emptyList();
   }
   
-  emptyList() {
+  Widget emptyList() {
     return ListView.separated(
       itemBuilder: (context, index) => const EasyRoundedContainer(
         backgroundColor: EasyRColors.primaryBackground,

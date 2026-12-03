@@ -216,7 +216,7 @@ class ProductAttributes extends StatelessWidget {
             )
           ],
         ),
-        const SizedBox(height: EasyRSizes.spaceBtwItems),
+        SizedBox(height: EasyRSizes.spaceBtwItems),
         Text('There are no attributes added for this product'),
       ],
     );

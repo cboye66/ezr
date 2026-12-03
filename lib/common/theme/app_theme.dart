@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:easyriz/common/theme/color_palette.dart';
 
 class AppTheme {
-  static _border([Color color = ColorPalette.borderColor]) => OutlineInputBorder(
+  static OutlineInputBorder _border([Color color = ColorPalette.borderColor]) => OutlineInputBorder(
     borderRadius: BorderRadius.circular(10),
     borderSide: BorderSide(
       color: color,

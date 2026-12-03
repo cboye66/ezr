@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 class EasyRDialogs {
-  static defaultDialog({
+  static void defaultDialog({
     required BuildContext context,
     String title = 'Removal Confirmation',
     String content = 'Removing this data will delete all related data. Are you sure?',

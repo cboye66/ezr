@@ -17,10 +17,10 @@ class CategoryRepository extends GetxController{
       final response = supabaseClient.from('categories').select('*').order('id', ascending: true).asStream();
 
       await for (final categories in response) {
-        categories.forEach((category) => allCategories.add(CategoryModel.fromSnapshot(category)));
+        for (final category in categories) { allCategories.add(CategoryModel.fromSnapshot(category)); }
       }
 
-      return allCategories;      
+      return allCategories;
     } catch (e) {
       EasyRLoggerHelper.error(e.toString());
       throw Exception('Error fetching front categories: $e');
@@ -34,7 +34,7 @@ class CategoryRepository extends GetxController{
       final response = supabaseClient.from('products_categories').select('productId').eq('categoryId', categoryId).order('id', ascending: true);
 
       final bay = await response.asStream().first;
-      bay.forEach((Id) => productIds.add(Id['productId'].toString()));
+      for (final id in bay) { productIds.add(id['productId'].toString()); }
 
       List<ProductModel> products = [];
       var query = supabaseClient.from('products').select('*').filter('id', 'in', productIds).eq('userDeleted', false);
@@ -44,7 +44,7 @@ class CategoryRepository extends GetxController{
           : query.order('id', ascending: true).limit(limit).asStream();
 
       await for (final productList in result) {
-        productList.forEach((product) => products.add(ProductModel.fromSnapshot(product)));
+        for (final product in productList) { products.add(ProductModel.fromSnapshot(product)); }
       }
 
       return products;
@@ -57,11 +57,11 @@ class CategoryRepository extends GetxController{
   Future<List<CategoryModel>> getAllCategories() async {
     try {
       List<CategoryModel> allCategories = [];
-    
+
       final response = supabaseClient.from('categories').select('*').order('id', ascending: true).asStream();
 
       await for (final categories in response) {
-        categories.forEach((category) => allCategories.add(CategoryModel.fromSnapshot(category)));
+        for (final category in categories) { allCategories.add(CategoryModel.fromSnapshot(category)); }
       }
 
       return allCategories;      
@@ -135,10 +135,10 @@ class CategoryRepository extends GetxController{
       final response = supabaseClient.from('categories').select('*').eq('parentId', parentId).order('id', ascending: true).asStream();
 
       await for (final categories in response) {
-        categories.forEach((category) => allCategories.add(CategoryModel.fromSnapshot(category)));
+        for (final category in categories) { allCategories.add(CategoryModel.fromSnapshot(category)); }
       }
 
-      return allCategories;      
+      return allCategories;
     } catch (e) {
       EasyRLoggerHelper.error(e.toString());
       throw Exception('Error fetching categories: $e');

@@ -22,8 +22,9 @@ class CustomerOrders extends StatelessWidget {
     return EasyRoundedContainer(
         padding: const EdgeInsets.all(EasyRSizes.defaultSpace),
         child: Obx(() {
-          if (controller.ordersLoading.value)
+          if (controller.ordersLoading.value) {
             return const EasyRLoaderAnimation();
+          }
           if (controller.allCustomerOrders.isEmpty) {
             return EasyRAnimationLoaderWidget(
                 text: 'No Orders Found',

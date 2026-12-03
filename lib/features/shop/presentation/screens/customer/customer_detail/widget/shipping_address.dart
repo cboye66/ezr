@@ -16,8 +16,9 @@ class ShippingAddress extends StatelessWidget {
     final controller = CustomerDetailController.instance;
     controller.getCustomerAddresses();
     return Obx(() {
-      if (controller.addressesLoading.value)
+      if (controller.addressesLoading.value) {
         return const EasyRLoaderAnimation();
+      }
 
       AddressModel selectedAddress = AddressModel.empty();
 

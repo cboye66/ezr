@@ -126,8 +126,9 @@ class EditProductController extends GetxController {
 
     final categoriesController = Get.put(CategoryController());
 
-    if (categoriesController.allItems.isEmpty)
+    if (categoriesController.allItems.isEmpty) {
       await categoriesController.fetchItems();
+    }
 
     final categoriesIds = productCategories.map((e) => e.categoryId).toList();
     final categories = categoriesController.allItems
@@ -384,7 +385,7 @@ class EditProductController extends GetxController {
                     )))));
   }
 
-  buildCheckBox(String label, RxBool value) {
+  Widget buildCheckBox(String label, RxBool value) {
     return Row(
       children: [
         AnimatedSwitcher(

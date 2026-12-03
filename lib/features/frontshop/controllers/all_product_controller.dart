@@ -54,7 +54,7 @@ class AllProductsController extends GetxController {
   }
 
   void assignProducts(List<ProductModel> newProducts) {
-    this.products.assignAll(newProducts);
+    products.assignAll(newProducts);
     sortProducts('Name');
   }
 

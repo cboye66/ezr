@@ -46,13 +46,14 @@ class ProductsDesktopScreen extends StatelessWidget {
                         ),
                         const SizedBox(height: EasyRSizes.spaceBtwItems),
                         Obx(() {
-                          if (controller.isLoading.value)
+                          if (controller.isLoading.value) {
                             return EasyRAnimationLoaderWidget(
                                 animation: EasyRImages.loadingJuggleAnimation,
                                 text: AppLocalizations.of(context)!
                                     .nProducts('0'),
                                 height: 200,
-                                width: 200); //const EasyRLoaderAnimation();
+                                width: 200);
+                          }
                           return const ProductTable();
                         }),
                       ],

@@ -49,12 +49,13 @@ class CategoriesDesktopScreen extends StatelessWidget {
 
                   // Example Tables rows
                   Obx(() {
-                    if (controller.isLoading.value)
+                    if (controller.isLoading.value) {
                       return EasyRAnimationLoaderWidget(
                           animation: EasyRImages.packageAnimation,
                           text: AppLocalizations.of(context)!.nCategories('0'),
                           height: 200,
-                          width: 200); //const EasyRLoaderAnimation();
+                          width: 200);
+                    }
                     return const CategoryTable();
                   }) // Add const here
                 ],

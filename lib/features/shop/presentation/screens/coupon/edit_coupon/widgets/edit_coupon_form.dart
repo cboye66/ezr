@@ -38,7 +38,7 @@ class EditCouponForm extends StatelessWidget {
             const SizedBox(height: EasyRSizes.spaceBtwInputFields),
 
             Obx(() => DropdownButtonFormField<String>(
-              value: c.discountType.value,
+              initialValue: c.discountType.value,
               decoration: const InputDecoration(labelText: 'Discount Type', prefixIcon: Icon(Iconsax.percentage_square)),
               items: const [
                 DropdownMenuItem(value: 'percentage', child: Text('Percentage (%)')),

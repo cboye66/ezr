@@ -81,11 +81,8 @@ class MediaRepository extends GetxController {
 
 
       final categoryImages = await supabaseClient.from('images_metadata').select('*')
-      .eq('mediaCategory', category.name).limit(loadCount).order('createdAt', ascending: false).asStream();
-      await for (final images in categoryImages) {
-        images.forEach((image) => categoryImageModels.add(ImageModel.fromSnapshot(image)));
-        // images.map((image) => categoryImageModels.add(ImageModel.fromSnapshot(image)));
-      }
+      .eq('mediaCategory', category.name).limit(loadCount).order('createdAt', ascending: false);
+      for (final image in categoryImages) { categoryImageModels.add(ImageModel.fromSnapshot(image)); }
 
       return categoryImageModels;
     } catch(error) {
@@ -104,11 +101,8 @@ class MediaRepository extends GetxController {
       // categoryImages.map((image) => categoryImageModels.add(ImageModel.fromSnapshot(image)));
 
       final categoryImages = await supabaseClient.from('images_metadata').select('*')
-      .eq('mediaCategory', category.name).lte('createdAt', lastFetchDate).limit(loadCount).order('createdAt', ascending: false).asStream();
-      await for (final images in categoryImages) {
-        images.forEach((image) => categoryImageModels.add(ImageModel.fromSnapshot(image)));
-        // images.map((image) => categoryImageModels.add(ImageModel.fromSnapshot(image)));
-      }
+      .eq('mediaCategory', category.name).lte('createdAt', lastFetchDate).limit(loadCount).order('createdAt', ascending: false);
+      for (final image in categoryImages) { categoryImageModels.add(ImageModel.fromSnapshot(image)); }
 
       return categoryImageModels;
     } catch(error) {

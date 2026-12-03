@@ -116,7 +116,7 @@ class EditBrandController extends GetxController {
 
     final selectedCategoryIds = selectedCategories.map((e) => e.id);
 
-    final categoriesToRemove = brandCategories.where((existing) => !selectedCategoryIds.contains(existing)).toList();
+    final categoriesToRemove = brandCategories.where((existing) => !selectedCategoryIds.contains(existing.categoryId)).toList();
 
     for( var categoryToRemove in categoriesToRemove ){
       await repository.deleteBrandCategory(categoryToRemove.id);
@@ -135,7 +135,7 @@ class EditBrandController extends GetxController {
     BrandController.instance.updateItemFromLists(brand);
   }
 
-  updateBrandInProducts (BrandModel brand) async {
+  Future<void> updateBrandInProducts (BrandModel brand) async {
 
   }
 

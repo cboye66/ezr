@@ -19,8 +19,7 @@ class BannerRepository extends GetxController {
           .asStream();
 
       await for (final banners in response) {
-        banners.forEach(
-            (banner) => allBanners.add(BannerModel.fromSnapshot(banner)));
+        for (final banner in banners) { allBanners.add(BannerModel.fromSnapshot(banner)); }
       }
 
       return allBanners;
@@ -45,8 +44,7 @@ class BannerRepository extends GetxController {
           .asStream();
 
       await for (final banners in response) {
-        banners.forEach(
-            (banner) => allBanners.add(BannerModel.fromSnapshot(banner)));
+        for (final banner in banners) { allBanners.add(BannerModel.fromSnapshot(banner)); }
       }
 
       return allBanners;

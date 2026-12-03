@@ -43,8 +43,9 @@ class CustomerDesktopScreen extends StatelessWidget {
                         height: EasyRSizes.spaceBtwItems,
                       ),
                       Obx(() {
-                        if (controller.isLoading.value)
+                        if (controller.isLoading.value) {
                           return const EasyRLoaderAnimation();
+                        }
 
                         return const CustomerTable();
                       })

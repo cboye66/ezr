@@ -41,10 +41,10 @@ class EasyRatingAndShare extends StatelessWidget {
           ],
         ),
         IconButton(
-          onPressed: () => Share.share(
-            'Check out this product on EasyRiz!\nhttps://easyriz.com/product/$productId',
+          onPressed: () => SharePlus.instance.share(ShareParams(
+            text: 'Check out this product on EasyRiz!\nhttps://easyriz.com/product/$productId',
             subject: 'EasyRiz Product',
-          ),
+          )),
           icon: const Icon(Iconsax.share, size: EasyRSizes.iconMd),
         ),
       ],

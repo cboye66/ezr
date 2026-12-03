@@ -8,7 +8,7 @@ class CategoryController extends EasyRBaseController<CategoryModel> {
 
   final _categoryRepository = Get.put(CategoryRepository());
 
-  sortByName(int columnIndex, bool ascending) {
+  void sortByName(int columnIndex, bool ascending) {
     sortByProperty(columnIndex, ascending, (CategoryModel category) => category.name.toLowerCase());
   }
 

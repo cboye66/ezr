@@ -23,7 +23,7 @@ ProductModel _variable({required List<int> variationStocks}) => ProductModel(
       productType: ProductType.variable.toString(),
       productVariations: variationStocks
           .map((s) => ProductVariationModel(
-                id: 'v${s}',
+                id: 'v$s',
                 stock: s,
                 soldQuantity: 0,
                 attributeValues: {},

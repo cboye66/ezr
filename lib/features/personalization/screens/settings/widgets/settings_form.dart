@@ -154,7 +154,7 @@ class SettingsForm extends StatelessWidget {
                         //   ) : const SizedBox.shrink(),                      
                         const SizedBox(height: EasyRSizes.spaceBtwInputFields),
                         Obx(() => DropdownButtonFormField<String>(
-                          value: controller.selectedCurrency.value,
+                          initialValue: controller.selectedCurrency.value,
                           decoration: const InputDecoration(
                             label: Text('Currency'),
                             prefixIcon: Icon(Iconsax.dollar_circle),

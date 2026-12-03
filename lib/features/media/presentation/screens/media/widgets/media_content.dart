@@ -200,7 +200,7 @@ class MediaContent extends StatelessWidget {
         ));
   }
 
-  _buildSimpleList(ImageModel image) {
+  Widget _buildSimpleList(ImageModel image) {
     return EasyRoundedImage(
       imageType: ImageType.network,
       image: image.url,
@@ -211,7 +211,7 @@ class MediaContent extends StatelessWidget {
     );
   }
 
-  _buildListWithCheckbox(ImageModel image) {
+  Widget _buildListWithCheckbox(ImageModel image) {
     return Stack(children: [
       EasyRoundedImage(
         imageType: ImageType.network,
@@ -249,7 +249,7 @@ class MediaContent extends StatelessWidget {
     ]);
   }
 
-  buildAddSelectedImagesButton() {
+  Widget buildAddSelectedImagesButton() {
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [

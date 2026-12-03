@@ -8,7 +8,7 @@ import '../helpers/test_fixtures.dart';
 
 void main() {
   group('OrderModel.fromSnapshot — items deserialization', () {
-    Map<String, dynamic> _baseSnapshot({required List<dynamic> items}) => {
+    Map<String, dynamic> baseSnapshot({required List<dynamic> items}) => {
           'id': '1',
           'userId': 'user-1',
           'docId': 'ER01010126-001',
@@ -32,7 +32,7 @@ void main() {
 
     test('parses items stored as JSON strings (legacy format)', () {
       final item = TestFixtures.cartItem(price: 2000, quantity: 2);
-      final snapshot = _baseSnapshot(items: [jsonEncode(item.toJson())]);
+      final snapshot = baseSnapshot(items: [jsonEncode(item.toJson())]);
 
       final order = OrderModel.fromSnapshot(snapshot);
 
@@ -43,7 +43,7 @@ void main() {
 
     test('parses items stored as Maps (JSONB format)', () {
       final item = TestFixtures.cartItem(price: 3000, quantity: 1);
-      final snapshot = _baseSnapshot(items: [item.toJson()]);
+      final snapshot = baseSnapshot(items: [item.toJson()]);
 
       final order = OrderModel.fromSnapshot(snapshot);
 
@@ -53,7 +53,7 @@ void main() {
 
     test('parses variationId as empty string when missing', () {
       final itemMap = TestFixtures.cartItem().toJson()..remove('variationId');
-      final snapshot = _baseSnapshot(items: [itemMap]);
+      final snapshot = baseSnapshot(items: [itemMap]);
 
       final order = OrderModel.fromSnapshot(snapshot);
 
@@ -61,7 +61,7 @@ void main() {
     });
 
     test('status defaults to pending for unknown string', () {
-      final snapshot = _baseSnapshot(items: [])
+      final snapshot = baseSnapshot(items: [])
         ..['status'] = 'OrderStatus.unknown_state';
 
       final order = OrderModel.fromSnapshot(snapshot);
@@ -77,7 +77,7 @@ void main() {
         'OrderStatus.cancelled': OrderStatus.cancelled,
         'OrderStatus.pending': OrderStatus.pending,
       }.entries) {
-        final snapshot = _baseSnapshot(items: [])..['status'] = entry.key;
+        final snapshot = baseSnapshot(items: [])..['status'] = entry.key;
         expect(OrderModel.fromSnapshot(snapshot).status, entry.value,
             reason: 'Status string: ${entry.key}');
       }
@@ -85,7 +85,7 @@ void main() {
 
     test('toMap/fromSnapshot round-trip preserves fields', () {
       final item = TestFixtures.cartItem(price: 999, quantity: 3);
-      final snapshot = _baseSnapshot(items: [item.toJson()]);
+      final snapshot = baseSnapshot(items: [item.toJson()]);
       final order = OrderModel.fromSnapshot(snapshot);
 
       final map = order.toMap();

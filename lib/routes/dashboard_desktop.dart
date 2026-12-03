@@ -192,7 +192,7 @@ class DashboardControllerOld extends GetxController {
   }
 
   void sortByIdC2(int columnIndex, bool ascending) {
-    this.sortColumnIndex.value = columnIndex;
+    sortColumnIndex.value = columnIndex;
     sortAscending.value = ascending;
 
     filteredDataList.sort((a, b) {

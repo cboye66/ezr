@@ -33,9 +33,7 @@ class CustomerInfo extends StatelessWidget {
               EasyRoundedImage(
                 padding: 0,
                 backgroundColor: EasyRColors.primaryBackground,
-                image: customer.profilePicture != null
-                    ? customer.profilePicture
-                    : EasyRImages.user,
+                image: customer.profilePicture ?? EasyRImages.user,
                 imageType: customer.profilePicture != null
                     ? ImageType.network
                     : ImageType.asset,

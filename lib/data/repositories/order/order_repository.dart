@@ -21,10 +21,10 @@ class OrderRepository extends GetxController{
       final response = supabaseClient.from('orders').select('*').eq('userId', user.id).order('id', ascending: true).asStream();
 
       await for (final orders in response) {
-        orders.forEach((order) => allOrders.add(OrderModel.fromSnapshot(order)));
+        for (final order in orders) { allOrders.add(OrderModel.fromSnapshot(order)); }
       }
       return allOrders;
-      //return EasyRHelperFunctions.generateOrders(36);   
+      //return EasyRHelperFunctions.generateOrders(36);
     } catch (e) {
       EasyRLoggerHelper.error(e.toString());
       throw Exception('Error fetching orders: $e');
@@ -44,7 +44,7 @@ class OrderRepository extends GetxController{
       final response = supabaseClient.from('orders').select('*').order('id', ascending: true).asStream();
 
       await for (final orders in response) {
-        orders.forEach((order) => allOrders.add(OrderModel.fromSnapshot(order)));
+        for (final order in orders) { allOrders.add(OrderModel.fromSnapshot(order)); }
       }
       return allOrders;
     } catch (e) {
@@ -66,7 +66,7 @@ class OrderRepository extends GetxController{
           .order('id', ascending: true)
           .asStream();
       await for (final orders in response) {
-        orders.forEach((order) => allOrders.add(OrderModel.fromSnapshot(order)));
+        for (final order in orders) { allOrders.add(OrderModel.fromSnapshot(order)); }
       }
       return allOrders;
     } catch (e) {

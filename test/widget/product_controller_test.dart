@@ -8,12 +8,7 @@ import '../helpers/test_bootstrap.dart';
 import '../helpers/test_fixtures.dart';
 
 // Minimal subclass that skips onInit network calls so we only test pure logic.
-class _TestProductController extends FrontProductController {
-  @override
-  void onInit() {
-    super.onInit();
-  }
-}
+class _TestProductController extends FrontProductController {}
 
 void main() {
   late _TestProductController controller;
@@ -38,7 +33,7 @@ void main() {
   });
 
   group('getProductPrice — variable product', () {
-    ProductModel _variableProduct(List<({double price, double salePrice})> specs) {
+    ProductModel variableProduct(List<({double price, double salePrice})> specs) {
       final variations = specs.asMap().entries.map((e) => ProductVariationModel(
         id: 'var-${e.key}',
         stock: 5,
@@ -63,7 +58,7 @@ void main() {
     }
 
     test('returns single value when all variations have the same price', () {
-      final product = _variableProduct([
+      final product = variableProduct([
         (price: 3000, salePrice: 0),
         (price: 3000, salePrice: 0),
       ]);
@@ -71,7 +66,7 @@ void main() {
     });
 
     test('returns a range when variations have different prices', () {
-      final product = _variableProduct([
+      final product = variableProduct([
         (price: 2000, salePrice: 0),
         (price: 5000, salePrice: 0),
       ]);
@@ -79,7 +74,7 @@ void main() {
     });
 
     test('uses sale price over regular price for range', () {
-      final product = _variableProduct([
+      final product = variableProduct([
         (price: 5000, salePrice: 3000),
         (price: 8000, salePrice: 6000),
       ]);

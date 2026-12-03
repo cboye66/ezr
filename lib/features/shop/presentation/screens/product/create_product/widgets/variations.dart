@@ -124,7 +124,7 @@ class ProductVariations extends StatelessWidget {
       ],
     );
   }
-  _buildNoVariationsMessage() {
+  Widget _buildNoVariationsMessage() {
     return const Column (
       children: [
         Row(

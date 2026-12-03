@@ -39,7 +39,7 @@ class CreateCouponForm extends StatelessWidget {
 
             // Discount type
             Obx(() => DropdownButtonFormField<String>(
-              value: c.discountType.value,
+              initialValue: c.discountType.value,
               decoration: const InputDecoration(labelText: 'Discount Type', prefixIcon: Icon(Iconsax.percentage_square)),
               items: const [
                 DropdownMenuItem(value: 'percentage', child: Text('Percentage (%)')),

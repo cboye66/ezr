@@ -30,7 +30,7 @@ class ProductRepository extends GetxController{
       final response = query.limit(4).order('id', ascending: true).asStream();
 
       await for (final products in response) {
-        products.forEach((product) => allProducts.add(ProductModel.fromSnapshot(product)));
+        for (final product in products) { allProducts.add(ProductModel.fromSnapshot(product)); }
       }
       return allProducts;
     } catch (e) {
@@ -49,14 +49,14 @@ class ProductRepository extends GetxController{
       final response = query.order('id', ascending: true).asStream();
 
       await for (final products in response) {
-        products.forEach((product) => allProducts.add(ProductModel.fromSnapshot(product)));
+        for (final product in products) { allProducts.add(ProductModel.fromSnapshot(product)); }
       }
       return allProducts;
     } catch (e) {
       EasyRLoggerHelper.error(e.toString());
       throw Exception('Error all fetching products: $e');
     }
-  }  
+  }
 
   Future<List<ProductModel>> getAllProducts() async {
     try {
@@ -68,9 +68,9 @@ class ProductRepository extends GetxController{
       final response = supabaseClient.from('products').select('*').eq('userId', user.id).eq('userDeleted', false).order('id', ascending: true).asStream();
 
       await for (final products in response) {
-        products.forEach((product) => allProducts.add(ProductModel.fromSnapshot(product)));
+        for (final product in products) { allProducts.add(ProductModel.fromSnapshot(product)); }
       }
-      return allProducts;      
+      return allProducts;
     } catch (e) {
       EasyRLoggerHelper.error(e.toString());
       throw Exception('Error fetching products: $e');
@@ -91,7 +91,7 @@ class ProductRepository extends GetxController{
           .asStream();
 
       await for (final productCategories in response) {
-        productCategories.forEach((productCategory) => allProductCategories.add(ProductCategoryModel.fromSnapshot(productCategory)));
+        for (final productCategory in productCategories) { allProductCategories.add(ProductCategoryModel.fromSnapshot(productCategory)); }
       }
 
       return allProductCategories;
@@ -99,7 +99,7 @@ class ProductRepository extends GetxController{
       EasyRLoggerHelper.error(e.toString());
       throw Exception('Error fetching product categories: $e');
     }
-  } 
+  }
 
   Future<List<ProductCategoryModel>> getAllProductCategories(String productId) async {
     try {
@@ -107,15 +107,15 @@ class ProductRepository extends GetxController{
       final response = supabaseClient.from('products_categories').select('*').eq('productId', productId).order('id', ascending: true).asStream();
 
       await for (final productCategories in response) {
-        productCategories.forEach((productCategory) => allProductCategories.add(ProductCategoryModel.fromSnapshot(productCategory)));
+        for (final productCategory in productCategories) { allProductCategories.add(ProductCategoryModel.fromSnapshot(productCategory)); }
       }
 
-      return allProductCategories;      
+      return allProductCategories;
     } catch (e) {
       EasyRLoggerHelper.error(e.toString());
       throw Exception('Error fetching product categories: $e');
     }
-  }  
+  }
 
 
   Future<List<ProductCategoryModel>> getCategoriesOfSpecificProduct(String productId) async {
@@ -124,14 +124,14 @@ class ProductRepository extends GetxController{
       final response = supabaseClient.from('products_categories').select('*').eq('productId', productId).order('id', ascending: true).asStream();
 
       await for (final productCategories in response) {
-        productCategories.forEach((productCategory) => allProductCategories.add(ProductCategoryModel.fromSnapshot(productCategory)));
+        for (final productCategory in productCategories) { allProductCategories.add(ProductCategoryModel.fromSnapshot(productCategory)); }
       }
 
-      return allProductCategories;      
+      return allProductCategories;
     } catch (e) {
       EasyRLoggerHelper.error(e.toString());
       throw Exception('Error fetching categories of product: $e');
-    }    
+    }
   }
 
   Future<ProductModel?> fetchProductById(String productId) async {
@@ -247,7 +247,7 @@ class ProductRepository extends GetxController{
       final response = limit == -1 ? query.order('id', ascending: true).asStream()
                                    : query.order('id', ascending: true).limit(limit).asStream();
       await for (final products in response) {
-        products.forEach((product) => allProducts.add(ProductModel.fromSnapshot(product)));
+        for (final product in products) { allProducts.add(ProductModel.fromSnapshot(product)); }
       }
       return allProducts;
     } catch(e) {
@@ -268,7 +268,7 @@ class ProductRepository extends GetxController{
       final response = limit == -1 ? query.order('id', ascending: true).asStream()
                                    : query.order('id', ascending: true).limit(limit).asStream();
       await for (final products in response) {
-        products.forEach((product) => allProducts.add(ProductModel.fromSnapshot(product)));
+        for (final product in products) { allProducts.add(ProductModel.fromSnapshot(product)); }
       }
       return allProducts;
     } catch(e) {
@@ -312,7 +312,7 @@ class ProductRepository extends GetxController{
       final response = query.order('id', ascending: true).asStream();
 
       await for (final products in response) {
-        products.forEach((product) => allProducts.add(ProductModel.fromSnapshot(product)));
+        for (final product in products) { allProducts.add(ProductModel.fromSnapshot(product)); }
       }
       return allProducts;
     } catch (e) {

@@ -28,19 +28,19 @@ class ProductController extends EasyRBaseController<ProductModel> {
   //   fetchData();
   // }
 
-  sortByName(int columnIndex, bool ascending) {
+  void sortByName(int columnIndex, bool ascending) {
     sortByProperty(columnIndex, ascending, (ProductModel product) => product.title.toLowerCase());
   }
 
-  sortByPrice(int columnIndex, bool ascending) {
+  void sortByPrice(int columnIndex, bool ascending) {
     sortByProperty(columnIndex, ascending, (ProductModel product) => product.price);
   }
 
-  sortByStock(int columnIndex, bool ascending) {
+  void sortByStock(int columnIndex, bool ascending) {
     sortByProperty(columnIndex, ascending, (ProductModel product) => product.stock);
   }
 
-  sortBySoldItems(int columnIndex, bool ascending) {
+  void sortBySoldItems(int columnIndex, bool ascending) {
     sortByProperty(columnIndex, ascending, (ProductModel product) => product.soldQuantity);
   }    
 

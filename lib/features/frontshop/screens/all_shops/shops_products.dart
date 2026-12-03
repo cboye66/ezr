@@ -35,9 +35,9 @@ class ShopsProducts extends StatelessWidget {
           IconButton(
             icon: const Icon(Icons.share_outlined),
             tooltip: 'Share shop',
-            onPressed: () => Share.share(
-              'Check out ${shop.businessName} on EasyRiz!\nhttps://easyriz.com/shop/${shop.userId}',
-            ),
+            onPressed: () => SharePlus.instance.share(ShareParams(
+              text: 'Check out ${shop.businessName} on EasyRiz!\nhttps://easyriz.com/shop/${shop.userId}',
+            )),
           ),
         ],
       ),

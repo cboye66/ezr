@@ -16,7 +16,7 @@ class EasyRSingleAddress extends StatelessWidget {
 
   final AddressModel address;
   final VoidCallback onTap;
-  final showDeleteButton;
+  final bool showDeleteButton;
 
   @override
   Widget build(BuildContext context) {

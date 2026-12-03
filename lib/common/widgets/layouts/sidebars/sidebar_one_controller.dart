@@ -17,7 +17,7 @@ class SidebarOneController extends GetxController {
   bool isActive(String route) => activeItem.value == route;
   bool isHover(String route) => hoverItem.value == route;
 
-  menuOnTap(String route ) {
+  void menuOnTap(String route ) {
     if (!isActive(route)) {
       changeActiveItem(route);
 

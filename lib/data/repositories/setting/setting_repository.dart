@@ -25,7 +25,7 @@ class SettingsRepository extends GetxController {
       final response = supabaseClient.from('settings').select('*').neq('businessName', Null).eq('userRole', 'editor').eq('isActive', true).order('id', ascending: true).asStream();
 
       await for (final settings in response) {
-        settings.forEach((setting) => allShops.add(SettingsModel.fromSnapshot(setting)));
+        for (final setting in settings) { allShops.add(SettingsModel.fromSnapshot(setting)); }
       }
 
       return allShops;      

@@ -18,7 +18,7 @@ class BrandController extends EasyRBaseController<BrandModel> {
   //   fetchData();
   // }
 
-  sortByName(int columnIndex, bool ascending) {
+  void sortByName(int columnIndex, bool ascending) {
     sortByProperty(columnIndex, ascending, (BrandModel brand) => brand.name.toLowerCase());
   }
 

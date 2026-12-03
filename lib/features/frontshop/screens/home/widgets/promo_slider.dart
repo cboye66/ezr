@@ -1,6 +1,7 @@
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:easyriz/common/widgets/shimmers/shimmer.dart';
 import 'package:easyriz/features/frontshop/controllers/banner_controller.dart';
+import 'package:easyriz/features/shop/models/Banners/banner_model.dart';
 import 'package:easyriz/routes/base_routes.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -16,7 +17,7 @@ class EasyRPromoSlider extends StatelessWidget {
     super.key
   });
 
-  void _onBannerTap(banner) {
+  void _onBannerTap(BannerModel banner) {
     switch (banner.targetType) {
       case 'shop':
         if (banner.targetId != null && banner.targetId!.isNotEmpty) {

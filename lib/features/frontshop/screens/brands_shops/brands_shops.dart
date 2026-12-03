@@ -56,8 +56,9 @@ class AllBrandsShopsScreen extends StatelessWidget {
                 ),
                 const SizedBox(height: EasyRSizes.spaceBtwItems),
                 Obx(() {
-                  if (brandController.isLoading.value)
+                  if (brandController.isLoading.value) {
                     return const EasyRBrandsShimmer();
+                  }
 
                   if (brandController.allBrands.isEmpty) {
                     return Padding(

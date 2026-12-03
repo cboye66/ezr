@@ -24,7 +24,7 @@ class ProductStockAndPricing extends StatelessWidget {
                   FractionallySizedBox(
                     widthFactor: 0.45,
                     child: Obx(() => DropdownButtonFormField<String>(
-                      value: editController.selectedCurrency.value,
+                      initialValue: editController.selectedCurrency.value,
                       decoration: const InputDecoration(
                         labelText: 'Currency',
                         hintText: 'Select currency',

@@ -15,27 +15,27 @@ class OrderController extends EasyRBaseController<OrderModel> {
   RxBool statusLoader = false.obs;
   var orderStatus = OrderStatus.delivered.obs;
 
-  sortById(int columnIndex, bool ascending) {
+  void sortById(int columnIndex, bool ascending) {
     sortByProperty(columnIndex, ascending,
         (OrderModel order) => order.docId.toLowerCase());
   }
 
-  sortByItems(int columnIndex, bool ascending) {
+  void sortByItems(int columnIndex, bool ascending) {
     sortByProperty(
         columnIndex, ascending, (OrderModel order) => order.items.length);
   }
 
-  sortByDate(int columnIndex, bool ascending) {
+  void sortByDate(int columnIndex, bool ascending) {
     sortByProperty(
         columnIndex, ascending, (OrderModel order) => order.orderDate);
   }
 
-  sortByAmount(int columnIndex, bool ascending) {
+  void sortByAmount(int columnIndex, bool ascending) {
     sortByProperty(
         columnIndex, ascending, (OrderModel order) => order.totalAmount);
   }
 
-  sortByStatus(int columnIndex, bool ascending) {
+  void sortByStatus(int columnIndex, bool ascending) {
     sortByProperty(
         columnIndex, ascending, (OrderModel order) => order.status.toString());
   }

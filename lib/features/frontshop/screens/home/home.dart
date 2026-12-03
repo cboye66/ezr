@@ -108,7 +108,8 @@ class HomeScreen extends StatelessWidget {
 
                         if (controller.isLoading.value) return const EasyRVerticalProductShimmer();
 
-                        if (controller.featuredProducts.isEmpty) return Center(
+                        if (controller.featuredProducts.isEmpty) {
+                          return Center(
                           child: Padding(
                             padding: const EdgeInsets.all(EasyRSizes.defaultSpace),
                             child: Text(
@@ -118,6 +119,7 @@ class HomeScreen extends StatelessWidget {
                             ),
                           ),
                         );
+                        }
 
                         return EasyRGridLayout(
                             itemCount: controller.featuredProducts.length,

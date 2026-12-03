@@ -82,10 +82,10 @@ class UserModel {
     List<AddressModel> uAddresses = [];
 
     if (data['orders'] != null) {
-      (data['orders'] as List).forEach((item) => uOrders.add(OrderModel.fromSnapshot(json.decode(item))));
+      for (final item in (data['orders'] as List)) { uOrders.add(OrderModel.fromSnapshot(json.decode(item))); }
     }
     if (data['addresses'] != null) {
-      (data['addresses'] as List).forEach((item) => uAddresses.add(AddressModel.fromSnapshot(json.decode(item))));
+      for (final item in (data['addresses'] as List)) { uAddresses.add(AddressModel.fromSnapshot(json.decode(item))); }
     }
 
     return UserModel(

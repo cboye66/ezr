@@ -55,22 +55,15 @@ class NotificationController extends GetxController {
 
       if (settings.authorizationStatus == AuthorizationStatus.authorized ||
           settings.authorizationStatus == AuthorizationStatus.provisional) {
-        final token = await _messaging.getToken();
-        if (token != null) {
+        await _messaging.register();
+
+        _messaging.onRegistered.listen((token) async {
           final userId = Supabase.instance.client.auth.currentUser?.id;
           EasyRLoggerHelper.info('FCM token registered for userId=$userId (token omitted)');
           if (userId != null) {
             final platform = Platform.isIOS ? 'ios' : 'android';
             await NotificationRepository.instance.saveDeviceToken(userId, token, platform);
             EasyRLoggerHelper.info('FCM token saved for userId=$userId platform=$platform');
-          }
-        }
-
-        _messaging.onTokenRefresh.listen((newToken) async {
-          final userId = Supabase.instance.client.auth.currentUser?.id;
-          if (userId != null) {
-            final platform = Platform.isIOS ? 'ios' : 'android';
-            await NotificationRepository.instance.saveDeviceToken(userId, newToken, platform);
           }
         });
       }
@@ -83,10 +76,10 @@ class NotificationController extends GetxController {
     if (kIsWeb) return;
     try {
       final userId = Supabase.instance.client.auth.currentUser?.id;
-      final token = await _messaging.getToken();
-      if (userId != null && token != null) {
-        await NotificationRepository.instance.removeDeviceToken(userId, token);
-      }
+      if (userId == null) return;
+      await _messaging.register();
+      final token = await _messaging.onRegistered.first;
+      await NotificationRepository.instance.removeDeviceToken(userId, token);
     } catch (e) {
       EasyRLoggerHelper.error('removeTokenOnSignOut: $e');
     }

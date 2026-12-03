@@ -52,7 +52,7 @@ abstract class EasyRBaseController<T> extends GetxController {
     }
   }
 
-  searchQuery(String query) {
+  void searchQuery(String query) {
     filteredItems
         .assignAll(allItems.where((item) => containsSearchQuery(item, query)));
   }
@@ -123,7 +123,7 @@ abstract class EasyRBaseController<T> extends GetxController {
     );
   }    
 
-  deleteOnConfirm(T item) async {
+  Future<void> deleteOnConfirm(T item) async {
     try {
       EasyRFullScreenLoader.stopLoading();
 

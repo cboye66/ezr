@@ -311,7 +311,7 @@ class CreateProductController extends GetxController {
                     )))));
   }
 
-  buildCheckBox(String label, RxBool value) {
+  Widget buildCheckBox(String label, RxBool value) {
     return Row(
       children: [
         AnimatedSwitcher(

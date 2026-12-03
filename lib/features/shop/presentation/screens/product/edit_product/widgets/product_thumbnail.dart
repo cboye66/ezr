@@ -33,7 +33,7 @@ class ProductThumbnailImage extends StatelessWidget {
               EasyRoundedContainer(
                 height: 300,
                 backgroundColor: hasError
-                    ? Theme.of(context).colorScheme.error.withOpacity(0.08)
+                    ? Theme.of(context).colorScheme.error.withValues(alpha: 0.08)
                     : EasyRColors.primaryBackground,
                 child: Container(
                   decoration: hasError

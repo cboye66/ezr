@@ -26,7 +26,7 @@ class ProductVisibilityWidget extends StatelessWidget {
     );
   }
   
-  _buildVisibilityRadioButton(ProductVisibility value, String label) {
+  Widget _buildVisibilityRadioButton(ProductVisibility value, String label) {
     return RadioMenuButton(
       value: value, 
       groupValue: ProductVisibility.published, 

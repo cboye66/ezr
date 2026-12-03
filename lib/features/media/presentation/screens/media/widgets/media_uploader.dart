@@ -9,6 +9,7 @@ import 'package:easyriz/utils/constants/enums.dart';
 import 'package:easyriz/utils/constants/image_strings.dart';
 import 'package:easyriz/utils/constants/sizes.dart';
 import 'package:easyriz/utils/device/device_utility.dart';
+import 'package:easyriz/utils/logging/logger.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -61,7 +62,7 @@ class MediaUploader extends StatelessWidget {
                             );
                             controller.selectedImagesToUpload.add(image);
                           } catch(error) {
-                            print('Unknown file error: $error');
+                            EasyRLoggerHelper.error('Unknown file error: $error');
                           }
                           
                         },

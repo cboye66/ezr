@@ -17,10 +17,10 @@ class BrandRepository extends GetxController{
       final response = supabaseClient.from('brands').select('*').order('id', ascending: true).asStream();
 
       await for (final brands in response) {
-        brands.forEach((brand) => allBrands.add(BrandModel.fromSnapshot(brand)));
+        for (final brand in brands) { allBrands.add(BrandModel.fromSnapshot(brand)); }
       }
 
-      return allBrands;      
+      return allBrands;
     } catch (e) {
       EasyRLoggerHelper.error(e.toString());
       throw Exception('Error fetching brands: $e');
@@ -33,10 +33,10 @@ class BrandRepository extends GetxController{
       final response = supabaseClient.from('brands').select('*').order('id', ascending: true).asStream();
 
       await for (final brands in response) {
-        brands.forEach((brand) => allBrands.add(BrandModel.fromSnapshot(brand)));
+        for (final brand in brands) { allBrands.add(BrandModel.fromSnapshot(brand)); }
       }
 
-      return allBrands;      
+      return allBrands;
     } catch (e) {
       EasyRLoggerHelper.error(e.toString());
       throw Exception('Error fetching brands: $e');
@@ -49,16 +49,13 @@ class BrandRepository extends GetxController{
       final response = supabaseClient.from('brands_categories').select('brandId').eq('categoryId', categoryId).order('id', ascending: true);//.asStream();
 
       final bay = await response.asStream().first;
-      // await for (final Ids in response) {
-      //   Ids.forEach((Id) => brandIds.add(Id.toString()));
-      // }
-      bay.forEach((Id) => brandIds.add(Id['brandId'].toString()));  
+      for (final id in bay) { brandIds.add(id['brandId'].toString()); }
       List<BrandModel> brands =[];
 
       final result = supabaseClient.from('brands').select('*').filter('id', 'in', brandIds).order('id', ascending: true).asStream();
 
       await for (final brandList in result) {
-        brandList.forEach((brand) => brands.add(BrandModel.fromSnapshot(brand)));
+        for (final brand in brandList) { brands.add(BrandModel.fromSnapshot(brand)); }
       }
 
       return brands;      
@@ -74,15 +71,15 @@ class BrandRepository extends GetxController{
       final response = supabaseClient.from('brands_categories').select('*').order('id', ascending: true).asStream();
 
       await for (final brandCategories in response) {
-        brandCategories.forEach((brandCategory) => allBrandCategories.add(BrandCategoryModel.fromSnapshot(brandCategory)));
+        for (final brandCategory in brandCategories) { allBrandCategories.add(BrandCategoryModel.fromSnapshot(brandCategory)); }
       }
 
-      return allBrandCategories;      
+      return allBrandCategories;
     } catch (e) {
       EasyRLoggerHelper.error(e.toString());
       throw Exception('Error fetching brand categories: $e');
     }
-  }  
+  }
 
   Future<List<BrandCategoryModel>> getCategoriesOfSpecificBrand(String brandId) async {
     try {
@@ -90,7 +87,7 @@ class BrandRepository extends GetxController{
       final response = supabaseClient.from('brands_categories').select('*').eq('brandId', brandId).order('id', ascending: true).asStream();
 
       await for (final brandCategories in response) {
-        brandCategories.forEach((brandCategory) => allBrandCategories.add(BrandCategoryModel.fromSnapshot(brandCategory)));
+        for (final brandCategory in brandCategories) { allBrandCategories.add(BrandCategoryModel.fromSnapshot(brandCategory)); }
       }
 
       return allBrandCategories;      

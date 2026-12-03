@@ -10,7 +10,7 @@ class CustomerController extends EasyRBaseController<UserModel> {
 
   final _userRepository = Get.put(UserRepository());
 
-  sortByName(int columnIndex, bool ascending) {
+  void sortByName(int columnIndex, bool ascending) {
     sortByProperty(columnIndex, ascending, (UserModel user) => user.username.toLowerCase());
   }
 

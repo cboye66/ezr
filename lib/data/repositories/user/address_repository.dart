@@ -17,10 +17,10 @@ class AddressRepository extends GetxController {
       final response = supabaseClient.from('addresses').select('*').eq('userId', user!.id).order('id', ascending: true).asStream();
 
       await for (final addresses in response) {
-        addresses.forEach((address) => allAddresses.add(AddressModel.fromSnapshot(address)));
+        for (final address in addresses) { allAddresses.add(AddressModel.fromSnapshot(address)); }
       }
 
-      return allAddresses;            
+      return allAddresses;
     } catch (e) {
       EasyRLoggerHelper.error('Repo fetching user addresses failed: $e.toString()');
       throw e.toString();
@@ -34,7 +34,7 @@ class AddressRepository extends GetxController {
       final response = supabaseClient.from('addresses').select('*').eq('userId', id).order('id', ascending: true).asStream();
 
       await for (final addresses in response) {
-        addresses.forEach((address) => allAddresses.add(AddressModel.fromSnapshot(address)));
+        for (final address in addresses) { allAddresses.add(AddressModel.fromSnapshot(address)); }
       }
       return allAddresses;            
     } catch (e) {

@@ -14,7 +14,7 @@ import '../helpers/mock_supabase.dart';
 // so setShopActive can be tested without spinning up GetX controller trees.
 class _TestSettingsRepository extends SettingsRepository {
   final SupabaseClient _client;
-  UserRole _callerRole;
+  final UserRole _callerRole;
 
   _TestSettingsRepository(this._client,
       {UserRole callerRole = UserRole.viewer})

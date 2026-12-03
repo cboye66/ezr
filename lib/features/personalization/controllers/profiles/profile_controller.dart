@@ -102,10 +102,7 @@ class ProfilesController extends GetxController {
     } catch (e) {
       loading.value = false;
       EasyRLoggerHelper.error(e.toString());
-      final ctx = Get.context;
-      if (ctx != null) {
-        EasyRLoaders.errorSnackBar(title: AppLocalizations.of(ctx)!.error, message: AppLocalizations.of(ctx)!.fetchDataError);
-      }
+      EasyRLoaders.errorSnackBar(title: 'Error', message: 'Failed to fetch data');
       return ProfilesModel(userId: '');
     }
   }

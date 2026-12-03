@@ -61,7 +61,7 @@ class UserRepository extends GetxController{
       final response = supabaseClient.from('orders').select('*').eq('userId', userId).order('id', ascending: true).asStream();
 
       await for (final orders in response) {
-        orders.forEach((order) => allOrders.add(OrderModel.fromSnapshot(order)));
+        for (final order in orders) { allOrders.add(OrderModel.fromSnapshot(order)); }
       }
       return allOrders;
     } catch (e) {
@@ -75,7 +75,7 @@ class UserRepository extends GetxController{
       final response = supabaseClient.from('profiles').select('*').eq('userId', userId).order('id', ascending: true).asStream();
 
       await for (final users in response) {
-        users.forEach((user) => allUsers.add(UserModel.fromSnapshot(user)));
+        for (final user in users) { allUsers.add(UserModel.fromSnapshot(user)); }
       }
 
       if(allUsers.isNotEmpty){

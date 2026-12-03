@@ -59,7 +59,7 @@ class EasyRLoginForm extends StatelessWidget {
                 style: ElevatedButton.styleFrom(
                   minimumSize: const Size.fromHeight(50),
                 ),
-                child: const Text(EasyRTexts.signIn + 'check'),
+                child: const Text('${EasyRTexts.signIn}check'),
               ),
             ),
           ],

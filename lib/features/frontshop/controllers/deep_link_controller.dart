@@ -3,13 +3,13 @@ import 'package:easyriz/routes/base_routes.dart';
 import 'package:easyriz/utils/logging/logger.dart';
 import 'package:get/get.dart';
 
-/// Listens for incoming deep links (https://easyriz.com/shop/<id> and /product/<id>)
+/// Listens for incoming deep links (`https://easyriz.com/shop/<id>` and `/product/<id>`)
 /// and navigates to the appropriate screen.
 ///
 /// Registered permanently in _AppBinding so it is always active.
 /// URL scheme:
-///   /shop/<shopUserId>    → BaseRoutes.shopById
-///   /product/<productId>  → BaseRoutes.productById
+///   `/shop/<shopUserId>`    → BaseRoutes.shopById
+///   `/product/<productId>`  → BaseRoutes.productById
 class DeepLinkController extends GetxController {
   static DeepLinkController get instance => Get.find();
 
