@@ -5,7 +5,8 @@ import 'package:easyriz/routes/base_routes.dart';
 import 'package:easyriz/utils/constants/colors.dart';
 import 'package:easyriz/utils/constants/enums.dart';
 import 'package:easyriz/utils/constants/sizes.dart';
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide DataCell, DataColumn, DataRow, DataTableSource;
+import 'package:material_ui/material_ui.dart' show DataCell, DataTableSource;
 import 'package:get/get.dart';
 import 'package:iconsax/iconsax.dart';
 
@@ -15,7 +16,7 @@ class BannersRows extends DataTableSource {
   final controller = Get.put(BannerController());
 
   @override
-  DataRow? getRow(int index) {
+  DataRow2? getRow(int index) {
     // Implementation for fetching banner data and creating DataRow
     final banner = controller.filteredItems[index];
     return DataRow2(

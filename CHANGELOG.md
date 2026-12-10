@@ -5,6 +5,20 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [2.3.1+15] - 2026-12-10
+
+### Added
+
+- **Extended test suite** — 922 tests now pass (up from 621); new coverage across auth BLoC (`AuthBloc`, `AppUserCubit`, use-case tests), all GetX controllers (front-shop, admin/personal panel, notifications, addresses), all data repositories, widget smoke tests for admin, auth, shopper, and common widget trees, and utility tests for `DeviceUtility`, `NetworkManager`, `BiometricService`, and constants
+- **`material_ui` direct dependency** — added `material_ui: ^1.0.0` to pubspec.yaml to resolve type-identity conflicts introduced by `data_table_2` v3
+
+### Fixed
+
+- **`data_table_2` v3 migration** — resolved 123 `flutter analyze` errors caused by `material_ui` (a transitive dep of `data_table_2` v3) re-exporting its own `DataColumn`, `DataRow`, `DataCell`, `DataTableSource` types that conflict with Flutter's; fixed by importing `material_ui` directly and hiding Flutter's conflicting types in both wrapper widgets (`EasyRDataTable`, `EasyRPaginatedDataTable`) and all 10 table-source files; changed all `DataRow? getRow()` overrides to `DataRow2?`; replaced 4 plain `DataColumn(...)` usages in `dashboard_desktop.dart` with `DataColumn2`
+- **`local_auth` v3 breaking change** — `AuthenticationOptions(biometricOnly: true)` removed; replaced with `biometricOnly: true` as a direct named parameter on `authenticate()` in `BiometricService`
+- **`flutter_local_notifications` v23 breaking change** — `show()` and `initialize()` switched from positional to named-only parameters; updated `NotificationController` accordingly
+- **`flutter_rating_bar` v5 deprecation** — replaced deprecated `RatingBarIndicator` with `RatingBar(onRatingUpdate: null, items: RatingItems(...))` in `EasyRatingBarIndicator`
+
 ## [2.3.0+14] - 2026-12-02
 
 ### Added

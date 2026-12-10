@@ -129,10 +129,10 @@ class NotificationController extends GetxController {
     final payload = (type != null && orderId != null) ? '$type:$orderId' : null;
 
     _localNotifications.show(
-      notification.hashCode,
-      notification.title,
-      notification.body,
-      const NotificationDetails(
+      id: notification.hashCode,
+      title: notification.title,
+      body: notification.body,
+      notificationDetails: const NotificationDetails(
         android: AndroidNotificationDetails(
           'easyriz_default',
           'EasyRiz Notifications',
@@ -162,7 +162,7 @@ class NotificationController extends GetxController {
     const iosSettings = DarwinInitializationSettings();
     const initSettings = InitializationSettings(android: androidSettings, iOS: iosSettings);
     _localNotifications.initialize(
-      initSettings,
+      settings: initSettings,
       onDidReceiveNotificationResponse: (details) {
         final payload = details.payload;
         if (payload != null && payload.isNotEmpty) {

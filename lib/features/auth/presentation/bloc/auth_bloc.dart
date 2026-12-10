@@ -63,8 +63,8 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
     emit(AuthLoading());
     final res = await _currentUser(NoParams());
 
-    res.fold(
-      (l) => emit(AuthInitial()),
+    await res.fold(
+      (l) async => emit(AuthInitial()),
       (user) async {
         final biometricService = sl<BiometricService>();
         if (biometricService.isEnabled && await biometricService.canAuthenticate()) {

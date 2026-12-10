@@ -8,7 +8,8 @@ import 'package:easyriz/utils/constants/enums.dart';
 import 'package:easyriz/utils/constants/image_strings.dart';
 import 'package:easyriz/utils/constants/sizes.dart';
 import 'package:easyriz/utils/device/device_utility.dart';
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide DataCell, DataColumn, DataRow, DataTableSource;
+import 'package:material_ui/material_ui.dart' show DataCell, DataTableSource;
 import 'package:get/get.dart';
 import 'package:iconsax/iconsax.dart';
 
@@ -16,7 +17,7 @@ class BrandRows extends DataTableSource {
   final controller = BrandController.instance;
 
   @override
-  DataRow? getRow(int index) {
+  DataRow2? getRow(int index) {
     final brand = controller.filteredItems[index];
 
     return DataRow2(

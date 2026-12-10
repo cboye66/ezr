@@ -52,7 +52,7 @@ class FavouritesController extends GetxController {
   
   void saveFavouritesToStorage() {
     final encodedFavourites = jsonEncode(favourites);
-    EasyRLocalStorage.instance().writeData<String>('favourites', encodedFavourites);
+    localStorage.writeData<String>('favourites', encodedFavourites);
   }
 
   Future<List<ProductModel>> favouriteProducts() async {

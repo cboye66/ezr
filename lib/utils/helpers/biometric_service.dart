@@ -21,7 +21,7 @@ class BiometricService {
     if (kIsWeb) return Future.value(false);
     return _auth.authenticate(
       localizedReason: reason,
-      options: const AuthenticationOptions(biometricOnly: true),
+      biometricOnly: true,
     );
   }
 

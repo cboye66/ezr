@@ -3,7 +3,8 @@ import 'package:easyriz/common/widgets/data_table/paginated_data_table.dart';
 import 'package:easyriz/common/widgets/design/responsive_design.dart';
 import 'package:easyriz/utils/constants/colors.dart';
 import 'package:easyriz/utils/constants/sizes.dart';
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide DataCell, DataColumn, DataRow, DataTableSource;
+import 'package:material_ui/material_ui.dart' show DataCell, DataTableSource;
 import 'package:get/get.dart';
 
 class DashboardScreen extends StatelessWidget {
@@ -46,12 +47,12 @@ class DashboardDesktopScreen extends StatelessWidget {
                     sortAscending: controller.sortAscending.value,
                     sortColumnIndex: controller.sortColumnIndex.value,
                     columns: [
-                      const DataColumn2(label: Text("Column 1")),
+                      DataColumn2(label: const Text("Column 1")),
                       //const DataColumn2(label: Text("Column 2")),
-                      DataColumn(label: const Text("Column 2"), onSort: ( columnIndex, ascending) => controller.sortByIdC1(columnIndex, ascending)),
-                      const DataColumn2(label: Text("Column 3")),
+                      DataColumn2(label: const Text("Column 2"), onSort: ( columnIndex, ascending) => controller.sortByIdC1(columnIndex, ascending)),
+                      DataColumn2(label: const Text("Column 3")),
                       //const DataColumn2(label: Text("Column 4")),
-                      DataColumn(label: const Text("Column 4"), onSort: (columnIndex, ascending) => controller.sortByIdC2(columnIndex, ascending)),
+                      DataColumn2(label: const Text("Column 4"), onSort: (columnIndex, ascending) => controller.sortByIdC2(columnIndex, ascending)),
                     ],
                     source: MyData(),
                   );
@@ -105,10 +106,10 @@ class EasyRPaginatedDataTable2 extends StatelessWidget {
           columns: [
             const DataColumn2(label: Text("Column 1")),
             //const DataColumn2(label: Text("Column 2")),
-            DataColumn(label: const Text("Column 2"), onSort: ( columnIndex, ascending) => controller.sortByIdC1(columnIndex, ascending)),
+            DataColumn2(label: const Text("Column 2"), onSort: ( columnIndex, ascending) => controller.sortByIdC1(columnIndex, ascending)),
             const DataColumn2(label: Text("Column 3")),
             //const DataColumn2(label: Text("Column 4")),
-            DataColumn(label: const Text("Column 4"), onSort: (columnIndex, ascending) => controller.sortByIdC2(columnIndex, ascending)),
+            DataColumn2(label: const Text("Column 4"), onSort: (columnIndex, ascending) => controller.sortByIdC2(columnIndex, ascending)),
           ],
           onPageChanged: (value) {
             //print('Page changed to $value');
@@ -142,7 +143,7 @@ class MyData extends DataTableSource {
   final DashboardControllerOld controller = Get.put(DashboardControllerOld());
   
   @override
-  DataRow? getRow(int index) {
+  DataRow2? getRow(int index) {
     final data = controller.filteredDataList[index];
       return DataRow2(
         onTap: () {},

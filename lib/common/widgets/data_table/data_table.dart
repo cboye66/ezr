@@ -1,7 +1,8 @@
 import 'package:data_table_2/data_table_2.dart';
 import 'package:easyriz/utils/constants/colors.dart';
 import 'package:easyriz/utils/constants/sizes.dart';
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide DataCell, DataColumn, DataRow;
+import 'package:material_ui/material_ui.dart' show DataColumn, DataRow;
 
 
 class EasyRDataTable extends StatelessWidget {

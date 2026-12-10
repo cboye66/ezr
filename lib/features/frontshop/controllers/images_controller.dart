@@ -21,7 +21,7 @@ class ImagesController extends GetxController {
       images.addAll(product.images!); 
     }
 
-    if(product.productVariations != null || product.productVariations!.isNotEmpty) {
+    if(product.productVariations != null && product.productVariations!.isNotEmpty) {
       images.addAll(product.productVariations!.map((variation) => variation.image.value));
     }
 

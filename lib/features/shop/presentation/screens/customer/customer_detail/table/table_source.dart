@@ -4,14 +4,15 @@ import 'package:easyriz/features/shop/controllers/user/user_detail_controller.da
 import 'package:easyriz/utils/constants/colors.dart';
 import 'package:easyriz/utils/constants/sizes.dart';
 import 'package:easyriz/utils/helpers/helper_functions.dart';
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide DataCell, DataColumn, DataRow, DataTableSource;
+import 'package:material_ui/material_ui.dart' show DataCell, DataTableSource;
 import 'package:get/get.dart';
 
 class CustomerOrderRows extends DataTableSource {
   final controller = CustomerDetailController.instance;
 
   @override
-  DataRow? getRow(int index) {
+  DataRow2? getRow(int index) {
     final order = controller.filteredCustomerOrders[index];
     final totalAmount = order.items.fold<double>(0, (prev, elt) => prev * elt.price);
     return DataRow2(

@@ -14,12 +14,16 @@ class EasyRatingBarIndicator extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return RatingBarIndicator(
+    return RatingBar(
       itemCount: 5,
-      rating: rating,
+      initialRating: rating,
       itemSize: 20,
-      unratedColor: EasyRColors.grey,
-      itemBuilder: (_, __) => const Icon(Iconsax.star, color: EasyRColors.primary),
+      onRatingUpdate: null,
+      items: RatingItems(
+        full: const Icon(Iconsax.star, color: EasyRColors.primary),
+        half: const Icon(Iconsax.star, color: EasyRColors.primary),
+        empty: const Icon(Iconsax.star, color: EasyRColors.grey),
+      ),
     );
   }
 } 

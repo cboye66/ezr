@@ -3,8 +3,9 @@ import 'package:easyriz/common/widgets/loaders/animation_loader.dart';
 import 'package:easyriz/utils/constants/colors.dart';
 import 'package:easyriz/utils/constants/image_strings.dart';
 import 'package:easyriz/utils/constants/sizes.dart';
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide DataCell, DataColumn, DataRow, DataTableSource;
 import 'package:iconsax/iconsax.dart';
+import 'package:material_ui/material_ui.dart' show DataColumn, DataTableSource;
 
 
 /// Custom PaginatedDataTable widget with additional features

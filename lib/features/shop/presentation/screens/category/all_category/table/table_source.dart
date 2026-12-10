@@ -7,7 +7,8 @@ import 'package:easyriz/utils/constants/colors.dart';
 import 'package:easyriz/utils/constants/enums.dart';
 import 'package:easyriz/utils/constants/image_strings.dart';
 import 'package:easyriz/utils/constants/sizes.dart';
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide DataCell, DataColumn, DataRow, DataTableSource;
+import 'package:material_ui/material_ui.dart' show DataCell, DataTableSource;
 import 'package:get/get.dart';
 import 'package:iconsax/iconsax.dart';
 
@@ -15,7 +16,7 @@ class CategoryRows extends DataTableSource {
   final controller = CategoryController.instance;
 
   @override
-  DataRow? getRow(int index) {
+  DataRow2? getRow(int index) {
     final category = controller.filteredItems[index];
     final parentCategory = controller.allItems.firstWhereOrNull((item) => item.id == category.parentId);
     return DataRow2(

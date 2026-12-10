@@ -3,14 +3,15 @@ import 'package:easyriz/common/widgets/icons/table_action_icon_buttons.dart';
 import 'package:easyriz/features/shop/controllers/coupon/coupon_controller.dart';
 import 'package:easyriz/routes/base_routes.dart';
 import 'package:easyriz/utils/helpers/helper_functions.dart';
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide DataCell, DataColumn, DataRow, DataTableSource;
+import 'package:material_ui/material_ui.dart' show DataCell, DataTableSource;
 import 'package:get/get.dart';
 
 class CouponTableSource extends DataTableSource {
   final controller = CouponController.instance;
 
   @override
-  DataRow? getRow(int index) {
+  DataRow2? getRow(int index) {
     if (index >= controller.filteredItems.length) return null;
     final coupon = controller.filteredItems[index];
 

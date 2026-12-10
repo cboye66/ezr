@@ -6,14 +6,15 @@ import 'package:easyriz/routes/base_routes.dart';
 import 'package:easyriz/utils/constants/colors.dart';
 import 'package:easyriz/utils/constants/sizes.dart';
 import 'package:easyriz/utils/helpers/helper_functions.dart';
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide DataCell, DataColumn, DataRow, DataTableSource;
+import 'package:material_ui/material_ui.dart' show DataCell, DataTableSource;
 import 'package:get/get.dart';
 
 class OrderRows extends DataTableSource {
   final controller = OrderController.instance;
 
   @override
-  DataRow? getRow(int index) {
+  DataRow2? getRow(int index) {
     final order = controller.filteredItems[index];
     return DataRow2(
       onTap: () => Get.toNamed(BaseRoutes.orderDetails, arguments: order),
