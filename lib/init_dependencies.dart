@@ -20,6 +20,7 @@ import 'package:easyriz/features/auth/domain/usecases/user_sign_in.dart';
 import 'package:easyriz/features/auth/domain/usecases/user_sign_out.dart';
 import 'package:easyriz/features/auth/domain/usecases/user_sign_up.dart';
 import 'package:easyriz/features/auth/presentation/bloc/auth_bloc.dart';
+import 'package:easyriz/firebase_options.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:get_it/get_it.dart';
@@ -50,9 +51,10 @@ Future<void> initDependencies () async {
     publishableKey: AppSecrets.supabasePublishableKey,
   );
 
-  // Firebase (FCM) is mobile-only — web uses Supabase auth directly.
+  // Firebase init — all platforms need options; web also needs FCM service worker.
+  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
+
   if (!kIsWeb) {
-    await Firebase.initializeApp();
     // google_sign_in v7 requires initialize() to be called exactly once.
     // serverClientId (the web OAuth client) is required so Google issues an
     // ID token that Supabase can verify via signInWithIdToken.

@@ -5,6 +5,16 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [2.3.2+16] - 2026-12-19
+
+### Added
+
+- **Firebase web support** — ran `flutterfire configure` to generate `lib/firebase_options.dart` with platform-specific Firebase options; `Firebase.initializeApp()` now passes `DefaultFirebaseOptions.currentPlatform` on all platforms (Android, iOS, web); web previously showed a red "Firebase has not been correctly initialized" error on launch; `web/firebase-messaging-sw.js` service worker generated for FCM web support
+
+### Fixed
+
+- **Web launch error** — `firebase_core` JS SDK loaded on web but had no config because `Firebase.initializeApp()` was guarded behind `if (!kIsWeb)`; removed the guard and always pass `DefaultFirebaseOptions.currentPlatform`
+
 ## [2.3.1+15] - 2026-12-10
 
 ### Added
