@@ -9,6 +9,7 @@ import 'package:easyriz/l10n/app_localizations.dart';
 import 'package:easyriz/utils/constants/sizes.dart';
 import 'package:easyriz/utils/helpers/cloud_helper_functions.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'package:share_plus/share_plus.dart';
 
 class ShopsProducts extends StatelessWidget {
@@ -17,7 +18,9 @@ class ShopsProducts extends StatelessWidget {
   final SettingsModel shop;
   @override
   Widget build(BuildContext context) {
-    final controller = FrontShopController.instance;
+    final controller = Get.isRegistered<FrontShopController>()
+        ? FrontShopController.instance
+        : Get.put(FrontShopController());
     final currency = ProfilesController.instance.preferredCurrency.value;
     final nothingFound = Padding(
       padding: const EdgeInsets.all(EasyRSizes.defaultSpace),
