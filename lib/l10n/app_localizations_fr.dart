@@ -608,4 +608,13 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get goToAppMenuPrefix => 'Aller au ';
+
+  @override
+  String get installAppBannerMessage => 'Téléchargez l\'application EasyRiz pour une meilleure expérience';
+
+  @override
+  String get installAppBannerAction => 'Installer';
+
+  @override
+  String get installAppBannerDismiss => 'Fermer';
 }

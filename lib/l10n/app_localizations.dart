@@ -462,6 +462,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Go to '**
   String get goToAppMenuPrefix;
+
+  /// Message of the web banner prompting mobile browser users to install the app
+  ///
+  /// In en, this message translates to:
+  /// **'Get the EasyRiz app for a better experience'**
+  String get installAppBannerMessage;
+
+  /// Button label that opens the app store from the install banner
+  ///
+  /// In en, this message translates to:
+  /// **'Get the app'**
+  String get installAppBannerAction;
+
+  /// Tooltip for the button that dismisses the install banner
+  ///
+  /// In en, this message translates to:
+  /// **'Dismiss'**
+  String get installAppBannerDismiss;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

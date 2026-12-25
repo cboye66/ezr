@@ -595,4 +595,13 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get goToAppMenuPrefix => 'Ir al ';
+
+  @override
+  String get installAppBannerMessage => 'Get the EasyRiz app for a better experience';
+
+  @override
+  String get installAppBannerAction => 'Get the app';
+
+  @override
+  String get installAppBannerDismiss => 'Dismiss';
 }

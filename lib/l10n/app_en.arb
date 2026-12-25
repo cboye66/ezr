@@ -243,6 +243,20 @@
   "goToAppMenuPrefix": "Go to ",
   "@goToAppMenuPrefix": {
     "description": "Prefix text before the App Menu link on the login screen"
-  }
+  },
 
+  "installAppBannerMessage": "Get the EasyRiz app for a better experience",
+  "@installAppBannerMessage": {
+    "description": "Message of the web banner prompting mobile browser users to install the app"
+  },
+
+  "installAppBannerAction": "Get the app",
+  "@installAppBannerAction": {
+    "description": "Button label that opens the app store from the install banner"
+  },
+
+  "installAppBannerDismiss": "Dismiss",
+  "@installAppBannerDismiss": {
+    "description": "Tooltip for the button that dismisses the install banner"
+  }
 }

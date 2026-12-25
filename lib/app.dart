@@ -5,6 +5,7 @@ import 'package:easyriz/features/auth/presentation/bloc/auth_bloc.dart';
 import 'package:easyriz/features/auth/presentation/pages/biometric/biometric_prompt_screen.dart';
 import 'package:easyriz/features/auth/presentation/pages/login/login.dart';
 import 'package:easyriz/common/widgets/layouts/botton_navigation_menu.dart';
+import 'package:easyriz/common/widgets/layouts/install_app_banner.dart';
 import 'package:easyriz/features/authentication/screens/onboarding/onboarding.dart';
 import 'package:easyriz/features/frontpersonalization/controllers/notification_controller.dart';
 import 'package:easyriz/features/frontshop/controllers/deep_link_controller.dart';
@@ -57,6 +58,7 @@ class App extends StatelessWidget {
       getPages: PagesRoutes.pages,
       initialBinding: _AppBinding(),
       debugShowCheckedModeBanner: false,
+      builder: (context, child) => InstallAppBanner(child: child ?? const SizedBox.shrink()),
       initialRoute: BaseRoutes.appHome,
       unknownRoute: GetPage(name: '/code-404', page: () => const Route404Error()),
 

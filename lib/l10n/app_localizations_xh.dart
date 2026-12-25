@@ -595,4 +595,13 @@ class AppLocalizationsXh extends AppLocalizations {
 
   @override
   String get goToAppMenuPrefix => 'Yiya ku ';
+
+  @override
+  String get installAppBannerMessage => 'Get the EasyRiz app for a better experience';
+
+  @override
+  String get installAppBannerAction => 'Get the app';
+
+  @override
+  String get installAppBannerDismiss => 'Dismiss';
 }

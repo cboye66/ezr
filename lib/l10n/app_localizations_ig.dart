@@ -595,4 +595,13 @@ class AppLocalizationsIg extends AppLocalizations {
 
   @override
   String get goToAppMenuPrefix => 'Gaa na ';
+
+  @override
+  String get installAppBannerMessage => 'Get the EasyRiz app for a better experience';
+
+  @override
+  String get installAppBannerAction => 'Get the app';
+
+  @override
+  String get installAppBannerDismiss => 'Dismiss';
 }

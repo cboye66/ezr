@@ -239,6 +239,20 @@
   "goToAppMenuPrefix": "Aller au ",
   "@goToAppMenuPrefix": {
     "description": "Préfixe avant le lien Menu de l'app sur l'écran de connexion"
-  }
+  },
 
+  "installAppBannerMessage": "Téléchargez l'application EasyRiz pour une meilleure expérience",
+  "@installAppBannerMessage": {
+    "description": "Message of the web banner prompting mobile browser users to install the app"
+  },
+
+  "installAppBannerAction": "Installer",
+  "@installAppBannerAction": {
+    "description": "Button label that opens the app store from the install banner"
+  },
+
+  "installAppBannerDismiss": "Fermer",
+  "@installAppBannerDismiss": {
+    "description": "Tooltip for the button that dismisses the install banner"
+  }
 }
