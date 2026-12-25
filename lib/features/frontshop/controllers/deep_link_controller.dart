@@ -1,7 +1,28 @@
+import 'dart:async';
+
 import 'package:app_links/app_links.dart';
 import 'package:easyriz/routes/base_routes.dart';
 import 'package:easyriz/utils/logging/logger.dart';
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:get/get.dart';
+
+/// Thin interface over [AppLinks] so tests can inject a fake without touching
+/// the [AppLinks] singleton.
+abstract class AppLinksAdapter {
+  Future<Uri?> getInitialLink();
+  Stream<Uri> get uriLinkStream;
+}
+
+/// Production adapter that delegates to the [AppLinks] singleton.
+class _DefaultAppLinksAdapter implements AppLinksAdapter {
+  final _appLinks = AppLinks();
+
+  @override
+  Future<Uri?> getInitialLink() => _appLinks.getInitialLink();
+
+  @override
+  Stream<Uri> get uriLinkStream => _appLinks.uriLinkStream;
+}
 
 /// Listens for incoming deep links (`https://easyriz.com/shop/<id>` and `/product/<id>`)
 /// and navigates to the appropriate screen.
@@ -10,16 +31,22 @@ import 'package:get/get.dart';
 /// URL scheme:
 ///   `/shop/<shopUserId>`    → BaseRoutes.shopById
 ///   `/product/<productId>`  → BaseRoutes.productById
+///   `/order/<orderId>`      → BaseRoutes.userOrderDetails
+///
+/// [adapter] is injectable for testing; defaults to the real [AppLinks] singleton.
 class DeepLinkController extends GetxController {
+  DeepLinkController({AppLinksAdapter? adapter})
+      : _adapter = adapter ?? _DefaultAppLinksAdapter();
+
   static DeepLinkController get instance => Get.find();
 
-  final _appLinks = AppLinks();
+  final AppLinksAdapter _adapter;
 
   @override
   void onInit() {
     super.onInit();
     _handleInitialLink();
-    _appLinks.uriLinkStream.listen(
+    _adapter.uriLinkStream.listen(
       _navigate,
       onError: (e) => EasyRLoggerHelper.error('DeepLinkController stream error: $e'),
     );
@@ -27,7 +54,13 @@ class DeepLinkController extends GetxController {
 
   Future<void> _handleInitialLink() async {
     try {
-      final uri = await _appLinks.getInitialLink();
+      if (kIsWeb) {
+        // app_links returns null on web; read the browser URL directly instead.
+        final uri = Uri.base;
+        if (uri.pathSegments.isNotEmpty) _navigate(uri);
+        return;
+      }
+      final uri = await _adapter.getInitialLink();
       if (uri != null) _navigate(uri);
     } catch (e) {
       EasyRLoggerHelper.error('DeepLinkController getInitialLink: $e');
